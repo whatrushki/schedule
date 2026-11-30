@@ -60,9 +60,37 @@ data class LessonDto(
             return clean(trimmed)
         }
 
+        fun surnameAndInitials(raw: String): Pair<String, String>? {
+            val parts = raw.replace('\u00A0', ' ').trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+            if (parts.isEmpty()) return null
+            val surname = clean(parts[0])
+            if (parts.size == 1) return surname to ""
+            val initials = parts.drop(1).flatMap { part ->
+                part.split('.').mapNotNull { token ->
+                    val trimmedToken = token.trim()
+                    if (trimmedToken.isNotEmpty()) clean(trimmedToken.first().toString()) else null
+                }
+            }.joinToString("")
+            return surname to initials
+        }
+
+        fun sameTeacher(a: String, b: String): Boolean {
+            val cleanA = clean(a)
+            val cleanB = clean(b)
+            if (cleanA == cleanB) return true
+            val parsedA = surnameAndInitials(a) ?: return false
+            val parsedB = surnameAndInitials(b) ?: return false
+            if (parsedA.first != parsedB.first || parsedA.second.isEmpty() || parsedB.second.isEmpty()) return false
+            return if (parsedA.second.length >= 2 && parsedB.second.length >= 2) {
+                parsedA.second == parsedB.second
+            } else {
+                parsedA.second.startsWith(parsedB.second) || parsedB.second.startsWith(parsedA.second)
+            }
+        }
+
         return otUnits.all { unit ->
             other.otUnits.any { otherUnit ->
-                clean(unit.teacher) == clean(otherUnit.teacher) &&
+                sameTeacher(unit.teacher, otherUnit.teacher) &&
                 cleanRoom(unit.room) == cleanRoom(otherUnit.room)
             }
         }

@@ -106,11 +106,34 @@ object RKSIReplacementsParser {
         .trim()
         .lowercase()
 
+    private fun surnameAndInitials(raw: String): Pair<String, String>? {
+        val parts = raw.replace('\u00A0', ' ').trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+        if (parts.isEmpty()) return null
+        val surname = normalize(parts[0])
+        if (parts.size == 1) return surname to ""
+        val initials = parts.drop(1).flatMap { part ->
+            part.split('.').mapNotNull { token ->
+                val trimmed = token.trim()
+                if (trimmed.isNotEmpty()) normalize(trimmed.first().toString()) else null
+            }
+        }.joinToString("")
+        return surname to initials
+    }
+
     private fun isSameTeacher(baseTeacher: String?, repTeacher: String?): Boolean {
         if (baseTeacher.isNullOrBlank() || repTeacher.isNullOrBlank()) return false
         val cleanBase = normalize(baseTeacher)
         val cleanRep = normalize(repTeacher)
-        return cleanBase == cleanRep || cleanBase.startsWith(cleanRep) || cleanRep.startsWith(cleanBase)
+        if (cleanBase == cleanRep || cleanBase.startsWith(cleanRep) || cleanRep.startsWith(cleanBase)) return true
+
+        val parsedBase = surnameAndInitials(baseTeacher) ?: return false
+        val parsedRep = surnameAndInitials(repTeacher) ?: return false
+        if (parsedBase.first != parsedRep.first || parsedBase.second.isEmpty() || parsedRep.second.isEmpty()) return false
+        return if (parsedBase.second.length >= 2 && parsedRep.second.length >= 2) {
+            parsedBase.second == parsedRep.second
+        } else {
+            parsedBase.second.startsWith(parsedRep.second) || parsedRep.second.startsWith(parsedBase.second)
+        }
     }
 
     fun applyReplacements(

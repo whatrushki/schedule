@@ -440,4 +440,79 @@ class RKSIScheduleClientTest {
         assertEquals("Костромина В.А.", result.first { it.id == "101" }.name)
         assertEquals("Смолянинова В.А.", result.first { it.id == "103" }.name)
     }
+
+    @Test
+    fun testMatchesTeacherReplacementDistinguishesSameSurnameInitials() {
+        val targetFull = "Арутюнян Мария Михайловна"
+
+        assertTrue(RKSIScheduleClient.matchesTeacherReplacement("Арутюнян М.М.", targetFull))
+        assertTrue(RKSIScheduleClient.matchesTeacherReplacement("Арутюнян М. М.", targetFull))
+        assertTrue(RKSIScheduleClient.matchesTeacherReplacement("Арутюнян М.М., Петров И.И.", targetFull))
+        assertFalse(RKSIScheduleClient.matchesTeacherReplacement("Арутюнян М.А.", targetFull))
+        assertFalse(RKSIScheduleClient.matchesTeacherReplacement("Арутюнян М.А", targetFull))
+        assertFalse(RKSIScheduleClient.matchesTeacherReplacement("Арутюнян А.Э.", targetFull))
+    }
+
+    @Test
+    fun testFullAndAbbreviatedTeacherNamesMatchInReplacementsAndCache() {
+        RKSITeacherSubjectCache.clear()
+        val date = LocalDate(2026, 11, 30)
+        val base = LessonDto(
+            date = date,
+            number = 1,
+            startTime = LocalTime(8, 0),
+            endTime = LocalTime(9, 30),
+            subject = "Математическое моделирование",
+            type = LessonTypeDto.COMMON,
+            state = LessonStateDto.COMMON,
+            otUnits = listOf(
+                OneTimeUnitDto(
+                    teacher = "Арутюнян Мария Михайловна",
+                    group = "ИС-43",
+                    room = "217"
+                )
+            )
+        )
+        val sameTeacherRep = LessonDto(
+            date = date,
+            number = 1,
+            startTime = LocalTime(8, 0),
+            endTime = LocalTime(9, 30),
+            subject = "",
+            type = LessonTypeDto.OTHER,
+            state = LessonStateDto.COMMON,
+            otUnits = listOf(
+                OneTimeUnitDto(
+                    teacher = "Арутюнян М.М.",
+                    group = "ИС-43",
+                    room = "217"
+                )
+            )
+        )
+        val otherArutyunyanRep = sameTeacherRep.copy(
+            otUnits = listOf(
+                OneTimeUnitDto(
+                    teacher = "Арутюнян М.А.",
+                    group = "ИС-43",
+                    room = "217"
+                )
+            )
+        )
+
+        assertTrue(base.equalsWithReplacement(sameTeacherRep))
+        assertFalse(base.equalsWithReplacement(otherArutyunyanRep))
+
+        RKSITeacherSubjectCache.record("ИС-43", "Арутюнян Мария Михайловна", "Математическое моделирование")
+        assertEquals("Математическое моделирование", RKSITeacherSubjectCache.resolve("Арутюнян М.М.", "ИС-43"))
+
+        val merged = RKSIReplacementsParser.applyReplacements(
+            baseLessons = listOf(base),
+            replacements = listOf(sameTeacherRep),
+            timeSchedule = RKSILessonsSchedule.COMMON,
+            subjectResolver = { t, g -> RKSITeacherSubjectCache.resolve(t, g) }
+        )
+        assertEquals(1, merged.size)
+        assertEquals(LessonStateDto.COMMON, merged.first().state)
+        assertEquals("Математическое моделирование", merged.first().subject)
+    }
 }

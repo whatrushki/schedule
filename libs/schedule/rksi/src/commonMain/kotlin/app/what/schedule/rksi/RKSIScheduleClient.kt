@@ -164,6 +164,55 @@ class RKSIScheduleClient(
                 mobileTeachers.distinctBy { it.id }.sortedBy { it.name }
             }
         }
+
+        internal fun matchesTeacherReplacement(repTeacher: String, targetTeacher: String): Boolean {
+            val cleanTarget = normalizeName(targetTeacher)
+            if (cleanTarget.isBlank()) return false
+            val targetInitials = extractSurnameAndInitials(targetTeacher)
+            val targetSurname = targetTeacher
+                .replace('\u00A0', ' ')
+                .trim()
+                .split(WHITESPACE_REGEX)
+                .firstOrNull()
+                ?.let { normalizeName(it) }
+
+            val candidates = repTeacher
+                .split(',', ';', '/', '\n')
+                .map { it.trim() }
+                .filter { it.isNotBlank() }
+
+            return candidates.any { cand ->
+                val cleanCand = normalizeName(cand)
+                if (cleanCand.isBlank()) return@any false
+                if (cleanCand == cleanTarget) return@any true
+
+                val candInitials = extractSurnameAndInitials(cand)
+                val candSurname = cand
+                    .replace('\u00A0', ' ')
+                    .trim()
+                    .split(WHITESPACE_REGEX)
+                    .firstOrNull()
+                    ?.let { normalizeName(it) }
+
+                if (candInitials != null && targetInitials != null &&
+                    candSurname != null && candSurname == targetSurname
+                ) {
+                    if (candInitials == targetInitials) return@any true
+                    val candInit = candInitials.removePrefix(candSurname)
+                    val targetInit = targetInitials.removePrefix(candSurname)
+                    // Если у обоих указаны инициалы, отличающиеся инициалы (напр. М.А. vs М.М.) не должны совмещаться
+                    if (candInit.isEmpty() || targetInit.isEmpty()) return@any true
+                    if ((candInit.length == 1 || targetInit.length == 1) &&
+                        (targetInit.startsWith(candInit) || candInit.startsWith(targetInit))
+                    ) {
+                        return@any true
+                    }
+                    return@any false
+                }
+
+                cleanCand.contains(cleanTarget) || cleanTarget.contains(cleanCand)
+            }
+        }
     }
 
 
@@ -553,9 +602,7 @@ class RKSIScheduleClient(
                 val cleanGroup = normalizeName(group)
                 cleanGroup == cleanTarget
             } else {
-                val cleanTeacher = normalizeName(teacher)
-                cleanTeacher.contains(cleanTarget) || cleanTarget.contains(cleanTeacher) ||
-                    (target.split(" ").firstOrNull()?.let { cleanTeacher.contains(normalizeName(it)) } == true)
+                matchesTeacherReplacement(teacher, target)
             }
         }
 

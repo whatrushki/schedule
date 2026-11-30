@@ -21,17 +21,38 @@ object RKSITeacherSubjectCache {
         .trim()
         .lowercase()
 
+    private fun surnameAndInitials(raw: String): String {
+        val parts = raw.replace('\u00A0', ' ').trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+        if (parts.isEmpty()) return ""
+        val surname = normalize(parts[0])
+        if (parts.size == 1) return surname
+        val initials = parts.drop(1).flatMap { part ->
+            part.split('.').mapNotNull { token ->
+                val trimmed = token.trim()
+                if (trimmed.isNotEmpty()) normalize(trimmed.first().toString()) else null
+            }
+        }.joinToString("")
+        return surname + initials
+    }
+
     fun record(group: String, teacher: String, subject: String) {
         val trimmedSubject = subject.trim()
         if (trimmedSubject.isBlank() || trimmedSubject.contains("Классный", ignoreCase = true) || trimmedSubject == "Предмет не указан") return
 
         val cleanG = normalize(group)
         val cleanT = normalize(teacher)
+        val shortT = surnameAndInitials(teacher)
         if (cleanT.isNotEmpty()) {
             if (cleanG.isNotEmpty()) {
                 groupTeacherToSubject["${cleanG}_$cleanT"] = trimmedSubject
+                if (shortT.isNotEmpty() && shortT != cleanT) {
+                    groupTeacherToSubject.putIfAbsent("${cleanG}_$shortT", trimmedSubject)
+                }
             }
             teacherToSubject[cleanT] = trimmedSubject
+            if (shortT.isNotEmpty() && shortT != cleanT) {
+                teacherToSubject.putIfAbsent(shortT, trimmedSubject)
+            }
         }
     }
 
