@@ -4281,9 +4281,9 @@
         "lessons": [
             {
                 "date": "2026-12-01",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "пр Экономика и основы проектной деятельности",
                 "otUnits": [
                     {
@@ -4300,16 +4300,79 @@
             },
             {
                 "date": "2026-12-01",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Основы синергетики",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕИ41",
+                        "room": "340",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-01",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
                 "subject": "лаб Введение в биотехнологию",
                 "otUnits": [
                     {
                         "teacher": "Агафонов А. М.",
                         "group": "ЕИ41",
-                        "room": "476а",
+                        "room": "143",
                         "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-02",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-02",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Основы синергетики",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕИ41",
+                        "room": "340",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-02",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Введение в биотехнологию",
+                "otUnits": [
+                    {
+                        "teacher": "Агафонов А. М.",
+                        "group": "ЕИ41",
+                        "room": "8",
+                        "additional": "",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -4445,6 +4508,25 @@
         "lessons": [
             {
                 "date": "2026-12-04",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Введение в биотехнологию",
+                "otUnits": [
+                    {
+                        "teacher": "Агафонов А. М.",
+                        "group": "ЕИ41",
+                        "room": "8",
+                        "additional": "",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-04",
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
@@ -4461,19 +4543,44 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
-            },
+            }
+        ]
+    },
+    {
+        "date": "2026-12-05",
+        "scheduleType": "COMMON",
+        "lessons": [
             {
-                "date": "2026-12-04",
-                "number": 5,
-                "startTime": "16:00",
-                "endTime": "17:35",
-                "subject": "пр Основы синергетики",
+                "date": "2026-12-05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Моделирование наносистем и процессов нанотехнологий",
                 "otUnits": [
                     {
-                        "teacher": "Задошенко Е. Г.",
+                        "teacher": "Милов А. А.",
                         "group": "ЕИ41",
-                        "room": "167",
-                        "additional": "1",
+                        "room": "8",
+                        "additional": "",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-05",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Моделирование наносистем и процессов нанотехнологий",
+                "otUnits": [
+                    {
+                        "teacher": "Милов А. А.",
+                        "group": "ЕИ41",
+                        "room": "8",
+                        "additional": "",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -4932,8 +5039,8 @@
                     {
                         "teacher": "Бурлакова В. Э.",
                         "group": "ЕИ41",
-                        "room": "351",
-                        "additional": "1",
+                        "room": "406",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }

@@ -4590,7 +4590,7 @@
                     {
                         "teacher": "Поркшеян В. М.",
                         "group": "ВПР13",
-                        "room": "305",
+                        "room": "492",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -4729,15 +4729,34 @@
             },
             {
                 "date": "2026-12-01",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек История России",
+                "otUnits": [
+                    {
+                        "teacher": "Горбунова Л. Н.",
+                        "group": "ВПР13",
+                        "room": "353",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-01",
                 "number": 5,
                 "startTime": "16:00",
                 "endTime": "17:35",
-                "subject": "лек Информатика и программирование",
+                "subject": "пр Иностранный язык (английский)",
                 "otUnits": [
                     {
-                        "teacher": "Скляренко А. А.",
+                        "teacher": "Сиволобова А. А.",
                         "group": "ВПР13",
-                        "room": "313",
+                        "room": "388",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -4752,6 +4771,25 @@
         "date": "2026-12-02",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-02",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Информатика и программирование",
+                "otUnits": [
+                    {
+                        "teacher": "Скляренко А. А.",
+                        "group": "ВПР13",
+                        "room": "313",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
             {
                 "date": "2026-12-02",
                 "number": 3,
@@ -4770,6 +4808,63 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
+            },
+            {
+                "date": "2026-12-02",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Поркшеян В. М.",
+                        "group": "ВПР13",
+                        "room": "305",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-02",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Сиволобова А. А.",
+                        "group": "ВПР13",
+                        "room": "392",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-02",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лаб Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Жданова Т. П.",
+                        "group": "ВПР13",
+                        "room": "436",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
             }
         ]
     },
@@ -4779,13 +4874,51 @@
         "lessons": [
             {
                 "date": "2026-12-03",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "пр Математический анализ",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Дискретная математика",
                 "otUnits": [
                     {
-                        "teacher": "Бедоидзе М. В.",
+                        "teacher": "Романенко Е. А.",
+                        "group": "ВПР13",
+                        "room": "492",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-03",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Шкиль Т. В.",
+                        "group": "ВПР13",
+                        "room": "392",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-03",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Алгебра и аналитическая геометрия",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
                         "group": "ВПР13",
                         "room": "388",
                         "additional": "1",
@@ -4798,15 +4931,15 @@
             },
             {
                 "date": "2026-12-03",
-                "number": 4,
-                "startTime": "14:15",
-                "endTime": "15:50",
-                "subject": "лек Дискретная математика",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Информационные системы автоматизации предприятий народного хозяйства",
                 "otUnits": [
                     {
-                        "teacher": "Романенко Е. А.",
+                        "teacher": "Арушанян А. С.",
                         "group": "ВПР13",
-                        "room": "492",
+                        "room": "388",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -4870,6 +5003,69 @@
                         "teacher": "Коленникова Н. В.",
                         "group": "ВПР13",
                         "room": "392",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-05",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Информационные системы автоматизации предприятий народного хозяйства",
+                "otUnits": [
+                    {
+                        "teacher": "Арушанян А. С.",
+                        "group": "ВПР13",
+                        "room": "392",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-05",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Бедоидзе М. В.",
+                        "group": "ВПР13",
+                        "room": "438",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-05",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Бедоидзе М. В.",
+                        "group": "ВПР13",
+                        "room": "219а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

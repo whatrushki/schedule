@@ -4400,6 +4400,113 @@
         ]
     },
     {
+        "date": "2026-12-01",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-01",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Инженерия ПО",
+                "otUnits": [
+                    {
+                        "teacher": "Черкесова Л. В.",
+                        "group": "ВИ31",
+                        "room": "362",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-01",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Инженерия ПО",
+                "otUnits": [
+                    {
+                        "teacher": "Черкесова Л. В.",
+                        "group": "ВИ31",
+                        "room": "318",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-02",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-02",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Прикладные программные пакеты",
+                "otUnits": [
+                    {
+                        "teacher": "Панфилов И. А.",
+                        "group": "ВИ31",
+                        "room": "310",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-02",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек WEB-программирование",
+                "otUnits": [
+                    {
+                        "teacher": "Ковальчик Р. В.",
+                        "group": "ВИ31",
+                        "room": "460",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-02",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Прикладные программные пакеты",
+                "otUnits": [
+                    {
+                        "teacher": "Садырин Е. В.",
+                        "group": "ВИ31",
+                        "room": "419",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
         "date": "2026-12-03",
         "scheduleType": "COMMON",
         "lessons": [
@@ -4408,12 +4515,31 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "пр Инженерия ПО",
+                "subject": "лаб Разработка программного обеспечения",
                 "otUnits": [
                     {
-                        "teacher": "Черкесова Л. В.",
+                        "teacher": "Осмоловская Н. С.",
                         "group": "ВИ31",
-                        "room": "330",
+                        "room": "419",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-03",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб WEB-программирование",
+                "otUnits": [
+                    {
+                        "teacher": "Ковальчик Р. В.",
+                        "group": "ВИ31",
+                        "room": "143",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -4448,25 +4574,6 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
-            },
-            {
-                "date": "2026-12-03",
-                "number": 4,
-                "startTime": "14:15",
-                "endTime": "15:50",
-                "subject": "лаб Разработка программного обеспечения",
-                "otUnits": [
-                    {
-                        "teacher": "Осмоловская Н. С.",
-                        "group": "ВИ31",
-                        "room": "419",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
             }
         ]
     },
@@ -4474,25 +4581,6 @@
         "date": "2026-12-04",
         "scheduleType": "COMMON",
         "lessons": [
-            {
-                "date": "2026-12-04",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "лаб Архитектура, устройство и функционирование вычислительных систем",
-                "otUnits": [
-                    {
-                        "teacher": "Романов А. М.",
-                        "group": "ВИ31",
-                        "room": "424",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
             {
                 "date": "2026-12-04",
                 "number": 2,
@@ -4514,16 +4602,79 @@
             },
             {
                 "date": "2026-12-04",
-                "number": 5,
-                "startTime": "16:00",
-                "endTime": "17:35",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Базы данных",
+                "otUnits": [
+                    {
+                        "teacher": "Язвинская Н. Н.",
+                        "group": "ВИ31",
+                        "room": "424",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-04",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Прикладные программные пакеты",
+                "otUnits": [
+                    {
+                        "teacher": "Садырин Е. В.",
+                        "group": "ВИ31",
+                        "room": "319",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-05",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "лек WEB-программирование",
                 "otUnits": [
                     {
                         "teacher": "Ковальчик Р. В.",
                         "group": "ВИ31",
-                        "room": "223",
+                        "room": "467",
                         "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-05",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Архитектура, устройство и функционирование вычислительных систем",
+                "otUnits": [
+                    {
+                        "teacher": "Романов А. М.",
+                        "group": "ВИ31",
+                        "room": "317",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -4692,7 +4843,7 @@
                     {
                         "teacher": "Романов А. М.",
                         "group": "ВИ31",
-                        "room": "017",
+                        "room": "330",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

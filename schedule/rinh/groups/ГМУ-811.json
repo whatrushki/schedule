@@ -1,10 +1,10 @@
 [
     {
-        "date": "2026-11-03",
+        "date": "2026-12-01",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-11-03",
+                "date": "2026-12-01",
                 "number": 5,
                 "startTime": "15:30",
                 "endTime": "17:00",
@@ -13,8 +13,8 @@
                     {
                         "teacher": "доц.Коновалов А.А.",
                         "group": "ГМУ-811",
-                        "room": "101",
-                        "additional": "1",
+                        "room": "204",
+                        "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -23,7 +23,7 @@
                 "state": "COMMON"
             },
             {
-                "date": "2026-11-03",
+                "date": "2026-12-01",
                 "number": 6,
                 "startTime": "17:10",
                 "endTime": "18:40",
@@ -32,7 +32,89 @@
                     {
                         "teacher": "доц.Коновалов А.А.",
                         "group": "ГМУ-811",
-                        "room": "101",
+                        "room": "204",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-01",
+                "number": 7,
+                "startTime": "18:45",
+                "endTime": "20:15",
+                "subject": "пр. Управление государственными и муниципальными ресурсами",
+                "otUnits": [
+                    {
+                        "teacher": "доц.Коновалов А.А.",
+                        "group": "ГМУ-811",
+                        "room": "211",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-02",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-02",
+                "number": 3,
+                "startTime": "11:50",
+                "endTime": "13:20",
+                "subject": "пр. Теория и механизмы современного государственного управления",
+                "otUnits": [
+                    {
+                        "teacher": "доц.Коновалов А.А.",
+                        "group": "ГМУ-811",
+                        "room": "411",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-02",
+                "number": 4,
+                "startTime": "13:50",
+                "endTime": "15:20",
+                "subject": "пр. Теория и механизмы современного государственного управления",
+                "otUnits": [
+                    {
+                        "teacher": "доц.Коновалов А.А.",
+                        "group": "ГМУ-811",
+                        "room": "405",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-02",
+                "number": 5,
+                "startTime": "15:30",
+                "endTime": "17:00",
+                "subject": "пр. Управление государственными и муниципальными ресурсами",
+                "otUnits": [
+                    {
+                        "teacher": "доц.Коновалов А.А.",
+                        "group": "ГМУ-811",
+                        "room": "405",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -44,18 +126,18 @@
         ]
     },
     {
-        "date": "2026-11-05",
+        "date": "2026-12-03",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-11-05",
+                "date": "2026-12-03",
                 "number": 2,
                 "startTime": "10:10",
                 "endTime": "11:40",
-                "subject": "пр. Иностранный язык профессионального общения (немецкий)",
+                "subject": "пр. Разнообразие культур и история межкультурного взаимодействия",
                 "otUnits": [
                     {
-                        "teacher": "доц.Карпова Е.М.",
+                        "teacher": "доц.Волошина Е.Е.",
                         "group": "ГМУ-811",
                         "room": "412",
                         "additional": "1",
@@ -67,14 +149,14 @@
                 "state": "COMMON"
             },
             {
-                "date": "2026-11-05",
+                "date": "2026-12-03",
                 "number": 3,
                 "startTime": "11:50",
                 "endTime": "13:20",
-                "subject": "пр. Иностранный язык профессионального общения (немецкий)",
+                "subject": "пр. Разнообразие культур и история межкультурного взаимодействия",
                 "otUnits": [
                     {
-                        "teacher": "доц.Карпова Е.М.",
+                        "teacher": "доц.Волошина Е.Е.",
                         "group": "ГМУ-811",
                         "room": "412",
                         "additional": "1",
@@ -84,97 +166,53 @@
                 ],
                 "type": "PRACTICE",
                 "state": "COMMON"
-            }
-        ]
-    },
-    {
-        "date": "2026-11-06",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-11-06",
-                "number": 2,
-                "startTime": "10:10",
-                "endTime": "11:40",
-                "subject": "пр. Экономическая безопасность",
-                "otUnits": [
-                    {
-                        "teacher": "доц.Митина И.А.",
-                        "group": "ГМУ-811",
-                        "room": "456",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON"
             },
             {
-                "date": "2026-11-06",
-                "number": 3,
-                "startTime": "11:50",
-                "endTime": "13:20",
-                "subject": "пр. Экономическая безопасность",
-                "otUnits": [
-                    {
-                        "teacher": "доц.Митина И.А.",
-                        "group": "ГМУ-811",
-                        "room": "456",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-11-06",
+                "date": "2026-12-03",
                 "number": 4,
                 "startTime": "13:50",
                 "endTime": "15:20",
-                "subject": "л. Система государственного и муниципального управления",
+                "subject": "пр. Управление государственными и муниципальными ресурсами",
                 "otUnits": [
                     {
-                        "teacher": "проф.Савон И.В.",
+                        "teacher": "доц.Коновалов А.А.",
                         "group": "ГМУ-811",
-                        "room": "403",
+                        "room": "402",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
-                "type": "LECTURE",
+                "type": "PRACTICE",
                 "state": "COMMON"
             },
             {
-                "date": "2026-11-06",
+                "date": "2026-12-03",
                 "number": 5,
                 "startTime": "15:30",
                 "endTime": "17:00",
-                "subject": "л. Система государственного и муниципального управления",
+                "subject": "пр. Управление государственными и муниципальными ресурсами",
                 "otUnits": [
                     {
-                        "teacher": "проф.Савон И.В.",
+                        "teacher": "доц.Коновалов А.А.",
                         "group": "ГМУ-811",
-                        "room": "403",
+                        "room": "402",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
-                "type": "LECTURE",
+                "type": "PRACTICE",
                 "state": "COMMON"
             }
         ]
     },
     {
-        "date": "2026-11-07",
+        "date": "2026-12-05",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-11-07",
+                "date": "2026-12-05",
                 "number": 4,
                 "startTime": "13:50",
                 "endTime": "15:20",
@@ -183,7 +221,7 @@
                     {
                         "teacher": "проф.Савон И.В.",
                         "group": "ГМУ-811",
-                        "room": "407",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -193,7 +231,7 @@
                 "state": "COMMON"
             },
             {
-                "date": "2026-11-07",
+                "date": "2026-12-05",
                 "number": 5,
                 "startTime": "15:30",
                 "endTime": "17:00",
@@ -202,7 +240,7 @@
                     {
                         "teacher": "проф.Савон И.В.",
                         "group": "ГМУ-811",
-                        "room": "407",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
