@@ -106,6 +106,25 @@
         "lessons": [
             {
                 "date": "2026-12-01",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Web-программирование",
+                "otUnits": [
+                    {
+                        "teacher": "Трифанкова А.А.",
+                        "group": "ИС-44",
+                        "room": "Общ1-3",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
+            },
+            {
+                "date": "2026-12-01",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
@@ -114,14 +133,14 @@
                     {
                         "teacher": "Трифанкова А.А.",
                         "group": "ИС-44",
-                        "room": "418",
+                        "room": "Общ1-1",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-01",
@@ -133,14 +152,14 @@
                     {
                         "teacher": "Трифанкова А.А.",
                         "group": "ИС-44",
-                        "room": "404",
+                        "room": "Общ1-4",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-01",
@@ -167,7 +186,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             },
             {
                 "date": "2026-12-01",
@@ -186,7 +205,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             }
         ]
     },
@@ -546,17 +565,17 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Ужегова Е.А.",
+                        "teacher": "Лебедева М.В.",
                         "group": "ИС-44",
-                        "room": "307",
+                        "room": "320",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Лебедева М.В.",
+                        "teacher": "Ужегова Е.А.",
                         "group": "ИС-44",
-                        "room": "320",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
