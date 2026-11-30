@@ -27,14 +27,19 @@ import io.ktor.client.request.header
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withTimeout
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.datetime.Clock
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -81,6 +86,58 @@ fun writeFailureMetaPreservingExisting(dir: File, institution: String, error: Th
     }
 }
 
+class ConsecutiveFailureBreaker(
+    private val institution: String,
+    private val maxConsecutiveFailures: Int
+) {
+    private val consecutiveFailures = AtomicInteger(0)
+    private val totalSuccesses = AtomicInteger(0)
+
+    fun recordSuccess() {
+        consecutiveFailures.set(0)
+        totalSuccesses.incrementAndGet()
+    }
+
+    fun recordFailure(error: Throwable, contextLabel: String? = null) {
+        if (error is CancellationException) throw error
+        val streak = consecutiveFailures.incrementAndGet()
+        if (contextLabel != null && streak <= 10) {
+            println("  [$institution] Failed $contextLabel: ${error.message}")
+        }
+        if (streak >= maxConsecutiveFailures) {
+            throw IllegalStateException(
+                "Aborted $institution after $streak consecutive failures (${totalSuccesses.get()} succeeded): ${error.message}",
+                error
+            )
+        }
+    }
+}
+
+suspend fun runInstitutionSync(
+    dir: File,
+    institution: String,
+    timeoutMs: Long,
+    failOnError: Boolean,
+    block: suspend () -> Unit
+) {
+    try {
+        withTimeout(timeoutMs) {
+            block()
+        }
+    } catch (e: CancellationException) {
+        currentCoroutineContext().ensureActive()
+        val timeoutError = IllegalStateException("$institution sync timed out after ${timeoutMs / 60_000} min", e)
+        println("  [$institution] Error syncing: ${timeoutError.message}")
+        writeFailureMetaPreservingExisting(dir, institution, timeoutError)
+        if (failOnError) throw timeoutError
+    } catch (e: Throwable) {
+        println("  [$institution] Error syncing: ${e.message}")
+        e.printStackTrace()
+        writeFailureMetaPreservingExisting(dir, institution, e)
+        if (failOnError) throw e
+    }
+}
+
 fun main(args: Array<String>) = runBlocking(Dispatchers.IO) {
     val targetIndex = args.indexOf("--target")
     val target = if (targetIndex in 0 until args.size - 1) args[targetIndex + 1] else "all"
@@ -102,9 +159,9 @@ fun main(args: Array<String>) = runBlocking(Dispatchers.IO) {
 
     val client = HttpClient(CIO) {
         install(HttpTimeout) {
-            requestTimeoutMillis = 30_000
-            connectTimeoutMillis = 15_000
-            socketTimeoutMillis = 30_000
+            requestTimeoutMillis = 25_000
+            connectTimeoutMillis = 10_000
+            socketTimeoutMillis = 25_000
         }
         defaultRequest {
             header(HttpHeaders.UserAgent, "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36")
@@ -171,7 +228,7 @@ suspend fun syncRksi(client: HttpClient, rootDir: File, failOnError: Boolean = f
     val groupsDir = File(dir, "groups").apply { mkdirs() }
     val teachersDir = File(dir, "teachers").apply { mkdirs() }
 
-    runCatching {
+    runInstitutionSync(dir, "rksi", timeoutMs = 10 * 60_000L, failOnError = failOnError) {
         val xlsxReader = JvmXlsxReader()
         val rksiClient = RKSIScheduleClient(
             client = client,
@@ -194,6 +251,7 @@ suspend fun syncRksi(client: HttpClient, rootDir: File, failOnError: Boolean = f
         var groupCount = 0
         var teacherCount = 0
         val semaphore = Semaphore(6)
+        val breaker = ConsecutiveFailureBreaker("RKSI", maxConsecutiveFailures = 20)
 
         println("  Fetching RKSI group schedules with replacements...")
         coroutineScope {
@@ -208,8 +266,9 @@ suspend fun syncRksi(client: HttpClient, rootDir: File, failOnError: Boolean = f
                                 File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
                                 synchronized(groupsDir) { groupCount++ }
                             }
+                            breaker.recordSuccess()
                         }.onFailure {
-                            println("  [RKSI] Failed schedule for ${group.name} (${group.id}): ${it.message}")
+                            breaker.recordFailure(it, "group ${group.name} (${group.id})")
                         }
                     }
                 }
@@ -229,8 +288,9 @@ suspend fun syncRksi(client: HttpClient, rootDir: File, failOnError: Boolean = f
                                 File(teachersDir, "$safeId.json").writeText(json.encodeToString(schedule))
                                 synchronized(teachersDir) { teacherCount++ }
                             }
+                            breaker.recordSuccess()
                         }.onFailure {
-                            println("  [RKSI] Failed teacher schedule for ${teacher.name} (${teacher.id}): ${it.message}")
+                            breaker.recordFailure(it, "teacher ${teacher.name} (${teacher.id})")
                         }
                     }
                 }
@@ -246,11 +306,6 @@ suspend fun syncRksi(client: HttpClient, rootDir: File, failOnError: Boolean = f
         )
         File(dir, "meta.json").writeText(json.encodeToString(meta))
         println("  [RKSI] Sync complete! Saved $groupCount group and $teacherCount teacher schedules.")
-    }.onFailure {
-        println("  [RKSI] Error syncing: ${it.message}")
-        it.printStackTrace()
-        writeFailureMetaPreservingExisting(dir, "rksi", it)
-        if (failOnError) throw it
     }
 }
 
@@ -270,7 +325,7 @@ suspend fun syncDgtu(client: HttpClient, rootDir: File, failOnError: Boolean = f
     val groupsDir = File(dir, "groups").apply { mkdirs() }
     val teachersDir = File(dir, "teachers").apply { mkdirs() }
 
-    runCatching {
+    runInstitutionSync(dir, "dgtu", timeoutMs = 42 * 60_000L, failOnError = failOnError) {
         val dgtuClient = DGTUScheduleClient(client, log = { println("  [DGTU] $it") })
         val nowStr = Clock.System.now().toString()
 
@@ -288,6 +343,7 @@ suspend fun syncDgtu(client: HttpClient, rootDir: File, failOnError: Boolean = f
         var groupCount = 0
         var teacherCount = 0
         val semaphore = Semaphore(6)
+        val breaker = ConsecutiveFailureBreaker("DGTU", maxConsecutiveFailures = 40)
 
         println("  Fetching DGTU group schedules...")
         coroutineScope {
@@ -302,8 +358,9 @@ suspend fun syncDgtu(client: HttpClient, rootDir: File, failOnError: Boolean = f
                                 File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
                                 synchronized(groupsDir) { groupCount++ }
                             }
+                            breaker.recordSuccess()
                         }.onFailure {
-                            println("  [DGTU] Failed group schedule for ${group.name} (${group.id}): ${it.message}")
+                            breaker.recordFailure(it, "group ${group.name} (${group.id})")
                         }
                     }
                 }
@@ -323,8 +380,9 @@ suspend fun syncDgtu(client: HttpClient, rootDir: File, failOnError: Boolean = f
                                 File(teachersDir, "$safeId.json").writeText(json.encodeToString(schedule))
                                 synchronized(teachersDir) { teacherCount++ }
                             }
+                            breaker.recordSuccess()
                         }.onFailure {
-                            println("  [DGTU] Failed teacher schedule for ${teacher.name} (${teacher.id}): ${it.message}")
+                            breaker.recordFailure(it, "teacher ${teacher.name} (${teacher.id})")
                         }
                     }
                 }
@@ -340,11 +398,6 @@ suspend fun syncDgtu(client: HttpClient, rootDir: File, failOnError: Boolean = f
         )
         File(dir, "meta.json").writeText(json.encodeToString(meta))
         println("  [DGTU] Sync complete! Saved $groupCount group and $teacherCount teacher schedules.")
-    }.onFailure {
-        println("  [DGTU] Error syncing: ${it.message}")
-        it.printStackTrace()
-        writeFailureMetaPreservingExisting(dir, "dgtu", it)
-        if (failOnError) throw it
     }
 }
 
@@ -354,7 +407,7 @@ suspend fun syncIubip(client: HttpClient, rootDir: File, failOnError: Boolean = 
     val groupsDir = File(dir, "groups").apply { mkdirs() }
     val teachersDir = File(dir, "teachers").apply { mkdirs() }
 
-    runCatching {
+    runInstitutionSync(dir, "iubip", timeoutMs = 15 * 60_000L, failOnError = failOnError) {
         val iubipClient = IUBIPScheduleClient(client, log = { println("  [IUBIP] $it") })
         val nowStr = Clock.System.now().toString()
 
@@ -371,6 +424,7 @@ suspend fun syncIubip(client: HttpClient, rootDir: File, failOnError: Boolean = 
 
         val schedules = mutableMapOf<String, List<DayScheduleDto>>()
         val semaphore = Semaphore(5)
+        val breaker = ConsecutiveFailureBreaker("IUBIP", maxConsecutiveFailures = 15)
 
         coroutineScope {
             groups.map { group ->
@@ -386,6 +440,9 @@ suspend fun syncIubip(client: HttpClient, rootDir: File, failOnError: Boolean = 
                                 val safeId = sanitizeFileName(group.id.ifEmpty { group.name })
                                 File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
                             }
+                            breaker.recordSuccess()
+                        }.onFailure {
+                            breaker.recordFailure(it, "group ${group.name}")
                         }
                     }
                 }
@@ -431,11 +488,6 @@ suspend fun syncIubip(client: HttpClient, rootDir: File, failOnError: Boolean = 
         )
         File(dir, "meta.json").writeText(json.encodeToString(meta))
         println("  [IUBIP] Sync complete! Saved ${schedules.size} group and $teacherCount teacher schedules.")
-    }.onFailure {
-        println("  [IUBIP] Error syncing: ${it.message}")
-        it.printStackTrace()
-        writeFailureMetaPreservingExisting(dir, "iubip", it)
-        if (failOnError) throw it
     }
 }
 
@@ -445,7 +497,7 @@ suspend fun syncRinh(client: HttpClient, rootDir: File, failOnError: Boolean = f
     val groupsDir = File(dir, "groups").apply { mkdirs() }
     val teachersDir = File(dir, "teachers").apply { mkdirs() }
 
-    runCatching {
+    runInstitutionSync(dir, "rinh", timeoutMs = 15 * 60_000L, failOnError = failOnError) {
         val rinhClient = RINHScheduleClient(client, log = { println("  [RINH] $it") })
         val nowStr = Clock.System.now().toString()
 
@@ -463,6 +515,7 @@ suspend fun syncRinh(client: HttpClient, rootDir: File, failOnError: Boolean = f
         var groupCount = 0
         var teacherCount = 0
         val semaphore = Semaphore(5)
+        val breaker = ConsecutiveFailureBreaker("RINH", maxConsecutiveFailures = 15)
 
         coroutineScope {
             groups.map { group ->
@@ -476,6 +529,9 @@ suspend fun syncRinh(client: HttpClient, rootDir: File, failOnError: Boolean = f
                                 File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
                                 synchronized(groupsDir) { groupCount++ }
                             }
+                            breaker.recordSuccess()
+                        }.onFailure {
+                            breaker.recordFailure(it, "group ${group.name}")
                         }
                     }
                 }
@@ -495,6 +551,9 @@ suspend fun syncRinh(client: HttpClient, rootDir: File, failOnError: Boolean = f
                                 File(teachersDir, "$safeId.json").writeText(json.encodeToString(schedule))
                                 synchronized(teachersDir) { teacherCount++ }
                             }
+                            breaker.recordSuccess()
+                        }.onFailure {
+                            breaker.recordFailure(it, "teacher ${teacher.name}")
                         }
                     }
                 }
@@ -510,11 +569,6 @@ suspend fun syncRinh(client: HttpClient, rootDir: File, failOnError: Boolean = f
         )
         File(dir, "meta.json").writeText(json.encodeToString(meta))
         println("  [RINH] Sync complete! Saved $groupCount group and $teacherCount teacher schedules.")
-    }.onFailure {
-        println("  [RINH] Error syncing: ${it.message}")
-        it.printStackTrace()
-        writeFailureMetaPreservingExisting(dir, "rinh", it)
-        if (failOnError) throw it
     }
 }
 
@@ -524,7 +578,7 @@ suspend fun syncSfedu(client: HttpClient, rootDir: File, failOnError: Boolean = 
     val groupsDir = File(dir, "groups").apply { mkdirs() }
     val teachersDir = File(dir, "teachers").apply { mkdirs() }
 
-    runCatching {
+    runInstitutionSync(dir, "sfedu", timeoutMs = 15 * 60_000L, failOnError = failOnError) {
         val sfeduClient = SFEDUScheduleClient(client, log = { println("  [SFEDU] $it") })
         val nowStr = Clock.System.now().toString()
 
@@ -542,6 +596,7 @@ suspend fun syncSfedu(client: HttpClient, rootDir: File, failOnError: Boolean = 
         var groupCount = 0
         var teacherCount = 0
         val semaphore = Semaphore(5)
+        val breaker = ConsecutiveFailureBreaker("SFEDU", maxConsecutiveFailures = 15)
 
         coroutineScope {
             groups.map { group ->
@@ -555,6 +610,9 @@ suspend fun syncSfedu(client: HttpClient, rootDir: File, failOnError: Boolean = 
                                 File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
                                 synchronized(groupsDir) { groupCount++ }
                             }
+                            breaker.recordSuccess()
+                        }.onFailure {
+                            breaker.recordFailure(it, "group ${group.name} (${group.id})")
                         }
                     }
                 }
@@ -574,6 +632,9 @@ suspend fun syncSfedu(client: HttpClient, rootDir: File, failOnError: Boolean = 
                                 File(teachersDir, "$safeId.json").writeText(json.encodeToString(schedule))
                                 synchronized(teachersDir) { teacherCount++ }
                             }
+                            breaker.recordSuccess()
+                        }.onFailure {
+                            breaker.recordFailure(it, "teacher ${teacher.name} (${teacher.id})")
                         }
                     }
                 }
@@ -589,11 +650,6 @@ suspend fun syncSfedu(client: HttpClient, rootDir: File, failOnError: Boolean = 
         )
         File(dir, "meta.json").writeText(json.encodeToString(meta))
         println("  [SFEDU] Sync complete! Saved $groupCount group and $teacherCount teacher schedules.")
-    }.onFailure {
-        println("  [SFEDU] Error syncing: ${it.message}")
-        it.printStackTrace()
-        writeFailureMetaPreservingExisting(dir, "sfedu", it)
-        if (failOnError) throw it
     }
 }
 
@@ -603,7 +659,7 @@ suspend fun syncRgups(client: HttpClient, rootDir: File, failOnError: Boolean = 
     val groupsDir = File(dir, "groups").apply { mkdirs() }
     val teachersDir = File(dir, "teachers").apply { mkdirs() }
 
-    runCatching {
+    runInstitutionSync(dir, "rgups", timeoutMs = 15 * 60_000L, failOnError = failOnError) {
         val rgupsClient = RGUPSScheduleClient(client, log = { println("  [RGUPS] $it") })
         val nowStr = Clock.System.now().toString()
 
@@ -619,6 +675,7 @@ suspend fun syncRgups(client: HttpClient, rootDir: File, failOnError: Boolean = 
         var groupCount = 0
         val teacherSchedules = mutableMapOf<String, MutableMap<LocalDate, MutableList<LessonDto>>>()
         val semaphore = Semaphore(5)
+        val breaker = ConsecutiveFailureBreaker("RGUPS", maxConsecutiveFailures = 15)
 
         coroutineScope {
             groups.map { group ->
@@ -657,6 +714,9 @@ suspend fun syncRgups(client: HttpClient, rootDir: File, failOnError: Boolean = 
                                     }
                                 }
                             }
+                            breaker.recordSuccess()
+                        }.onFailure {
+                            breaker.recordFailure(it, "group ${group.name} (${group.id})")
                         }
                     }
                 }
@@ -706,11 +766,6 @@ suspend fun syncRgups(client: HttpClient, rootDir: File, failOnError: Boolean = 
         )
         File(dir, "meta.json").writeText(json.encodeToString(meta))
         println("  [RGUPS] Sync complete! Saved $groupCount group schedules and $teacherCount teacher schedules.")
-    }.onFailure {
-        println("  [RGUPS] Error syncing: ${it.message}")
-        it.printStackTrace()
-        writeFailureMetaPreservingExisting(dir, "rgups", it)
-        if (failOnError) throw it
     }
 }
 
@@ -720,7 +775,7 @@ suspend fun syncRgupsTuapse(client: HttpClient, rootDir: File, failOnError: Bool
     val groupsDir = File(dir, "groups").apply { mkdirs() }
     val teachersDir = File(dir, "teachers").apply { mkdirs() }
 
-    runCatching {
+    runInstitutionSync(dir, "rgups_tuapse", timeoutMs = 15 * 60_000L, failOnError = failOnError) {
         val tuapseClient = RGUPSTuapseScheduleClient(client, log = { println("  [Tuapse] $it") })
         val nowStr = Clock.System.now().toString()
 
@@ -738,6 +793,7 @@ suspend fun syncRgupsTuapse(client: HttpClient, rootDir: File, failOnError: Bool
         var groupCount = 0
         var teacherCount = 0
         val semaphore = Semaphore(10)
+        val breaker = ConsecutiveFailureBreaker("Tuapse", maxConsecutiveFailures = 15)
 
         coroutineScope {
             groups.map { group ->
@@ -750,6 +806,9 @@ suspend fun syncRgupsTuapse(client: HttpClient, rootDir: File, failOnError: Bool
                                 File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
                                 synchronized(groupsDir) { groupCount++ }
                             }
+                            breaker.recordSuccess()
+                        }.onFailure {
+                            breaker.recordFailure(it, "group ${group.name}")
                         }
                     }
                 }
@@ -767,6 +826,9 @@ suspend fun syncRgupsTuapse(client: HttpClient, rootDir: File, failOnError: Bool
                                 File(teachersDir, "$safeId.json").writeText(json.encodeToString(schedule))
                                 synchronized(teachersDir) { teacherCount++ }
                             }
+                            breaker.recordSuccess()
+                        }.onFailure {
+                            breaker.recordFailure(it, "teacher ${teacher.name}")
                         }
                     }
                 }
@@ -782,11 +844,6 @@ suspend fun syncRgupsTuapse(client: HttpClient, rootDir: File, failOnError: Bool
         )
         File(dir, "meta.json").writeText(json.encodeToString(meta))
         println("  [Tuapse] Sync complete! Saved $groupCount group and $teacherCount teacher schedules.")
-    }.onFailure {
-        println("  [Tuapse] Error syncing: ${it.message}")
-        it.printStackTrace()
-        writeFailureMetaPreservingExisting(dir, "rgups_tuapse", it)
-        if (failOnError) throw it
     }
 }
 
@@ -796,7 +853,7 @@ suspend fun syncTvgu(client: HttpClient, rootDir: File, failOnError: Boolean = f
     val groupsDir = File(dir, "groups").apply { mkdirs() }
     val teachersDir = File(dir, "teachers").apply { mkdirs() }
 
-    runCatching {
+    runInstitutionSync(dir, "tvgu", timeoutMs = 15 * 60_000L, failOnError = failOnError) {
         val tvguClient = TvGUScheduleClient(client, log = { println("  [TvGU] $it") })
         val nowStr = Clock.System.now().toString()
 
@@ -819,6 +876,7 @@ suspend fun syncTvgu(client: HttpClient, rootDir: File, failOnError: Boolean = f
         var groupCount = 0
         val teacherSchedules = mutableMapOf<String, MutableMap<LocalDate, MutableList<LessonDto>>>()
         val semaphore = Semaphore(6)
+        val breaker = ConsecutiveFailureBreaker("TvGU", maxConsecutiveFailures = 15)
 
         println("  Fetching TvGU schedules for ${targetGroups.size} groups (filter: ${filter ?: "all"})...")
         coroutineScope {
@@ -854,6 +912,9 @@ suspend fun syncTvgu(client: HttpClient, rootDir: File, failOnError: Boolean = f
                                     }
                                 }
                             }
+                            breaker.recordSuccess()
+                        }.onFailure {
+                            breaker.recordFailure(it, "group ${group.name}")
                         }
                     }
                 }
@@ -909,11 +970,6 @@ suspend fun syncTvgu(client: HttpClient, rootDir: File, failOnError: Boolean = f
         )
         File(dir, "meta.json").writeText(json.encodeToString(meta))
         println("  [TvGU] Sync complete! Saved $groupCount group schedules and $teacherCount teacher schedules.")
-    }.onFailure {
-        println("  [TvGU] Error syncing: ${it.message}")
-        it.printStackTrace()
-        writeFailureMetaPreservingExisting(dir, "tvgu", it)
-        if (failOnError) throw it
     }
 }
 

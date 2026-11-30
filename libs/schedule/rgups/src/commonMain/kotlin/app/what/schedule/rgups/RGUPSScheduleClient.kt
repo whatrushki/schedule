@@ -14,7 +14,9 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.datetime.Clock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -63,40 +65,43 @@ class RGUPSScheduleClient(
                 log?.invoke("Found ${faculties.size} faculties")
 
                 val eduTypes = listOf("internal", "distance")
+                val facultySemaphore = Semaphore(4)
                 val groupsFromAllFaculties = coroutineScope {
                     faculties.map { fac ->
                         async {
-                            val facGroups = mutableListOf<RgupsGroup>()
-                            for (eduType in eduTypes) {
-                                try {
-                                    val courseResp = client.submitForm(
-                                        url = "$baseUrl/services/time/",
-                                        formParameters = parameters {
-                                            append("action", "course")
-                                            append("fac-id", fac.id)
-                                            append("edu-type", eduType)
-                                        }
-                                    ).bodyAsText()
-                                    val courses = RgupsHtmlParser.parseCourses(courseResp).ifEmpty { listOf(1, 2, 3, 4, 5) }
+                            facultySemaphore.withPermit {
+                                val facGroups = mutableListOf<RgupsGroup>()
+                                for (eduType in eduTypes) {
+                                    try {
+                                        val courseResp = client.submitForm(
+                                            url = "$baseUrl/services/time/",
+                                            formParameters = parameters {
+                                                append("action", "course")
+                                                append("fac-id", fac.id)
+                                                append("edu-type", eduType)
+                                            }
+                                        ).bodyAsText()
+                                        val courses = RgupsHtmlParser.parseCourses(courseResp).ifEmpty { listOf(1, 2, 3, 4, 5) }
 
-                                    for (courseId in courses) {
-                                        try {
-                                            val groupsResp = client.submitForm(
-                                                url = "$baseUrl/services/time/",
-                                                formParameters = parameters {
-                                                    append("action", "groups")
-                                                    append("fac-id", fac.id)
-                                                    append("course-id", courseId.toString())
-                                                    append("edu-type", eduType)
-                                                }
-                                            ).bodyAsText()
-                                            val groups = RgupsHtmlParser.parseGroups(groupsResp, fac.id, courseId, eduType)
-                                            facGroups.addAll(groups)
-                                        } catch (_: Exception) {}
-                                    }
-                                } catch (_: Exception) {}
+                                        for (courseId in courses) {
+                                            try {
+                                                val groupsResp = client.submitForm(
+                                                    url = "$baseUrl/services/time/",
+                                                    formParameters = parameters {
+                                                        append("action", "groups")
+                                                        append("fac-id", fac.id)
+                                                        append("course-id", courseId.toString())
+                                                        append("edu-type", eduType)
+                                                    }
+                                                ).bodyAsText()
+                                                val groups = RgupsHtmlParser.parseGroups(groupsResp, fac.id, courseId, eduType)
+                                                facGroups.addAll(groups)
+                                            } catch (_: Exception) {}
+                                        }
+                                    } catch (_: Exception) {}
+                                }
+                                facGroups
                             }
-                            facGroups
                         }
                     }.awaitAll().flatten()
                 }

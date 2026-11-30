@@ -179,7 +179,7 @@ export class CronWorker {
             const dow = getDayOfWeekRuShort(item.date);
             const isCancelled = item.state === 'CANCELLED' || item.state === 'REMOVED';
             const isAdded = item.state === 'ADDED';
-            const statusLabel = isCancelled ? '❌ [ОТМЕНЕНО]' : (isAdded ? '⚡ [ДОБАВЛЕНА]' : '♻️ [ЗАМЕНА]');
+            const statusLabel = isCancelled ? '🛟' : (isAdded ? '⚡' : '♻️');
             const isClassHour = item.number === 0 || item.subject.toLowerCase().includes('классный час');
             const pairLabel = isClassHour ? 'Классный час' : `${item.number} пара`;
             const timeLabel = item.startTime ? ` (${item.startTime})` : '';

@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: 'Target institution (all, rksi, dgtu, iubip, rinh, sfedu, rgups, rgups_tuapse, others)'
+        description: 'Target institution (all, rksi, dgtu, iubip, rinh, sfedu, rgups, rgups_tuapse, tvgu, others)'
         required: true
         default: 'all'
         type: choice
@@ -38,13 +38,77 @@ on:
         type: string
 
 jobs:
-  sync_schedule:
-    name: Parse & Sync Schedule Data
+  plan:
+    name: Plan Sync Targets
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    outputs:
+      run_rksi: ${{ steps.set_plan.outputs.run_rksi }}
+      run_others: ${{ steps.set_plan.outputs.run_others }}
+      others_matrix: ${{ steps.set_plan.outputs.others_matrix }}
+      filter: ${{ steps.set_plan.outputs.filter }}
+    steps:
+      - name: Determine Sync Plan
+        id: set_plan
+        run: |
+          ALL_OTHERS='["dgtu","iubip","rinh","sfedu","rgups","rgups_tuapse","tvgu"]'
+          RUN_RKSI="false"
+          RUN_OTHERS="false"
+          OTHERS_MATRIX="[]"
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TARGET="${{ github.event.inputs.target }}"
+            case "$TARGET" in
+              all)
+                RUN_RKSI="true"
+                RUN_OTHERS="true"
+                OTHERS_MATRIX="$ALL_OTHERS"
+                ;;
+              rksi)
+                RUN_RKSI="true"
+                ;;
+              others)
+                RUN_OTHERS="true"
+                OTHERS_MATRIX="$ALL_OTHERS"
+                ;;
+              *)
+                RUN_OTHERS="true"
+                OTHERS_MATRIX="[\"$TARGET\"]"
+                ;;
+            esac
+          elif [ "${{ github.event_name }}" = "release" ]; then
+            RUN_RKSI="true"
+            RUN_OTHERS="true"
+            OTHERS_MATRIX="$ALL_OTHERS"
+          else
+            case "${{ github.event.schedule }}" in
+              "23 4 * * *")
+                RUN_RKSI="true"
+                RUN_OTHERS="true"
+                OTHERS_MATRIX="$ALL_OTHERS"
+                ;;
+              "43 15 * * *")
+                RUN_OTHERS="true"
+                OTHERS_MATRIX="$ALL_OTHERS"
+                ;;
+              *)
+                RUN_RKSI="true"
+                ;;
+            esac
+          fi
+
+          echo "run_rksi=$RUN_RKSI" >> "$GITHUB_OUTPUT"
+          echo "run_others=$RUN_OTHERS" >> "$GITHUB_OUTPUT"
+          echo "others_matrix=$OTHERS_MATRIX" >> "$GITHUB_OUTPUT"
+          echo "filter=${{ github.event.inputs.filter }}" >> "$GITHUB_OUTPUT"
+
+  sync_rksi:
+    name: Sync RKSI & Deploy
+    needs: plan
+    if: needs.plan.outputs.run_rksi == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -65,43 +129,115 @@ jobs:
         with:
           cache-read-only: false
 
-      - name: Determine Sync Target
-        id: determine_target
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "target=${{ github.event.inputs.target }}" >> $GITHUB_OUTPUT
-          elif [ "${{ github.event_name }}" = "release" ]; then
-            echo "target=all" >> $GITHUB_OUTPUT
-          else
-            # Опираемся на точный cron-триггер, а не на текущее время запуска,
-            # иначе при задержке очереди GitHub Actions утренний 'all' сбрасывался в 'rksi'.
-            case "${{ github.event.schedule }}" in
-              "23 4 * * *")
-                echo "target=all" >> $GITHUB_OUTPUT
-                ;;
-              "43 15 * * *")
-                echo "target=others" >> $GITHUB_OUTPUT
-                ;;
-              *)
-                echo "target=rksi" >> $GITHUB_OUTPUT
-                ;;
-            esac
-          fi
-
-      - name: Run Schedule Sync CLI
+      - name: Run RKSI Schedule Sync
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GPR_USER: ${{ github.actor }}
           GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p build/schedule_out/schedule
-          ARGS="--target ${{ steps.determine_target.outputs.target }} --out ${GITHUB_WORKSPACE}/build/schedule_out/schedule"
-          if [ -n "${{ github.event.inputs.filter }}" ]; then
-            ARGS="$ARGS --filter '${{ github.event.inputs.filter }}'"
+          ./gradlew :tools:schedule-sync:run --args="--target rksi --out ${GITHUB_WORKSPACE}/build/schedule_out/schedule --fail-on-error"
+
+      - name: Deploy RKSI to gh-pages Branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/schedule_out
+          publish_branch: gh-pages
+          keep_files: true
+          commit_message: "[CI] Update RKSI schedule ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+
+      - name: Trigger Bot Schedule Pusher
+        run: |
+          curl -s -X POST "https://what-schedule-bot.whatrushki-tech.workers.dev/api/cron/run" \
+            -H "User-Agent: GitHub-Actions-Schedule-Sync" || true
+
+  sync_other:
+    name: Sync (${{ matrix.target }})
+    needs: plan
+    if: needs.plan.outputs.run_others == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJson(needs.plan.outputs.others_matrix) }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+
+      - name: Run Schedule Sync (${{ matrix.target }})
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GPR_USER: ${{ github.actor }}
+          GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p build/schedule_out/schedule
+          ARGS="--target ${{ matrix.target }} --out ${GITHUB_WORKSPACE}/build/schedule_out/schedule"
+          if [ "${{ matrix.target }}" = "tvgu" ] && [ -n "${{ needs.plan.outputs.filter }}" ]; then
+            ARGS="$ARGS --filter '${{ needs.plan.outputs.filter }}'"
           fi
           ./gradlew :tools:schedule-sync:run --args="$ARGS"
 
-      - name: Deploy Schedule to gh-pages Branch
+      - name: Upload ${{ matrix.target }} schedule artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: schedule-${{ matrix.target }}
+          path: build/schedule_out/schedule
+          if-no-files-found: ignore
+          retention-days: 1
+
+  deploy_others:
+    name: Deploy Other Schedules to gh-pages
+    needs: [plan, sync_other]
+    if: always() && needs.plan.outputs.run_others == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Download synced schedule artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: schedule-*
+          merge-multiple: true
+          path: build/schedule_out/schedule
+
+      - name: Check downloaded files
+        id: check_files
+        run: |
+          if [ -d build/schedule_out/schedule ] && [ -n "$(find build/schedule_out/schedule -type f | head -n 1)" ]; then
+            echo "has_files=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy Other Institutions to gh-pages Branch
+        if: steps.check_files.outputs.has_files == 'true'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -111,8 +247,7 @@ jobs:
           commit_message: "[CI] Update schedule data ($(date -u '+%Y-%m-%d %H:%M UTC'))"
 
       - name: Trigger Bot Schedule Pusher
+        if: steps.check_files.outputs.has_files == 'true'
         run: |
           curl -s -X POST "https://what-schedule-bot.whatrushki-tech.workers.dev/api/cron/run" \
             -H "User-Agent: GitHub-Actions-Schedule-Sync" || true
-
-

@@ -186,14 +186,17 @@ export class ScheduleClient {
     const inst = institution.toLowerCase();
     const cleanKey = groupIdOrName.trim();
 
-    // 1. Try direct key
-    let data = await this.tryFetchGroupJson(inst, encodeURIComponent(cleanKey));
-    if (data) return data;
-
-    // 2. Resolve to group ID from groups list (for DGTU/SFEDU where name != id)
+    // 1. Resolve canonical group ID from groups.json first (e.g. RKSI "ИС-33" -> "69")
+    // so stale legacy by-name files in gh-pages do not shadow updated ID files
     const resolvedId = await this.resolveGroupId(inst, cleanKey);
-    if (resolvedId && resolvedId !== cleanKey) {
-      data = await this.tryFetchGroupJson(inst, encodeURIComponent(resolvedId));
+    if (resolvedId) {
+      const data = await this.tryFetchGroupJson(inst, encodeURIComponent(resolvedId));
+      if (data) return data;
+    }
+
+    // 2. Fallback to direct key if not found by resolved ID
+    if (resolvedId !== cleanKey) {
+      const data = await this.tryFetchGroupJson(inst, encodeURIComponent(cleanKey));
       if (data) return data;
     }
 
@@ -294,14 +297,16 @@ export class ScheduleClient {
     const inst = institution.toLowerCase();
     const cleanKey = teacherIdOrName.trim();
 
-    // 1. Direct fetch
-    let data = await this.tryFetchTeacherJson(inst, encodeURIComponent(cleanKey));
-    if (data) return data;
-
-    // 2. Resolve teacher name -> id
+    // 1. Resolve canonical teacher ID first so stale by-name files do not shadow ID files
     const teacherId = await this.getTeacherId(inst, cleanKey);
-    if (teacherId && teacherId !== cleanKey) {
-      data = await this.tryFetchTeacherJson(inst, encodeURIComponent(teacherId));
+    if (teacherId) {
+      const data = await this.tryFetchTeacherJson(inst, encodeURIComponent(teacherId));
+      if (data) return data;
+    }
+
+    // 2. Fallback to direct key
+    if (teacherId !== cleanKey) {
+      const data = await this.tryFetchTeacherJson(inst, encodeURIComponent(cleanKey));
       if (data) return data;
     }
 
@@ -334,8 +339,12 @@ export class ScheduleClient {
     }
     if (!cached) return null;
 
-    const key = normalizeTeacherKey(teacherName);
-    return cached.keyMap.get(key) || cached.keyMap.get(teacherName.trim().split(/\s+/)[0].toLowerCase()) || null;
+    const clean = teacherName.trim();
+    const exactById = cached.list.find(t => t.id === clean);
+    if (exactById) return exactById.id;
+
+    const key = normalizeTeacherKey(clean);
+    return cached.keyMap.get(key) || cached.keyMap.get(clean.split(/\s+/)[0].toLowerCase()) || null;
   }
 
   renderGroupLink(group: string | null | undefined, institution: string, botUsername: string): string {
@@ -455,27 +464,23 @@ export class ScheduleClient {
       const isAdded = lessons.some(l => isLessonAdded(l.state));
 
       let icon = '🌱';
-      let statusTag = '';
       if (isCancelled) {
-        icon = '❌';
-        statusTag = ' · <s>(Отменено)</s>';
+        icon = '🛟';
       } else if (isReplacement) {
         icon = '♻️';
-        statusTag = ' · <i>(Замена)</i>';
       } else if (isAdded) {
         icon = '⚡';
-        statusTag = ' · <i>(Добавлена)</i>';
       } else if (slot.isClassHour) {
         icon = '🍁';
       }
 
       let slotHeader: string;
       if (slot.isClassHour) {
-        slotHeader = `${icon} <b>Классный час</b> <i>${timeStr}</i>${statusTag}`.trim();
+        slotHeader = `${icon} <b>Классный час</b> <i>${timeStr}</i>`.trim();
       } else if (slot.number === 0) {
-        slotHeader = `${icon} <b>0 пара</b> <i>${timeStr}</i>${statusTag}`.trim();
+        slotHeader = `${icon} <b>0 пара</b> <i>${timeStr}</i>`.trim();
       } else {
-        slotHeader = `${icon} <b>${slot.number} пара</b> <i>${timeStr}</i>${statusTag}`.trim();
+        slotHeader = `${icon} <b>${slot.number} пара</b> <i>${timeStr}</i>`.trim();
       }
 
       // Collect all distinct subjects across this slot
@@ -570,7 +575,7 @@ export class ScheduleClient {
         // Multiple different subjects in one slot (collision / replacements)
         let multiIcon = '🌱';
         if (slot.isClassHour) multiIcon = '🍁';
-        else if (lessons.every(l => isLessonCancelled(l.state))) multiIcon = '❌';
+        else if (lessons.every(l => isLessonCancelled(l.state))) multiIcon = '🛟';
         else if (lessons.some(l => isLessonChanged(l.state))) multiIcon = '♻️';
         else if (lessons.some(l => isLessonAdded(l.state))) multiIcon = '⚡';
 
@@ -585,22 +590,7 @@ export class ScheduleClient {
           const units = (l.otUnits && l.otUnits.length > 0) ? l.otUnits : [{} as OtUnitDto];
 
           const lessonCancelled = isLessonCancelled(l.state);
-          const lessonChanged = isLessonChanged(l.state);
-          const lessonAdded = isLessonAdded(l.state);
-
-          let subjFmt = `<b>${subjName}</b>`;
-          let tag = '';
-
-          if (lessonCancelled) {
-            subjFmt = `<s><b>${subjName}</b></s>`;
-            tag = ' <i>(Отмена)</i>';
-          } else if (lessonChanged) {
-            subjFmt = `<b>${subjName}</b>`;
-            tag = ' <i>(Замена)</i>';
-          } else if (lessonAdded) {
-            subjFmt = `<b>${subjName}</b>`;
-            tag = ' <i>(Добавлена)</i>';
-          }
+          const subjFmt = lessonCancelled ? `<s><b>${subjName}</b></s>` : `<b>${subjName}</b>`;
 
           for (const u of units) {
             const sub = formatSubgroup(u.additional);
@@ -612,9 +602,9 @@ export class ScheduleClient {
               }
               const grp = this.renderGroupLink(u.group, institution, botUsername);
               if (lessonCancelled) {
-                lines.push(`• ${subjFmt}${tag} — <s>Ауд. ${roomStr} — ${grp}${sub}</s>`);
+                lines.push(`• ${subjFmt} — <s>Ауд. ${roomStr} — ${grp}${sub}</s>`);
               } else {
-                lines.push(`• ${subjFmt}${tag} — Ауд. ${roomStr} — ${grp}${sub}`);
+                lines.push(`• ${subjFmt} — Ауд. ${roomStr} — ${grp}${sub}`);
               }
             } else {
               if (u.teacher && u.teacher.trim().length > 0 && u.teacher !== '-') {
@@ -625,9 +615,9 @@ export class ScheduleClient {
               }
               const teacherDisplay = await this.formatTeacherLink(u.teacher, institution, botUsername);
               if (lessonCancelled) {
-                lines.push(`• ${subjFmt}${tag} — <s>Ауд. ${roomStr} — ${teacherDisplay}${sub}</s>`);
+                lines.push(`• ${subjFmt} — <s>Ауд. ${roomStr} — ${teacherDisplay}${sub}</s>`);
               } else {
-                lines.push(`• ${subjFmt}${tag} — Ауд. ${roomStr} — ${teacherDisplay}${sub}`);
+                lines.push(`• ${subjFmt} — Ауд. ${roomStr} — ${teacherDisplay}${sub}`);
               }
             }
           }

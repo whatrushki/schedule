@@ -18,6 +18,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
@@ -169,11 +170,27 @@ class RKSIScheduleClient(
     private var cachedGroups: List<GroupDto>? = null
     private var cachedTeachers: List<TeacherDto>? = null
 
+    private suspend fun fetchTextWithRetry(url: String, maxAttempts: Int = 3): String {
+        var lastError: Exception? = null
+        for (attempt in 1..maxAttempts) {
+            try {
+                return client.get(url).bodyAsText()
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                lastError = e
+                if (attempt < maxAttempts) {
+                    delay(500L * attempt)
+                }
+            }
+        }
+        throw lastError ?: IllegalStateException("Failed to fetch $url")
+    }
+
     override suspend fun getTeachers(): List<TeacherDto> {
         cachedTeachers?.let { return it }
 
         val mobileTeachers = try {
-            val response = client.get("$baseUrl/mobileschedule/teachers").bodyAsText()
+            val response = fetchTextWithRetry("$baseUrl/mobileschedule/teachers")
             Ksoup.parse(response).select("a[href*=\"teachers\"]")
                 .map { TeacherDto(id = it.attr("href").split("/").last(), name = it.text().trim()) }
         } catch (e: Exception) {
@@ -182,7 +199,7 @@ class RKSIScheduleClient(
         }
 
         val activeNames = try {
-            val response = client.get("$baseUrl/schedule").bodyAsText()
+            val response = fetchTextWithRetry("$baseUrl/schedule")
             Ksoup.parse(response).select("select[name=\"teacher\"] option")
                 .map { it.text().trim() }
                 .filter { it.isNotEmpty() && !it.startsWith("_") && it.any { char -> char.isLetter() } }
@@ -203,7 +220,7 @@ class RKSIScheduleClient(
         cachedGroups?.let { return it }
 
         val mobileGroups = try {
-            val response = client.get("$baseUrl/mobileschedule/groups").bodyAsText()
+            val response = fetchTextWithRetry("$baseUrl/mobileschedule/groups")
             Ksoup.parse(response).select("a[href*=\"groups\"]")
                 .map { GroupDto(id = it.attr("href").split("/").last(), name = it.text().trim()) }
         } catch (e: Exception) {
@@ -212,7 +229,7 @@ class RKSIScheduleClient(
         }
 
         val activeNames = try {
-            val response = client.get("$baseUrl/schedule").bodyAsText()
+            val response = fetchTextWithRetry("$baseUrl/schedule")
             Ksoup.parse(response).select("select[name=\"group\"] option")
                 .map { it.text().trim() }
                 .filter { it.isNotEmpty() && !it.startsWith("_") && it.any { char -> char.isLetterOrDigit() } }
@@ -274,7 +291,7 @@ class RKSIScheduleClient(
         }
 
         val url = "$baseUrl/mobileschedule/" + (if (isGroup) "groups/" else "teachers/") + targetId
-        val response = client.get(url).bodyAsText()
+        val response = fetchTextWithRetry(url)
         val document = Ksoup.parse(response)
         val targetName = document.selectFirst("h3")?.text()?.trim()?.ifEmpty { null } ?: target
         val dayElements = document.getElementsByClass("schedule_item")
@@ -552,7 +569,7 @@ class RKSIScheduleClient(
     private suspend fun resolveDriveFolderId(): String {
         cachedDriveFolderId?.let { return it }
         val id = try {
-            val response = client.get("$baseUrl/schedule").bodyAsText()
+            val response = fetchTextWithRetry("$baseUrl/schedule")
             val document = Ksoup.parse(response)
             val tabletUrl = document.getElementsMatchingText("Планшетка").lastOrNull()?.attr("href")
             tabletUrl?.split("/")?.lastOrNull()?.substringBefore("?")?.ifEmpty { null }

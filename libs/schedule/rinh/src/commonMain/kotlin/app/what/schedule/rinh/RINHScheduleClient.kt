@@ -77,7 +77,7 @@ class RINHScheduleClient(
         val encodedValue = value.encodeURLPathPart()
         var attempts = 0
         var lastException: Exception? = null
-        while (attempts < 3) {
+        while (attempts < 2) {
             attempts++
             try {
                 val schedule = client
@@ -85,10 +85,11 @@ class RINHScheduleClient(
                     .body<RINHApi.Schedule.Responses.GetSchedule>()
                 return schedule.toDaySchedules()
             } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
                 lastException = e
-                log?.invoke("Ошибка загрузки расписания РГЭУ РИНХ для $value (попытка $attempts/3): ${e.message}")
-                if (attempts < 3) {
-                    kotlinx.coroutines.delay(1000L * attempts)
+                log?.invoke("Ошибка загрузки расписания РГЭУ РИНХ для $value (попытка $attempts/2): ${e.message}")
+                if (attempts < 2) {
+                    kotlinx.coroutines.delay(500L * attempts)
                 }
             }
         }
