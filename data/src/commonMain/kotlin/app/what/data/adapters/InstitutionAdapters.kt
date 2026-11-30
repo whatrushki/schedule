@@ -20,6 +20,7 @@ import app.what.schedule.core.models.LessonStateDto
 import app.what.schedule.data.remote.api.AdditionalData
 import app.what.schedule.data.remote.api.NewsService
 import app.what.schedule.data.remote.api.ScheduleService
+import kotlinx.coroutines.CancellationException
 
 class AdaptedScheduleService(
     val client: ScheduleClient,
@@ -46,6 +47,7 @@ class AdaptedScheduleService(
                         return cloudSchedules.toDomainResponse()
                     }
                 } catch (e: Exception) {
+                    if (e is CancellationException) throw e
                     Auditor.warn(tag, "[AdaptedScheduleService] Cloud schedule fetch failed for group $group, falling back to live parser: ${e.message}")
                 }
             } else {
@@ -57,6 +59,7 @@ class AdaptedScheduleService(
         val liveSchedules = try {
             client.getGroupSchedule(group, showReplacements)
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             liveException = e
             Auditor.warn(tag, "[AdaptedScheduleService] Live schedule fetch failed for group $group: ${e.message}")
             emptyList()
@@ -74,6 +77,7 @@ class AdaptedScheduleService(
                     return cloudSchedules.toDomainResponse()
                 }
             } catch (ce: Exception) {
+                if (ce is CancellationException) throw ce
                 Auditor.warn(tag, "[AdaptedScheduleService] Cloud fallback also failed for group $group: ${ce.message}")
             }
         }
@@ -103,6 +107,7 @@ class AdaptedScheduleService(
                         return cloudSchedules.mergeTeacherLessons().toDomainResponse()
                     }
                 } catch (e: Exception) {
+                    if (e is CancellationException) throw e
                     Auditor.warn(tag, "[AdaptedScheduleService] Cloud schedule fetch failed for teacher $teacher, falling back to live parser: ${e.message}")
                 }
             } else {
@@ -114,6 +119,7 @@ class AdaptedScheduleService(
         val liveSchedules = try {
             client.getTeacherSchedule(teacher, showReplacements)
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             liveException = e
             Auditor.warn(tag, "[AdaptedScheduleService] Live schedule fetch failed for teacher $teacher: ${e.message}")
             emptyList()
@@ -131,6 +137,7 @@ class AdaptedScheduleService(
                     return cloudSchedules.mergeTeacherLessons().toDomainResponse()
                 }
             } catch (ce: Exception) {
+                if (ce is CancellationException) throw ce
                 Auditor.warn(tag, "[AdaptedScheduleService] Cloud fallback also failed for teacher $teacher: ${ce.message}")
             }
         }
@@ -180,12 +187,14 @@ class AdaptedScheduleService(
                     return cloudGroups.map { it.toDomain() }
                 }
             } catch (e: Exception) {
+                if (e is CancellationException) throw e
                 Auditor.warn(tag, "[AdaptedScheduleService] Cloud groups fetch failed, falling back to live parser: ${e.message}")
             }
         }
         return try {
             client.getGroups().map { it.toDomain() }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
             emptyList()
         }
     }
@@ -199,12 +208,14 @@ class AdaptedScheduleService(
                     return cloudTeachers.map { it.toDomain() }
                 }
             } catch (e: Exception) {
+                if (e is CancellationException) throw e
                 Auditor.warn(tag, "[AdaptedScheduleService] Cloud teachers fetch failed, falling back to live parser: ${e.message}")
             }
         }
         return try {
             client.getTeachers().map { it.toDomain() }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
             emptyList()
         }
     }
@@ -220,7 +231,8 @@ class AdaptedNewsService(
 
     override suspend fun getNews(page: Int): List<NewListItem> = try {
         client?.getNews(page)?.map { it.toDomain() } ?: emptyList()
-    } catch (_: Exception) {
+    } catch (e: Exception) {
+        if (e is CancellationException) throw e
         emptyList()
     }
 

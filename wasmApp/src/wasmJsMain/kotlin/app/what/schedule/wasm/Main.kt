@@ -279,6 +279,8 @@ fun main() {
             val isDirect = host.endsWith("github.com") ||
                     host.endsWith("githubusercontent.com") ||
                     host.endsWith("jsdelivr.net") ||
+                    host.endsWith("github.io") ||
+                    host.endsWith("workers.dev") ||
                     host == "localhost" ||
                     host == "127.0.0.1"
 

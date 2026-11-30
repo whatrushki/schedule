@@ -12,6 +12,7 @@ import app.what.foundation.utils.orThrow
 import app.what.schedule.data.local.database.*
 import app.what.schedule.data.remote.api.AdditionalData
 import app.what.schedule.data.remote.api.InstitutionManager
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -102,6 +103,7 @@ class ScheduleRepositoryImpl(
                     val fetched = try {
                         targetApi.scheduleService.getGroups()
                     } catch (e: Exception) {
+                        if (e is CancellationException) throw e
                         Auditor.err(dbTag, "Ошибка при загрузке групп из API для $targetFilialId", e)
                         errorOccurred = true
                         emptyList()
@@ -202,6 +204,7 @@ class ScheduleRepositoryImpl(
                     val fetched = try {
                         targetApi.scheduleService.getTeachers()
                     } catch (e: Exception) {
+                        if (e is CancellationException) throw e
                         Auditor.err(dbTag, "Ошибка при загрузке преподавателей из API для $targetFilialId", e)
                         errorOccurred = true
                         emptyList()
@@ -382,6 +385,7 @@ class ScheduleRepositoryImpl(
                 )
             }
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Auditor.err(netTag, "Ошибка сети при запросе расписания ($targetFilialId)", e)
             val cachedSchedules = cache?.daySchedules?.map { it.toModel() }
             return ScheduleResponse.Error(

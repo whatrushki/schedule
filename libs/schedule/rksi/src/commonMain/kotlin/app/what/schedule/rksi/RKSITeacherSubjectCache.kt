@@ -45,13 +45,13 @@ object RKSITeacherSubjectCache {
         if (cleanT.isNotEmpty()) {
             if (cleanG.isNotEmpty()) {
                 groupTeacherToSubject["${cleanG}_$cleanT"] = trimmedSubject
-                if (shortT.isNotEmpty() && shortT != cleanT) {
-                    groupTeacherToSubject.putIfAbsent("${cleanG}_$shortT", trimmedSubject)
+                if (shortT.isNotEmpty() && shortT != cleanT && "${cleanG}_$shortT" !in groupTeacherToSubject) {
+                    groupTeacherToSubject["${cleanG}_$shortT"] = trimmedSubject
                 }
             }
             teacherToSubject[cleanT] = trimmedSubject
-            if (shortT.isNotEmpty() && shortT != cleanT) {
-                teacherToSubject.putIfAbsent(shortT, trimmedSubject)
+            if (shortT.isNotEmpty() && shortT != cleanT && shortT !in teacherToSubject) {
+                teacherToSubject[shortT] = trimmedSubject
             }
         }
     }

@@ -13,6 +13,7 @@ import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.encodeURLPathPart
 import io.ktor.http.isSuccess
+import kotlinx.coroutines.CancellationException
 import kotlinx.datetime.toInstant
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -120,6 +121,7 @@ class CloudScheduleClient(
                     }
                 }
             } catch (e: Exception) {
+                if (e is CancellationException) throw e
                 Auditor.warn(tag, "[CloudScheduleClient] Failed to fetch $url: ${e.message}")
                 lastException = e
             }

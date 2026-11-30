@@ -31,9 +31,10 @@ class ScheduleController(
     ScheduleState()
 ) {
     private val scheduleTag = buildTag(LogScope.SCHEDULE, LogCat.STATE)
-    private var lastStaleCheckTime: Long = 0L
+    private var lastStaleCheckTime: Long = currentTimeMillis()
     private var currentLoadedInstitution: String? = settings.institution.get()
     private var syncScheduleJob: Job? = null
+    private var activeSyncTargetKey: String? = null
     private var searchesJob: Job? = null
     private var staleCheckJob: Job? = null
 
@@ -101,14 +102,22 @@ class ScheduleController(
     val debugMode: Boolean
         get() = settings.debugMode.get() == true
     
+    private fun searchTargetKey(search: ScheduleSearch?): String? {
+        search ?: return null
+        val inst = search.institutionId ?: settings.institution.get().orEmpty()
+        val key = search.id.trim().ifEmpty { search.name.trim() }
+        return "${inst}:${search::class.simpleName}:$key"
+    }
+
     private fun handleInstitutionChange(newInstitution: String?) {
         if (currentLoadedInstitution == newInstitution) return
         currentLoadedInstitution = newInstitution
         Auditor.info(scheduleTag, "ScheduleController: смена института на $newInstitution, отмена активных задач")
         syncScheduleJob?.cancel()
+        activeSyncTargetKey = null
         staleCheckJob?.cancel()
         searchesJob?.cancel()
-        lastStaleCheckTime = 0L
+        lastStaleCheckTime = currentTimeMillis()
         settings.lastSearch.set(null)
         updateState {
             copy(
@@ -155,6 +164,10 @@ class ScheduleController(
             it.institutionId == null || it.institutionId == currentInst
         }
         if (viewState.selectedSearch != lastSearch && lastSearch != null) {
+            val targetKey = searchTargetKey(lastSearch)
+            if (syncScheduleJob?.isActive == true && activeSyncTargetKey == targetKey) {
+                return
+            }
             updateState { copy(selectedSearch = lastSearch) }
             syncSchedule(lastSearch, true)
             return
@@ -169,6 +182,11 @@ class ScheduleController(
         }
 
         val search = activeSearch
+        val activeKey = searchTargetKey(search)
+        if (syncScheduleJob?.isActive == true && activeSyncTargetKey == activeKey) {
+            return
+        }
+
         if (viewState.schedules.isEmpty()) {
             syncSchedule(search, true)
             return
@@ -256,8 +274,17 @@ class ScheduleController(
         isUserRefresh: Boolean = false
     ) {
         val scheduleTag = buildTag(LogScope.SCHEDULE, LogCat.STATE)
+        val targetKey = searchTargetKey(search)
+        if (!isUserRefresh && !forceLive && !cloudSync && targetKey != null &&
+            syncScheduleJob?.isActive == true && activeSyncTargetKey == targetKey
+        ) {
+            Auditor.debug(scheduleTag, "Пропускаем дублирующий syncSchedule для ${search?.name}: запрос уже выполняется")
+            return
+        }
+
         Auditor.debug(scheduleTag, "Синхронизация расписания: $search, кеш: $useCache, forceLive: $forceLive, isUserRefresh: $isUserRefresh")
-        
+        lastStaleCheckTime = currentTimeMillis()
+        activeSyncTargetKey = targetKey
         syncScheduleJob?.cancel()
         staleCheckJob?.cancel()
 
