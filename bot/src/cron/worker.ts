@@ -174,27 +174,46 @@ export class CronWorker {
             ''
           ];
 
+          const byDate = new Map<string, ChangedLessonItem[]>();
           for (const item of newlyChanged) {
-            const dayRu = formatRuDate(item.date);
-            const dow = getDayOfWeekRuShort(item.date);
-            const isCancelled = item.state === 'CANCELLED' || item.state === 'REMOVED';
-            const isAdded = item.state === 'ADDED';
-            const statusLabel = isCancelled ? '🛟' : (isAdded ? '⚡' : '♻️');
-            const isClassHour = item.number === 0 || item.subject.toLowerCase().includes('классный час');
-            const pairLabel = isClassHour ? 'Классный час' : `${item.number} пара`;
-            const timeLabel = item.startTime ? ` (${item.startTime})` : '';
-
-            lines.push(`📌 <b>${dayRu} (${dow})</b> · <b>${pairLabel}</b>${timeLabel} ${statusLabel}`);
-            if (!isClassHour || item.subject.toLowerCase() !== 'классный час') {
-              if (isCancelled) {
-                lines.push(`<s><b>${escapeHtml(item.subject)}</b></s>`);
-              } else {
-                lines.push(`<b>${escapeHtml(item.subject)}</b>`);
-              }
+            const list = byDate.get(item.date);
+            if (list) {
+              list.push(item);
+            } else {
+              byDate.set(item.date, [item]);
             }
-            if (item.teacher) lines.push(`Преподаватель: ${escapeHtml(item.teacher)}`);
-            if (item.room) lines.push(`Ауд. ${escapeHtml(item.room)}`);
+          }
+
+          for (const [dateStr, items] of byDate.entries()) {
+            const dayRu = formatRuDate(dateStr);
+            const dow = getDayOfWeekRuShort(dateStr);
+            lines.push(`📌 <b>${dayRu} (${dow})</b>`);
             lines.push('');
+
+            for (const item of items) {
+              const isCancelled = item.state === 'CANCELLED' || item.state === 'REMOVED';
+              const isAdded = item.state === 'ADDED';
+              const statusLabel = isCancelled ? '🛟' : (isAdded ? '⚡' : '♻️');
+              const isClassHour = item.number === 0 || item.subject.toLowerCase().includes('классный час');
+              const pairLabel = isClassHour ? 'Классный час' : `${item.number} пара`;
+              const timeLabel = item.startTime ? ` (${item.startTime})` : '';
+
+              lines.push(`${statusLabel} <b>${pairLabel}</b>${timeLabel}`);
+              if (!isClassHour || item.subject.toLowerCase() !== 'классный час') {
+                if (isCancelled) {
+                  lines.push(`<s><b>${escapeHtml(item.subject)}</b></s>`);
+                } else {
+                  lines.push(`<b>${escapeHtml(item.subject)}</b>`);
+                }
+              }
+              if (isTeacher) {
+                if (item.group && item.group !== '-') lines.push(`Группа ${escapeHtml(item.group)}`);
+              } else if (item.teacher && item.teacher !== '-') {
+                lines.push(`Преподаватель: ${escapeHtml(item.teacher)}`);
+              }
+              if (item.room) lines.push(`Ауд. ${escapeHtml(item.room)}`);
+              lines.push('');
+            }
           }
 
           const keyboard: InlineKeyboardMarkup = {
