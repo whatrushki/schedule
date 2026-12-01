@@ -6,6 +6,9 @@ export interface Env {
   DELIVERY_RAW_URL: string;
   SURVEY_SUBMIT_URL: string;
   OWNER_CHAT_ID?: string;
+  GH_DISPATCH_TOKEN?: string;
+  GH_REPO?: string;
+  GH_SYNC_WORKFLOW?: string;
 }
 
 export interface ChatConfig {

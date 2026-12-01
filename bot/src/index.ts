@@ -6,6 +6,7 @@ import { DeliveryBotClient } from './delivery/client';
 import { BotHandlers } from './telegram/handlers';
 import { BotCallbacks } from './telegram/callbacks';
 import { CronWorker } from './cron/worker';
+import { SmartSyncDispatcher } from './cron/syncDispatcher';
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -37,6 +38,16 @@ export default {
       const force = url.searchParams.get('force') || undefined;
       const stats = await worker.run(force);
       return new Response(JSON.stringify({ success: true, stats, timestamp: new Date().toISOString() }), {
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    // Smart GitHub Actions Sync Ensure Endpoint (manual check/trigger)
+    if (url.pathname === '/api/sync/ensure') {
+      const schedule = new ScheduleClient(env.SCHEDULE_CACHE_BASE_URL);
+      const dispatcher = new SmartSyncDispatcher(env, schedule);
+      const report = await dispatcher.ensureSynced();
+      return new Response(JSON.stringify({ success: true, report, timestamp: new Date().toISOString() }), {
         headers: { 'Content-Type': 'application/json' }
       });
     }
@@ -197,7 +208,13 @@ export default {
     const schedule = new ScheduleClient(env.SCHEDULE_CACHE_BASE_URL);
     const delivery = new DeliveryBotClient(env);
     const worker = new CronWorker(tg, db, schedule, delivery, env);
+    const syncDispatcher = new SmartSyncDispatcher(env, schedule);
 
-    ctx.waitUntil(worker.run());
+    ctx.waitUntil(
+      Promise.all([
+        syncDispatcher.ensureSynced().catch(e => console.error('[SmartSync] Unexpected error:', e)),
+        worker.run()
+      ])
+    );
   }
 };

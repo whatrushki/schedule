@@ -73,10 +73,10 @@ export class ScheduleClient {
     });
   }
 
-  async fetchMeta(institution: string): Promise<InstitutionMetaDto | null> {
+  async fetchMeta(institution: string, bypassCache = false): Promise<InstitutionMetaDto | null> {
     const inst = institution.toLowerCase();
     const cached = this.metaCache.get(inst);
-    if (cached && Date.now() - cached.timestamp < 2 * 60 * 1000) {
+    if (!bypassCache && cached && Date.now() - cached.timestamp < 2 * 60 * 1000) {
       return cached.meta;
     }
 
