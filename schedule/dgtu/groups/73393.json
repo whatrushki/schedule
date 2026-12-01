@@ -4220,6 +4220,33 @@
         "lessons": [
             {
                 "date": "2026-12-02",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Латинский язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Бажуткина Н. В.",
+                        "group": "ЕВ12",
+                        "room": "220в",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Щербакова И. В.",
+                        "group": "ЕВ12",
+                        "room": "261",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-02",
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
@@ -4349,6 +4376,25 @@
         "date": "2026-12-04",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-04",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Введение в специальность",
+                "otUnits": [
+                    {
+                        "teacher": "Зеленкова Г. А.",
+                        "group": "ЕВ12",
+                        "room": "302а",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
             {
                 "date": "2026-12-04",
                 "number": 4,
@@ -5083,16 +5129,8 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "зач Физическая культура и спорт (ОФП2)",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя вт), п/г 1",
                 "otUnits": [
-                    {
-                        "teacher": "Немцева К. В.",
-                        "group": "ЕВ12",
-                        "room": "Л/А Манеж",
-                        "additional": "Главный",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Полковник1",
                         "group": "ЕВ12",
@@ -5184,6 +5222,31 @@
                         "group": "ЕВ12",
                         "room": "214",
                         "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-29",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-29",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зач Физическая культура и спорт (ОФП2)",
+                "otUnits": [
+                    {
+                        "teacher": "Немцева К. В.",
+                        "group": "ЕВ12",
+                        "room": "Л/А Манеж",
+                        "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
                     }

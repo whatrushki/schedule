@@ -1457,10 +1457,10 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "лаб Физика, п/г 1",
+                "subject": "лаб Физика, п/г 2",
                 "otUnits": [
                     {
-                        "teacher": "Шкиль Т. В.",
+                        "teacher": "Ершов И. В.",
                         "group": "ВПИЭ12",
                         "room": "402",
                         "additional": "1",
@@ -1468,7 +1468,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Ершов И. В.",
+                        "teacher": "Шкиль Т. В.",
                         "group": "ВПИЭ12",
                         "room": "402",
                         "additional": "1",
@@ -3843,6 +3843,25 @@
         "lessons": [
             {
                 "date": "2026-12-03",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Информатика и программирование",
+                "otUnits": [
+                    {
+                        "teacher": "Белова Ю. В.",
+                        "group": "ВПИЭ12",
+                        "room": "384",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-03",
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
@@ -3865,10 +3884,10 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "пр Алгебра и аналитическая геометрия",
+                "subject": "пр Математический анализ",
                 "otUnits": [
                     {
-                        "teacher": "Гробер О. В.",
+                        "teacher": "Галабурдин А. В.",
                         "group": "ВПИЭ12",
                         "room": "460а",
                         "additional": "1",
@@ -3884,12 +3903,12 @@
                 "number": 6,
                 "startTime": "17:45",
                 "endTime": "19:20",
-                "subject": "пр Математический анализ",
+                "subject": "пр Алгебра и аналитическая геометрия",
                 "otUnits": [
                     {
-                        "teacher": "Галабурдин А. В.",
+                        "teacher": "Гробер О. В.",
                         "group": "ВПИЭ12",
-                        "room": "410",
+                        "room": "171",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -3941,25 +3960,6 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
-            },
-            {
-                "date": "2026-12-04",
-                "number": 6,
-                "startTime": "17:45",
-                "endTime": "19:20",
-                "subject": "пр Дискретная математика",
-                "otUnits": [
-                    {
-                        "teacher": "Тимукина В. Н.",
-                        "group": "ВПИЭ12",
-                        "room": "458",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
             }
         ]
     },
@@ -3969,15 +3969,34 @@
         "lessons": [
             {
                 "date": "2026-12-05",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "пр Введение в основы проектной деятельности в области науки о данных",
                 "otUnits": [
                     {
                         "teacher": "Андрющенко С. А.",
                         "group": "ВПИЭ12",
                         "room": "165",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-05",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Дискретная математика",
+                "otUnits": [
+                    {
+                        "teacher": "Тимукина В. Н.",
+                        "group": "ВПИЭ12",
+                        "room": "138",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -4413,7 +4432,7 @@
                     {
                         "teacher": "Бедная Е. С.",
                         "group": "ВПИЭ12",
-                        "room": "115",
+                        "room": "161",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -4476,7 +4495,7 @@
                     {
                         "teacher": "Гробер О. В.",
                         "group": "ВПИЭ12",
-                        "room": "238",
+                        "room": "460а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
