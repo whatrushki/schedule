@@ -1,125 +1,5 @@
 [
     {
-        "date": "2026-11-30",
-        "scheduleType": "WITH_CLASS_HOUR",
-        "lessons": [
-            {
-                "date": "2026-11-30",
-                "number": 1,
-                "startTime": "08:00",
-                "endTime": "09:30",
-                "subject": "Web-программирование",
-                "otUnits": [
-                    {
-                        "teacher": "Трифанкова А.А.",
-                        "group": "ИС-37",
-                        "room": "Общ1-3",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "OTHER",
-                "state": "ADDED"
-            },
-            {
-                "date": "2026-11-30",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Web-программирование",
-                "otUnits": [
-                    {
-                        "teacher": "Трифанкова А.А.",
-                        "group": "ИС-37",
-                        "room": "Общ1-3",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-11-30",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Web-программирование",
-                "otUnits": [
-                    {
-                        "teacher": "Трифанкова А.А.",
-                        "group": "ИС-37",
-                        "room": "Общ1-4",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-11-30",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [
-                    {
-                        "teacher": "Арутюнян М.М.",
-                        "group": "ИС-37",
-                        "room": "217",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "CLASS_HOUR",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-11-30",
-                "number": 4,
-                "startTime": "14:10",
-                "endTime": "15:40",
-                "subject": "Системное программирование",
-                "otUnits": [
-                    {
-                        "teacher": "Кошкина А.А.",
-                        "group": "ИС-37",
-                        "room": "Общ1-4",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-11-30",
-                "number": 5,
-                "startTime": "16:00",
-                "endTime": "17:30",
-                "subject": "Разработка программных модулей",
-                "otUnits": [
-                    {
-                        "teacher": "Зинько Е.С.",
-                        "group": "ИС-37",
-                        "room": "307",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "REMOVED"
-            }
-        ]
-    },
-    {
         "date": "2026-12-01",
         "scheduleType": "COMMON",
         "lessons": [
@@ -147,7 +27,7 @@
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Web-программирование",
+                "subject": "Разработка программных модулей",
                 "otUnits": [
                     {
                         "teacher": "Трифанкова А.А.",
@@ -166,7 +46,7 @@
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Web-программирование",
+                "subject": "Разработка программных модулей",
                 "otUnits": [
                     {
                         "teacher": "Трифанкова А.А.",
@@ -191,19 +71,19 @@
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Разработка программных модулей",
+                "subject": "Системное программирование",
                 "otUnits": [
                     {
-                        "teacher": "Зинько Е.С.",
+                        "teacher": "Кошкина А.А.",
                         "group": "ИС-37",
-                        "room": "418",
+                        "room": "Общ1-4",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-02",
@@ -215,14 +95,14 @@
                     {
                         "teacher": "Кошкина А.А.",
                         "group": "ИС-37",
-                        "room": "325",
+                        "room": "Общ1-4",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             }
         ]
     },
@@ -716,17 +596,17 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Лебедева М.В.",
+                        "teacher": "Прыгунова Т.А.",
                         "group": "ИС-37",
-                        "room": "320",
+                        "room": "104",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Прыгунова Т.А.",
+                        "teacher": "Лебедева М.В.",
                         "group": "ИС-37",
-                        "room": "104",
+                        "room": "320",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
