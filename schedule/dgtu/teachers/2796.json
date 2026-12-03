@@ -49,6 +49,25 @@
         "lessons": [
             {
                 "date": "2026-12-01",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Управленческие решения",
+                "otUnits": [
+                    {
+                        "teacher": "Миргородская Е. О.",
+                        "group": "ИГ31",
+                        "room": "218",
+                        "additional": "21",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-12-01",
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
@@ -84,6 +103,50 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-04",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-04",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Развитие муниципальных образований",
+                "otUnits": [
+                    {
+                        "teacher": "Миргородская Е. О.",
+                        "group": "ИГ41",
+                        "room": "201",
+                        "additional": "22",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-12-04",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Развитие муниципальных образований",
+                "otUnits": [
+                    {
+                        "teacher": "Миргородская Е. О.",
+                        "group": "ИГ41",
+                        "room": "201",
+                        "additional": "22",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
             }
         ]
     }
