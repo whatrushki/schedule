@@ -4704,13 +4704,13 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "лаб Серверные интернет-технологии",
+                "subject": "лек Методы оптимизации",
                 "otUnits": [
                     {
-                        "teacher": "Будянский А. В.",
+                        "teacher": "Гробер О. В.",
                         "group": "ВИИМ32",
-                        "room": "304",
-                        "additional": "8",
+                        "room": "138",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -4755,7 +4755,7 @@
                     {
                         "teacher": "Акишин Б. А.",
                         "group": "ВИИМ32",
-                        "room": "477",
+                        "room": "416",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -4774,7 +4774,7 @@
                     {
                         "teacher": "Акишин Б. А.",
                         "group": "ВИИМ32",
-                        "room": "336",
+                        "room": "419",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -4810,6 +4810,25 @@
         "lessons": [
             {
                 "date": "2026-12-04",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Серверные интернет-технологии",
+                "otUnits": [
+                    {
+                        "teacher": "Будянский А. В.",
+                        "group": "ВИИМ32",
+                        "room": "477",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-04",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
@@ -4826,44 +4845,6 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
-            },
-            {
-                "date": "2026-12-04",
-                "number": 3,
-                "startTime": "12:00",
-                "endTime": "13:35",
-                "subject": "лаб Управление данными",
-                "otUnits": [
-                    {
-                        "teacher": "Ильичева В. В.",
-                        "group": "ВИИМ32",
-                        "room": "477",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-04",
-                "number": 4,
-                "startTime": "14:15",
-                "endTime": "15:50",
-                "subject": "лаб Управление данными",
-                "otUnits": [
-                    {
-                        "teacher": "Ильичева В. В.",
-                        "group": "ВИИМ32",
-                        "room": "477",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
             }
         ]
     },
@@ -4873,34 +4854,15 @@
         "lessons": [
             {
                 "date": "2026-12-05",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "лек Методы оптимизации",
-                "otUnits": [
-                    {
-                        "teacher": "Гробер О. В.",
-                        "group": "ВИИМ32",
-                        "room": "138",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-05",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
                 "subject": "лек Инструментальные средства информационных систем",
                 "otUnits": [
                     {
                         "teacher": "Галабурдин А. В.",
                         "group": "ВИИМ32",
-                        "room": "138",
+                        "room": "363",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -4911,15 +4873,53 @@
             },
             {
                 "date": "2026-12-05",
-                "number": 3,
-                "startTime": "12:00",
-                "endTime": "13:35",
-                "subject": "лаб Инструментальные средства информационных систем",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Управление данными",
                 "otUnits": [
                     {
-                        "teacher": "Галабурдин А. В.",
+                        "teacher": "Ильичева В. В.",
                         "group": "ВИИМ32",
-                        "room": "431",
+                        "room": "115",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-05",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Управление данными",
+                "otUnits": [
+                    {
+                        "teacher": "Ильичева В. В.",
+                        "group": "ВИИМ32",
+                        "room": "477",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-05",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лаб Управление данными",
+                "otUnits": [
+                    {
+                        "teacher": "Ильичева В. В.",
+                        "group": "ВИИМ32",
+                        "room": "304",
                         "additional": "8",
                         "onlineUrl": null,
                         "subject": null
