@@ -1,30 +1,5 @@
 [
     {
-        "date": "2026-12-02",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-02",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Доп.занятие",
-                "otUnits": [
-                    {
-                        "teacher": "Доценко Л.А.",
-                        "group": "ТД-12",
-                        "room": "45",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "CHANGED"
-            }
-        ]
-    },
-    {
         "date": "2026-12-03",
         "scheduleType": "COMMON",
         "lessons": [
@@ -36,32 +11,32 @@
                 "subject": "Доп.занятие",
                 "otUnits": [
                     {
-                        "teacher": "Доценко Лиана Александровна",
+                        "teacher": "Доценко Л.А.",
                         "group": "БД-11",
-                        "room": "43",
+                        "room": "40",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Доценко Лиана Александровна",
+                        "teacher": "Доценко Л.А.",
                         "group": "БУ-11",
-                        "room": "43",
+                        "room": "40",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Доценко Лиана Александровна",
+                        "teacher": "Доценко Л.А.",
                         "group": "ТД-13",
-                        "room": "43",
+                        "room": "40",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-03",
@@ -71,16 +46,35 @@
                 "subject": "Маркетинговые исследования",
                 "otUnits": [
                     {
-                        "teacher": "Доценко Лиана Александровна",
+                        "teacher": "Доценко Л.А.",
                         "group": "ТД-33",
-                        "room": "30",
+                        "room": "40",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-12-03",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "Маркетинговые исследования",
+                "otUnits": [
+                    {
+                        "teacher": "Доценко Л.А.",
+                        "group": "ТД-33",
+                        "room": "40",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
             }
         ]
     },
@@ -97,6 +91,14 @@
                 "otUnits": [
                     {
                         "teacher": "Доценко Лиана Александровна",
+                        "group": "ТД-13",
+                        "room": "28",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Доценко Лиана Александровна",
                         "group": "БД-11",
                         "room": "28",
                         "additional": "2",
@@ -106,14 +108,6 @@
                     {
                         "teacher": "Доценко Лиана Александровна",
                         "group": "БУ-11",
-                        "room": "28",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Доценко Лиана Александровна",
-                        "group": "ТД-13",
                         "room": "28",
                         "additional": "2",
                         "onlineUrl": null,
@@ -239,14 +233,6 @@
                 "otUnits": [
                     {
                         "teacher": "Доценко Лиана Александровна",
-                        "group": "БУ-11",
-                        "room": "13",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Доценко Лиана Александровна",
                         "group": "ТД-13",
                         "room": "13",
                         "additional": "2",
@@ -256,6 +242,14 @@
                     {
                         "teacher": "Доценко Лиана Александровна",
                         "group": "БД-11",
+                        "room": "13",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Доценко Лиана Александровна",
+                        "group": "БУ-11",
                         "room": "13",
                         "additional": "2",
                         "onlineUrl": null,
@@ -490,14 +484,6 @@
                 "otUnits": [
                     {
                         "teacher": "Доценко Лиана Александровна",
-                        "group": "ТД-13",
-                        "room": "43",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Доценко Лиана Александровна",
                         "group": "БД-11",
                         "room": "43",
                         "additional": "2",
@@ -507,6 +493,14 @@
                     {
                         "teacher": "Доценко Лиана Александровна",
                         "group": "БУ-11",
+                        "room": "43",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Доценко Лиана Александровна",
+                        "group": "ТД-13",
                         "room": "43",
                         "additional": "2",
                         "onlineUrl": null,
@@ -531,6 +525,14 @@
                 "otUnits": [
                     {
                         "teacher": "Доценко Лиана Александровна",
+                        "group": "ТД-13",
+                        "room": "28",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Доценко Лиана Александровна",
                         "group": "БД-11",
                         "room": "28",
                         "additional": "2",
@@ -540,14 +542,6 @@
                     {
                         "teacher": "Доценко Лиана Александровна",
                         "group": "БУ-11",
-                        "room": "28",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Доценко Лиана Александровна",
-                        "group": "ТД-13",
                         "room": "28",
                         "additional": "2",
                         "onlineUrl": null,

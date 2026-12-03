@@ -1,18 +1,26 @@
 [
     {
-        "date": "2026-12-02",
+        "date": "2026-12-03",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-02",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
+                "date": "2026-12-03",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
                 "subject": "Технология разработки и защиты баз данных",
                 "otUnits": [
                     {
                         "teacher": "Кротенко Е.М.",
-                        "group": "ИС-41",
+                        "group": "ИС-45",
+                        "room": "220",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Кротенко Е.М.",
+                        "group": "ИС-44",
                         "room": "220",
                         "additional": "1",
                         "onlineUrl": null,
@@ -22,69 +30,6 @@
                 "type": "OTHER",
                 "state": "ADDED"
             },
-            {
-                "date": "2026-12-02",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Базы данных",
-                "otUnits": [
-                    {
-                        "teacher": "Кротенко Елена Михайловна",
-                        "group": "ИБА-33",
-                        "room": "220",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-02",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "Базы данных",
-                "otUnits": [
-                    {
-                        "teacher": "Кротенко Елена Михайловна",
-                        "group": "ИБА-33",
-                        "room": "220",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-02",
-                "number": 6,
-                "startTime": "16:40",
-                "endTime": "18:10",
-                "subject": "Базы данных",
-                "otUnits": [
-                    {
-                        "teacher": "Кротенко Елена Михайловна",
-                        "group": "ИБА-33",
-                        "room": "220",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            }
-        ]
-    },
-    {
-        "date": "2026-12-03",
-        "scheduleType": "COMMON",
-        "lessons": [
             {
                 "date": "2026-12-03",
                 "number": 2,
