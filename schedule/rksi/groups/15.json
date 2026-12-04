@@ -1,68 +1,5 @@
 [
     {
-        "date": "2026-12-03",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-03",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Основы алгоритмизации и программирования",
-                "otUnits": [
-                    {
-                        "teacher": "Поддубный А.А.",
-                        "group": "ИБА-24",
-                        "room": "303",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-12-03",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "Основы алгоритмизации и программирования",
-                "otUnits": [
-                    {
-                        "teacher": "Поддубный А.А.",
-                        "group": "ИБА-24",
-                        "room": "303",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-12-03",
-                "number": 6,
-                "startTime": "16:40",
-                "endTime": "18:10",
-                "subject": "Выполнение работ по профессии 16199 'Оператор вычислительных и электронно-вычислительных машин'",
-                "otUnits": [
-                    {
-                        "teacher": "Дьяченко Е.О.",
-                        "group": "ИБА-24",
-                        "room": "121",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            }
-        ]
-    },
-    {
         "date": "2026-12-04",
         "scheduleType": "COMMON",
         "lessons": [
@@ -83,7 +20,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             },
             {
                 "date": "2026-12-04",
@@ -93,24 +30,16 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Савченко А.А.",
-                        "group": "ИБА-24",
-                        "room": "38",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
                         "teacher": "Ляшенко Д.И.",
                         "group": "ИБА-24",
-                        "room": "44",
+                        "room": "34",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-04",
@@ -122,14 +51,33 @@
                     {
                         "teacher": "Дущенков Д.А.",
                         "group": "ИБА-24",
-                        "room": "33",
+                        "room": "30",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-12-04",
+                "number": 7,
+                "startTime": "18:20",
+                "endTime": "19:50",
+                "subject": "Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Дущенков Д.А.",
+                        "group": "ИБА-24",
+                        "room": "30",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
             }
         ]
     },

@@ -1,14 +1,33 @@
 [
     {
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-03",
+                "date": "2026-12-04",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "Социальная психология",
+                "otUnits": [
+                    {
+                        "teacher": "Павленко С.Е.",
+                        "group": "ИБТ-21",
+                        "room": "13",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
+            },
+            {
+                "date": "2026-12-04",
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Безопасность жизнедеятельности",
+                "subject": "Социальная психология",
                 "otUnits": [
                     {
                         "teacher": "Павленко С.Е.",
@@ -21,31 +40,6 @@
                 ],
                 "type": "COMMON",
                 "state": "CHANGED"
-            }
-        ]
-    },
-    {
-        "date": "2026-12-04",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-04",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "Социальная психология",
-                "otUnits": [
-                    {
-                        "teacher": "Павленко Светлана Евгеньевна",
-                        "group": "ИБТ-21",
-                        "room": "24",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
             }
         ]
     },

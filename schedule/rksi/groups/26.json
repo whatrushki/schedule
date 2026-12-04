@@ -1,19 +1,19 @@
 [
     {
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-03",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Доп.занятие",
+                "date": "2026-12-04",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "Социальная психология",
                 "otUnits": [
                     {
-                        "teacher": "Кузнецова А.В.",
+                        "teacher": "Павленко С.Е.",
                         "group": "ИБТ-21",
-                        "room": "31",
+                        "room": "13",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
@@ -23,11 +23,49 @@
                 "state": "ADDED"
             },
             {
-                "date": "2026-12-03",
+                "date": "2026-12-04",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Селезень И.В.",
+                        "group": "ИБТ-21",
+                        "room": "29",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
+            },
+            {
+                "date": "2026-12-04",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "Основы алгоритмизации и программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Дущенков Д.А.",
+                        "group": "ИБТ-21",
+                        "room": "31",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-12-04",
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Безопасность жизнедеятельности",
+                "subject": "Социальная психология",
                 "otUnits": [
                     {
                         "teacher": "Павленко С.Е.",
@@ -42,88 +80,6 @@
                 "state": "CHANGED"
             },
             {
-                "date": "2026-12-03",
-                "number": 6,
-                "startTime": "16:40",
-                "endTime": "18:10",
-                "subject": "Электротехника",
-                "otUnits": [
-                    {
-                        "teacher": "Скороходов Г.Ю.",
-                        "group": "ИБТ-21",
-                        "room": "17",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-12-03",
-                "number": 7,
-                "startTime": "18:20",
-                "endTime": "19:50",
-                "subject": "Электротехника",
-                "otUnits": [
-                    {
-                        "teacher": "Скороходов Г.Ю.",
-                        "group": "ИБТ-21",
-                        "room": "17",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            }
-        ]
-    },
-    {
-        "date": "2026-12-04",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-04",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Основы алгоритмизации и программирования",
-                "otUnits": [
-                    {
-                        "teacher": "Дущенков Д.А.",
-                        "group": "ИБТ-21",
-                        "room": "33",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-04",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "Социальная психология",
-                "otUnits": [
-                    {
-                        "teacher": "Павленко С.Е.",
-                        "group": "ИБТ-21",
-                        "room": "24",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
                 "date": "2026-12-04",
                 "number": 6,
                 "startTime": "16:40",
@@ -140,7 +96,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             },
             {
                 "date": "2026-12-04",
@@ -152,14 +108,14 @@
                     {
                         "teacher": "Селезень И.В.",
                         "group": "ИБТ-21",
-                        "room": "32",
+                        "room": "29",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             }
         ]
     },

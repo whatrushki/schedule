@@ -1,71 +1,27 @@
 [
     {
-        "date": "2026-12-03",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-03",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Основы экономической теории",
-                "otUnits": [
-                    {
-                        "teacher": "Шемякина Н.Ю.",
-                        "group": "ТД-21",
-                        "room": "43",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-03",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "Экономика и основы анализа финансово-хозяйственной деятельности торговой организации",
-                "otUnits": [
-                    {
-                        "teacher": "Шемякина Н.Ю.",
-                        "group": "ТД-21",
-                        "room": "43",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-03",
-                "number": 6,
-                "startTime": "16:40",
-                "endTime": "18:10",
-                "subject": "Бухгалтерский учет",
-                "otUnits": [
-                    {
-                        "teacher": "Ревнивцева О.А.",
-                        "group": "ТД-21",
-                        "room": "33",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            }
-        ]
-    },
-    {
         "date": "2026-12-04",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-04",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "История России",
+                "otUnits": [
+                    {
+                        "teacher": "Иванов Д.Н.",
+                        "group": "ТД-21",
+                        "room": "28",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
+            },
             {
                 "date": "2026-12-04",
                 "number": 4,
@@ -76,14 +32,14 @@
                     {
                         "teacher": "Гончарова Ю.В.",
                         "group": "ТД-21",
-                        "room": "30",
+                        "room": "47",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-04",
@@ -114,14 +70,14 @@
                     {
                         "teacher": "Григорьева Л.Ф.",
                         "group": "ТД-21",
-                        "room": "36",
+                        "room": "47",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-04",
@@ -140,7 +96,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             }
         ]
     },

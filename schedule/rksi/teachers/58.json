@@ -1,68 +1,5 @@
 [
     {
-        "date": "2026-12-03",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-03",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Литература",
-                "otUnits": [
-                    {
-                        "teacher": "Лашкова Галина Ивановна",
-                        "group": "ТД-11",
-                        "room": "36",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-03",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Русский язык",
-                "otUnits": [
-                    {
-                        "teacher": "Лашкова Галина Ивановна",
-                        "group": "ТД-12",
-                        "room": "36",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-03",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Русский язык",
-                "otUnits": [
-                    {
-                        "teacher": "Лашкова Галина Ивановна",
-                        "group": "ИБТ-12",
-                        "room": "36",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            }
-        ]
-    },
-    {
         "date": "2026-12-04",
         "scheduleType": "COMMON",
         "lessons": [
@@ -83,7 +20,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             },
             {
                 "date": "2026-12-04",
@@ -93,16 +30,16 @@
                 "subject": "Литература",
                 "otUnits": [
                     {
-                        "teacher": "Лашкова Галина Ивановна",
+                        "teacher": "Лашкова Г.И.",
                         "group": "ИБТ-12",
-                        "room": "36",
+                        "room": "38",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-04",
@@ -112,16 +49,35 @@
                 "subject": "Литература",
                 "otUnits": [
                     {
-                        "teacher": "Лашкова Галина Ивановна",
+                        "teacher": "Лашкова Г.И.",
                         "group": "ИБА-13",
-                        "room": "36",
+                        "room": "38",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-12-04",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "Литература",
+                "otUnits": [
+                    {
+                        "teacher": "Лашкова Г.И.",
+                        "group": "ТД-12",
+                        "room": "36",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
             }
         ]
     },
