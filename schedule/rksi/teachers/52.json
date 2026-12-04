@@ -141,22 +141,41 @@
         "lessons": [
             {
                 "date": "2026-12-05",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "Системное программирование",
+                "otUnits": [
+                    {
+                        "teacher": "Кошкина А.А.",
+                        "group": "ИС-31",
+                        "room": "220",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
+            },
+            {
+                "date": "2026-12-05",
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
                 "subject": "Системное программирование",
                 "otUnits": [
                     {
-                        "teacher": "Кошкина Анастасия Алексеевна",
+                        "teacher": "Кошкина А.А.",
                         "group": "ИС-31",
-                        "room": "325",
+                        "room": "220",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-05",
@@ -166,16 +185,16 @@
                 "subject": "Системное программирование",
                 "otUnits": [
                     {
-                        "teacher": "Кошкина Анастасия Алексеевна",
+                        "teacher": "Кошкина А.А.",
                         "group": "ИС-34",
-                        "room": "325",
+                        "room": "220",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-05",
@@ -194,7 +213,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             },
             {
                 "date": "2026-12-05",
@@ -213,7 +232,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             }
         ]
     },
