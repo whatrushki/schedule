@@ -188,14 +188,15 @@ class ScheduleApp : Application(), Configuration.Provider {
                 }
         }
 
-        // Автоматическое переключение иконки приложения (алиаса) при смене темы в настройках
+        // Автоматическое переключение иконки приложения (алиаса) при смене стиля или цвета в настройках
         AppIconManager.init(this@ScheduleApp, appValues)
         appScope.launch {
             combine(
-                appValues.themeType.observe(),
                 appValues.themeStyle.observe(),
                 appValues.themeColor.observe()
-            ) { _, _, _ -> }
+            ) { _, _ -> }
+                .drop(1)
+                .debounce(300.milliseconds)
                 .collect {
                     AppIconManager.updateIcon(this@ScheduleApp, appValues)
                 }

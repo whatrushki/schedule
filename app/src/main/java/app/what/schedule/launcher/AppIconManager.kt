@@ -1,46 +1,40 @@
 package app.what.schedule.launcher
 
+import android.app.ActivityManager
 import android.content.ComponentName
 import android.content.Context
 import androidx.compose.ui.graphics.Color as ComposeColor
 import android.graphics.Color as AndroidColor
 import android.content.pm.PackageManager
-import android.content.res.Configuration
 import android.os.Build
 import app.what.foundation.services.AppLogger.Companion.Auditor
 import app.what.schedule.data.local.settings.AppValues
 import app.what.schedule.data.local.settings.ThemeStyle
-import app.what.schedule.data.local.settings.ThemeType
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sqrt
 
 object AppIconManager {
-    enum class Palette(val darkAlias: String, val lightAlias: String, val approxColor: Long) {
+    enum class Palette(val alias: String, val approxColor: Long) {
         NAVY(
             "app.what.schedule.MainActivity",
-            "app.what.schedule.MainActivityLight",
-            0xFF2A3478 // Тёмный синий — лучше представляет нави-иконку
+            0xFF2A3478 // Тёмный синий — основная иконка по умолчанию
         ),
         TERRACOTTA(
             "app.what.schedule.MainActivityTerracottaDark",
-            "app.what.schedule.MainActivityTerracottaLight",
             0xFFD27731
         ),
         CRIMSON(
             "app.what.schedule.MainActivityCrimsonDark",
-            "app.what.schedule.MainActivityCrimsonLight",
             0xFF691616
         ),
         FOREST(
             "app.what.schedule.MainActivityForestDark",
-            "app.what.schedule.MainActivityForestLight",
             0xFF275325
         ),
         PLUM(
             "app.what.schedule.MainActivityPlumDark",
-            "app.what.schedule.MainActivityPlumLight",
             0xFF9B3782
         );
 
@@ -101,11 +95,14 @@ object AppIconManager {
     }
 
     private val ALL_ALIASES by lazy {
-        Palette.entries.flatMap { listOf(it.darkAlias, it.lightAlias) }
+        Palette.entries.map { it.alias }
     }
 
+    @Volatile
     private var isForeground = false
+    @Volatile
     private var pendingUpdate = false
+    @Volatile
     private var isInitialized = false
 
     fun init(application: android.app.Application, appValues: AppValues) {
@@ -121,11 +118,14 @@ object AppIconManager {
             }
 
             override fun onActivityStopped(activity: android.app.Activity) {
-                startedActivities--
+                startedActivities = (startedActivities - 1).coerceAtLeast(0)
                 isForeground = startedActivities > 0
+                if (activity.isChangingConfigurations) return
+
                 if (!isForeground && pendingUpdate && appValues.isFirstLaunch.get() != true) {
                     pendingUpdate = false
-                    updateIconInternal(activity.applicationContext, appValues)
+                    val palette = resolveTargetPalette(activity.applicationContext, appValues)
+                    updateIconInternal(activity.applicationContext, palette)
                 }
             }
 
@@ -137,86 +137,114 @@ object AppIconManager {
         })
     }
 
+    private fun isProcessInForeground(): Boolean = try {
+        val info = ActivityManager.RunningAppProcessInfo()
+        ActivityManager.getMyMemoryState(info)
+        info.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
+    } catch (_: Exception) {
+        false
+    }
+
+    private fun resolveTargetPalette(context: Context, appValues: AppValues): Palette {
+        return when (appValues.themeStyle.get() ?: ThemeStyle.Default) {
+            ThemeStyle.Material -> {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    try {
+                        val accentInt = context.getColor(android.R.color.system_accent1_500)
+                        Palette.findClosest(accentInt.toLong() and 0xFFFFFFFFL)
+                    } catch (_: Exception) {
+                        Palette.NAVY
+                    }
+                } else {
+                    Palette.NAVY
+                }
+            }
+            ThemeStyle.CustomColor -> {
+                val customColor = appValues.themeColor.get()
+                if (customColor != null) {
+                    // Color.value хранит packed SRGB — извлекаем ARGB через Compose Color
+                    val color = ComposeColor(customColor)
+                    val argb = AndroidColor.argb(
+                        (color.alpha * 255).toInt(),
+                        (color.red * 255).toInt(),
+                        (color.green * 255).toInt(),
+                        (color.blue * 255).toInt()
+                    ).toLong() and 0xFFFFFFFFL
+                    Palette.findClosest(argb)
+                } else {
+                    Palette.NAVY
+                }
+            }
+            ThemeStyle.Monochrome -> Palette.NAVY
+            ThemeStyle.Default -> Palette.NAVY
+        }
+    }
+
+    private fun isTargetAliasActive(pm: PackageManager, context: Context, targetAlias: String): Boolean {
+        val targetState = pm.getComponentEnabledSetting(ComponentName(context, targetAlias))
+        val isTargetEnabled = targetState == PackageManager.COMPONENT_ENABLED_STATE_ENABLED ||
+            (targetAlias == Palette.NAVY.alias && targetState == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT)
+        if (!isTargetEnabled) return false
+
+        return ALL_ALIASES.all { alias ->
+            if (alias == targetAlias) return@all true
+            val state = pm.getComponentEnabledSetting(ComponentName(context, alias))
+            state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED ||
+                (alias != Palette.NAVY.alias && state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT)
+        }
+    }
+
     fun updateIcon(context: Context, appValues: AppValues, force: Boolean = false) {
         if (context is android.app.Application && !isInitialized) {
             init(context, appValues)
         }
 
-        val isFirstLaunch = appValues.isFirstLaunch.get() == true
-        val inForeground = isForeground || app.what.foundation.utils.CurrentActivityHolder.currentActivity != null
+        try {
+            val palette = resolveTargetPalette(context, appValues)
+            if (isTargetAliasActive(context.packageManager, context, palette.alias)) {
+                pendingUpdate = false
+                return
+            }
 
-        if ((inForeground || isFirstLaunch) && !force) {
-            // Приложение на переднем плане или первый запуск: откладываем переключение алиаса лаунчера до ухода в фон,
-            // иначе Android OS принудительно закроет текущую Activity (kill task)
-            Auditor.debug("AppIcon", "Приложение активно (inForeground=$inForeground, isFirstLaunch=$isFirstLaunch), обновление иконки отложено до ухода в фон")
-            pendingUpdate = true
-            return
+            val isFirstLaunch = appValues.isFirstLaunch.get() == true
+            val inForeground = isForeground ||
+                app.what.foundation.utils.CurrentActivityHolder.currentActivity != null ||
+                isProcessInForeground()
+
+            if ((inForeground || isFirstLaunch) && !force) {
+                // Приложение активно или запускается: откладываем переключение алиаса до ухода в фон,
+                // иначе Android OS принудительно закроет текущую Activity (disabled-package / kill task)
+                if (!pendingUpdate) {
+                    Auditor.debug("AppIcon", "Обновление иконки на ${palette.alias} отложено до ухода в фон (inForeground=$inForeground, isFirstLaunch=$isFirstLaunch)")
+                }
+                pendingUpdate = true
+                return
+            }
+
+            pendingUpdate = false
+            updateIconInternal(context, palette)
+        } catch (e: Exception) {
+            Auditor.debug("AppIcon", "Ошибка при проверке иконки: ${e.message}")
         }
-
-        updateIconInternal(context, appValues)
     }
 
-    private fun updateIconInternal(context: Context, appValues: AppValues) {
+    private fun updateIconInternal(context: Context, palette: Palette) {
         try {
-            val themeType = appValues.themeType.get() ?: ThemeType.System
-            val themeStyle = appValues.themeStyle.get() ?: ThemeStyle.Default
-
-            val isDark = when (themeType) {
-                ThemeType.Dark -> true
-                ThemeType.Light -> false
-                ThemeType.System -> {
-                    val currentNightMode = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-                    currentNightMode == Configuration.UI_MODE_NIGHT_YES
-                }
-            }
-
-            val palette = when (themeStyle) {
-                ThemeStyle.Material -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                        try {
-                            val accentInt = context.getColor(android.R.color.system_accent1_500)
-                            Palette.findClosest(accentInt.toLong() and 0xFFFFFFFFL)
-                        } catch (_: Exception) {
-                            Palette.NAVY
-                        }
-                    } else {
-                        Palette.NAVY
-                    }
-                }
-                ThemeStyle.CustomColor -> {
-                    val customColor = appValues.themeColor.get()
-                    if (customColor != null) {
-                        // Color.value хранит packed SRGB — извлекаем ARGB через Compose Color
-                        val color = ComposeColor(customColor)
-                        val argb = AndroidColor.argb(
-                            (color.alpha * 255).toInt(),
-                            (color.red * 255).toInt(),
-                            (color.green * 255).toInt(),
-                            (color.blue * 255).toInt()
-                        ).toLong() and 0xFFFFFFFFL
-                        Palette.findClosest(argb)
-                    } else {
-                        Palette.NAVY
-                    }
-                }
-                ThemeStyle.Monochrome -> Palette.NAVY
-                ThemeStyle.Default -> Palette.NAVY
-            }
-
-            val targetAlias = if (isDark) palette.darkAlias else palette.lightAlias
+            val targetAlias = palette.alias
             val pm = context.packageManager
             val targetComponent = ComponentName(context, targetAlias)
 
-            val currentState = pm.getComponentEnabledSetting(targetComponent)
-            if (currentState != PackageManager.COMPONENT_ENABLED_STATE_ENABLED) {
-                Auditor.info("AppIcon", "Переключение иконки на $targetAlias (palette=$palette, isDark=$isDark)")
+            if (!isTargetAliasActive(pm, context, targetAlias)) {
+                Auditor.info("AppIcon", "Переключение иконки на $targetAlias (palette=$palette)")
 
                 // Сначала включаем целевой алиас, чтобы ярлык не удалился лаунчером
-                pm.setComponentEnabledSetting(
-                    targetComponent,
-                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-                    PackageManager.DONT_KILL_APP
-                )
+                if (pm.getComponentEnabledSetting(targetComponent) != PackageManager.COMPONENT_ENABLED_STATE_ENABLED) {
+                    pm.setComponentEnabledSetting(
+                        targetComponent,
+                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                        PackageManager.DONT_KILL_APP
+                    )
+                }
 
                 // Затем отключаем все остальные алиасы
                 for (alias in ALL_ALIASES) {

@@ -21,6 +21,8 @@ import app.what.schedule.data.remote.api.AdditionalData
 import app.what.schedule.data.remote.api.NewsService
 import app.what.schedule.data.remote.api.ScheduleService
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 
 class AdaptedScheduleService(
     val client: ScheduleClient,
@@ -33,112 +35,100 @@ class AdaptedScheduleService(
         group: String,
         showReplacements: Boolean,
         additional: AdditionalData
-    ): ScheduleResponse {
-        val forceLive = additional["forceLive"] == true
-        val cloud = cloudClient as? CloudScheduleClient
-        val isCloudHealthy = cloud?.isSyncHealthy() ?: (cloudClient != null)
-
-        if (!forceLive && cloudClient != null) {
-            if (isCloudHealthy) {
-                try {
-                    val cloudSchedules = cloudClient.getGroupSchedule(group, showReplacements)
-                    if (cloudSchedules.isNotEmpty()) {
-                        Auditor.debug(tag, "[AdaptedScheduleService] Loaded schedule for group $group from cloud source")
-                        return cloudSchedules.toDomainResponse()
-                    }
-                } catch (e: Exception) {
-                    if (e is CancellationException) throw e
-                    Auditor.warn(tag, "[AdaptedScheduleService] Cloud schedule fetch failed for group $group, falling back to live parser: ${e.message}")
-                }
-            } else {
-                Auditor.warn(tag, "[AdaptedScheduleService] Cloud sync is UNHEALTHY or outdated for group $group, skipping cloud and using live parser")
-            }
-        }
-
-        var liveException: Exception? = null
-        val liveSchedules = try {
-            client.getGroupSchedule(group, showReplacements)
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            liveException = e
-            Auditor.warn(tag, "[AdaptedScheduleService] Live schedule fetch failed for group $group: ${e.message}")
-            emptyList()
-        }
-
-        if (liveSchedules.isNotEmpty()) {
-            return liveSchedules.toDomainResponse()
-        }
-
-        if (cloudClient != null) {
-            try {
-                val cloudSchedules = cloudClient.getGroupSchedule(group, showReplacements)
-                if (cloudSchedules.isNotEmpty()) {
-                    Auditor.debug(tag, "[AdaptedScheduleService] Live failed/empty, loaded schedule for group $group from cloud fallback")
-                    return cloudSchedules.toDomainResponse()
-                }
-            } catch (ce: Exception) {
-                if (ce is CancellationException) throw ce
-                Auditor.warn(tag, "[AdaptedScheduleService] Cloud fallback also failed for group $group: ${ce.message}")
-            }
-        }
-
-        return if (liveException != null) {
-            ScheduleResponse.Error(null, null, liveException)
-        } else {
-            ScheduleResponse.Empty
-        }
-    }
+    ): ScheduleResponse = fetchScheduleWithFallback(
+        label = "group $group",
+        forceLive = additional["forceLive"] == true,
+        fetchCloud = { it.getGroupSchedule(group, showReplacements) },
+        fetchLive = { client.getGroupSchedule(group, showReplacements) }
+    )
 
     override suspend fun getTeacherSchedule(
         teacher: String,
         showReplacements: Boolean,
         additional: AdditionalData
+    ): ScheduleResponse = fetchScheduleWithFallback(
+        label = "teacher $teacher",
+        forceLive = additional["forceLive"] == true,
+        fetchCloud = { it.getTeacherSchedule(teacher, showReplacements) },
+        fetchLive = { client.getTeacherSchedule(teacher, showReplacements) },
+        transform = { it.mergeTeacherLessons() }
+    )
+
+    private suspend fun fetchScheduleWithFallback(
+        label: String,
+        forceLive: Boolean,
+        fetchCloud: suspend (ScheduleClient) -> List<DayScheduleDto>,
+        fetchLive: suspend () -> List<DayScheduleDto>,
+        transform: (List<DayScheduleDto>) -> List<DayScheduleDto> = { it }
     ): ScheduleResponse {
-        val forceLive = additional["forceLive"] == true
         val cloud = cloudClient as? CloudScheduleClient
-        val isCloudHealthy = cloud?.isSyncHealthy() ?: (cloudClient != null)
+        var cloudAttempted = false
+        var preloadedCloudFallback: List<DayScheduleDto>? = null
 
         if (!forceLive && cloudClient != null) {
-            if (isCloudHealthy) {
-                try {
-                    val cloudSchedules = cloudClient.getTeacherSchedule(teacher, showReplacements)
-                    if (cloudSchedules.isNotEmpty()) {
-                        Auditor.debug(tag, "[AdaptedScheduleService] Loaded schedule for teacher $teacher from cloud source")
-                        return cloudSchedules.mergeTeacherLessons().toDomainResponse()
-                    }
-                } catch (e: Exception) {
-                    if (e is CancellationException) throw e
-                    Auditor.warn(tag, "[AdaptedScheduleService] Cloud schedule fetch failed for teacher $teacher, falling back to live parser: ${e.message}")
-                }
+            val cachedHealth = cloud?.peekCachedHealth()
+            if (cachedHealth == false) {
+                Auditor.warn(tag, "[AdaptedScheduleService] Cloud sync is UNHEALTHY or outdated for $label, skipping cloud and using live parser")
             } else {
-                Auditor.warn(tag, "[AdaptedScheduleService] Cloud sync is UNHEALTHY or outdated for teacher $teacher, skipping cloud and using live parser")
+                cloudAttempted = true
+                val (isCloudHealthy, cloudSchedules) = coroutineScope {
+                    val healthDeferred = if (cachedHealth == true) null else async {
+                        cloud?.isSyncHealthy() ?: true
+                    }
+                    val scheduleDeferred = async {
+                        try {
+                            fetchCloud(cloudClient)
+                        } catch (e: Exception) {
+                            if (e is CancellationException) throw e
+                            Auditor.warn(tag, "[AdaptedScheduleService] Cloud schedule fetch failed for $label, falling back to live parser: ${e.message}")
+                            null
+                        }
+                    }
+                    val healthy = healthDeferred?.await() ?: true
+                    healthy to scheduleDeferred.await()
+                }
+
+                if (isCloudHealthy && !cloudSchedules.isNullOrEmpty()) {
+                    Auditor.debug(tag, "[AdaptedScheduleService] Loaded schedule for $label from cloud source")
+                    return transform(cloudSchedules).toDomainResponse()
+                }
+
+                if (!isCloudHealthy) {
+                    Auditor.warn(tag, "[AdaptedScheduleService] Cloud sync is UNHEALTHY or outdated for $label, falling back to live parser")
+                    preloadedCloudFallback = cloudSchedules
+                }
             }
         }
 
         var liveException: Exception? = null
         val liveSchedules = try {
-            client.getTeacherSchedule(teacher, showReplacements)
+            fetchLive()
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             liveException = e
-            Auditor.warn(tag, "[AdaptedScheduleService] Live schedule fetch failed for teacher $teacher: ${e.message}")
+            Auditor.warn(tag, "[AdaptedScheduleService] Live schedule fetch failed for $label: ${e.message}")
             emptyList()
         }
 
         if (liveSchedules.isNotEmpty()) {
-            return liveSchedules.mergeTeacherLessons().toDomainResponse()
+            return transform(liveSchedules).toDomainResponse()
         }
 
-        if (cloudClient != null) {
+        if (!preloadedCloudFallback.isNullOrEmpty()) {
+            Auditor.debug(tag, "[AdaptedScheduleService] Live failed/empty, using preloaded cloud schedule for $label")
+            return transform(preloadedCloudFallback).toDomainResponse()
+        }
+
+        if (cloudClient != null && !cloudAttempted) {
             try {
-                val cloudSchedules = cloudClient.getTeacherSchedule(teacher, showReplacements)
+                val cloudSchedules = fetchCloud(cloudClient)
                 if (cloudSchedules.isNotEmpty()) {
-                    Auditor.debug(tag, "[AdaptedScheduleService] Live failed/empty, loaded schedule for teacher $teacher from cloud fallback")
-                    return cloudSchedules.mergeTeacherLessons().toDomainResponse()
+                    Auditor.debug(tag, "[AdaptedScheduleService] Live failed/empty, loaded schedule for $label from cloud fallback")
+                    return transform(cloudSchedules).toDomainResponse()
                 }
             } catch (ce: Exception) {
                 if (ce is CancellationException) throw ce
-                Auditor.warn(tag, "[AdaptedScheduleService] Cloud fallback also failed for teacher $teacher: ${ce.message}")
+                Auditor.warn(tag, "[AdaptedScheduleService] Cloud fallback also failed for $label: ${ce.message}")
             }
         }
 

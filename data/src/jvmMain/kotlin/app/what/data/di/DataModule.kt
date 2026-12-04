@@ -50,10 +50,12 @@ import app.what.schedule.rksi.parser.XlsxReader
 import app.what.schedule.sfedu.grade.SfeduGradeClient
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
+import io.ktor.client.engine.cio.endpoint
 import io.ktor.client.plugins.HttpRequestRetry
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
+import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
 import io.ktor.client.request.header
@@ -148,17 +150,16 @@ val dataModule = module {
         HttpClient(CIO) {
             followRedirects = true
             install(HttpRequestRetry) {
-                maxRetries = 3
+                maxRetries = 1
                 retryOnExceptionIf { _, cause ->
-                    cause is UnknownHostException ||
-                            cause is ConnectException ||
-                            cause is SocketTimeoutException
+                    cause is ConnectException || cause is SocketTimeoutException
                 }
-                retryOnServerErrors(maxRetries = 2)
-                exponentialDelay(baseDelayMs = 300L, maxDelayMs = 4000L)
+                retryOnServerErrors(maxRetries = 1)
+                exponentialDelay(baseDelayMs = 250L, maxDelayMs = 1000L)
             }
             
             install(Logging) {
+                level = LogLevel.INFO
                 logger = object : Logger {
                     override fun log(message: String) {
                         Auditor.debug(buildTag(LogScope.NETWORK, LogCat.NET), message)
@@ -188,9 +189,9 @@ val dataModule = module {
             
             install(HttpTimeout) {
                 this@HttpClient.expectSuccess = false
-                requestTimeoutMillis = 45 * 1000
-                connectTimeoutMillis = 15 * 1000
-                socketTimeoutMillis = 30 * 1000
+                requestTimeoutMillis = 20 * 1000
+                connectTimeoutMillis = 8 * 1000
+                socketTimeoutMillis = 15 * 1000
             }
             
             defaultRequest {
@@ -200,8 +201,14 @@ val dataModule = module {
             }
             
             engine {
-                endpoint.apply {
+                maxConnectionsCount = 64
+                requestTimeout = 20 * 1000L
+                endpoint {
+                    maxConnectionsPerRoute = 16
                     pipelineMaxSize = 1
+                    keepAliveTime = 15 * 1000L
+                    connectTimeout = 8 * 1000L
+                    connectAttempts = 1
                 }
                 https {
                     trustManager = object : X509TrustManager {

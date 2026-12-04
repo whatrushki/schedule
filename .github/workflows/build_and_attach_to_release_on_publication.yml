@@ -189,6 +189,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Upload Android Build Artifact
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apks
+          path: release_assets/*.apk
+          retention-days: 7
+
       - name: Determine RuStore Release File
         id: rustore_file
         run: |

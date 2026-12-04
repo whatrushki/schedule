@@ -14,6 +14,8 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.encodeURLPathPart
 import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.toInstant
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -57,7 +59,8 @@ data class CloudInstitutionMeta(
 class CloudScheduleClient(
     val institutionId: String,
     private val httpClient: HttpClient,
-    private val customBaseUrls: List<String> = emptyList()
+    private val customBaseUrls: List<String> = emptyList(),
+    private val includeDefaultMirrors: Boolean = true
 ) : ScheduleClient {
 
     private val json = Json {
@@ -73,6 +76,10 @@ class CloudScheduleClient(
     private var groupsNotFound = false
     private var teachersNotFound = false
 
+    private val metaMutex = Mutex()
+    private val groupsMutex = Mutex()
+    private val teachersMutex = Mutex()
+
     fun clearCache() {
         cachedMeta = null
         cachedGroups = null
@@ -81,12 +88,24 @@ class CloudScheduleClient(
         teachersNotFound = false
     }
 
+    /**
+     * Возвращает кэшированный статус синхронизации без сетевых запросов,
+     * либо null, если meta.json ещё не загружался.
+     */
+    fun peekCachedHealth(): Boolean? {
+        val meta = cachedMeta ?: return null
+        val maxAge = if (institutionId.equals("rksi", ignoreCase = true)) 16L else 30L
+        return meta.isHealthy(maxAge)
+    }
+
     private fun getBaseUrls(): List<String> = buildList {
         addAll(customBaseUrls)
-        // Первостепенный источник — актуальные файлы напрямую из GitHub
-        add("https://raw.githubusercontent.com/whatrushki/schedule/gh-pages/schedule/$institutionId")
-        // Резервный источник — CDN jsDelivr на случай проблем с доступом к raw.githubusercontent.com
-        add("https://cdn.jsdelivr.net/gh/whatrushki/schedule@gh-pages/schedule/$institutionId")
+        if (includeDefaultMirrors) {
+            // Первостепенный источник — актуальные файлы напрямую из GitHub
+            add("https://raw.githubusercontent.com/whatrushki/schedule/gh-pages/schedule/$institutionId")
+            // Резервный источник — CDN jsDelivr на случай проблем с доступом к raw.githubusercontent.com
+            add("https://cdn.jsdelivr.net/gh/whatrushki/schedule@gh-pages/schedule/$institutionId")
+        }
     }
 
     private sealed class FetchResult {
@@ -146,14 +165,17 @@ class CloudScheduleClient(
 
     suspend fun getMeta(): CloudInstitutionMeta? {
         cachedMeta?.let { return it }
-        val text = fetchJson("meta.json") ?: return null
-        return try {
-            val meta = json.decodeFromString<CloudInstitutionMeta>(text)
-            cachedMeta = meta
-            meta
-        } catch (e: Exception) {
-            Auditor.err(tag, "[CloudScheduleClient] Error parsing meta.json", e)
-            null
+        return metaMutex.withLock {
+            cachedMeta?.let { return@withLock it }
+            val text = fetchJson("meta.json") ?: return@withLock null
+            try {
+                val meta = json.decodeFromString<CloudInstitutionMeta>(text)
+                cachedMeta = meta
+                meta
+            } catch (e: Exception) {
+                Auditor.err(tag, "[CloudScheduleClient] Error parsing meta.json", e)
+                null
+            }
         }
     }
 
@@ -161,26 +183,31 @@ class CloudScheduleClient(
         cachedGroups?.let { return it }
         if (groupsNotFound) return emptyList()
 
-        return when (val result = fetchWithStatus("groups.json")) {
-            is FetchResult.Success -> {
-                try {
-                    val groups = json.decodeFromString<List<GroupDto>>(result.text)
-                    cachedGroups = groups
-                    groups
-                } catch (e: Exception) {
-                    Auditor.err(tag, "[CloudScheduleClient] Error parsing groups.json", e)
+        return groupsMutex.withLock {
+            cachedGroups?.let { return@withLock it }
+            if (groupsNotFound) return@withLock emptyList()
+
+            when (val result = fetchWithStatus("groups.json")) {
+                is FetchResult.Success -> {
+                    try {
+                        val groups = json.decodeFromString<List<GroupDto>>(result.text)
+                        cachedGroups = groups
+                        groups
+                    } catch (e: Exception) {
+                        Auditor.err(tag, "[CloudScheduleClient] Error parsing groups.json", e)
+                        emptyList()
+                    }
+                }
+                is FetchResult.NotFound -> {
+                    // Сервер явно ответил 404: файла каталога групп в облаке нет
+                    groupsNotFound = true
+                    cachedGroups = emptyList()
                     emptyList()
                 }
-            }
-            is FetchResult.NotFound -> {
-                // Сервер явно ответил 404: файла каталога групп в облаке нет
-                groupsNotFound = true
-                cachedGroups = emptyList()
-                emptyList()
-            }
-            is FetchResult.Error -> {
-                // Сетевая ошибка или таймаут — НЕ помечаем как NotFound, чтобы запрос можно было повторить
-                emptyList()
+                is FetchResult.Error -> {
+                    // Сетевая ошибка или таймаут — НЕ помечаем как NotFound, чтобы запрос можно было повторить
+                    emptyList()
+                }
             }
         }
     }
@@ -189,114 +216,96 @@ class CloudScheduleClient(
         cachedTeachers?.let { return it }
         if (teachersNotFound) return emptyList()
 
-        return when (val result = fetchWithStatus("teachers.json")) {
-            is FetchResult.Success -> {
-                try {
-                    val teachers = json.decodeFromString<List<TeacherDto>>(result.text)
-                    cachedTeachers = teachers
-                    teachers
-                } catch (e: Exception) {
-                    Auditor.err(tag, "[CloudScheduleClient] Error parsing teachers.json", e)
+        return teachersMutex.withLock {
+            cachedTeachers?.let { return@withLock it }
+            if (teachersNotFound) return@withLock emptyList()
+
+            when (val result = fetchWithStatus("teachers.json")) {
+                is FetchResult.Success -> {
+                    try {
+                        val teachers = json.decodeFromString<List<TeacherDto>>(result.text)
+                        cachedTeachers = teachers
+                        teachers
+                    } catch (e: Exception) {
+                        Auditor.err(tag, "[CloudScheduleClient] Error parsing teachers.json", e)
+                        emptyList()
+                    }
+                }
+                is FetchResult.NotFound -> {
+                    // Сервер явно ответил 404: файла каталога преподавателей в облаке нет
+                    teachersNotFound = true
+                    cachedTeachers = emptyList()
                     emptyList()
                 }
-            }
-            is FetchResult.NotFound -> {
-                // Сервер явно ответил 404: файла каталога преподавателей в облаке нет
-                teachersNotFound = true
-                cachedTeachers = emptyList()
-                emptyList()
-            }
-            is FetchResult.Error -> {
-                // Сетевая ошибка или таймаут — НЕ помечаем как NotFound
-                emptyList()
+                is FetchResult.Error -> {
+                    // Сетевая ошибка или таймаут — НЕ помечаем как NotFound
+                    emptyList()
+                }
             }
         }
     }
 
     override suspend fun getGroupSchedule(group: String, showReplacements: Boolean): List<DayScheduleDto> {
-        // Шаг 1: Сначала сразу пробуем загрузить расписание по прямому имени группы (например groups/ЮР-33.json).
-        // В 99% случаев файл называется именно по имени группы, поэтому расписание отдается моментально без запроса groups.json.
         val directKey = sanitizeKey(group)
-        val directText = fetchJson("groups/${directKey.encodeURLPathPart()}.json")
-        if (directText != null) {
-            return try {
-                json.decodeFromString<List<DayScheduleDto>>(directText)
-            } catch (e: Exception) {
-                Auditor.err(tag, "[CloudScheduleClient] Error parsing schedule for $directKey", e)
-                emptyList()
+        return fetchScheduleWithCatalogFallback(
+            directPath = "groups/${directKey.encodeURLPathPart()}.json",
+            lookupCatalog = {
+                val groups = cachedGroups ?: if (!groupsNotFound) getGroups() else emptyList()
+                val matched = groups.firstOrNull { it.id == group || it.name.equals(group, ignoreCase = true) }
+                    ?: return@fetchScheduleWithCatalogFallback emptyList()
+                buildList {
+                    if (!matched.name.equals(group, ignoreCase = true)) add(matched.name)
+                    if (matched.id != matched.name && !matched.id.equals(group, ignoreCase = true)) add(matched.id)
+                }.map { "groups/${sanitizeKey(it).encodeURLPathPart()}.json" }
             }
-        }
-
-        // Шаг 2 (Фолбэк): Если файл по прямому имени не найден (например, был передан числовой ID вместо имени),
-        // только тогда обращаемся к каталогу groups.json для поиска соответствия ID -> Имя.
-        val groups = cachedGroups ?: if (!groupsNotFound) getGroups() else emptyList()
-        val matchedGroup = groups.firstOrNull { it.id == group || it.name.equals(group, ignoreCase = true) }
-
-        if (matchedGroup != null) {
-            val candidateNames = buildList {
-                if (!matchedGroup.name.equals(group, ignoreCase = true)) {
-                    add(matchedGroup.name)
-                }
-                if (matchedGroup.id != matchedGroup.name && !matchedGroup.id.equals(group, ignoreCase = true)) {
-                    add(matchedGroup.id)
-                }
-            }
-
-            for (candidate in candidateNames) {
-                val safeName = sanitizeKey(candidate)
-                val text = fetchJson("groups/${safeName.encodeURLPathPart()}.json")
-                if (text != null) {
-                    return try {
-                        json.decodeFromString<List<DayScheduleDto>>(text)
-                    } catch (e: Exception) {
-                        Auditor.err(tag, "[CloudScheduleClient] Error parsing schedule for $safeName", e)
-                        emptyList()
-                    }
-                }
-            }
-        }
-
-        return emptyList()
+        )
     }
 
     override suspend fun getTeacherSchedule(teacher: String, showReplacements: Boolean): List<DayScheduleDto> {
-        // Шаг 1: Сначала сразу пробуем загрузить расписание по прямому ключу/ФИО преподавателя.
         val directKey = sanitizeKey(teacher)
-        val directText = fetchJson("teachers/${directKey.encodeURLPathPart()}.json")
-        if (directText != null) {
-            return try {
-                json.decodeFromString<List<DayScheduleDto>>(directText)
-            } catch (e: Exception) {
-                Auditor.err(tag, "[CloudScheduleClient] Error parsing schedule for $directKey", e)
-                emptyList()
+        return fetchScheduleWithCatalogFallback(
+            directPath = "teachers/${directKey.encodeURLPathPart()}.json",
+            lookupCatalog = {
+                val teachers = cachedTeachers ?: if (!teachersNotFound) getTeachers() else emptyList()
+                val matched = teachers.firstOrNull { it.id == teacher || it.name.equals(teacher, ignoreCase = true) }
+                    ?: return@fetchScheduleWithCatalogFallback emptyList()
+                buildList {
+                    if (matched.id.isNotEmpty() && !matched.id.equals(teacher, ignoreCase = true)) add(matched.id)
+                    if (!matched.name.equals(teacher, ignoreCase = true)) add(matched.name)
+                }.map { "teachers/${sanitizeKey(it).encodeURLPathPart()}.json" }
             }
+        )
+    }
+
+    private suspend fun fetchScheduleWithCatalogFallback(
+        directPath: String,
+        lookupCatalog: suspend () -> List<String>
+    ): List<DayScheduleDto> {
+        when (val direct = fetchWithStatus(directPath)) {
+            is FetchResult.Success -> {
+                return try {
+                    json.decodeFromString<List<DayScheduleDto>>(direct.text)
+                } catch (e: Exception) {
+                    Auditor.err(tag, "[CloudScheduleClient] Error parsing schedule for $directPath", e)
+                    emptyList()
+                }
+            }
+            is FetchResult.Error -> return emptyList()
+            is FetchResult.NotFound -> Unit
         }
 
-        // Шаг 2 (Фолбэк): Если по прямому ключу не найдено, ищем соответствие в каталоге teachers.json
-        val teachers = cachedTeachers ?: if (!teachersNotFound) getTeachers() else emptyList()
-        val matchedTeacher = teachers.firstOrNull { it.id == teacher || it.name.equals(teacher, ignoreCase = true) }
-
-        if (matchedTeacher != null) {
-            val candidateKeys = buildList {
-                if (matchedTeacher.id.isNotEmpty() && !matchedTeacher.id.equals(teacher, ignoreCase = true)) {
-                    add(matchedTeacher.id)
-                }
-                if (!matchedTeacher.name.equals(teacher, ignoreCase = true)) {
-                    add(matchedTeacher.name)
-                }
-            }
-
-            for (key in candidateKeys) {
-                val safeKey = sanitizeKey(key)
-                val text = fetchJson("teachers/${safeKey.encodeURLPathPart()}.json")
-                if (text != null) {
+        for (candidatePath in lookupCatalog()) {
+            when (val res = fetchWithStatus(candidatePath)) {
+                is FetchResult.Success -> {
                     return try {
-                        json.decodeFromString<List<DayScheduleDto>>(text)
+                        json.decodeFromString<List<DayScheduleDto>>(res.text)
                     } catch (e: Exception) {
-                        Auditor.err(tag, "[CloudScheduleClient] Error parsing schedule for $safeKey", e)
+                        Auditor.err(tag, "[CloudScheduleClient] Error parsing schedule for $candidatePath", e)
                         emptyList()
                     }
                 }
+                is FetchResult.Error -> return emptyList()
+                is FetchResult.NotFound -> continue
             }
         }
 
