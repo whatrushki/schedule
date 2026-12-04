@@ -3117,6 +3117,14 @@
                 "subject": "лек Физика",
                 "otUnits": [
                     {
+                        "teacher": "Павлов А. Н.",
+                        "group": "ИСПСМ21",
+                        "room": "608",
+                        "additional": "25",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
                         "teacher": "Дымов-Иванов В. В.",
                         "group": "ИСПСМ21",
                         "room": "608",
@@ -3126,7 +3134,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             }
         ]
     },
@@ -3274,24 +3282,13 @@
                 "subject": "пр Физика",
                 "otUnits": [
                     {
-                        "teacher": "Дымов-Иванов В. В.",
+                        "teacher": "Снежков В. И.",
                         "group": "ИСПСМ21",
                         "room": "610",
                         "additional": "25",
                         "onlineUrl": null,
                         "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-03",
-                "number": 3,
-                "startTime": "12:00",
-                "endTime": "13:35",
-                "subject": "лаб Физика",
-                "otUnits": [
+                    },
                     {
                         "teacher": "Дымов-Иванов В. В.",
                         "group": "ИСПСМ21",
@@ -3302,7 +3299,34 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-12-03",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Чебанова Е. В.",
+                        "group": "ИСПСМ21",
+                        "room": "610",
+                        "additional": "25",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Дымов-Иванов В. В.",
+                        "group": "ИСПСМ21",
+                        "room": "610",
+                        "additional": "25",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
             }
         ]
     },

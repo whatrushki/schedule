@@ -77,8 +77,16 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр Иностранный язык (английский), п/г 1",
+                "subject": "пр Иностранный язык (английский)",
                 "otUnits": [
+                    {
+                        "teacher": "Багдасарян Т. М.",
+                        "group": "ЛИ12",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Багдасарян Т. М.",
                         "group": "ЛЛ13",
@@ -89,7 +97,45 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-09-10",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Багдасарян Т. М.",
+                        "group": "ЛИ12",
+                        "room": "430а",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-09-10",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Практическая фонетика английского языка, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Багдасарян Т. М.",
+                        "group": "ЛЛ14",
+                        "room": "291",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
             }
         ]
     },
@@ -97,6 +143,25 @@
         "date": "2026-09-11",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-09-11",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Багдасарян Т. М.",
+                        "group": "ЛИ12",
+                        "room": "610",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
+            },
             {
                 "date": "2026-09-11",
                 "number": 2,
@@ -109,6 +174,14 @@
                         "group": "ЛЛ13",
                         "room": "605",
                         "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Багдасарян Т. М.",
+                        "group": "ЛИ11",
+                        "room": "702",
+                        "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -134,6 +207,50 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
+            },
+            {
+                "date": "2026-09-11",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практическая фонетика английского языка, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Багдасарян Т. М.",
+                        "group": "ЛИ12",
+                        "room": "367",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
+            }
+        ]
+    },
+    {
+        "date": "2026-09-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-09-12",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практическая фонетика английского языка, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Багдасарян Т. М.",
+                        "group": "ЛИ11",
+                        "room": "213",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
             }
         ]
     },
@@ -1319,7 +1436,7 @@
                     {
                         "teacher": "Багдасарян Т. М.",
                         "group": "ЛЛ13",
-                        "room": "021",
+                        "room": "402",
                         "additional": "8",
                         "onlineUrl": null,
                         "subject": null

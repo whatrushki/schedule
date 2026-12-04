@@ -324,6 +324,25 @@
         "lessons": [
             {
                 "date": "2026-10-13",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Искусственный интеллект в информационных системах",
+                "otUnits": [
+                    {
+                        "teacher": "Калитвенцева А. А.",
+                        "group": "ВИ41",
+                        "room": "303",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-10-13",
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
@@ -411,10 +430,18 @@
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Калитвенцева А. А.",
+                        "group": "ВИ21",
+                        "room": "Точка кипения",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             }
         ]
     },
@@ -429,6 +456,14 @@
                 "endTime": "13:35",
                 "subject": "лаб Разработка пользовательского интерфейса",
                 "otUnits": [
+                    {
+                        "teacher": "Калитвенцева А. А.",
+                        "group": "ВИ22",
+                        "room": "Точка кипения",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Калитвенцева А. А.",
                         "group": "ВИ22",

@@ -665,6 +665,14 @@
                         "additional": "21",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Момжиева А. О.",
+                        "group": "ПОЗСТ41",
+                        "room": "206",
+                        "additional": "21",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -744,8 +752,16 @@
                 "number": 5,
                 "startTime": "16:00",
                 "endTime": "17:35",
-                "subject": "пр Основы курортологии",
+                "subject": "лек Основы курортологии",
                 "otUnits": [
+                    {
+                        "teacher": "Момжиева А. О.",
+                        "group": "ПОЗСТ41",
+                        "room": "206",
+                        "additional": "21",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Бессмертная В. В.",
                         "group": "ПОЗСТ41",
@@ -756,7 +772,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-10-01",
@@ -1403,24 +1419,13 @@
                 "subject": "лек Музееведение",
                 "otUnits": [
                     {
-                        "teacher": "Экиниль Г. Е.",
+                        "teacher": "Карич Л. В.",
                         "group": "ПОЗСТ41",
                         "room": "212",
                         "additional": "25",
                         "onlineUrl": null,
                         "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-10-28",
-                "number": 6,
-                "startTime": "17:45",
-                "endTime": "19:20",
-                "subject": "пр Музееведение",
-                "otUnits": [
+                    },
                     {
                         "teacher": "Экиниль Г. Е.",
                         "group": "ПОЗСТ41",
@@ -1431,7 +1436,34 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-10-28",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Музееведение",
+                "otUnits": [
+                    {
+                        "teacher": "Дудкина О. В.",
+                        "group": "ПОЗСТ41",
+                        "room": "212",
+                        "additional": "25",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Экиниль Г. Е.",
+                        "group": "ПОЗСТ41",
+                        "room": "212",
+                        "additional": "25",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
             }
         ]
     },

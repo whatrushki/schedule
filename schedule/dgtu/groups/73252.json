@@ -73,8 +73,16 @@
                 "number": 5,
                 "startTime": "16:00",
                 "endTime": "17:35",
-                "subject": "пр Философия",
+                "subject": "лек Химическая технология первичной переработки нефти",
                 "otUnits": [
+                    {
+                        "teacher": "Кашпаров И. И.",
+                        "group": "ЭХ21",
+                        "room": "519",
+                        "additional": "10",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Агейкина С. В.",
                         "group": "ЭХ21",
@@ -85,7 +93,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             }
         ]
     },
@@ -185,11 +193,38 @@
         "lessons": [
             {
                 "date": "2026-09-03",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Химия нефти и газа",
+                "otUnits": [
+                    {
+                        "teacher": "Флик Е. А.",
+                        "group": "ЭХ21",
+                        "room": "519",
+                        "additional": "10",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-09-03",
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лек Электротехника и промышленная электроника",
+                "subject": "лек Химия нефти и газа",
                 "otUnits": [
+                    {
+                        "teacher": "Кашпаров И. И.",
+                        "group": "ЭХ21",
+                        "room": "519",
+                        "additional": "10",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Бондарь И. М.",
                         "group": "ЭХ21",
@@ -200,7 +235,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-09-03",
@@ -451,6 +486,14 @@
                         "additional": "10",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Флик Е. А.",
+                        "group": "ЭХ21",
+                        "room": "519",
+                        "additional": "10",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -507,6 +550,25 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
+            },
+            {
+                "date": "2026-09-08",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Химическая технология первичной переработки нефти",
+                "otUnits": [
+                    {
+                        "teacher": "Флик Е. А.",
+                        "group": "ЭХ21",
+                        "room": "519",
+                        "additional": "10",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
             }
         ]
     },
@@ -589,6 +651,31 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-09-10",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-09-10",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Химия нефти и газа",
+                "otUnits": [
+                    {
+                        "teacher": "Дегтярь Л. А.",
+                        "group": "ЭХ21",
+                        "room": "519",
+                        "additional": "10",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
             }
         ]
     },
@@ -1995,7 +2082,7 @@
                 "subject": "лаб Физическая химия, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Дегтярь Л. А.",
+                        "teacher": "Флик Е. А.",
                         "group": "ЭХ21",
                         "room": "322а.",
                         "additional": "10",
@@ -2012,7 +2099,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             }
         ]
     },

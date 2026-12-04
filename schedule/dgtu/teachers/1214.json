@@ -603,6 +603,14 @@
                         "additional": "21",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Провоторина В. В.",
+                        "group": "ПСГ32",
+                        "room": "206",
+                        "additional": "21",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -803,6 +811,25 @@
         "date": "2026-10-02",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-10-02",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Страноведение",
+                "otUnits": [
+                    {
+                        "teacher": "Провоторина В. В.",
+                        "group": "ПСТ21, ПСТ22",
+                        "room": "212",
+                        "additional": "21",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
+            },
             {
                 "date": "2026-10-02",
                 "number": 3,
@@ -1287,6 +1314,50 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-10-26",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-26",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Концептуальные основы качества продукта предприятий гостиничного и ресторанного сервиса",
+                "otUnits": [
+                    {
+                        "teacher": "Провоторина В. В.",
+                        "group": "МГРС21",
+                        "room": "310",
+                        "additional": "21",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-10-26",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Концептуальные основы качества продукта предприятий гостиничного и ресторанного сервиса",
+                "otUnits": [
+                    {
+                        "teacher": "Провоторина В. В.",
+                        "group": "МГРС21",
+                        "room": "310",
+                        "additional": "21",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
             }
         ]
     },
