@@ -1,19 +1,63 @@
 [
     {
-        "date": "2026-11-02",
+        "date": "2026-11-30",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-11-02",
+                "date": "2026-11-30",
                 "number": 6,
                 "startTime": "17:10",
                 "endTime": "18:40",
-                "subject": "пр. Глубокое обучение",
+                "subject": "лаб. Интеллектуальные системы поддержки принятия решений",
                 "otUnits": [
                     {
                         "teacher": "проф.Кузьминов А.Н.",
                         "group": "ПМИ-821",
-                        "room": "551",
+                        "room": "210",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-11-30",
+                "number": 7,
+                "startTime": "18:45",
+                "endTime": "20:15",
+                "subject": "лаб. Интеллектуальные системы поддержки принятия решений",
+                "otUnits": [
+                    {
+                        "teacher": "проф.Кузьминов А.Н.",
+                        "group": "ПМИ-821",
+                        "room": "210",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-01",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-01",
+                "number": 6,
+                "startTime": "17:10",
+                "endTime": "18:40",
+                "subject": "пр. Основы нейронных сетей",
+                "otUnits": [
+                    {
+                        "teacher": "проф.Кузьминов А.Н.",
+                        "group": "ПМИ-811",
+                        "room": "213",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -23,16 +67,16 @@
                 "state": "COMMON"
             },
             {
-                "date": "2026-11-02",
+                "date": "2026-12-01",
                 "number": 7,
                 "startTime": "18:45",
                 "endTime": "20:15",
-                "subject": "пр. Глубокое обучение",
+                "subject": "пр. Основы нейронных сетей",
                 "otUnits": [
                     {
                         "teacher": "проф.Кузьминов А.Н.",
-                        "group": "ПМИ-821",
-                        "room": "551",
+                        "group": "ПМИ-811",
+                        "room": "213",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -44,49 +88,11 @@
         ]
     },
     {
-        "date": "2026-11-05",
+        "date": "2026-12-03",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-11-05",
-                "number": 5,
-                "startTime": "15:30",
-                "endTime": "17:00",
-                "subject": "л. Интеллектуальные системы поддержки принятия решений",
-                "otUnits": [
-                    {
-                        "teacher": "проф.Кузьминов А.Н.",
-                        "group": "ПМИ-821",
-                        "room": "701",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-11-05",
-                "number": 6,
-                "startTime": "17:10",
-                "endTime": "18:40",
-                "subject": "л. Интеллектуальные системы поддержки принятия решений",
-                "otUnits": [
-                    {
-                        "teacher": "проф.Кузьминов А.Н.",
-                        "group": "ПМИ-821",
-                        "room": "214",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-11-05",
+                "date": "2026-12-03",
                 "number": 7,
                 "startTime": "18:45",
                 "endTime": "20:15",
@@ -95,7 +101,7 @@
                     {
                         "teacher": "проф.Кузьминов А.Н.",
                         "group": "ПМИOZ-8201",
-                        "room": "406",
+                        "room": "532",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -105,7 +111,7 @@
                 "state": "COMMON"
             },
             {
-                "date": "2026-11-05",
+                "date": "2026-12-03",
                 "number": 8,
                 "startTime": "20:20",
                 "endTime": "21:50",
@@ -114,7 +120,7 @@
                     {
                         "teacher": "проф.Кузьминов А.Н.",
                         "group": "ПМИOZ-8201",
-                        "room": "406",
+                        "room": "532",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -126,11 +132,11 @@
         ]
     },
     {
-        "date": "2026-11-06",
+        "date": "2026-12-04",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-11-06",
+                "date": "2026-12-04",
                 "number": 6,
                 "startTime": "17:10",
                 "endTime": "18:40",
@@ -139,7 +145,7 @@
                     {
                         "teacher": "проф.Кузьминов А.Н.",
                         "group": "ПМИ-821",
-                        "room": "551",
+                        "room": "555",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -149,196 +155,70 @@
                 "state": "COMMON"
             },
             {
-                "date": "2026-11-06",
+                "date": "2026-12-04",
                 "number": 7,
                 "startTime": "18:45",
                 "endTime": "20:15",
-                "subject": "л. Интеллектуальные системы поддержки принятия решений",
+                "subject": "лаб. Интеллектуальные системы поддержки принятия решений",
                 "otUnits": [
                     {
                         "teacher": "проф.Кузьминов А.Н.",
                         "group": "ПМИ-821",
-                        "room": "551",
+                        "room": "210",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
-                "type": "LECTURE",
+                "type": "LABORATORY",
                 "state": "COMMON"
             }
         ]
     },
     {
-        "date": "2026-11-07",
+        "date": "2026-12-07",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-11-07",
-                "number": 2,
-                "startTime": "10:10",
-                "endTime": "11:40",
-                "subject": "пр. Основы нейронных сетей",
-                "otUnits": [
-                    {
-                        "teacher": "проф.Кузьминов А.Н.",
-                        "group": "ПМИ-811",
-                        "room": "401",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-11-07",
-                "number": 3,
-                "startTime": "11:50",
-                "endTime": "13:20",
-                "subject": "пр. Основы нейронных сетей",
-                "otUnits": [
-                    {
-                        "teacher": "проф.Кузьминов А.Н.",
-                        "group": "ПМИ-811",
-                        "room": "401",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-11-07",
-                "number": 4,
-                "startTime": "13:50",
-                "endTime": "15:20",
-                "subject": "пр. Основы нейронных сетей",
-                "otUnits": [
-                    {
-                        "teacher": "проф.Кузьминов А.Н.",
-                        "group": "ПМИOZ-8101",
-                        "room": "212а",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-11-07",
+                "date": "2026-12-07",
                 "number": 5,
                 "startTime": "15:30",
                 "endTime": "17:00",
-                "subject": "пр. Основы нейронных сетей",
-                "otUnits": [
-                    {
-                        "teacher": "проф.Кузьминов А.Н.",
-                        "group": "ПМИOZ-8101",
-                        "room": "212а",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON"
-            }
-        ]
-    },
-    {
-        "date": "2026-11-09",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-11-09",
-                "number": 2,
-                "startTime": "10:10",
-                "endTime": "11:40",
-                "subject": "л. Интеллектуальные системы поддержки принятия решений",
+                "subject": "лаб. Интеллектуальные системы поддержки принятия решений",
                 "otUnits": [
                     {
                         "teacher": "проф.Кузьминов А.Н.",
                         "group": "ПМИ-821",
-                        "room": "407",
+                        "room": "213",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
-                "type": "LECTURE",
+                "type": "LABORATORY",
                 "state": "COMMON"
             },
             {
-                "date": "2026-11-09",
-                "number": 3,
-                "startTime": "11:50",
-                "endTime": "13:20",
-                "subject": "л. Интеллектуальные системы поддержки принятия решений",
-                "otUnits": [
-                    {
-                        "teacher": "проф.Кузьминов А.Н.",
-                        "group": "ПМИ-821",
-                        "room": "407",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON"
-            }
-        ]
-    },
-    {
-        "date": "2026-11-11",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-11-11",
-                "number": 5,
-                "startTime": "15:30",
-                "endTime": "17:00",
-                "subject": "пр. Основы нейронных сетей",
-                "otUnits": [
-                    {
-                        "teacher": "проф.Кузьминов А.Н.",
-                        "group": "ПМИ-811",
-                        "room": "406",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-11-11",
+                "date": "2026-12-07",
                 "number": 6,
                 "startTime": "17:10",
                 "endTime": "18:40",
-                "subject": "пр. Основы нейронных сетей",
+                "subject": "лаб. Интеллектуальные системы поддержки принятия решений",
                 "otUnits": [
                     {
                         "teacher": "проф.Кузьминов А.Н.",
-                        "group": "ПМИ-811",
-                        "room": "406",
+                        "group": "ПМИ-821",
+                        "room": "213",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LABORATORY",
                 "state": "COMMON"
             },
             {
-                "date": "2026-11-11",
+                "date": "2026-12-07",
                 "number": 7,
                 "startTime": "18:45",
                 "endTime": "20:15",
@@ -347,70 +227,158 @@
                     {
                         "teacher": "проф.Кузьминов А.Н.",
                         "group": "ПМИOZ-8201",
-                        "room": "209",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-11-11",
-                "number": 8,
-                "startTime": "20:20",
-                "endTime": "21:50",
-                "subject": "пр. Глубокое обучение",
-                "otUnits": [
-                    {
-                        "teacher": "проф.Кузьминов А.Н.",
-                        "group": "ПМИOZ-8201",
-                        "room": "209",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON"
-            }
-        ]
-    },
-    {
-        "date": "2026-11-12",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-11-12",
-                "number": 6,
-                "startTime": "17:10",
-                "endTime": "18:40",
-                "subject": "л. Интеллектуальные системы поддержки принятия решений",
-                "otUnits": [
-                    {
-                        "teacher": "проф.Кузьминов А.Н.",
-                        "group": "ПМИ-821",
                         "room": "203",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
-                "type": "LECTURE",
+                "type": "PRACTICE",
                 "state": "COMMON"
             },
             {
-                "date": "2026-11-12",
+                "date": "2026-12-07",
+                "number": 8,
+                "startTime": "20:20",
+                "endTime": "21:50",
+                "subject": "пр. Глубокое обучение",
+                "otUnits": [
+                    {
+                        "teacher": "проф.Кузьминов А.Н.",
+                        "group": "ПМИOZ-8201",
+                        "room": "203",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-10",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-10",
+                "number": 6,
+                "startTime": "17:10",
+                "endTime": "18:40",
+                "subject": "пр. Основы нейронных сетей",
+                "otUnits": [
+                    {
+                        "teacher": "проф.Кузьминов А.Н.",
+                        "group": "ПМИ-811",
+                        "room": "654",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-10",
                 "number": 7,
                 "startTime": "18:45",
                 "endTime": "20:15",
+                "subject": "пр. Основы нейронных сетей",
+                "otUnits": [
+                    {
+                        "teacher": "проф.Кузьминов А.Н.",
+                        "group": "ПМИ-811",
+                        "room": "654",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-11",
+                "number": 6,
+                "startTime": "17:10",
+                "endTime": "18:40",
+                "subject": "лаб. Интеллектуальные системы поддержки принятия решений",
+                "otUnits": [
+                    {
+                        "teacher": "проф.Кузьминов А.Н.",
+                        "group": "ПМИ-821",
+                        "room": "301",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-11",
+                "number": 7,
+                "startTime": "18:45",
+                "endTime": "20:15",
+                "subject": "лаб. Интеллектуальные системы поддержки принятия решений",
+                "otUnits": [
+                    {
+                        "teacher": "проф.Кузьминов А.Н.",
+                        "group": "ПМИ-821",
+                        "room": "209",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-12",
+                "number": 2,
+                "startTime": "10:10",
+                "endTime": "11:40",
                 "subject": "л. Интеллектуальные системы поддержки принятия решений",
                 "otUnits": [
                     {
                         "teacher": "проф.Кузьминов А.Н.",
                         "group": "ПМИ-821",
-                        "room": "201",
+                        "room": "405",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-12",
+                "number": 3,
+                "startTime": "11:50",
+                "endTime": "13:20",
+                "subject": "л. Интеллектуальные системы поддержки принятия решений",
+                "otUnits": [
+                    {
+                        "teacher": "проф.Кузьминов А.Н.",
+                        "group": "ПМИ-821",
+                        "room": "255",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

@@ -1,33 +1,117 @@
 [
     {
-        "date": "2026-10-22",
+        "date": "2026-12-01",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-10-22",
-                "number": 7,
-                "startTime": "18:45",
-                "endTime": "20:15",
-                "subject": "пр. Системный подход в стратегическом управлении",
+                "date": "2026-12-01",
+                "number": 6,
+                "startTime": "17:10",
+                "endTime": "18:40",
+                "subject": "л. Системный подход в стратегическом управлении",
                 "otUnits": [
                     {
                         "teacher": "доц.Мартиросян Т.Р.",
-                        "group": "ЭКZ-8105",
-                        "room": "405",
+                        "group": "ФКOZ-8101",
+                        "room": "535",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
                         "teacher": "доц.Мартиросян Т.Р.",
-                        "group": "ЭКZ-8107",
-                        "room": "405",
+                        "group": "ЭКOZ-8101",
+                        "room": "535",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "доц.Мартиросян Т.Р.",
+                        "group": "ФКOZ-8102",
+                        "room": "535",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LECTURE",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-08",
+                "number": 6,
+                "startTime": "17:10",
+                "endTime": "18:40",
+                "subject": "л. Системный подход в стратегическом управлении",
+                "otUnits": [
+                    {
+                        "teacher": "доц.Мартиросян Т.Р.",
+                        "group": "ЭКOZ-8101",
+                        "room": "456",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "доц.Мартиросян Т.Р.",
+                        "group": "ФКOZ-8102",
+                        "room": "456",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "доц.Мартиросян Т.Р.",
+                        "group": "ФКOZ-8101",
+                        "room": "456",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-08",
+                "number": 7,
+                "startTime": "18:45",
+                "endTime": "20:15",
+                "subject": "л. Системный подход в стратегическом управлении",
+                "otUnits": [
+                    {
+                        "teacher": "доц.Мартиросян Т.Р.",
+                        "group": "ФКOZ-8102",
+                        "room": "456",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "доц.Мартиросян Т.Р.",
+                        "group": "ФКOZ-8101",
+                        "room": "456",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "доц.Мартиросян Т.Р.",
+                        "group": "ЭКOZ-8101",
+                        "room": "456",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "LECTURE",
                 "state": "COMMON"
             }
         ]
