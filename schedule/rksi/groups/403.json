@@ -102,7 +102,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             },
             {
                 "date": "2026-12-07",
@@ -148,9 +148,37 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Наливайко Е.П.",
+                        "group": "РУП-14",
+                        "room": "322",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON"
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-12-07",
+                "number": 4,
+                "startTime": "14:10",
+                "endTime": "15:40",
+                "subject": "Литература",
+                "otUnits": [
+                    {
+                        "teacher": "Гуденко О.Н.",
+                        "group": "РУП-14",
+                        "room": "310",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
             }
         ]
     },
@@ -682,17 +710,17 @@
                 "subject": "Иностранный язык",
                 "otUnits": [
                     {
-                        "teacher": "Прыгунова Т.А.",
+                        "teacher": "Новосельцева Е.Ф.",
                         "group": "РУП-14",
-                        "room": "104",
+                        "room": "209а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Новосельцева Е.Ф.",
+                        "teacher": "Прыгунова Т.А.",
                         "group": "РУП-14",
-                        "room": "209а",
+                        "room": "104",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

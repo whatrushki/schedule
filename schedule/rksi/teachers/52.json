@@ -13,7 +13,7 @@
                     {
                         "teacher": "Кошкина А.А.",
                         "group": "ИС-31",
-                        "room": "220",
+                        "room": "122",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -32,7 +32,7 @@
                     {
                         "teacher": "Кошкина А.А.",
                         "group": "ИС-31",
-                        "room": "220",
+                        "room": "122",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -51,7 +51,7 @@
                     {
                         "teacher": "Кошкина А.А.",
                         "group": "ИС-34",
-                        "room": "220",
+                        "room": "122",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -106,22 +106,41 @@
         "lessons": [
             {
                 "date": "2026-12-07",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Системное программирование",
+                "otUnits": [
+                    {
+                        "teacher": "Кошкина А.А.",
+                        "group": "ИС-33",
+                        "room": "Общ1-3",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
+            },
+            {
+                "date": "2026-12-07",
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
                 "subject": "Системное программирование",
                 "otUnits": [
                     {
-                        "teacher": "Кошкина Анастасия Алексеевна",
+                        "teacher": "Кошкина А.А.",
                         "group": "ИС-32",
-                        "room": "Общ№1-2",
-                        "additional": "Общ№1-2",
+                        "room": "Общ1-3",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-07",
@@ -140,7 +159,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             },
             {
                 "date": "2026-12-07",
@@ -159,7 +178,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             },
             {
                 "date": "2026-12-07",
@@ -178,7 +197,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             }
         ]
     },

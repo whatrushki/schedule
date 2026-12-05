@@ -140,7 +140,7 @@
     },
     {
         "date": "2026-12-07",
-        "scheduleType": "COMMON",
+        "scheduleType": "WITH_CLASS_HOUR",
         "lessons": [
             {
                 "date": "2026-12-07",
@@ -150,16 +150,16 @@
                 "subject": "Информатика",
                 "otUnits": [
                     {
-                        "teacher": "Дущенков Даниил Александрович",
+                        "teacher": "Дущенков Д.А.",
                         "group": "ИБА-13",
-                        "room": "33",
+                        "room": "20",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-07",
@@ -169,16 +169,16 @@
                 "subject": "Информатика",
                 "otUnits": [
                     {
-                        "teacher": "Дущенков Даниил Александрович",
+                        "teacher": "Дущенков Д.А.",
                         "group": "ТД-13",
-                        "room": "33",
+                        "room": "20",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-07",
@@ -188,16 +188,35 @@
                 "subject": "Информатика",
                 "otUnits": [
                     {
-                        "teacher": "Дущенков Даниил Александрович",
+                        "teacher": "Дущенков Д.А.",
                         "group": "ТД-13",
-                        "room": "33",
+                        "room": "20",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-12-07",
+                "number": 0,
+                "startTime": "13:05",
+                "endTime": "14:05",
+                "subject": "Классный час",
+                "otUnits": [
+                    {
+                        "teacher": "Дущенков Д.А.",
+                        "group": "ИБА-13",
+                        "room": "20",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "CLASS_HOUR",
+                "state": "ADDED"
             },
             {
                 "date": "2026-12-07",
@@ -216,7 +235,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             },
             {
                 "date": "2026-12-07",
@@ -226,16 +245,16 @@
                 "subject": "Основы алгоритмизации и программирования",
                 "otUnits": [
                     {
-                        "teacher": "Дущенков Даниил Александрович",
+                        "teacher": "Дущенков Д.А.",
                         "group": "ИБТ-22",
-                        "room": "33",
+                        "room": "31",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-07",
@@ -245,16 +264,16 @@
                 "subject": "Основы алгоритмизации и программирования",
                 "otUnits": [
                     {
-                        "teacher": "Дущенков Даниил Александрович",
+                        "teacher": "Дущенков Д.А.",
                         "group": "ИБТ-22",
-                        "room": "33",
+                        "room": "31",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             }
         ]
     },

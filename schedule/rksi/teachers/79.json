@@ -5,22 +5,41 @@
         "lessons": [
             {
                 "date": "2026-12-07",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Литература",
+                "otUnits": [
+                    {
+                        "teacher": "Нефедова Е.М.",
+                        "group": "ИКС-13",
+                        "room": "307",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
+            },
+            {
+                "date": "2026-12-07",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
                 "subject": "Литература",
                 "otUnits": [
                     {
-                        "teacher": "Нефедова Евгения Михайловна",
+                        "teacher": "Нефедова Е.М.",
                         "group": "СА-17",
-                        "room": "213",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-07",
@@ -30,16 +49,16 @@
                 "subject": "Литература",
                 "otUnits": [
                     {
-                        "teacher": "Нефедова Евгения Михайловна",
+                        "teacher": "Нефедова Е.М.",
                         "group": "ИКС-13",
-                        "room": "209а",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             }
         ]
     },

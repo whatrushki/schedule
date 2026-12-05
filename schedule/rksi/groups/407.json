@@ -102,7 +102,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             },
             {
                 "date": "2026-12-07",
@@ -133,14 +133,14 @@
                     {
                         "teacher": "Троилина В.С.",
                         "group": "ТЭС-12",
-                        "room": "103",
+                        "room": "305",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-07",
@@ -148,9 +148,37 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Арутюнян М.А",
+                        "group": "ТЭС-12",
+                        "room": "118",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON"
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-12-07",
+                "number": 4,
+                "startTime": "14:10",
+                "endTime": "15:40",
+                "subject": "Химия",
+                "otUnits": [
+                    {
+                        "teacher": "Троилина В.С.",
+                        "group": "ТЭС-12",
+                        "room": "305",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
             }
         ]
     },
@@ -638,17 +666,17 @@
                 "subject": "Иностранный язык",
                 "otUnits": [
                     {
-                        "teacher": "Черноштан О.Н.",
+                        "teacher": "Ужегова Е.А.",
                         "group": "ТЭС-12",
-                        "room": "315а",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Ужегова Е.А.",
+                        "teacher": "Черноштан О.Н.",
                         "group": "ТЭС-12",
-                        "room": "307",
+                        "room": "315а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

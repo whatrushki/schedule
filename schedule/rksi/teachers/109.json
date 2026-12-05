@@ -1,7 +1,7 @@
 [
     {
         "date": "2026-12-07",
-        "scheduleType": "COMMON",
+        "scheduleType": "WITH_CLASS_HOUR",
         "lessons": [
             {
                 "date": "2026-12-07",
@@ -11,16 +11,16 @@
                 "subject": "Основы кибернетики и робототехники",
                 "otUnits": [
                     {
-                        "teacher": "Сулавко Сергей Николаевич",
+                        "teacher": "Сулавко С.Н.",
                         "group": "ИС-25",
-                        "room": "415",
+                        "room": "122",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-07",
@@ -30,16 +30,24 @@
                 "subject": "Основы кибернетики и робототехники",
                 "otUnits": [
                     {
-                        "teacher": "Сулавко Сергей Николаевич",
+                        "teacher": "Сулавко С.Н.",
                         "group": "ИС-25",
-                        "room": "415",
+                        "room": "122",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Сулавко С.Н.",
+                        "group": "ИС-41",
+                        "room": "122",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-07",
@@ -59,6 +67,33 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
+            },
+            {
+                "date": "2026-12-07",
+                "number": 0,
+                "startTime": "13:05",
+                "endTime": "14:05",
+                "subject": "Классный час",
+                "otUnits": [
+                    {
+                        "teacher": "Сулавко С.Н.",
+                        "group": "ИС-28",
+                        "room": "415",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Сулавко С.Н.",
+                        "group": "ИС-31",
+                        "room": "415",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "CLASS_HOUR",
+                "state": "ADDED"
             },
             {
                 "date": "2026-12-07",

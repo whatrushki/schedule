@@ -53,9 +53,18 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Золотовская М.Ю.",
+                        "group": "ИС-35",
+                        "room": "319",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-07",
@@ -74,7 +83,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             },
             {
                 "date": "2026-12-07",
@@ -86,7 +95,7 @@
                     {
                         "teacher": "Черноштан О.Н.",
                         "group": "ИС-35",
-                        "room": "315а",
+                        "room": "104",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -94,33 +103,33 @@
                     {
                         "teacher": "Лебедева М.В.",
                         "group": "ИС-35",
-                        "room": "104",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-07",
                 "number": 6,
                 "startTime": "17:40",
                 "endTime": "19:10",
-                "subject": "Системное программирование",
+                "subject": "Разработка мобильных приложений",
                 "otUnits": [
                     {
-                        "teacher": "Кошкина А.А.",
+                        "teacher": "Черевко А.Д.",
                         "group": "ИС-35",
-                        "room": "420",
+                        "room": "Общ1-4",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             }
         ]
     },
