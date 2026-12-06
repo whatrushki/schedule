@@ -3530,16 +3530,79 @@
         "lessons": [
             {
                 "date": "2026-12-07",
-                "number": 3,
-                "startTime": "12:00",
-                "endTime": "13:35",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
                 "subject": "лаб Программирование",
                 "otUnits": [
                     {
                         "teacher": "Иващенко В. В.",
                         "group": "ВИС23",
-                        "room": "351",
+                        "room": "343",
                         "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-07",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Технологическое предпринимательство",
+                "otUnits": [
+                    {
+                        "teacher": "Рудакова (Малинина) О. Ю.",
+                        "group": "ВИС23",
+                        "room": "403",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-08",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Разработка пользовательского интерфейса",
+                "otUnits": [
+                    {
+                        "teacher": "Шлыкова А. И.",
+                        "group": "ВИС23",
+                        "room": "Шлыкова А.И.",
+                        "additional": "ДО",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-08",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лек Разработка пользовательского интерфейса",
+                "otUnits": [
+                    {
+                        "teacher": "Шлыкова А. И.",
+                        "group": "ВИС23",
+                        "room": "Шлыкова А.И.",
+                        "additional": "ДО",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -3553,6 +3616,25 @@
         "date": "2026-12-09",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-09",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Семенихин А. В.",
+                        "group": "ВИС23",
+                        "room": "218",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
             {
                 "date": "2026-12-09",
                 "number": 2,
@@ -3582,15 +3664,15 @@
             },
             {
                 "date": "2026-12-09",
-                "number": 4,
-                "startTime": "14:15",
-                "endTime": "15:50",
-                "subject": "лек Разработка пользовательского интерфейса",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Теория вероятностей и математическая статистика",
                 "otUnits": [
                     {
-                        "teacher": "Шлыкова А. И.",
+                        "teacher": "Пожарский Д. А.",
                         "group": "ВИС23",
-                        "room": "421",
+                        "room": "109",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -3605,6 +3687,25 @@
         "date": "2026-12-10",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-10",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Разработка пользовательского интерфейса",
+                "otUnits": [
+                    {
+                        "teacher": "Зубарева Е. Г.",
+                        "group": "ВИС23",
+                        "room": "358",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
             {
                 "date": "2026-12-10",
                 "number": 2,
@@ -3714,13 +3815,32 @@
         "lessons": [
             {
                 "date": "2026-12-12",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Операционные системы",
+                "otUnits": [
+                    {
+                        "teacher": "Венцов Н. Н.",
+                        "group": "ВИС23",
+                        "room": "319",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-12",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "лек Теория вероятностей и математическая статистика",
+                "subject": "лек Операционные системы",
                 "otUnits": [
                     {
-                        "teacher": "Пожарский Д. А.",
+                        "teacher": "Венцов Н. Н.",
                         "group": "ВИС23",
                         "room": "238",
                         "additional": "1",
@@ -3743,25 +3863,6 @@
                         "group": "ВИС23",
                         "room": "424",
                         "additional": "8",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-12",
-                "number": 5,
-                "startTime": "16:00",
-                "endTime": "17:35",
-                "subject": "пр Теория вероятностей и математическая статистика",
-                "otUnits": [
-                    {
-                        "teacher": "Рытикова М. А.",
-                        "group": "ВИС23",
-                        "room": "177",
-                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }

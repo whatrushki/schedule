@@ -4041,12 +4041,37 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-08",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕК21",
+                        "room": "506",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
             },
             {
-                "date": "2026-12-07",
-                "number": 7,
-                "startTime": "19:30",
-                "endTime": "21:05",
+                "date": "2026-12-08",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
                 "subject": "лек Зоотехнический анализ кормов",
                 "otUnits": [
                     {
@@ -4060,25 +4085,38 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
-            }
-        ]
-    },
-    {
-        "date": "2026-12-08",
-        "scheduleType": "COMMON",
-        "lessons": [
+            },
+            {
+                "date": "2026-12-08",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Физиология животных",
+                "otUnits": [
+                    {
+                        "teacher": "Белошицкая И. В.",
+                        "group": "ЕК21",
+                        "room": "302б",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
             {
                 "date": "2026-12-08",
                 "number": 6,
                 "startTime": "17:45",
                 "endTime": "19:20",
-                "subject": "лек Философия",
+                "subject": "пр Зоотехнический анализ кормов",
                 "otUnits": [
                     {
-                        "teacher": "Фомина М. Р.",
+                        "teacher": "Зеленкова Г. А.",
                         "group": "ЕК21",
-                        "room": "020",
-                        "additional": "8",
+                        "room": "204",
+                        "additional": "6",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -4102,8 +4140,8 @@
                     {
                         "teacher": "Кабакова Д. В.",
                         "group": "ЕК21",
-                        "room": "8",
-                        "additional": "",
+                        "room": "531",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -4123,6 +4161,33 @@
                         "group": "ЕК21",
                         "room": "манеж",
                         "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕК21",
+                        "room": "519",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-09",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕК21",
+                        "room": "432",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -4198,13 +4263,13 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "пр Философия",
+                "subject": "пр Генетика животных",
                 "otUnits": [
                     {
-                        "teacher": "Фомина М. Р.",
+                        "teacher": "Дробот Г. Ю.",
                         "group": "ЕК21",
-                        "room": "8",
-                        "additional": "",
+                        "room": "301",
+                        "additional": "6",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -4239,15 +4304,15 @@
             },
             {
                 "date": "2026-12-11",
-                "number": 5,
-                "startTime": "16:00",
-                "endTime": "17:35",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
                 "subject": "лаб Биохимия",
                 "otUnits": [
                     {
                         "teacher": "Вакуленко М. Ю.",
                         "group": "ЕК21",
-                        "room": "507",
+                        "room": "301",
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null
@@ -4258,15 +4323,15 @@
             },
             {
                 "date": "2026-12-11",
-                "number": 6,
-                "startTime": "17:45",
-                "endTime": "19:20",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
                 "subject": "лек Биохимия",
                 "otUnits": [
                     {
                         "teacher": "Вакуленко М. Ю.",
                         "group": "ЕК21",
-                        "room": "205",
+                        "room": "302б",
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null
@@ -4283,15 +4348,34 @@
         "lessons": [
             {
                 "date": "2026-12-12",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "лек Микробиология",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Биоэтика",
                 "otUnits": [
                     {
-                        "teacher": "Седова Д. А.",
+                        "teacher": "Аносова Л. С.",
                         "group": "ЕК21",
-                        "room": "502",
+                        "room": "505",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-12",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Генетика животных",
+                "otUnits": [
+                    {
+                        "teacher": "Кириченко Е. Ю.",
+                        "group": "ЕК21",
+                        "room": "506",
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null

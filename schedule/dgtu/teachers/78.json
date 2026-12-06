@@ -3200,11 +3200,11 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр Высшая математика",
+                "subject": "лек Высшая математика",
                 "otUnits": [
                     {
                         "teacher": "Фролова Н. В.",
-                        "group": "КСМ11",
+                        "group": "КСМ11, КСС11",
                         "room": "421",
                         "additional": "1",
                         "onlineUrl": null,
@@ -3219,12 +3219,12 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "пр Математический анализ",
+                "subject": "лек Высшая математика",
                 "otUnits": [
                     {
                         "teacher": "Фролова Н. В.",
-                        "group": "ВПИ11",
-                        "room": "211",
+                        "group": "КСМ11, КСС11",
+                        "room": "421",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -3339,12 +3339,12 @@
                 "number": 5,
                 "startTime": "16:00",
                 "endTime": "17:35",
-                "subject": "лек Высшая математика",
+                "subject": "пр Математический анализ",
                 "otUnits": [
                     {
                         "teacher": "Фролова Н. В.",
-                        "group": "КСМ11, КСС11",
-                        "room": "470",
+                        "group": "ВПИ11",
+                        "room": "458",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -3421,12 +3421,37 @@
                 "number": 5,
                 "startTime": "16:00",
                 "endTime": "17:35",
-                "subject": "лек Высшая математика",
+                "subject": "пр Высшая математика",
                 "otUnits": [
                     {
                         "teacher": "Фролова Н. В.",
-                        "group": "КСМ11, КСС11",
-                        "room": "470",
+                        "group": "КСМ11",
+                        "room": "317",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-12",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Фролова Н. В.",
+                        "group": "ВОЗПИ11",
+                        "room": "138",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

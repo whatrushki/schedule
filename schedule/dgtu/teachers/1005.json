@@ -3289,6 +3289,25 @@
         "lessons": [
             {
                 "date": "2026-12-07",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Тестирование программного обеспечения",
+                "otUnits": [
+                    {
+                        "teacher": "Фатхи Д. В.",
+                        "group": "ВИАС41",
+                        "room": "143",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-07",
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
@@ -3305,24 +3324,18 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
-            }
-        ]
-    },
-    {
-        "date": "2026-12-08",
-        "scheduleType": "COMMON",
-        "lessons": [
+            },
             {
-                "date": "2026-12-08",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "лаб Тестирование программного обеспечения",
+                "date": "2026-12-07",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Software testing",
                 "otUnits": [
                     {
                         "teacher": "Фатхи Д. В.",
-                        "group": "ВИС43",
-                        "room": "218а",
+                        "group": "ВИАС43",
+                        "room": "362",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -3330,7 +3343,13 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
-            },
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "scheduleType": "COMMON",
+        "lessons": [
             {
                 "date": "2026-12-08",
                 "number": 4,
@@ -3380,12 +3399,31 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лаб Тестирование программного обеспечения",
+                "subject": "лек Тестирование программного обеспечения",
                 "otUnits": [
                     {
                         "teacher": "Фатхи Д. В.",
-                        "group": "ВИАС41",
-                        "room": "498",
+                        "group": "ВИС41, ВИС42, ВИС43",
+                        "room": "310",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-09",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Software testing",
+                "otUnits": [
+                    {
+                        "teacher": "Фатхи Д. В.",
+                        "group": "ВИАС43",
+                        "room": "492",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -3400,25 +3438,6 @@
         "date": "2026-12-11",
         "scheduleType": "COMMON",
         "lessons": [
-            {
-                "date": "2026-12-11",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "лаб Тестирование программного обеспечения",
-                "otUnits": [
-                    {
-                        "teacher": "Фатхи Д. В.",
-                        "group": "ВИС42",
-                        "room": "356",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
             {
                 "date": "2026-12-11",
                 "number": 2,
@@ -3443,12 +3462,12 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лек Software testing",
+                "subject": "лаб Тестирование программного обеспечения",
                 "otUnits": [
                     {
                         "teacher": "Фатхи Д. В.",
-                        "group": "ВИАС43",
-                        "room": "398",
+                        "group": "ВИС43",
+                        "room": "262",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -3510,8 +3529,27 @@
                 "otUnits": [
                     {
                         "teacher": "Фатхи Д. В.",
+                        "group": "ВИС42",
+                        "room": "498",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-12",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Тестирование программного обеспечения",
+                "otUnits": [
+                    {
+                        "teacher": "Фатхи Д. В.",
                         "group": "ВИАС42",
-                        "room": "351",
+                        "room": "358",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -3580,8 +3618,8 @@
                     {
                         "teacher": "Фатхи Д. В.",
                         "group": "ВИС42",
-                        "room": "8",
-                        "additional": "",
+                        "room": "518",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }

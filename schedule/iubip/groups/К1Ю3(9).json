@@ -1186,18 +1186,26 @@
                 "number": 1,
                 "startTime": "08:20",
                 "endTime": "09:50",
-                "subject": "Физика",
+                "subject": "Физ. культура",
                 "otUnits": [
                     {
-                        "teacher": "Таибов Р.А.",
+                        "teacher": "Агаркова2   Н.Ю.",
                         "group": "К1Ю3(9)",
-                        "room": "401",
+                        "room": ".СЗ/",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Никуличева2   Т.В.",
+                        "group": "К1Ю3(9)",
+                        "room": ".СЗ/",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
-                "type": "COMMON",
+                "type": "LECTURE",
                 "state": "COMMON"
             },
             {
@@ -1271,33 +1279,6 @@
         "lessons": [
             {
                 "date": "2026-12-24",
-                "number": 1,
-                "startTime": "08:20",
-                "endTime": "09:50",
-                "subject": "Физ. культура",
-                "otUnits": [
-                    {
-                        "teacher": "Агаркова2   Н.Ю.",
-                        "group": "К1Ю3(9)",
-                        "room": ".СЗ/",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Никуличева2   Т.В.",
-                        "group": "К1Ю3(9)",
-                        "room": ".СЗ/",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-24",
                 "number": 2,
                 "startTime": "10:00",
                 "endTime": "11:30",
@@ -1332,6 +1313,25 @@
                     }
                 ],
                 "type": "LECTURE",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-24",
+                "number": 4,
+                "startTime": "13:30",
+                "endTime": "15:00",
+                "subject": "Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Таибов Р.А.",
+                        "group": "К1Ю3(9)",
+                        "room": "401",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
                 "state": "COMMON"
             }
         ]

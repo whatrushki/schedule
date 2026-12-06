@@ -2016,8 +2016,16 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Иностранный язык (английский), п/г 2",
+                "subject": "пр Иностранный язык (английский), п/г 1",
                 "otUnits": [
+                    {
+                        "teacher": "Рец Д. С.",
+                        "group": "ЕИ11",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Рец Д. С.",
                         "group": "ЕИ11",
@@ -2025,7 +2033,18 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
-                    },
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-11-06",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
                     {
                         "teacher": "Рец Д. С.",
                         "group": "ЕИ11",
@@ -2033,18 +2052,7 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-11-06",
-                "number": 3,
-                "startTime": "12:00",
-                "endTime": "13:35",
-                "subject": "пр Иностранный язык (английский), п/г 2",
-                "otUnits": [
+                    },
                     {
                         "teacher": "Рец Д. С.",
                         "group": "ЕИ11",
@@ -2052,18 +2060,10 @@
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null
-                    },
-                    {
-                        "teacher": "Рец Д. С.",
-                        "group": "ЕИ11",
-                        "room": "449",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED"
+                "state": "COMMON"
             },
             {
                 "date": "2026-11-06",
@@ -2120,16 +2120,8 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Иностранный язык, п/г 1",
+                "subject": "пр Иностранный язык, п/г 2",
                 "otUnits": [
-                    {
-                        "teacher": "Рец Д. С.",
-                        "group": "ВМО11",
-                        "room": "220в",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Рец Д. С.",
                         "group": "ВМО11",
@@ -2137,10 +2129,18 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Рец Д. С.",
+                        "group": "ВМО11",
+                        "room": "220в",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED"
+                "state": "COMMON"
             }
         ]
     },
@@ -3120,15 +3120,15 @@
         "lessons": [
             {
                 "date": "2026-12-07",
-                "number": 5,
-                "startTime": "16:00",
-                "endTime": "17:35",
-                "subject": "пр Иностранный язык (английский)",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Латинский язык, п/г 1",
                 "otUnits": [
                     {
                         "teacher": "Рец Д. С.",
-                        "group": "ЕИ11",
-                        "room": "130",
+                        "group": "ЕВ11",
+                        "room": "476а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -3145,6 +3145,25 @@
         "lessons": [
             {
                 "date": "2026-12-08",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Рец Д. С.",
+                        "group": "ВМО11",
+                        "room": "327",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-08",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
@@ -3154,6 +3173,25 @@
                         "teacher": "Рец Д. С.",
                         "group": "ВМО11",
                         "room": "167",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-08",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Рец Д. С.",
+                        "group": "ЕИ11",
+                        "room": "407",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -3306,6 +3344,44 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
+            },
+            {
+                "date": "2026-12-10",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Рец Д. С.",
+                        "group": "ВМО11",
+                        "room": "115",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
+            },
+            {
+                "date": "2026-12-10",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык в профессиональной сфере (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Рец Д. С.",
+                        "group": "ЕОЗВ21",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON"
             }
         ]
     },
@@ -3350,18 +3426,24 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON"
-            },
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "scheduleType": "COMMON",
+        "lessons": [
             {
-                "date": "2026-12-11",
-                "number": 7,
-                "startTime": "19:30",
-                "endTime": "21:05",
-                "subject": "пр Иностранный язык в профессиональной сфере (английский)",
+                "date": "2026-12-12",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Латинский язык, п/г 1",
                 "otUnits": [
                     {
                         "teacher": "Рец Д. С.",
-                        "group": "ЕОЗВ21",
-                        "room": "467а",
+                        "group": "ЕВ11",
+                        "room": "340",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
