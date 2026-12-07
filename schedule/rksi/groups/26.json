@@ -87,22 +87,60 @@
         "lessons": [
             {
                 "date": "2026-12-08",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "История",
+                "otUnits": [
+                    {
+                        "teacher": "Иванов Д.Н.",
+                        "group": "ИБТ-21",
+                        "room": "28",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
+            },
+            {
+                "date": "2026-12-08",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "История",
+                "otUnits": [
+                    {
+                        "teacher": "Иванов Д.Н.",
+                        "group": "ИБТ-21",
+                        "room": "28",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
+            },
+            {
+                "date": "2026-12-08",
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "ФИЗКУЛЬТУРА",
+                "subject": "Инженерная и компьютерная графика",
                 "otUnits": [
                     {
-                        "teacher": "Растороцкий В.В.",
+                        "teacher": "Пустоветова С.Ю.",
                         "group": "ИБТ-21",
-                        "room": "с/з1",
+                        "room": "30",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-08",
@@ -140,7 +178,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             },
             {
                 "date": "2026-12-08",
@@ -159,7 +197,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "REMOVED"
             }
         ]
     },

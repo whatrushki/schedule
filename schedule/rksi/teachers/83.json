@@ -106,22 +106,49 @@
         "lessons": [
             {
                 "date": "2026-12-08",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "История",
+                "otUnits": [
+                    {
+                        "teacher": "Пильгун И.С.",
+                        "group": "ИКС-12",
+                        "room": "411",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED"
+            },
+            {
+                "date": "2026-12-08",
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
                 "subject": "История России",
                 "otUnits": [
                     {
-                        "teacher": "Пильгун Ирина Сергеевна",
+                        "teacher": "Пильгун И.С.",
                         "group": "ИКС-22",
-                        "room": "216",
+                        "room": "411",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Пильгун И.С.",
+                        "group": "СА-27",
+                        "room": "412",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-08",
@@ -131,16 +158,16 @@
                 "subject": "История России",
                 "otUnits": [
                     {
-                        "teacher": "Пильгун Ирина Сергеевна",
+                        "teacher": "Пильгун И.С.",
                         "group": "СА-27",
-                        "room": "216",
+                        "room": "411",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-12-08",
@@ -150,16 +177,16 @@
                 "subject": "История России",
                 "otUnits": [
                     {
-                        "teacher": "Пильгун Ирина Сергеевна",
+                        "teacher": "Пильгун И.С.",
                         "group": "ИКС-24",
-                        "room": "216",
+                        "room": "412",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             }
         ]
     },
