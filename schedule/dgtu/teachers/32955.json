@@ -2016,16 +2016,8 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Иностранный язык (английский), п/г 1",
+                "subject": "пр Иностранный язык (английский), п/г 2",
                 "otUnits": [
-                    {
-                        "teacher": "Рец Д. С.",
-                        "group": "ЕИ11",
-                        "room": "449",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Рец Д. С.",
                         "group": "ЕИ11",
@@ -2033,18 +2025,7 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-11-06",
-                "number": 3,
-                "startTime": "12:00",
-                "endTime": "13:35",
-                "subject": "пр Иностранный язык (английский), п/г 1",
-                "otUnits": [
+                    },
                     {
                         "teacher": "Рец Д. С.",
                         "group": "ЕИ11",
@@ -2052,7 +2033,18 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
-                    },
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED"
+            },
+            {
+                "date": "2026-11-06",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 2",
+                "otUnits": [
                     {
                         "teacher": "Рец Д. С.",
                         "group": "ЕИ11",
@@ -2060,10 +2052,18 @@
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Рец Д. С.",
+                        "group": "ЕИ11",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             },
             {
                 "date": "2026-11-06",
@@ -2120,16 +2120,8 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Иностранный язык, п/г 2",
+                "subject": "пр Иностранный язык, п/г 1",
                 "otUnits": [
-                    {
-                        "teacher": "Рец Д. С.",
-                        "group": "ВМО11",
-                        "room": "444",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Рец Д. С.",
                         "group": "ВМО11",
@@ -2137,10 +2129,18 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Рец Д. С.",
+                        "group": "ВМО11",
+                        "room": "444",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "CHANGED"
             }
         ]
     },
@@ -3374,7 +3374,7 @@
                     {
                         "teacher": "Рец Д. С.",
                         "group": "ЕОЗВ21",
-                        "room": "394",
+                        "room": "460",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
