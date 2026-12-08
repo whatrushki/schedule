@@ -81,16 +81,16 @@ class DGTUAccountClient(
             bearerAuth(token)
         }.body()
 
-    suspend fun getEvents(token: String): ApiResponse<DGTUApi.Events.GetAllResponse> =
-        client.get("$accountBaseUrl/EventsCalendar") {
+    suspend fun getEvents(token: String): ApiResponse<List<DGTUApi.Models.Event>> =
+        client.get("$accountBaseUrl/EventCalendar/EventListForCalendar") {
             bearerAuth(token)
         }.body()
 
     suspend fun getDetailEvent(
         token: String,
         eventId: String
-    ): ApiResponse<DGTUApi.Events.GetDetailEventInfo> =
-        client.get("$accountBaseUrl/EventsCalendar/Event") {
+    ): ApiResponse<DGTUApi.Events.EventDetailDto> =
+        client.get("$accountBaseUrl/EventCalendar/Event") {
             bearerAuth(token)
             parameter("eventID", eventId)
         }.body()

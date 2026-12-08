@@ -11,6 +11,7 @@ import app.what.data.managers.CacheStorageManager
 import app.what.data.managers.CacheStorageManagerImpl
 import app.what.data.managers.NoOpPlatformFileStorageCleaner
 import app.what.data.managers.PlatformFileStorageCleaner
+import app.what.data.network.installMissingImageContentTypeFix
 import app.what.data.network.traffic.AndroidNetworkTypeProvider
 import app.what.data.network.traffic.NetworkTrafficManager
 import app.what.data.network.traffic.NetworkTrafficManagerImpl
@@ -35,6 +36,7 @@ import app.what.schedule.core.cache.FileCache
 import app.what.schedule.data.local.database.AppDatabase
 import app.what.schedule.data.local.database.AppDatabaseSource
 import app.what.schedule.data.local.database.MIGRATION_5_6
+import app.what.schedule.data.local.database.MIGRATION_6_7
 import app.what.schedule.data.local.settings.AppValues
 import app.what.schedule.data.remote.api.InstitutionManager
 import app.what.schedule.dgtu.DGTUAccountClient
@@ -118,7 +120,7 @@ val dataModule = module {
             AppDatabase::class.java,
             "schedule.db"
         )
-            .addMigrations(MIGRATION_5_6)
+            .addMigrations(MIGRATION_5_6, MIGRATION_6_7)
             .fallbackToDestructiveMigration(true)
             .build()
     } bind AppDatabaseSource::class
@@ -195,7 +197,7 @@ val dataModule = module {
                     }
                 }
             }
-        }
+        }.installMissingImageContentTypeFix()
     }
 
     single<CacheStorageManager> {

@@ -874,7 +874,7 @@ fun EventDetailContent(
         return
     }
     
-    val targetUrl = "https://lk.donstu.ru/WebApp/#/EventsCalendar/${event.eventId}"
+    val targetUrl = "https://lk.donstu.ru/WebApp/#/EventsCalendar/Common/EventView/${event.eventId}"
     
     val handleOpen = {
         if (onOpenClicked != null) {

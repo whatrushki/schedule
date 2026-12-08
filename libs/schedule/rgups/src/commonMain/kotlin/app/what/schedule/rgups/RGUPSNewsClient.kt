@@ -19,6 +19,25 @@ class RGUPSNewsClient(
     private val log: ((String) -> Unit)? = null
 ) : NewsClient {
 
+    private fun formatImageUrl(raw: String): String? {
+        val trimmed = raw.trim().replace(" ", "%20")
+        if (trimmed.isEmpty() || trimmed.startsWith("data:")) return null
+        return when {
+            trimmed.startsWith("http://") || trimmed.startsWith("https://") -> trimmed
+            trimmed.startsWith("//") -> "https:$trimmed"
+            trimmed.startsWith("/") -> "$baseUrl$trimmed"
+            else -> "$baseUrl/$trimmed"
+        }
+    }
+
+    private fun extractImageSrc(img: com.fleeksoft.ksoup.nodes.Element?): String? {
+        img ?: return null
+        val raw = img.attr("src").trim()
+            .ifEmpty { img.attr("data-src").trim() }
+            .ifEmpty { img.attr("data-original").trim() }
+        return formatImageUrl(raw)
+    }
+
     override suspend fun getNews(page: Int): List<NewListItemDto> {
         val httpClient = client ?: return emptyList()
         return try {
@@ -33,8 +52,7 @@ class RGUPSNewsClient(
                 if (href.isBlank() || href == "/news/") return@mapNotNull null
 
                 val imgElem = item.selectFirst(".thumbnail img, img")
-                val imgSrc = imgElem?.attr("src")?.trim()?.ifEmpty { null }
-                val imageUrl = imgSrc?.let { if (it.startsWith("http")) it else "$baseUrl$it" }
+                val imageUrl = extractImageSrc(imgElem)
 
                 val dateStr = item.selectFirst("time.news-item__time, time, .date")?.text()?.trim()
                     ?: Regex("""\b(\d{2}\.\d{2}\.\d{4})\b""").find(item.text())?.value.orEmpty()
@@ -95,15 +113,15 @@ class RGUPSNewsClient(
         val allImages = mutableListOf<String>()
         val blocks = mutableListOf<NewContentBlockDto>()
 
+        fun addImage(img: com.fleeksoft.ksoup.nodes.Element) {
+            val fullSrc = extractImageSrc(img) ?: return
+            blocks.add(NewContentBlockDto.Image(fullSrc))
+            allImages.add(fullSrc)
+        }
+
         fun processP(p: com.fleeksoft.ksoup.nodes.Element) {
-            val imgs = p.select("img")
-            for (img in imgs) {
-                val src = img.attr("src").trim()
-                if (src.isNotEmpty()) {
-                    val fullSrc = if (src.startsWith("http")) src else "$baseUrl$src"
-                    blocks.add(NewContentBlockDto.Image(fullSrc))
-                    allImages.add(fullSrc)
-                }
+            for (img in p.select("img")) {
+                addImage(img)
             }
             val textOnly = p.clone()
             textOnly.select("img").remove()
@@ -117,22 +135,22 @@ class RGUPSNewsClient(
             }
         }
 
-        bodyElem?.children()?.forEach { child ->
+        fun processElement(child: com.fleeksoft.ksoup.nodes.Element) {
             when (child.tagName().lowercase()) {
                 "p" -> processP(child)
-                "div" -> {
-                    val nestedPs = child.select("p")
+                "div", "figure", "center", "section" -> {
+                    val nestedPs = child.select("> p")
                     if (nestedPs.isNotEmpty()) {
-                        nestedPs.forEach { processP(it) }
-                    } else {
-                        val imgs = child.select("img")
-                        for (img in imgs) {
-                            val src = img.attr("src").trim()
-                            if (src.isNotEmpty()) {
-                                val fullSrc = if (src.startsWith("http")) src else "$baseUrl$src"
-                                blocks.add(NewContentBlockDto.Image(fullSrc))
-                                allImages.add(fullSrc)
+                        child.children().forEach { nestedChild ->
+                            when (nestedChild.tagName().lowercase()) {
+                                "img" -> addImage(nestedChild)
+                                "p" -> processP(nestedChild)
+                                else -> processElement(nestedChild)
                             }
+                        }
+                    } else {
+                        for (img in child.select("img")) {
+                            addImage(img)
                         }
                         val textOnly = child.clone()
                         textOnly.select("img").remove()
@@ -145,12 +163,16 @@ class RGUPSNewsClient(
                         }
                     }
                 }
-                "img" -> {
-                    val src = child.attr("src").trim()
-                    if (src.isNotEmpty()) {
-                        val fullSrc = if (src.startsWith("http")) src else "$baseUrl$src"
-                        blocks.add(NewContentBlockDto.Image(fullSrc))
-                        allImages.add(fullSrc)
+                "img" -> addImage(child)
+                "a" -> {
+                    val imgs = child.select("img")
+                    if (imgs.isNotEmpty()) {
+                        imgs.forEach { addImage(it) }
+                    } else {
+                        val cleanText = child.text().replace("\u00A0", " ").trim()
+                        if (cleanText.isNotEmpty()) {
+                            blocks.addAll(smartParseTextToBlocks(child.outerHtml()))
+                        }
                     }
                 }
                 "h1", "h2", "h3", "h4", "h5", "h6" -> {
@@ -179,6 +201,8 @@ class RGUPSNewsClient(
                 }
             }
         }
+
+        bodyElem?.children()?.forEach { processElement(it) }
 
         // Merge consecutive list blocks of same type
         val mergedListBlocks = mutableListOf<NewContentBlockDto>()

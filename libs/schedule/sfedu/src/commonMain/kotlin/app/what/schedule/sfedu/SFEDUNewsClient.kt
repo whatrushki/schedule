@@ -30,7 +30,8 @@ class SFEDUNewsClient(
         val hasDetailPage: Boolean,
         val detailUrl: String?,
         val contentBlocks: List<NewContentBlockDto>,
-        val descriptionHtml: String?
+        val descriptionHtml: String?,
+        val tags: List<String> = emptyList()
     )
 
     private val itemsCache = mutableMapOf<String, CachedNewsItem>()
@@ -52,92 +53,201 @@ class SFEDUNewsClient(
             val start = (page.coerceAtLeast(1) - 1) * 9
             val url = if (start == 0) baseUrl else "$baseUrl/?start=$start"
             val response = client.get(url).bodyAsText()
-            val document = Ksoup.parse(response)
-
-            val items = document.select(".news_item_f, .item, .items-row")
-            if (items.isEmpty()) {
-                val fallbackItems = document.select("article, .blog .item-page")
-                if (fallbackItems.isEmpty()) return emptyList()
-            }
-
-            items.mapNotNull { element ->
-                try {
-                    val textContainer = element.selectFirst(".newsitem_text") ?: element
-                    val titleElement = element.selectFirst(".article_title, h2, h1")
-                    val rawTitle = titleElement?.text()?.trim()
-
-                    val title = if (!rawTitle.isNullOrBlank()) {
-                        rawTitle
-                    } else {
-                        val firstP = textContainer.selectFirst("p")?.text()?.trim() ?: ""
-                        if (firstP.isNotBlank()) {
-                            firstP.split(".", "\n", ":").firstOrNull { it.isNotBlank() }?.trim() ?: "Объявление"
-                        } else {
-                            "Объявление"
-                        }
-                    }
-
-                    // Check for readmore / detail button
-                    val readmoreTag = element.select("a.readon, a.readmore, .readmore a, a[class*='readmore']").firstOrNull()
-                        ?: element.select("a").firstOrNull { a ->
-                            val text = a.text().lowercase()
-                            text.contains("подробнее") || text.contains("читать")
-                        }
-
-                    val hasDetailPage = readmoreTag != null
-                    val detailHref = readmoreTag?.attr("href")?.trim()
-                    val detailUrl = if (!detailHref.isNullOrBlank()) formatUrl(detailHref) else null
-
-                    val id = if (!detailHref.isNullOrBlank()) {
-                        detailHref.removePrefix("/").ifBlank { detailUrl ?: title }
-                    } else {
-                        "sfedu_${title.hashCode()}_${element.elementSiblingIndex()}"
-                    }
-
-                    val dateText = element.select(".createdate, .create-date, time").firstOrNull()?.text()?.trim()
-                    val date = parseDate(dateText)
-
-                    val imgTag = element.select("img").firstOrNull()
-                    val bannerUrl = imgTag?.attr("src")?.takeIf { it.isNotBlank() }?.let { formatUrl(it) }
-
-                    val descText = textContainer.text().trim()
-                    val descHtml = textContainer.html().trim()
-
-                    val listContentBlocks = parseElementBlocks(textContainer)
-
-                    val cached = CachedNewsItem(
-                        id = id,
-                        title = title,
-                        description = descText,
-                        date = date,
-                        bannerUrl = bannerUrl,
-                        sourceUrl = detailUrl ?: baseUrl,
-                        hasDetailPage = hasDetailPage,
-                        detailUrl = detailUrl,
-                        contentBlocks = listContentBlocks,
-                        descriptionHtml = descHtml
-                    )
-                    itemsCache[id] = cached
-
-                    NewListItemDto(
-                        id = id,
-                        title = title,
-                        description = descText,
-                        date = date,
-                        imageUrl = bannerUrl,
-                        sourceUrl = detailUrl ?: baseUrl
-                    )
-                } catch (e: Exception) {
-                    null
-                }
-            }
+            parseNewsDocument(response, page)
         } catch (e: Exception) {
             log?.invoke("Error fetching SFEDU news: ${e.message}")
             emptyList()
         }
     }
 
+    internal fun parseNewsDocument(html: String, page: Int = 1): List<NewListItemDto> {
+        val document = Ksoup.parse(html)
+
+        // Новая вёрстка mmcs.sfedu.ru (статический блок .news-cards / article.news-item без пагинации)
+        val modernItems = document.select(".news-cards article.news-item, article.news-item")
+        if (modernItems.isNotEmpty()) {
+            if (page > 1) return emptyList()
+            return modernItems.mapIndexedNotNull { index, element ->
+                parseModernCard(element, index)
+            }
+        }
+
+        // Fallback на старую Joomla-вёрстку
+        val legacyItems = document.select(".news_item_f, .item, .items-row")
+        if (legacyItems.isEmpty()) return emptyList()
+
+        return legacyItems.mapNotNull { element ->
+            try {
+                val textContainer = element.selectFirst(".newsitem_text") ?: element
+                val titleElement = element.selectFirst(".article_title, h2, h1")
+                val rawTitle = titleElement?.text()?.trim()
+
+                val title = if (!rawTitle.isNullOrBlank()) {
+                    rawTitle
+                } else {
+                    val firstP = textContainer.selectFirst("p")?.text()?.trim() ?: ""
+                    if (firstP.isNotBlank()) {
+                        firstP.split(".", "\n", ":").firstOrNull { it.isNotBlank() }?.trim() ?: "Объявление"
+                    } else {
+                        "Объявление"
+                    }
+                }
+
+                val readmoreTag = element.select("a.readon, a.readmore, .readmore a, a[class*='readmore']").firstOrNull()
+                    ?: element.select("a").firstOrNull { a ->
+                        val text = a.text().lowercase()
+                        text.contains("подробнее") || text.contains("читать")
+                    }
+
+                val hasDetailPage = readmoreTag != null
+                val detailHref = readmoreTag?.attr("href")?.trim()
+                val detailUrl = if (!detailHref.isNullOrBlank()) formatUrl(detailHref) else null
+
+                val id = if (!detailHref.isNullOrBlank()) {
+                    detailHref.removePrefix("/").ifBlank { detailUrl ?: title }
+                } else {
+                    "sfedu_${title.hashCode()}_${element.elementSiblingIndex()}"
+                }
+
+                val dateText = element.select(".createdate, .create-date, time").firstOrNull()?.text()?.trim()
+                val date = parseDate(dateText)
+
+                val imgTag = element.select("img").firstOrNull()
+                val bannerUrl = imgTag?.attr("src")?.takeIf { it.isNotBlank() }?.let { formatUrl(it) }
+
+                val descText = textContainer.text().trim()
+                val descHtml = textContainer.html().trim()
+                val listContentBlocks = parseElementBlocks(textContainer)
+
+                val cached = CachedNewsItem(
+                    id = id,
+                    title = title,
+                    description = descText,
+                    date = date,
+                    bannerUrl = bannerUrl,
+                    sourceUrl = detailUrl ?: baseUrl,
+                    hasDetailPage = hasDetailPage,
+                    detailUrl = detailUrl,
+                    contentBlocks = listContentBlocks,
+                    descriptionHtml = descHtml
+                )
+                itemsCache[id] = cached
+
+                NewListItemDto(
+                    id = id,
+                    title = title,
+                    description = descText,
+                    date = date,
+                    imageUrl = bannerUrl,
+                    sourceUrl = detailUrl ?: baseUrl
+                )
+            } catch (_: Exception) {
+                null
+            }
+        }
+    }
+
+    private fun parseModernCard(element: Element, index: Int): NewListItemDto? {
+        return try {
+            val body = element.selectFirst(".news-body") ?: element
+            val title = body.selectFirst("h3, h2, h1")?.text()?.trim().orEmpty()
+            if (title.isBlank()) return null
+
+            val tag = body.selectFirst(".news-tag")?.text()?.trim()?.takeIf { it.isNotBlank() }
+            val tags = listOfNotNull(tag)
+            val dateText = body.selectFirst(".news-date")?.text()?.trim()
+            val date = parseDate(dateText)
+
+            val imgSrc = element.selectFirst(".news-photo img, img")
+                ?.attr("src")
+                ?.trim()
+                ?.takeIf { it.isNotBlank() && !it.startsWith("data:") }
+            val bannerUrl = imgSrc?.let { formatUrl(it) }
+
+            val paragraphs = body.select("p")
+            val descText = paragraphs.firstOrNull()?.text()?.trim().orEmpty()
+            val listContentBlocks = buildList {
+                paragraphs.forEach { p ->
+                    val clone = p.clone()
+                    clone.select("a").forEach { a ->
+                        val href = a.attr("href").trim()
+                        if (href.isNotBlank()) a.attr("href", formatUrl(href))
+                    }
+                    val pHtml = clone.html().trim()
+                    if (pHtml.isNotBlank() && clone.text().isNotBlank()) {
+                        addAll(splitParagraphs(pHtml).map { NewContentBlockDto.Text(it) })
+                    }
+                }
+                body.select(".news-meta > div").forEach { metaDiv ->
+                    val label = metaDiv.selectFirst("strong")?.text()?.trim().orEmpty()
+                    val clone = metaDiv.clone()
+                    clone.select("strong").remove()
+                    val value = clone.text().trim()
+                    if (label.isNotBlank() && value.isNotBlank()) {
+                        add(NewContentBlockDto.Text("<strong>$label:</strong> $value"))
+                    }
+                }
+                body.select(".news-item-actions a, a.news-item-link").forEach { link ->
+                    val rawHref = link.attr("href").trim()
+                    val linkText = link.text().trim()
+                    if (rawHref.isNotBlank() && !rawHref.startsWith("#") && linkText.isNotBlank()) {
+                        val absUrl = formatUrl(rawHref)
+                        if (absUrl != baseUrl && absUrl != "$baseUrl/") {
+                            add(NewContentBlockDto.Text("""<a href="$absUrl">$linkText</a>"""))
+                        }
+                    }
+                }
+            }
+
+            val externalSource = body.select(".news-item-actions a, a.news-item-link")
+                .map { it.attr("href").trim() }
+                .firstOrNull { it.isNotBlank() && !it.startsWith("#") && formatUrl(it) != baseUrl }
+                ?.let { formatUrl(it) }
+
+            val fullText = buildString {
+                paragraphs.forEach { p ->
+                    val t = p.text().trim()
+                    if (t.isNotBlank()) {
+                        if (isNotEmpty()) append("\n\n")
+                        append(t)
+                    }
+                }
+            }.ifBlank { descText }
+
+            val id = "sfedu_${title.hashCode()}_$index"
+            val cached = CachedNewsItem(
+                id = id,
+                title = title,
+                description = fullText,
+                date = date,
+                bannerUrl = bannerUrl,
+                sourceUrl = externalSource ?: baseUrl,
+                hasDetailPage = false,
+                detailUrl = null,
+                contentBlocks = listContentBlocks,
+                descriptionHtml = body.html().trim(),
+                tags = tags
+            )
+            itemsCache[id] = cached
+
+            NewListItemDto(
+                id = id,
+                title = title,
+                description = descText,
+                date = date,
+                imageUrl = bannerUrl,
+                sourceUrl = externalSource ?: baseUrl,
+                tags = tags
+            )
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     override suspend fun getNewDetail(id: String): NewDetailDto {
+        if (itemsCache[id] == null && id.startsWith("sfedu_")) {
+            getNews(1)
+        }
         val cached = itemsCache[id]
         val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
 
@@ -157,7 +267,8 @@ class SFEDUNewsClient(
                 bannerUrl = banner,
                 images = banner?.let { listOf(it) } ?: emptyList(),
                 sourceUrl = cached.sourceUrl,
-                contentBlocks = finalBlocks
+                contentBlocks = finalBlocks,
+                tags = cached.tags
             )
         }
 
@@ -531,18 +642,36 @@ class SFEDUNewsClient(
     }
 
     private fun parseDate(raw: String?): LocalDate {
-        if (raw.isNullOrBlank()) {
-            return Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
-        }
-        return try {
-            val parts = raw.split(".").mapNotNull { it.trim().toIntOrNull() }
-            if (parts.size >= 3) {
-                LocalDate(parts[2], parts[1], parts[0])
-            } else {
-                Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+        val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+        if (raw.isNullOrBlank()) return today
+
+        // Формат DD.MM.YYYY
+        Regex("""(\d{1,2})\.(\d{1,2})\.(\d{4})""").find(raw)?.let { m ->
+            val day = m.groupValues[1].toIntOrNull()
+            val month = m.groupValues[2].toIntOrNull()
+            val year = m.groupValues[3].toIntOrNull()
+            if (day != null && month != null && year != null) {
+                return runCatching { LocalDate(year, month, day) }.getOrDefault(today)
             }
-        } catch (_: Exception) {
-            Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
         }
+
+        // Формат «12 декабря 2026» или «до 1 декабря, 10:00»
+        val months = mapOf(
+            "январ" to 1, "феврал" to 2, "март" to 3, "апрел" to 4,
+            "ма" to 5, "июн" to 6, "июл" to 7, "август" to 8,
+            "сентябр" to 9, "октябр" to 10, "ноябр" to 11, "декабр" to 12
+        )
+        val ruMatch = Regex("""(\d{1,2})\s+([а-яё]+)(?:\s+(\d{4}))?""", RegexOption.IGNORE_CASE).find(raw)
+        if (ruMatch != null) {
+            val day = ruMatch.groupValues[1].toIntOrNull()
+            val monthWord = ruMatch.groupValues[2].lowercase()
+            val year = ruMatch.groupValues[3].toIntOrNull() ?: today.year
+            val month = months.entries.firstOrNull { monthWord.startsWith(it.key) }?.value
+            if (day != null && month != null) {
+                return runCatching { LocalDate(year, month, day) }.getOrDefault(today)
+            }
+        }
+
+        return today
     }
 }

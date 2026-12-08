@@ -62,15 +62,54 @@ object DGTUApi {
     
     object Events {
         @Serializable
-        data class GetAllResponse(
-            val events: List<Models.Event>,
-            val levels: List<Models.Level>,
-            val categories: List<Models.Category>,
-            val types: List<Models.Type>,
-            val typesEvents: List<Models.TypesEvent>,
-            val allowAdd: Boolean,
+        data class NamedRef(
+            val name: String = ""
         )
-        
+
+        @Serializable
+        data class EventDetailDto(
+            @SerialName("eventID")
+            val eventId: Long = 0,
+            val name: String = "",
+            val description: String = "",
+            val target: String? = null,
+            @Serializable(LocalDateTimeSerializer::class) val dateStart: LocalDateTime,
+            @Serializable(LocalDateTimeSerializer::class) val dateEnd: LocalDateTime,
+            val place: String? = null,
+            val registration: Boolean = false,
+            val isDelete: Boolean = false,
+            val entryBefore: String? = null,
+            val noCancelRecord: Boolean = false,
+            @SerialName("contactDetailsFIO")
+            val contactDetailsFio: String? = null,
+            val contactDetailsPhone: String? = null,
+            val linkOrganizer: String? = null,
+            val isArchive: Boolean = false,
+            val isRegistered: Boolean = false,
+            val allowRegister: Boolean = true,
+            val level: NamedRef? = null,
+            val typeEvent: NamedRef? = null,
+            val format: NamedRef? = null,
+            val status: NamedRef? = null,
+            val initiators: List<Initiator> = emptyList(),
+            val levelName: String = "",
+            val typeEventName: String = "",
+            val typeName: String = "",
+            val categoryName: String = "",
+            val entryEnd: Boolean = false,
+            val initiator: Initiator? = null,
+        )
+
+        @Serializable
+        data class GetAllResponse(
+            val events: List<Models.Event> = emptyList(),
+            val levels: List<Models.Level> = emptyList(),
+            val categories: List<Models.Category> = emptyList(),
+            val types: List<Models.Type> = emptyList(),
+            val typesEvents: List<Models.TypesEvent> = emptyList(),
+            val allowAdd: Boolean = false,
+        )
+
         @Serializable
         data class GetDetailEventInfo(
             val eventInfo: EventInfo,
@@ -344,39 +383,37 @@ object DGTUApi {
             val eventId: Int,
             @Serializable(LocalDateTimeSerializer::class) val dateStart: LocalDateTime,
             @Serializable(LocalDateTimeSerializer::class) val dateEnd: LocalDateTime,
-            val entryBefore: String?,
-            val description: String,
-            val name: String,
-            @SerialName("userID")
-            val userId: Int?,
-            @SerialName("categoryID")
-            val categoryId: Int?,
-            @SerialName("typeID")
-            val typeId: Int?,
-            val refinement: Boolean,
-            val verified: Boolean,
-            val place: String?,
-//            val photo: Any?,
-            val color: String?,
-            val isArchive: Boolean,
-            val isDelete: Boolean,
-            val accessVerification: Boolean,
-            @SerialName("objectID")
-            val objectId: String,
+            val entryBefore: String? = null,
+            val description: String = "",
+            val name: String = "",
+            val tags: String? = null,
+            val color: String? = null,
+            val place: String? = null,
+            val aud: String? = null,
+            val registration: Boolean = false,
+            val limitParticipants: Long? = null,
+            val minParticipants: Long? = null,
+            @SerialName("statusID")
+            val statusId: Int? = null,
+            val status: String? = null,
             @SerialName("typeEventID")
-            val typeEventId: Long,
-            val limitParticipants: Long?,
-            val participant: Boolean,
-            val participantMark: Long,
-            val participantComment: String,
-            val participationConfirmed: Boolean,
-            val eventEnd: Boolean,
-            val org: Boolean,
-            val month: String,
-            val helpBooking: Boolean?,
-            val verifierAdditions: String,
-            val skipByReason: Boolean?,
-//            val noCancelRecord: Any?,
+            val typeEventId: Long = 0,
+            val typeEvent: String? = null,
+            val level: String? = null,
+            val format: String? = null,
+            val cycle: String? = null,
+            val participant: Boolean = false,
+            val initiators: List<Events.Initiator> = emptyList(),
+            @SerialName("userID")
+            val userId: Int? = null,
+            @SerialName("categoryID")
+            val categoryId: Int? = null,
+            @SerialName("typeID")
+            val typeId: Int? = null,
+            val refinement: Boolean = false,
+            val verified: Boolean = false,
+            val isArchive: Boolean = false,
+            val isDelete: Boolean = false,
         )
         
         @Serializable

@@ -57,8 +57,9 @@ jobs:
         with:
           cache-read-only: false
 
-      - name: Test ${{ matrix.name }} Parser
-        id: test_step
+      - name: Test ${{ matrix.name }} Schedule Parser
+        id: test_schedule
+        continue-on-error: true
         run: |
           for i in 1 2 3; do
             echo "Attempt $i of 3..."
@@ -72,11 +73,29 @@ jobs:
             }
           done
 
+      - name: Test ${{ matrix.name }} News & Events Parser
+        id: test_news
+        continue-on-error: true
+        run: |
+          ./gradlew :tools:schedule-sync:run --args="--target ${{ matrix.target }} --check-news --fail-on-error" --stacktrace
+
       - name: Record failure
-        if: failure()
+        if: steps.test_schedule.outcome == 'failure' || steps.test_news.outcome == 'failure'
         run: |
           mkdir -p parser-failures
-          echo "${{ matrix.name }}" > parser-failures/${{ matrix.id }}.txt
+          REASON=""
+          if [ "${{ steps.test_schedule.outcome }}" = "failure" ]; then
+            REASON="расписание"
+          fi
+          if [ "${{ steps.test_news.outcome }}" = "failure" ]; then
+            if [ -n "$REASON" ]; then
+              REASON="${REASON}, новости/события"
+            else
+              REASON="новости/события"
+            fi
+          fi
+          echo "${{ matrix.name }} (${REASON})" > parser-failures/${{ matrix.id }}.txt
+          exit 1
 
       - name: Upload failure artifact
         if: failure()
@@ -111,21 +130,21 @@ jobs:
             for f in failures/*.txt; do
               if [ -f "$f" ]; then
                 NAME=$(cat "$f" | tr -d '\r\n')
-                FAILED_PARSERS="${FAILED_PARSERS}• <b>${NAME}</b>%0A"
+                FAILED_PARSERS="${FAILED_PARSERS}• <b>${NAME}</b>"$'\n'
               fi
             done
           fi
 
           if [ -n "$FAILED_PARSERS" ]; then
             echo "Failed parsers detected:"
-            printf "$FAILED_PARSERS\n"
+            printf '%s\n' "$FAILED_PARSERS"
 
             if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
-              MSG="🚨 <b>Внимание: сбой в парсерах расписания!</b>%0A%0AОбнаружены ошибки при проверке следующих парсеров:%0A${FAILED_PARSERS}%0A🔗 <a href=\"${RUN_URL}\">Лог запуска в GitHub Actions</a>"
+              MSG="🚨 <b>Внимание: сбой в парсерах!</b>"$'\n\n'"Обнаружены ошибки при проверке:"$'\n'"${FAILED_PARSERS}"$'\n'"🔗 <a href=\"${RUN_URL}\">Лог запуска в GitHub Actions</a>"
 
               curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-                -d "chat_id=${TELEGRAM_CHAT_ID}" \
-                -d "text=${MSG}" \
+                --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+                --data-urlencode "text=${MSG}" \
                 -d "parse_mode=HTML" \
                 -d "disable_web_page_preview=true"
 

@@ -141,31 +141,30 @@ class DgtuController(
                 id
             )
             
-            val evetDetail = with(response.data) {
-                EventDetailItem(
-                    eventInfo.entryEnd,
-                    eventInfo.eventId,
-                    eventInfo.name,
-                    eventInfo.description,
-                    eventInfo.target,
-                    eventInfo.dateStart,
-                    eventInfo.dateEnd,
-                    eventInfo.place,
-                    eventInfo.registration,
-                    eventInfo.isDelete,
-                    eventInfo.contactDetailsFio,
-                    eventInfo.contactDetailsPhone,
-                    eventInfo.isArchive,
-                    eventInfo.initiator,
-                    eventInfo.levelName,
-                    eventInfo.typeEventName,
-                    eventInfo.typeName,
-                    eventInfo.categoryName,
-                    isRegistered,
-                    allowRegister,
-                    eventInfo.linkOrganizer
-                )
-            }
+            val dto = response.data
+            val evetDetail = EventDetailItem(
+                entryEnd = dto.entryEnd || dto.noCancelRecord,
+                eventId = dto.eventId,
+                name = dto.name,
+                description = dto.description,
+                target = dto.target,
+                dateStart = dto.dateStart,
+                dateEnd = dto.dateEnd,
+                place = dto.place.orEmpty(),
+                registration = dto.registration,
+                isDelete = dto.isDelete,
+                contactDetailsFio = dto.contactDetailsFio,
+                contactDetailsPhone = dto.contactDetailsPhone,
+                isArchive = dto.isArchive,
+                initiator = dto.initiators.firstOrNull() ?: dto.initiator,
+                levelName = dto.level?.name ?: dto.levelName,
+                typeEventName = (dto.typeEvent?.name ?: dto.typeEventName).replace("\r\n", " ").trim(),
+                typeName = dto.format?.name ?: dto.typeName,
+                categoryName = dto.categoryName.ifBlank { dto.status?.name.orEmpty() },
+                isRegistered = dto.isRegistered,
+                allowRegistration = dto.allowRegister,
+                linkOrganizer = dto.linkOrganizer
+            )
             
             updateState {
                 copy(eventDetailFetchState = RemoteState.Success, eventDetail = evetDetail)
@@ -224,13 +223,13 @@ class DgtuController(
             val response = accountService.getEvents(token)
             
             val today = currentLocalDate()
-            val data = response.data.events.mapNotNull {
-                if (it.dateStart.date < today) null
+            val data = response.data.mapNotNull {
+                if (it.isDelete || it.isArchive || it.dateStart.date < today) null
                 else EventListItem(
-                    it.eventId,
-                    it.dateStart,
-                    it.name,
-                    it.place
+                    id = it.eventId,
+                    date = it.dateStart,
+                    title = it.name,
+                    place = it.place?.takeIf { p -> p.isNotBlank() } ?: it.aud?.takeIf { a -> a.isNotBlank() }
                 )
             }.sortedBy { it.date }
             
