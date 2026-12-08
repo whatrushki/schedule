@@ -48,6 +48,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
+import java.util.Collections
 
 @Serializable
 data class InstitutionMeta(
@@ -150,10 +151,12 @@ fun main(args: Array<String>) = runBlocking(Dispatchers.IO) {
     val filter = if (filterIndex in 0 until args.size - 1) args[filterIndex + 1] else null
 
     val failOnError = args.contains("--fail-on-error")
+    val checkNewsOnly = args.contains("--check-news")
 
     println("=== Starting Schedule Sync ===")
     println("Target: $target")
     println("Filter: ${filter ?: "none"}")
+    println("Check news only: $checkNewsOnly")
     println("Output: ${outDir.absolutePath}")
     println("Fail on error: $failOnError")
 
@@ -172,27 +175,33 @@ fun main(args: Array<String>) = runBlocking(Dispatchers.IO) {
             json(Json {
                 ignoreUnknownKeys = true
                 isLenient = true
+                explicitNulls = false
+                coerceInputValues = true
             })
         }
     }
 
     try {
-        when (target.lowercase()) {
-            "rksi" -> syncRksi(client, outDir, failOnError)
-            "dgtu" -> syncDgtu(client, outDir, failOnError)
-            "iubip" -> syncIubip(client, outDir, failOnError)
-            "rinh" -> syncRinh(client, outDir, failOnError)
-            "sfedu" -> syncSfedu(client, outDir, failOnError)
-            "rgups" -> syncRgups(client, outDir, failOnError)
-            "rgups_tuapse" -> syncRgupsTuapse(client, outDir, failOnError)
-            "tvgu" -> syncTvgu(client, outDir, failOnError, filter)
-            "others" -> syncOthers(client, outDir, failOnError)
-            "all" -> {
-                syncRksi(client, outDir, failOnError)
-                syncOthers(client, outDir, failOnError)
-            }
-            else -> {
-                println("Unknown target: $target. Use 'rksi', 'dgtu', 'iubip', 'rinh', 'sfedu', 'rgups', 'rgups_tuapse', 'tvgu', 'others', or 'all'.")
+        if (checkNewsOnly) {
+            checkNewsHealth(client, target, failOnError)
+        } else {
+            when (target.lowercase()) {
+                "rksi" -> syncRksi(client, outDir, failOnError)
+                "dgtu" -> syncDgtu(client, outDir, failOnError)
+                "iubip" -> syncIubip(client, outDir, failOnError)
+                "rinh" -> syncRinh(client, outDir, failOnError)
+                "sfedu" -> syncSfedu(client, outDir, failOnError)
+                "rgups" -> syncRgups(client, outDir, failOnError)
+                "rgups_tuapse" -> syncRgupsTuapse(client, outDir, failOnError)
+                "tvgu" -> syncTvgu(client, outDir, failOnError, filter)
+                "others" -> syncOthers(client, outDir, failOnError)
+                "all" -> {
+                    syncRksi(client, outDir, failOnError)
+                    syncOthers(client, outDir, failOnError)
+                }
+                else -> {
+                    println("Unknown target: $target. Use 'rksi', 'dgtu', 'iubip', 'rinh', 'sfedu', 'rgups', 'rgups_tuapse', 'tvgu', 'others', or 'all'.")
+                }
             }
         }
     } finally {
@@ -248,7 +257,7 @@ suspend fun syncRksi(client: HttpClient, rootDir: File, failOnError: Boolean = f
         File(dir, "groups.json").writeText(json.encodeToString(groups))
         File(dir, "teachers.json").writeText(json.encodeToString(teachers))
 
-        var groupCount = 0
+        val fetchedGroups = Collections.synchronizedList(mutableListOf<Pair<GroupDto, List<DayScheduleDto>>>())
         var teacherCount = 0
         val semaphore = Semaphore(6)
         val breaker = ConsecutiveFailureBreaker("RKSI", maxConsecutiveFailures = 20)
@@ -262,9 +271,7 @@ suspend fun syncRksi(client: HttpClient, rootDir: File, failOnError: Boolean = f
                             delay(20)
                             val schedule = rksiClient.getGroupSchedule(group.name, showReplacements = true)
                             if (schedule.isNotEmpty()) {
-                                val safeId = sanitizeFileName(group.id.ifEmpty { group.name })
-                                File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
-                                synchronized(groupsDir) { groupCount++ }
+                                fetchedGroups.add(group to schedule)
                             }
                             breaker.recordSuccess()
                         }.onFailure {
@@ -274,6 +281,7 @@ suspend fun syncRksi(client: HttpClient, rootDir: File, failOnError: Boolean = f
                 }
             }.awaitAll()
         }
+        val groupCount = writeEnrichedGroupSchedules(groupsDir, fetchedGroups, "RKSI")
 
         println("  Fetching RKSI teacher schedules with replacements...")
         coroutineScope {
@@ -340,7 +348,7 @@ suspend fun syncDgtu(client: HttpClient, rootDir: File, failOnError: Boolean = f
         File(dir, "groups.json").writeText(json.encodeToString(groups))
         File(dir, "teachers.json").writeText(json.encodeToString(teachers))
 
-        var groupCount = 0
+        val fetchedGroups = Collections.synchronizedList(mutableListOf<Pair<GroupDto, List<DayScheduleDto>>>())
         var teacherCount = 0
         val semaphore = Semaphore(6)
         val breaker = ConsecutiveFailureBreaker("DGTU", maxConsecutiveFailures = 40)
@@ -354,9 +362,7 @@ suspend fun syncDgtu(client: HttpClient, rootDir: File, failOnError: Boolean = f
                             delay(20)
                             val schedule = dgtuClient.getGroupSchedule(group.name)
                             if (schedule.isNotEmpty()) {
-                                val safeId = sanitizeFileName(group.id.ifEmpty { group.name })
-                                File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
-                                synchronized(groupsDir) { groupCount++ }
+                                fetchedGroups.add(group to schedule)
                             }
                             breaker.recordSuccess()
                         }.onFailure {
@@ -366,6 +372,7 @@ suspend fun syncDgtu(client: HttpClient, rootDir: File, failOnError: Boolean = f
                 }
             }.awaitAll()
         }
+        val groupCount = writeEnrichedGroupSchedules(groupsDir, fetchedGroups, "DGTU")
 
         println("  Fetching DGTU teacher schedules...")
         coroutineScope {
@@ -423,6 +430,7 @@ suspend fun syncIubip(client: HttpClient, rootDir: File, failOnError: Boolean = 
         File(dir, "teachers.json").writeText(json.encodeToString(teachers))
 
         val schedules = mutableMapOf<String, List<DayScheduleDto>>()
+        val fetchedGroups = Collections.synchronizedList(mutableListOf<Pair<GroupDto, List<DayScheduleDto>>>())
         val semaphore = Semaphore(5)
         val breaker = ConsecutiveFailureBreaker("IUBIP", maxConsecutiveFailures = 15)
 
@@ -437,8 +445,7 @@ suspend fun syncIubip(client: HttpClient, rootDir: File, failOnError: Boolean = 
                                 synchronized(schedules) {
                                     schedules[group.name] = schedule
                                 }
-                                val safeId = sanitizeFileName(group.id.ifEmpty { group.name })
-                                File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
+                                fetchedGroups.add(group to schedule)
                             }
                             breaker.recordSuccess()
                         }.onFailure {
@@ -448,6 +455,7 @@ suspend fun syncIubip(client: HttpClient, rootDir: File, failOnError: Boolean = 
                 }
             }.awaitAll()
         }
+        writeEnrichedGroupSchedules(groupsDir, fetchedGroups, "IUBIP")
 
         // Extract teacher schedules from all parsed group schedules in memory
         var teacherCount = 0
@@ -512,7 +520,7 @@ suspend fun syncRinh(client: HttpClient, rootDir: File, failOnError: Boolean = f
         File(dir, "groups.json").writeText(json.encodeToString(groups))
         File(dir, "teachers.json").writeText(json.encodeToString(teachers))
 
-        var groupCount = 0
+        val fetchedGroups = Collections.synchronizedList(mutableListOf<Pair<GroupDto, List<DayScheduleDto>>>())
         var teacherCount = 0
         val semaphore = Semaphore(5)
         val breaker = ConsecutiveFailureBreaker("RINH", maxConsecutiveFailures = 15)
@@ -525,9 +533,7 @@ suspend fun syncRinh(client: HttpClient, rootDir: File, failOnError: Boolean = f
                             delay(30)
                             val schedule = rinhClient.getGroupSchedule(group.name)
                             if (schedule.isNotEmpty()) {
-                                val safeId = sanitizeFileName(group.id.ifEmpty { group.name })
-                                File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
-                                synchronized(groupsDir) { groupCount++ }
+                                fetchedGroups.add(group to schedule)
                             }
                             breaker.recordSuccess()
                         }.onFailure {
@@ -537,6 +543,7 @@ suspend fun syncRinh(client: HttpClient, rootDir: File, failOnError: Boolean = f
                 }
             }.awaitAll()
         }
+        val groupCount = writeEnrichedGroupSchedules(groupsDir, fetchedGroups, "RINH")
 
         println("  Fetching RINH teacher schedules...")
         coroutineScope {
@@ -593,7 +600,7 @@ suspend fun syncSfedu(client: HttpClient, rootDir: File, failOnError: Boolean = 
         File(dir, "groups.json").writeText(json.encodeToString(groups))
         File(dir, "teachers.json").writeText(json.encodeToString(teachers))
 
-        var groupCount = 0
+        val fetchedGroups = Collections.synchronizedList(mutableListOf<Pair<GroupDto, List<DayScheduleDto>>>())
         var teacherCount = 0
         val semaphore = Semaphore(5)
         val breaker = ConsecutiveFailureBreaker("SFEDU", maxConsecutiveFailures = 15)
@@ -606,9 +613,7 @@ suspend fun syncSfedu(client: HttpClient, rootDir: File, failOnError: Boolean = 
                             delay(30)
                             val schedule = sfeduClient.getGroupSchedule(group.id)
                             if (schedule.isNotEmpty()) {
-                                val safeId = sanitizeFileName(group.id.ifEmpty { group.name })
-                                File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
-                                synchronized(groupsDir) { groupCount++ }
+                                fetchedGroups.add(group to schedule)
                             }
                             breaker.recordSuccess()
                         }.onFailure {
@@ -618,6 +623,7 @@ suspend fun syncSfedu(client: HttpClient, rootDir: File, failOnError: Boolean = 
                 }
             }.awaitAll()
         }
+        val groupCount = writeEnrichedGroupSchedules(groupsDir, fetchedGroups, "SFEDU")
 
         println("  Fetching SFEDU teacher schedules...")
         coroutineScope {
@@ -672,7 +678,7 @@ suspend fun syncRgups(client: HttpClient, rootDir: File, failOnError: Boolean = 
 
         File(dir, "groups.json").writeText(json.encodeToString(groups))
 
-        var groupCount = 0
+        val fetchedGroups = Collections.synchronizedList(mutableListOf<Pair<GroupDto, List<DayScheduleDto>>>())
         val teacherSchedules = mutableMapOf<String, MutableMap<LocalDate, MutableList<LessonDto>>>()
         val semaphore = Semaphore(5)
         val breaker = ConsecutiveFailureBreaker("RGUPS", maxConsecutiveFailures = 15)
@@ -685,9 +691,7 @@ suspend fun syncRgups(client: HttpClient, rootDir: File, failOnError: Boolean = 
                             delay(30)
                             val schedule = rgupsClient.getGroupSchedule(group.id)
                             if (schedule.isNotEmpty()) {
-                                val safeId = sanitizeFileName(group.id.ifEmpty { group.name })
-                                File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
-                                synchronized(groupsDir) { groupCount++ }
+                                fetchedGroups.add(group to schedule)
 
                                 synchronized(teacherSchedules) {
                                     schedule.forEach { daySchedule ->
@@ -722,6 +726,7 @@ suspend fun syncRgups(client: HttpClient, rootDir: File, failOnError: Boolean = 
                 }
             }.awaitAll()
         }
+        val groupCount = writeEnrichedGroupSchedules(groupsDir, fetchedGroups, "RGUPS")
 
         println("  [RGUPS] Aggregated ${teacherSchedules.size} teachers from all group schedules")
         val teachersList = teacherSchedules.keys.sorted().map { TeacherDto(id = sanitizeFileName(it), name = it) }
@@ -790,7 +795,7 @@ suspend fun syncRgupsTuapse(client: HttpClient, rootDir: File, failOnError: Bool
         File(dir, "groups.json").writeText(json.encodeToString(groups))
         File(dir, "teachers.json").writeText(json.encodeToString(teachers))
 
-        var groupCount = 0
+        val fetchedGroups = Collections.synchronizedList(mutableListOf<Pair<GroupDto, List<DayScheduleDto>>>())
         var teacherCount = 0
         val semaphore = Semaphore(10)
         val breaker = ConsecutiveFailureBreaker("Tuapse", maxConsecutiveFailures = 15)
@@ -802,9 +807,7 @@ suspend fun syncRgupsTuapse(client: HttpClient, rootDir: File, failOnError: Bool
                         runCatching {
                             val schedule = tuapseClient.getGroupSchedule(group.id)
                             if (schedule.isNotEmpty()) {
-                                val safeId = sanitizeFileName(group.id.ifEmpty { group.name })
-                                File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
-                                synchronized(groupsDir) { groupCount++ }
+                                fetchedGroups.add(group to schedule)
                             }
                             breaker.recordSuccess()
                         }.onFailure {
@@ -814,6 +817,7 @@ suspend fun syncRgupsTuapse(client: HttpClient, rootDir: File, failOnError: Bool
                 }
             }.awaitAll()
         }
+        val groupCount = writeEnrichedGroupSchedules(groupsDir, fetchedGroups, "Tuapse")
 
         coroutineScope {
             teachers.map { teacher ->
@@ -873,7 +877,7 @@ suspend fun syncTvgu(client: HttpClient, rootDir: File, failOnError: Boolean = f
             groups
         }
 
-        var groupCount = 0
+        val fetchedGroups = Collections.synchronizedList(mutableListOf<Pair<GroupDto, List<DayScheduleDto>>>())
         val teacherSchedules = mutableMapOf<String, MutableMap<LocalDate, MutableList<LessonDto>>>()
         val semaphore = Semaphore(6)
         val breaker = ConsecutiveFailureBreaker("TvGU", maxConsecutiveFailures = 15)
@@ -887,9 +891,7 @@ suspend fun syncTvgu(client: HttpClient, rootDir: File, failOnError: Boolean = f
                             delay(30)
                             val schedule = tvguClient.getGroupSchedule(group.name)
                             if (schedule.isNotEmpty()) {
-                                val safeId = sanitizeFileName(group.id.ifEmpty { group.name })
-                                File(groupsDir, "$safeId.json").writeText(json.encodeToString(schedule))
-                                synchronized(groupsDir) { groupCount++ }
+                                fetchedGroups.add(group to schedule)
 
                                 synchronized(teacherSchedules) {
                                     schedule.forEach { daySchedule ->
@@ -920,6 +922,7 @@ suspend fun syncTvgu(client: HttpClient, rootDir: File, failOnError: Boolean = f
                 }
             }.awaitAll()
         }
+        val groupCount = writeEnrichedGroupSchedules(groupsDir, fetchedGroups, "TvGU")
 
         println("  [TvGU] Aggregated ${teacherSchedules.size} teachers from group schedules")
         val teachersList = teacherSchedules.keys.sorted().map { TeacherDto(id = sanitizeFileName(it), name = it) }

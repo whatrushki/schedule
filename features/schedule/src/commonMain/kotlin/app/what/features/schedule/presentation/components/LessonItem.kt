@@ -3,7 +3,9 @@ package app.what.schedule.features.schedule.presentation.components
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -186,9 +188,11 @@ private fun EventView(
             )
         }
         
-        Tag(
-            accentColor = commonViewAccentColor,
+        LessonStatusAndCombinedRow(
             state = data.state,
+            combinedGroups = data.combinedGroups,
+            viewType = viewType,
+            accentColor = commonViewAccentColor,
             modifier = Modifier
                 .align(
                     if (expanded) Alignment.BottomEnd
@@ -243,18 +247,33 @@ private fun EventView(
             if (expanded) Gap(8)
             
             AnimatedVisibility(expanded) {
-                OtUnitsView(
-                    viewType = viewType,
-                    otUnits = data.otUnits,
-                    color = commonViewAccentColor,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    expanded = true,
-                    currentIndex = currentUnitIndex,
-                    onIndexChanged = { idx, _ -> currentUnitIndex = idx },
-                    onSearchClicked = {
-                        listener(ScheduleEvent.OnSearchClicked(it))
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    OtUnitsView(
+                        viewType = viewType,
+                        otUnits = data.otUnits,
+                        color = commonViewAccentColor,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        expanded = true,
+                        currentIndex = currentUnitIndex,
+                        onIndexChanged = { idx, _ -> currentUnitIndex = idx },
+                        onSearchClicked = {
+                            listener(ScheduleEvent.OnSearchClicked(it))
+                        }
+                    )
+
+                    if (viewType == ViewType.STUDENT && data.combinedGroups.isNotEmpty()) {
+                        Gap(8)
+                        CombinedGroupsExpandedSection(
+                            combinedGroups = data.combinedGroups,
+                            accentColor = commonViewAccentColor,
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.padding(bottom = 28.dp),
+                            onGroupClicked = { groupName ->
+                                listener(ScheduleEvent.OnSearchClicked(ScheduleSearch.Group(groupName)))
+                            }
+                        )
                     }
-                )
+                }
             }
         }
     }
@@ -270,7 +289,9 @@ private fun CommonView(
 ) {
     val commonViewAccentColor = getCommonViewAccentColor(data.state, data.type)
     val (expanded, setExpanded) = useState(false)
-    val (expandable, setExpandable) = useState(data.otUnits.size > 3)
+    val hasCombined = viewType == ViewType.STUDENT && data.combinedGroups.isNotEmpty()
+    val (expandable, setExpandable) = useState(data.otUnits.size > 3 || hasCombined)
+    val canExpand = expanded || expandable || hasCombined
     val appValues = rememberAppValues()
     val defaultSubgroup = appValues.defaultSubgroup.get()
     val targetSubgroupNumber = defaultSubgroup?.value
@@ -300,12 +321,14 @@ private fun CommonView(
                 if (data.state == LessonState.REMOVED) colorScheme.surfaceVariant
                 else colorScheme.surfaceContainer
             )
-            .bclick(expanded || expandable) {
+            .bclick(canExpand) {
                 setExpanded(!expanded)
             }
     ) {
-        Tag(
+        LessonStatusAndCombinedRow(
             state = data.state,
+            combinedGroups = data.combinedGroups,
+            viewType = viewType,
             accentColor = commonViewAccentColor,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
@@ -363,6 +386,20 @@ private fun CommonView(
                     },
                     modifier = if (!expanded) Modifier.weight(1f) else Modifier
                 )
+
+                AnimatedVisibility(expanded && hasCombined) {
+                    Column {
+                        Gap(8)
+                        CombinedGroupsExpandedSection(
+                            combinedGroups = data.combinedGroups,
+                            accentColor = commonViewAccentColor,
+                            modifier = Modifier.padding(bottom = 28.dp),
+                            onGroupClicked = { groupName ->
+                                listener(ScheduleEvent.OnSearchClicked(ScheduleSearch.Group(groupName)))
+                            }
+                        )
+                    }
+                }
             }
         }
     }
@@ -388,6 +425,109 @@ private fun BoxScope.TimeLine(
             .background(accentColor)
     )
     
+}
+
+@Composable
+private fun LessonStatusAndCombinedRow(
+    state: LessonState,
+    combinedGroups: List<String>,
+    viewType: ViewType,
+    accentColor: Color,
+    modifier: Modifier = Modifier
+) {
+    val showState = state != LessonState.COMMON
+    val showCombined = viewType == ViewType.STUDENT && combinedGroups.isNotEmpty()
+    if (!showState && !showCombined) return
+
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (showState) {
+            Tag(state = state, accentColor = accentColor)
+        }
+        if (showCombined) {
+            CombinedGroupsChip(count = combinedGroups.size, accentColor = accentColor)
+        }
+    }
+}
+
+@Composable
+private fun CombinedGroupsChip(
+    count: Int,
+    accentColor: Color,
+    modifier: Modifier = Modifier
+) = Box(
+    contentAlignment = Alignment.Center,
+    modifier = modifier
+        .clip(CircleShape)
+        .height(24.dp)
+        .background(accentColor.copy(alpha = .14f))
+        .border(BorderStroke(1.dp, accentColor.copy(alpha = .35f)), CircleShape)
+) {
+    Row(
+        modifier = Modifier.padding(horizontal = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = WHATIcons.Group,
+            contentDescription = "Совмещённая пара",
+            modifier = Modifier.size(14.dp),
+            tint = accentColor
+        )
+        Text(
+            text = "+$count",
+            color = accentColor,
+            style = typography.labelSmall.copy(
+                fontWeight = FontWeight.SemiBold
+            )
+        )
+    }
+}
+
+@Composable
+private fun CombinedGroupsExpandedSection(
+    combinedGroups: List<String>,
+    accentColor: Color,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
+    modifier: Modifier = Modifier,
+    onGroupClicked: (String) -> Unit
+) = Column(
+    modifier = modifier.fillMaxWidth(),
+    horizontalAlignment = horizontalAlignment
+) {
+    Text(
+        text = "Совместно с:",
+        color = colorScheme.secondary,
+        style = typography.labelSmall.copy(
+            fontWeight = FontWeight.Medium
+        )
+    )
+    Gap(4)
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp, if (horizontalAlignment == Alignment.CenterHorizontally) Alignment.CenterHorizontally else Alignment.Start),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        combinedGroups.forEach { groupName ->
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(accentColor.copy(alpha = .12f))
+                    .bclick { onGroupClicked(groupName) }
+            ) {
+                Text(
+                    text = groupName,
+                    color = accentColor,
+                    style = typography.labelMedium.copy(
+                        fontWeight = FontWeight.SemiBold
+                    ),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                )
+            }
+        }
+    }
 }
 
 @Composable

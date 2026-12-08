@@ -4,6 +4,8 @@ import androidx.room.TypeConverter
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 class Converters {
 
@@ -24,4 +26,13 @@ class Converters {
 
     @TypeConverter
     fun toLocalDateTime(dateTimeString: String?): LocalDateTime? = dateTimeString?.let { LocalDateTime.parse(it) }
+
+    @TypeConverter
+    fun fromStringList(list: List<String>): String =
+        if (list.isEmpty()) "" else Json.encodeToString(list)
+
+    @TypeConverter
+    fun toStringList(value: String): List<String> =
+        if (value.isBlank()) emptyList()
+        else runCatching { Json.decodeFromString<List<String>>(value) }.getOrDefault(emptyList())
 }

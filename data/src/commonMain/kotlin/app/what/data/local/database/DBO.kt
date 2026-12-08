@@ -64,6 +64,7 @@ data class LessonDBO(
     val subject: String,
     val type: LessonType,
     val state: LessonState = LessonState.COMMON,
+    val combinedGroups: List<String> = emptyList(),
 )
 
 @Entity(

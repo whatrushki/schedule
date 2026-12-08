@@ -22,6 +22,12 @@ val MIGRATION_5_6 = object : Migration(5, 6) {
     }
 }
 
+val MIGRATION_6_7 = object : Migration(6, 7) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE `lessons` ADD COLUMN combinedGroups TEXT NOT NULL DEFAULT ''")
+    }
+}
+
 @Database(
     entities = [
         LessonDBO::class,
@@ -31,7 +37,7 @@ val MIGRATION_5_6 = object : Migration(5, 6) {
         DayScheduleDBO::class,
         RequestDBO::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = false
 )
 @TypeConverters(Converters::class)

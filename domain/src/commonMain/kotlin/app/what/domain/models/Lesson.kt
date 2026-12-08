@@ -19,11 +19,17 @@ data class Lesson(
     val subject: String,
     val otUnits: List<OneTimeUnit>,
     val type: LessonType,
-    val state: LessonState = LessonState.COMMON
+    val state: LessonState = LessonState.COMMON,
+    val combinedGroups: List<String> = emptyList()
 ) {
-    infix operator fun plus(other: Lesson) = copy(otUnits = otUnits + other.otUnits)
-    infix operator fun plus(other: List<Lesson>) =
-        copy(otUnits = otUnits + other.flatMap(Lesson::otUnits))
+    infix operator fun plus(other: Lesson) = copy(
+        otUnits = otUnits + other.otUnits,
+        combinedGroups = (combinedGroups + other.combinedGroups).distinct()
+    )
+    infix operator fun plus(other: List<Lesson>) = copy(
+        otUnits = otUnits + other.flatMap(Lesson::otUnits),
+        combinedGroups = (combinedGroups + other.flatMap(Lesson::combinedGroups)).distinct()
+    )
     
     fun equalsWithReplacement(other: Lesson): Boolean {
         if (otUnits.isEmpty() && other.otUnits.isEmpty()) return true

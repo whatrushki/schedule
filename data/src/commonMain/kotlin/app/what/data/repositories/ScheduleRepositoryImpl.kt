@@ -491,7 +491,8 @@ class ScheduleRepositoryImpl(
                             endTime = lesson.endTime,
                             subject = lesson.subject,
                             type = lesson.type,
-                            state = lesson.state
+                            state = lesson.state,
+                            combinedGroups = lesson.combinedGroups
                         )
                     )
                     

@@ -33,10 +33,17 @@ data class LessonDto(
     val subject: String,
     val otUnits: List<OneTimeUnitDto>,
     val type: LessonTypeDto,
-    val state: LessonStateDto = LessonStateDto.COMMON
+    val state: LessonStateDto = LessonStateDto.COMMON,
+    val combinedGroups: List<String> = emptyList()
 ) {
-    infix operator fun plus(other: LessonDto) = copy(otUnits = otUnits + other.otUnits)
-    infix operator fun plus(other: List<LessonDto>) = copy(otUnits = otUnits + other.flatMap(LessonDto::otUnits))
+    infix operator fun plus(other: LessonDto) = copy(
+        otUnits = otUnits + other.otUnits,
+        combinedGroups = (combinedGroups + other.combinedGroups).distinct()
+    )
+    infix operator fun plus(other: List<LessonDto>) = copy(
+        otUnits = otUnits + other.flatMap(LessonDto::otUnits),
+        combinedGroups = (combinedGroups + other.flatMap(LessonDto::combinedGroups)).distinct()
+    )
 
     fun equalsWithReplacement(other: LessonDto): Boolean {
         if (otUnits.isEmpty() && other.otUnits.isEmpty()) return true

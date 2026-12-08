@@ -35,6 +35,7 @@ fun DayScheduleSDBO.toModel() = DaySchedule(
             startTime = it.lesson.startTime,
             endTime = it.lesson.endTime,
             state = it.lesson.state,
+            combinedGroups = it.lesson.combinedGroups,
             otUnits = it.otUnits.map {
                 OneTimeUnit(
                     group = it.group.toModel(),

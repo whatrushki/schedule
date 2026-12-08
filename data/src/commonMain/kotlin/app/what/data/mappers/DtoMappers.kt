@@ -61,7 +61,8 @@ fun LessonDto.toDomain(): Lesson = Lesson(
     subject = subject,
     otUnits = otUnits.map { it.toDomain() },
     type = type.toDomain(),
-    state = state.toDomain()
+    state = state.toDomain(),
+    combinedGroups = combinedGroups
 )
 
 fun DayScheduleDto.toDomain(): DaySchedule = DaySchedule(
