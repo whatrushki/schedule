@@ -1,106 +1,5 @@
 [
     {
-        "date": "2026-12-08",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-08",
-                "number": 1,
-                "startTime": "08:00",
-                "endTime": "09:30",
-                "subject": "Инженерная компьютерная графика",
-                "otUnits": [
-                    {
-                        "teacher": "Шульга К.А.",
-                        "group": "СА-24",
-                        "room": "212",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "OTHER",
-                "state": "ADDED"
-            },
-            {
-                "date": "2026-12-08",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Доп.занятие",
-                "otUnits": [
-                    {
-                        "teacher": "Байбекова И.Г.",
-                        "group": "СА-24",
-                        "room": "110",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-08",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Доп.занятие",
-                "otUnits": [
-                    {
-                        "teacher": "Байбекова И.Г.",
-                        "group": "СА-24",
-                        "room": "110",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-08",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Дискретная математика с элементами математической логики",
-                "otUnits": [
-                    {
-                        "teacher": "Долгополая А.С.",
-                        "group": "СА-24",
-                        "room": "303",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-12-08",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "Операционные системы и среды",
-                "otUnits": [
-                    {
-                        "teacher": "Ляшенко П.А.",
-                        "group": "СА-24",
-                        "room": "412",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "REMOVED"
-            }
-        ]
-    },
-    {
         "date": "2026-12-09",
         "scheduleType": "COMMON",
         "lessons": [
@@ -121,7 +20,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-09",
@@ -140,7 +40,10 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED"
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "СА-31"
+                ]
             },
             {
                 "date": "2026-12-09",
@@ -159,7 +62,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED"
+                "state": "CHANGED",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-09",
@@ -178,7 +82,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED"
+                "state": "CHANGED",
+                "combinedGroups": []
             }
         ]
     },
@@ -203,7 +108,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-10",
@@ -222,7 +128,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-10",
@@ -241,7 +148,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -266,7 +174,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-11",
@@ -285,7 +194,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-11",
@@ -304,7 +214,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-11",
@@ -323,7 +234,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -348,7 +260,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-12",
@@ -367,7 +280,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-12",
@@ -386,7 +300,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -402,24 +317,25 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Лебедева М.В.",
-                        "group": "СА-24",
-                        "room": "106",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
                         "teacher": "Черноштан О.Н.",
                         "group": "СА-24",
                         "room": "109",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Лебедева М.В.",
+                        "group": "СА-24",
+                        "room": "106",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -429,7 +345,8 @@
                 "subject": "Классный час",
                 "otUnits": [],
                 "type": "CLASS_HOUR",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -439,24 +356,25 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Лебедева М.В.",
-                        "group": "СА-24",
-                        "room": "104",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
                         "teacher": "Черноштан О.Н.",
                         "group": "СА-24",
                         "room": "315а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Лебедева М.В.",
+                        "group": "СА-24",
+                        "room": "104",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -475,7 +393,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -494,7 +413,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -519,7 +439,8 @@
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-15",
@@ -538,7 +459,8 @@
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -563,7 +485,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-16",
@@ -582,7 +505,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-16",
@@ -601,7 +525,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-16",
@@ -620,7 +545,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -645,7 +571,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-18",
@@ -664,7 +591,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-18",
@@ -683,7 +611,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -708,7 +637,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-19",
@@ -727,7 +657,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     }

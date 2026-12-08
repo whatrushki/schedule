@@ -1,49 +1,5 @@
 [
     {
-        "date": "2026-12-08",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-08",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Монтаж и эксплуатация направляющих систем",
-                "otUnits": [
-                    {
-                        "teacher": "Голиченко П.С.,",
-                        "group": "ИКС-34",
-                        "room": "118",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-12-08",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "ФИЗКУЛЬТУРА",
-                "otUnits": [
-                    {
-                        "teacher": "Корбан С.Н.",
-                        "group": "ИКС-34",
-                        "room": "с/з3",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            }
-        ]
-    },
-    {
         "date": "2026-12-09",
         "scheduleType": "COMMON",
         "lessons": [
@@ -64,7 +20,8 @@
                     }
                 ],
                 "type": "OTHER",
-                "state": "ADDED"
+                "state": "ADDED",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-09",
@@ -83,7 +40,8 @@
                     }
                 ],
                 "type": "OTHER",
-                "state": "ADDED"
+                "state": "ADDED",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-09",
@@ -102,7 +60,10 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED"
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИКС-33"
+                ]
             },
             {
                 "date": "2026-12-09",
@@ -121,7 +82,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "REMOVED"
+                "state": "REMOVED",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-09",
@@ -140,7 +102,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "REMOVED"
+                "state": "REMOVED",
+                "combinedGroups": []
             }
         ]
     },
@@ -165,7 +128,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-10",
@@ -184,7 +148,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-10",
@@ -203,7 +168,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -228,7 +194,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-11",
@@ -247,7 +214,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-11",
@@ -266,7 +234,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -291,7 +260,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-12",
@@ -310,7 +280,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-12",
@@ -329,7 +300,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -345,7 +317,8 @@
                 "subject": "Классный час",
                 "otUnits": [],
                 "type": "CLASS_HOUR",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -364,7 +337,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -383,7 +357,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -402,7 +377,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -427,7 +403,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-15",
@@ -446,7 +423,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-15",
@@ -465,7 +443,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -490,7 +469,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-16",
@@ -509,7 +489,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-16",
@@ -528,7 +509,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-16",
@@ -547,7 +529,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -572,7 +555,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-17",
@@ -591,7 +575,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-17",
@@ -610,7 +595,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -635,7 +621,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-18",
@@ -654,7 +641,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -679,7 +667,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-19",
@@ -698,7 +687,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-19",
@@ -717,7 +707,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -742,7 +733,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-21",
@@ -761,7 +753,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-21",
@@ -780,7 +773,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-21",
@@ -790,7 +784,8 @@
                 "subject": "Классный час",
                 "otUnits": [],
                 "type": "CLASS_HOUR",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -815,7 +810,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-23",
@@ -834,7 +830,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-23",
@@ -853,7 +850,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -878,7 +876,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-24",
@@ -897,7 +896,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-24",
@@ -916,7 +916,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-24",
@@ -935,7 +936,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -960,7 +962,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-25",
@@ -979,7 +982,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -1004,7 +1008,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-26",
@@ -1023,7 +1028,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-26",
@@ -1042,7 +1048,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-26",
@@ -1061,7 +1068,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     }

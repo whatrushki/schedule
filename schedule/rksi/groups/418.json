@@ -1,68 +1,5 @@
 [
     {
-        "date": "2026-12-08",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-08",
-                "number": 1,
-                "startTime": "08:00",
-                "endTime": "09:30",
-                "subject": "Биология",
-                "otUnits": [
-                    {
-                        "teacher": "Хайлова Л.В.",
-                        "group": "ТД-13",
-                        "room": "32",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-12-08",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Русский язык",
-                "otUnits": [
-                    {
-                        "teacher": "Чалая С.А.",
-                        "group": "ТД-13",
-                        "room": "24",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            },
-            {
-                "date": "2026-12-08",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Литература",
-                "otUnits": [
-                    {
-                        "teacher": "Чалая С.А.",
-                        "group": "ТД-13",
-                        "room": "24",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            }
-        ]
-    },
-    {
         "date": "2026-12-09",
         "scheduleType": "COMMON",
         "lessons": [
@@ -83,7 +20,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-09",
@@ -102,7 +40,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED"
+                "state": "CHANGED",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-09",
@@ -129,7 +68,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED"
+                "state": "CHANGED",
+                "combinedGroups": []
             }
         ]
     },
@@ -154,7 +94,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-10",
@@ -173,7 +114,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-10",
@@ -192,7 +134,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -217,7 +160,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-11",
@@ -236,7 +180,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-11",
@@ -255,7 +200,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -280,7 +226,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-12",
@@ -299,7 +246,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-12",
@@ -318,7 +266,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-12",
@@ -337,7 +286,11 @@
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": [
+                    "БД-11",
+                    "БУ-11"
+                ]
             }
         ]
     },
@@ -362,7 +315,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -381,7 +335,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -400,7 +355,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -410,7 +366,8 @@
                 "subject": "Классный час",
                 "otUnits": [],
                 "type": "CLASS_HOUR",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -435,7 +392,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-15",
@@ -454,7 +412,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-15",
@@ -473,7 +432,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -498,7 +458,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-16",
@@ -517,7 +478,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-16",
@@ -527,24 +489,25 @@
                 "subject": "Иностранный язык",
                 "otUnits": [
                     {
-                        "teacher": "Марченко С.П.",
-                        "group": "ТД-13",
-                        "room": "13",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
                         "teacher": "Крылова О.В.",
                         "group": "ТД-13",
                         "room": "34",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Марченко С.П.",
+                        "group": "ТД-13",
+                        "room": "13",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -569,7 +532,11 @@
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": [
+                    "БД-11",
+                    "БУ-11"
+                ]
             },
             {
                 "date": "2026-12-17",
@@ -588,7 +555,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-17",
@@ -607,7 +575,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-17",
@@ -626,7 +595,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -651,7 +621,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-18",
@@ -670,7 +641,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-18",
@@ -689,7 +661,11 @@
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": [
+                    "БД-11",
+                    "БУ-11"
+                ]
             }
         ]
     },
@@ -714,7 +690,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-19",
@@ -733,7 +710,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-19",
@@ -752,7 +730,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-19",
@@ -771,7 +750,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -796,7 +776,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-21",
@@ -815,7 +796,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-21",
@@ -834,7 +816,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-21",
@@ -844,7 +827,8 @@
                 "subject": "Классный час",
                 "otUnits": [],
                 "type": "CLASS_HOUR",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     }

@@ -1,49 +1,5 @@
 [
     {
-        "date": "2026-12-08",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-08",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Применение программно- аппаратных средств защиты информации в инфокоммуникационных системах и сетях связи",
-                "otUnits": [
-                    {
-                        "teacher": "Бойнар И.Н.",
-                        "group": "ИКС-41",
-                        "room": "401",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-12-08",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Применение программно- аппаратных средств защиты информации в инфокоммуникационных системах и сетях связи",
-                "otUnits": [
-                    {
-                        "teacher": "Бойнар И.Н.",
-                        "group": "ИКС-41",
-                        "room": "401",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            }
-        ]
-    },
-    {
         "date": "2026-12-09",
         "scheduleType": "COMMON",
         "lessons": [
@@ -64,7 +20,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-09",
@@ -83,7 +40,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-09",
@@ -102,7 +60,10 @@
                     }
                 ],
                 "type": "OTHER",
-                "state": "ADDED"
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ИКС-51"
+                ]
             },
             {
                 "date": "2026-12-09",
@@ -121,7 +82,8 @@
                     }
                 ],
                 "type": "OTHER",
-                "state": "ADDED"
+                "state": "ADDED",
+                "combinedGroups": []
             }
         ]
     },
@@ -146,7 +108,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-10",
@@ -165,7 +128,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-10",
@@ -184,7 +148,8 @@
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-10",
@@ -203,7 +168,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -228,7 +194,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-11",
@@ -247,7 +214,8 @@
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-11",
@@ -274,7 +242,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     }

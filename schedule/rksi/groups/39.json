@@ -1,87 +1,5 @@
 [
     {
-        "date": "2026-12-08",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-08",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Физика",
-                "otUnits": [
-                    {
-                        "teacher": "Пятибратов Д.В.",
-                        "group": "ИКС-23",
-                        "room": "210",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-12-08",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "ФИЗКУЛЬТУРА",
-                "otUnits": [
-                    {
-                        "teacher": "Щербакова Э.Н.",
-                        "group": "ИКС-23",
-                        "room": "с/з4",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-12-08",
-                "number": 6,
-                "startTime": "16:40",
-                "endTime": "18:10",
-                "subject": "Математические методы решения типовых прикладных задач",
-                "otUnits": [
-                    {
-                        "teacher": "Болховитина О.И.",
-                        "group": "ИКС-23",
-                        "room": "416",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-12-08",
-                "number": 7,
-                "startTime": "18:20",
-                "endTime": "19:50",
-                "subject": "Теория электрических цепей",
-                "otUnits": [
-                    {
-                        "teacher": "Иванов В.С.",
-                        "group": "ИКС-23",
-                        "room": "324",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON"
-            }
-        ]
-    },
-    {
         "date": "2026-12-09",
         "scheduleType": "COMMON",
         "lessons": [
@@ -102,7 +20,10 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED"
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИКС-22"
+                ]
             },
             {
                 "date": "2026-12-09",
@@ -121,7 +42,10 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED"
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИКС-22"
+                ]
             },
             {
                 "date": "2026-12-09",
@@ -140,7 +64,10 @@
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "CHANGED"
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИКС-22"
+                ]
             },
             {
                 "date": "2026-12-09",
@@ -159,7 +86,10 @@
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "CHANGED"
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИКС-22"
+                ]
             }
         ]
     },
@@ -184,7 +114,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-10",
@@ -203,7 +134,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-10",
@@ -222,7 +154,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-10",
@@ -241,7 +174,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -266,7 +200,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-11",
@@ -293,7 +228,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-11",
@@ -312,7 +248,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -337,7 +274,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-12",
@@ -356,7 +294,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-12",
@@ -375,7 +314,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -400,7 +340,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -410,7 +351,8 @@
                 "subject": "Классный час",
                 "otUnits": [],
                 "type": "CLASS_HOUR",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -429,7 +371,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -448,7 +391,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-14",
@@ -467,7 +411,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -492,7 +437,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-15",
@@ -511,7 +457,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-15",
@@ -530,7 +477,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-15",
@@ -549,7 +497,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -574,7 +523,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-16",
@@ -593,7 +543,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -626,7 +577,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-18",
@@ -645,7 +597,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-18",
@@ -664,7 +617,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -689,7 +643,10 @@
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ИКС-22"
+                ]
             },
             {
                 "date": "2026-12-19",
@@ -708,7 +665,10 @@
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON"
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ИКС-22"
+                ]
             }
         ]
     }
