@@ -888,6 +888,34 @@
         ]
     },
     {
+        "date": "2026-12-17",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-17",
+                "number": 6,
+                "startTime": "17:00",
+                "endTime": "18:30",
+                "subject": "СП в ПД",
+                "otUnits": [
+                    {
+                        "teacher": "Акперов Г.И.",
+                        "group": "ИДК203",
+                        "room": "315",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "МДК203"
+                ]
+            }
+        ]
+    },
+    {
         "date": "2026-12-18",
         "scheduleType": "COMMON",
         "lessons": [
@@ -976,22 +1004,16 @@
                 "type": "LECTURE",
                 "state": "COMMON",
                 "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-22",
-        "scheduleType": "COMMON",
-        "lessons": [
+            },
             {
-                "date": "2026-12-22",
-                "number": 8,
-                "startTime": "20:20",
-                "endTime": "21:50",
+                "date": "2026-12-19",
+                "number": 5,
+                "startTime": "15:10",
+                "endTime": "16:40",
                 "subject": "СП в ПД",
                 "otUnits": [
                     {
-                        "teacher": "Акперов И.Г.",
+                        "teacher": "Акперов Г.И.",
                         "group": "ИДК203",
                         "room": "315",
                         "additional": "1",
@@ -1001,7 +1023,9 @@
                 ],
                 "type": "LECTURE",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "МДК203"
+                ]
             }
         ]
     },
