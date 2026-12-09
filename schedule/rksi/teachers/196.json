@@ -91,6 +91,26 @@
         "lessons": [
             {
                 "date": "2026-12-10",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "УП",
+                "otUnits": [
+                    {
+                        "teacher": "Шульга К.А.",
+                        "group": "ИКС-43",
+                        "room": "325",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
                 "number": 6,
                 "startTime": "16:40",
                 "endTime": "18:10",
@@ -106,7 +126,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -119,14 +139,14 @@
                     {
                         "teacher": "Шульга К.А.",
                         "group": "ИКС-23",
-                        "room": "404",
+                        "room": "114а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]

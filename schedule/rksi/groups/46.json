@@ -53,22 +53,62 @@
         "lessons": [
             {
                 "date": "2026-12-10",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Планирование и организация работы структурного подразделения",
+                "otUnits": [
+                    {
+                        "teacher": "Згонникова Т.Ф.",
+                        "group": "ИКС-51",
+                        "room": "110а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "Планирование и организация работы структурного подразделения",
+                "otUnits": [
+                    {
+                        "teacher": "Згонникова Т.Ф.",
+                        "group": "ИКС-51",
+                        "room": "110а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Теоретические основы конвергенции логических, интеллектуальных сетей и инфокоммуникационных технолог",
+                "subject": "Планирование и организация работы структурного подразделения",
                 "otUnits": [
                     {
-                        "teacher": "Файзуллин А.О.",
+                        "teacher": "Згонникова Т.Ф.",
                         "group": "ИКС-51",
-                        "room": "210а",
+                        "room": "110а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -88,7 +128,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -108,7 +148,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

@@ -91,22 +91,42 @@
         "lessons": [
             {
                 "date": "2026-12-10",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Разработка мобильных приложений",
+                "otUnits": [
+                    {
+                        "teacher": "Черевко А.Д.",
+                        "group": "ИС-35",
+                        "room": "Общ1-1",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Основы программирования беспилотных летательных аппаратов",
+                "subject": "Разработка мобильных приложений",
                 "otUnits": [
                     {
-                        "teacher": "Сулавко С.Н.",
+                        "teacher": "Черевко А.Д.",
                         "group": "ИС-35",
-                        "room": "415",
+                        "room": "Общ1-1",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -119,14 +139,14 @@
                     {
                         "teacher": "Черевко А.Д.",
                         "group": "ИС-35",
-                        "room": "312",
+                        "room": "Общ1-2",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -134,20 +154,31 @@
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Разработка программных модулей",
+                "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Зинько Е.С.",
+                        "teacher": "Черноштан О.Н.",
                         "group": "ИС-35",
-                        "room": "213",
+                        "room": "411",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лебедева М.В.",
+                        "group": "ИС-35",
+                        "room": "303",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-22",
+                    "ИС-34"
+                ]
             },
             {
                 "date": "2026-12-10",
@@ -166,7 +197,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

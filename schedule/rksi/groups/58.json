@@ -49,19 +49,29 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ИС-41"
+                ]
             },
             {
                 "date": "2026-12-09",
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Психология общения",
+                "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Марышева О.В.",
+                        "teacher": "Прыгунова Т.А.",
                         "group": "ИС-21",
-                        "room": "318",
+                        "room": "104",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лебедева М.В.",
+                        "group": "ИС-21",
+                        "room": "320",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -69,7 +79,10 @@
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ИС-23",
+                    "СА-34"
+                ]
             },
             {
                 "date": "2026-12-09",
@@ -99,22 +112,42 @@
         "lessons": [
             {
                 "date": "2026-12-10",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "Основы кибернетики и робототехники",
+                "otUnits": [
+                    {
+                        "teacher": "Сулавко С.Н.",
+                        "group": "ИС-21",
+                        "room": "122",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "ФИЗКУЛЬТУРА",
+                "subject": "Операционные системы и среды",
                 "otUnits": [
                     {
-                        "teacher": "Щербакова Э.Н.",
+                        "teacher": "Малая М.А.",
                         "group": "ИС-21",
-                        "room": "с/з1",
+                        "room": "422",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -155,7 +188,9 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ИС-25"
+                ]
             },
             {
                 "date": "2026-12-10",
@@ -174,7 +209,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

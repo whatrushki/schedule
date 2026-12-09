@@ -28,30 +28,10 @@
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Биология",
+                "subject": "Физика",
                 "otUnits": [
                     {
-                        "teacher": "Кравченко И.Ю.",
-                        "group": "СА-16",
-                        "room": "411",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-09",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Математика",
-                "otUnits": [
-                    {
-                        "teacher": "Чепурная Е.Г.",
+                        "teacher": "Барна Н.В.",
                         "group": "СА-16",
                         "room": "216",
                         "additional": "1",
@@ -60,7 +40,27 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-09",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Барна Н.В.",
+                        "group": "СА-16",
+                        "room": "216",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]
@@ -74,19 +74,19 @@
                 "number": 1,
                 "startTime": "08:00",
                 "endTime": "09:30",
-                "subject": "Индивидуальный проект",
+                "subject": "Физика",
                 "otUnits": [
                     {
-                        "teacher": "Бакулярова И.Н.",
+                        "teacher": "Барна Н.В.",
                         "group": "СА-16",
-                        "room": "320",
+                        "room": "110",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -94,20 +94,22 @@
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Математика",
+                "subject": "Информатика",
                 "otUnits": [
                     {
-                        "teacher": "Чепурная Е.Г.",
+                        "teacher": "Арутюнян М.А.",
                         "group": "СА-16",
-                        "room": "216",
+                        "room": "324",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ТЭС-13"
+                ]
             },
             {
                 "date": "2026-12-10",
@@ -119,14 +121,14 @@
                     {
                         "teacher": "Муравьева М.П.",
                         "group": "СА-16",
-                        "room": "410",
+                        "room": "324",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -139,14 +141,14 @@
                     {
                         "teacher": "Муравьева М.П.",
                         "group": "СА-16",
-                        "room": "217",
+                        "room": "324",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]

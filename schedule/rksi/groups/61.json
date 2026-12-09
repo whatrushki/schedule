@@ -91,29 +91,31 @@
         "lessons": [
             {
                 "date": "2026-12-10",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "ФИЗКУЛЬТУРА",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Операционные системы и среды",
                 "otUnits": [
                     {
-                        "teacher": "Щербакова Э.Н.",
+                        "teacher": "Кротенко Е.М.",
                         "group": "ИС-24",
-                        "room": "с/з3",
+                        "room": "220",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ИС-42"
+                ]
             },
             {
                 "date": "2026-12-10",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
                 "subject": "Основы кибернетики и робототехники",
                 "otUnits": [
                     {
@@ -126,7 +128,27 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "ФИЗКУЛЬТУРА",
+                "otUnits": [
+                    {
+                        "teacher": "Щербакова Э.Н.",
+                        "group": "ИС-24",
+                        "room": "с/з4",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -174,7 +196,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]
