@@ -91,6 +91,26 @@
         "lessons": [
             {
                 "date": "2026-12-11",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "Доп.занятие",
+                "otUnits": [
+                    {
+                        "teacher": "Кузнецова А.В.",
+                        "group": "ИБТ-23",
+                        "room": "31",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
@@ -99,14 +119,14 @@
                     {
                         "teacher": "Дущенков Д.А.",
                         "group": "ИБТ-23",
-                        "room": "29",
+                        "room": "21",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -114,19 +134,19 @@
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Экономика и управление",
+                "subject": "Основы алгоритмизации и программирования",
                 "otUnits": [
                     {
-                        "teacher": "Леонова И.Ю.",
+                        "teacher": "Дущенков Д.А",
                         "group": "ИБТ-23",
-                        "room": "41",
+                        "room": "21",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -134,19 +154,19 @@
                 "number": 6,
                 "startTime": "16:40",
                 "endTime": "18:10",
-                "subject": "Экономика и управление",
+                "subject": "История",
                 "otUnits": [
                     {
-                        "teacher": "Леонова И.Ю.",
+                        "teacher": "Упорова Л.В.",
                         "group": "ИБТ-23",
-                        "room": "41",
+                        "room": "13",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]

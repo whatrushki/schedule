@@ -5,22 +5,42 @@
         "lessons": [
             {
                 "date": "2026-12-11",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Дущенков Д.А",
+                        "group": "ИБА-11",
+                        "room": "21",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
                 "subject": "Информатика",
                 "otUnits": [
                     {
-                        "teacher": "Дущенков Даниил Александрович",
+                        "teacher": "Дущенков Д.А.",
                         "group": "ИБА-11",
-                        "room": "29",
+                        "room": "21",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -31,16 +51,16 @@
                 "subject": "Информатика",
                 "otUnits": [
                     {
-                        "teacher": "Дущенков Даниил Александрович",
+                        "teacher": "Дущенков Д.А.",
                         "group": "ИБА-12",
-                        "room": "29",
+                        "room": "21",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -51,16 +71,16 @@
                 "subject": "Основы алгоритмизации и программирования",
                 "otUnits": [
                     {
-                        "teacher": "Дущенков Даниил Александрович",
+                        "teacher": "Дущенков Д.А.",
                         "group": "ИБТ-23",
-                        "room": "29",
+                        "room": "21",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -71,16 +91,16 @@
                 "subject": "Основы алгоритмизации и программирования",
                 "otUnits": [
                     {
-                        "teacher": "Дущенков Даниил Александрович",
-                        "group": "ИБТ-21",
-                        "room": "29",
+                        "teacher": "Дущенков Д.А",
+                        "group": "ИБТ-23",
+                        "room": "21",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -100,7 +120,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

@@ -79,6 +79,26 @@
         "lessons": [
             {
                 "date": "2026-12-11",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Биология",
+                "otUnits": [
+                    {
+                        "teacher": "Хайлова Л.В.",
+                        "group": "СА-11",
+                        "room": "305",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
@@ -87,14 +107,14 @@
                     {
                         "teacher": "Коханова Л.Н.",
                         "group": "СА-11",
-                        "room": "314",
+                        "room": "416",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -107,14 +127,14 @@
                     {
                         "teacher": "Иваненков П.П.",
                         "group": "СА-11",
-                        "room": "406",
+                        "room": "404",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -134,7 +154,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]
@@ -446,17 +466,17 @@
                 "subject": "Иностранный язык",
                 "otUnits": [
                     {
-                        "teacher": "Прыгунова Т.А.",
+                        "teacher": "Ужегова Е.А.",
                         "group": "СА-11",
-                        "room": "104",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Ужегова Е.А.",
+                        "teacher": "Прыгунова Т.А.",
                         "group": "СА-11",
-                        "room": "307",
+                        "room": "104",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

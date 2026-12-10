@@ -1,51 +1,5 @@
 [
     {
-        "date": "2026-12-09",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-09",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "Статистика",
-                "otUnits": [
-                    {
-                        "teacher": "Шумина О.О.",
-                        "group": "БУ-22",
-                        "room": "17",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-09",
-                "number": 6,
-                "startTime": "16:40",
-                "endTime": "18:10",
-                "subject": "ФИЗКУЛЬТУРА",
-                "otUnits": [
-                    {
-                        "teacher": "Беспалова Н.В.",
-                        "group": "БУ-22",
-                        "room": "с/з1",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-10",
         "scheduleType": "COMMON",
         "lessons": [
@@ -54,8 +8,16 @@
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Экономика организации",
+                "subject": "Обществознание",
                 "otUnits": [
+                    {
+                        "teacher": "Упорова Л.В.",
+                        "group": "БУ-22",
+                        "room": "17",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Леонова И.Ю.",
                         "group": "БУ-22",
@@ -74,8 +36,16 @@
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Правовое обеспечение профессиональной деятельности",
+                "subject": "Обществознание",
                 "otUnits": [
+                    {
+                        "teacher": "Упорова Л.В.",
+                        "group": "БУ-22",
+                        "room": "17",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Хачикян Л.Г.",
                         "group": "БУ-22",
@@ -94,19 +64,19 @@
                 "number": 6,
                 "startTime": "16:40",
                 "endTime": "18:10",
-                "subject": "Обществознание",
+                "subject": "Экономика организации",
                 "otUnits": [
                     {
-                        "teacher": "Упорова Л.В.",
+                        "teacher": "Леонова И.Ю.",
                         "group": "БУ-22",
-                        "room": "13",
+                        "room": "41",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -114,27 +84,19 @@
                 "number": 7,
                 "startTime": "18:20",
                 "endTime": "19:50",
-                "subject": "Обществознание",
+                "subject": "Документационное обеспечение управления",
                 "otUnits": [
-                    {
-                        "teacher": "Упорова Л.В.",
-                        "group": "БУ-22",
-                        "room": "13",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Селезень И.В.",
                         "group": "БУ-22",
-                        "room": "29",
+                        "room": "41",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]
@@ -188,19 +150,19 @@
                 "number": 6,
                 "startTime": "16:40",
                 "endTime": "18:10",
-                "subject": "Основы бухгалтерского учета",
+                "subject": "Математика",
                 "otUnits": [
                     {
-                        "teacher": "Хачадурова Е.В.",
+                        "teacher": "Гончарова Ю.В.",
                         "group": "БУ-22",
-                        "room": "45",
+                        "room": "47",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -220,7 +182,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

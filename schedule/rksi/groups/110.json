@@ -106,7 +106,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -119,14 +119,14 @@
                     {
                         "teacher": "Гончарова Ю.В.",
                         "group": "ТД-11",
-                        "room": "21",
+                        "room": "47",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -134,19 +134,41 @@
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Основы безопасности и защиты Родины",
+                "subject": "География",
                 "otUnits": [
                     {
-                        "teacher": "Бодло А.О.",
+                        "teacher": "Видинеева Е.А.",
                         "group": "ТД-11",
-                        "room": "28",
+                        "room": "36",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ТД-13"
+                ]
+            },
+            {
+                "date": "2026-12-11",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "Математика",
+                "otUnits": [
+                    {
+                        "teacher": "Гончарова Ю.В.",
+                        "group": "ТД-11",
+                        "room": "47",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
                 "combinedGroups": []
             }
         ]
@@ -306,17 +328,17 @@
                 "subject": "Иностранный язык",
                 "otUnits": [
                     {
-                        "teacher": "Марченко С.П.",
+                        "teacher": "Ляшенко Д.И.",
                         "group": "ТД-11",
-                        "room": "13",
+                        "room": "44",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Ляшенко Д.И.",
+                        "teacher": "Марченко С.П.",
                         "group": "ТД-11",
-                        "room": "44",
+                        "room": "13",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null

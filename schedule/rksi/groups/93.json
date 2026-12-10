@@ -5,6 +5,26 @@
         "lessons": [
             {
                 "date": "2026-12-10",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "Основы электротехники",
+                "otUnits": [
+                    {
+                        "teacher": "Студенникова Д.А.",
+                        "group": "СА-24",
+                        "room": "214",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
@@ -28,22 +48,20 @@
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Дискретная математика с элементами математической логики",
+                "subject": "ФИЗКУЛЬТУРА",
                 "otUnits": [
                     {
-                        "teacher": "Долгополая А.С.",
+                        "teacher": "Щербакова Э.Н.",
                         "group": "СА-24",
-                        "room": "110",
+                        "room": "с/з1",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": [
-                    "СА-27"
-                ]
+                "state": "REMOVED",
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-10",
@@ -93,22 +111,42 @@
         "lessons": [
             {
                 "date": "2026-12-11",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Дискретная математика с элементами математической логики",
+                "otUnits": [
+                    {
+                        "teacher": "Долгополая А.С.",
+                        "group": "СА-24",
+                        "room": "121",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Основы электротехники",
+                "subject": "Дискретная математика с элементами математической логики",
                 "otUnits": [
                     {
-                        "teacher": "Студенникова Д.А.",
+                        "teacher": "Долгополая А.С.",
                         "group": "СА-24",
-                        "room": "303",
+                        "room": "121",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -116,19 +154,19 @@
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Основы электротехники",
+                "subject": "Дискретная математика с элементами математической логики",
                 "otUnits": [
                     {
-                        "teacher": "Студенникова Д.А.",
+                        "teacher": "Долгополая А.С.",
                         "group": "СА-24",
-                        "room": "318",
+                        "room": "121",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -141,14 +179,14 @@
                     {
                         "teacher": "Долгополая А.С.",
                         "group": "СА-24",
-                        "room": "414",
+                        "room": "121",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -168,7 +206,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

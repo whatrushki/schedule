@@ -79,22 +79,42 @@
         "lessons": [
             {
                 "date": "2026-12-11",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "Информационные технологии",
+                "otUnits": [
+                    {
+                        "teacher": "Трищук С.А.",
+                        "group": "СА-25",
+                        "room": "213",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "ФИЗКУЛЬТУРА",
+                "subject": "Информационные технологии",
                 "otUnits": [
                     {
-                        "teacher": "Щербакова Э.Н.",
+                        "teacher": "Трищук С.А.",
                         "group": "СА-25",
-                        "room": "с/з1",
+                        "room": "213",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -107,14 +127,14 @@
                     {
                         "teacher": "Муравьева М.П.",
                         "group": "СА-25",
-                        "room": "216",
+                        "room": "318",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -127,14 +147,14 @@
                     {
                         "teacher": "Каверзнева Е.Ю.",
                         "group": "СА-25",
-                        "room": "213",
+                        "room": "404",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -154,7 +174,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

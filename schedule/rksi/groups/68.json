@@ -51,6 +51,26 @@
         "lessons": [
             {
                 "date": "2026-12-11",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Системное программирование",
+                "otUnits": [
+                    {
+                        "teacher": "Кошкина А.А.",
+                        "group": "ИС-32",
+                        "room": "220",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
@@ -59,14 +79,14 @@
                     {
                         "teacher": "Сулавко С.Н.",
                         "group": "ИС-32",
-                        "room": "415",
+                        "room": "122",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -114,7 +134,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

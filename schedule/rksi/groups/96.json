@@ -48,12 +48,12 @@
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Элементы высшей математики",
+                "subject": "Информационные технологии",
                 "otUnits": [
                     {
-                        "teacher": "Долгополая А.С.",
+                        "teacher": "Трищук С.А.",
                         "group": "СА-27",
-                        "room": "110",
+                        "room": "213",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -62,7 +62,7 @@
                 "type": "COMMON",
                 "state": "CHANGED",
                 "combinedGroups": [
-                    "СА-24"
+                    "СА-23"
                 ]
             },
             {
@@ -83,7 +83,9 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "СА-21"
+                ]
             }
         ]
     },
@@ -108,7 +110,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -144,19 +146,19 @@
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Операционные системы и среды",
+                "subject": "Элементы высшей математики",
                 "otUnits": [
                     {
-                        "teacher": "Ляшенко П.А.",
+                        "teacher": "Долгополая А.С.",
                         "group": "СА-27",
-                        "room": "109",
+                        "room": "121",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -169,14 +171,34 @@
                     {
                         "teacher": "Долгополая А.С.",
                         "group": "СА-27",
-                        "room": "412",
+                        "room": "121",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 7,
+                "startTime": "18:20",
+                "endTime": "19:50",
+                "subject": "Элементы высшей математики",
+                "otUnits": [
+                    {
+                        "teacher": "Долгополая А.С.",
+                        "group": "СА-27",
+                        "room": "121",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
                 "combinedGroups": []
             }
         ]

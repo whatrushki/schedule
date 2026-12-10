@@ -13,7 +13,7 @@
                     {
                         "teacher": "Поддубный А.А.",
                         "group": "ИБА-24",
-                        "room": "415",
+                        "room": "122",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -71,22 +71,42 @@
         "lessons": [
             {
                 "date": "2026-12-11",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "История",
+                "otUnits": [
+                    {
+                        "teacher": "Ерёменко О.А.",
+                        "group": "ИБА-24",
+                        "room": "32",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Социальная психология",
+                "subject": "История",
                 "otUnits": [
                     {
-                        "teacher": "Рыбак Е.Ю.",
+                        "teacher": "Ерёменко О.А.",
                         "group": "ИБА-24",
-                        "room": "44",
+                        "room": "32",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -99,22 +119,14 @@
                     {
                         "teacher": "Ляшенко Д.И.",
                         "group": "ИБА-24",
-                        "room": "32",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Савченко А.А.",
-                        "group": "ИБА-24",
-                        "room": "38",
+                        "room": "36",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -134,7 +146,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]
@@ -452,17 +464,17 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Ляшенко Д.И.",
+                        "teacher": "Савченко А.А.",
                         "group": "ИБА-24",
-                        "room": "44",
+                        "room": "38",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Савченко А.А.",
+                        "teacher": "Ляшенко Д.И.",
                         "group": "ИБА-24",
-                        "room": "38",
+                        "room": "44",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
