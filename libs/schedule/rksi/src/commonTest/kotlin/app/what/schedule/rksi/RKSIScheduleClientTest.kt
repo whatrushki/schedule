@@ -515,4 +515,27 @@ class RKSIScheduleClientTest {
         assertEquals(LessonStateDto.COMMON, merged.first().state)
         assertEquals("Математическое моделирование", merged.first().subject)
     }
+
+    @Test
+    fun `replacements parser splits slash-delimited groups so СА-18_11 matches СА-18 and ИС-31_ИС-32 matches both`() {
+        val sheets = mapOf(
+            "Пара 4" to listOf(
+                listOf("Аудитория", "Группа", "Преподаватель"),
+                listOf("410", "СА-18/11", "Упорова Л.В."),
+                listOf("415", "ИС-31/ИС-32", "Трифанкова А.А.")
+            )
+        )
+
+        val sa18 = RKSIReplacementsParser.parse(sheets, columns = 1, date = LocalDate(2026, 12, 12)) { _, group ->
+            group == "СА-18"
+        }
+        assertEquals(1, sa18.size)
+        assertEquals("СА-18", sa18.first().otUnits.first().group)
+
+        val is32 = RKSIReplacementsParser.parse(sheets, columns = 1, date = LocalDate(2026, 12, 12)) { _, group ->
+            group == "ИС-32"
+        }
+        assertEquals(1, is32.size)
+        assertEquals("ИС-32", is32.first().otUnits.first().group)
+    }
 }

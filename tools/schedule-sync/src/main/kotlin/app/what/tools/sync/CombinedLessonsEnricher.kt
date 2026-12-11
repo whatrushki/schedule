@@ -18,9 +18,16 @@ private data class CombinedSlotKey(
 )
 
 private val COMBINED_ROOM_PREFIX_REGEX = Regex("""(?:^|(?<=[\s,;]))(?:ауд\.?|каб\.?|aud\.?)\s*""", RegexOption.IGNORE_CASE)
+private val COMBINED_TEACHER_TITLE_REGEX = Regex("""^(?:(?:ст\.?\s*преп\.?|преп\.?|доц\.?|проф\.?|асс\.?|зав\.?\s*каф\.?)\s+)+""", RegexOption.IGNORE_CASE)
+private val COMBINED_DORM_ROOM_REGEX = Regex("""^общ\.?\s*(?:№\s*)?(\d+)(?:\s*[-—–./]\s*[0-9а-яa-z]+)?$""")
+private val COMBINED_GYM_ROOM_REGEX = Regex("""^с[/\\.]?\s*з\.?\s*(?:№\s*)?\d*$""")
 private val COMBINED_BRACKETS_REGEX = Regex("""\[.*?\]""")
 private val COMBINED_TEACHER_SPLIT_REGEX = Regex("""[,;\n/]""")
 private val COMBINED_WHITESPACE_REGEX = Regex("""\s+""")
+private val COMBINED_IGNORED_MARKERS = setOf(
+    "-", "—", "–", "_",
+    "вакансия", "исключен", "ремонт", "кпк", "нет", "свободно", "занято"
+)
 
 private fun normalizeCombinedText(raw: String): String = raw
     .replace('\u00A0', ' ')
@@ -36,21 +43,23 @@ private fun normalizeCombinedText(raw: String): String = raw
     .replace("h", "н", ignoreCase = true)
     .replace("b", "в", ignoreCase = true)
     .lowercase()
+    .replace('ё', 'е')
 
 private fun extractTeacherKeys(rawTeacher: String): List<String> {
     return COMBINED_TEACHER_SPLIT_REGEX.split(rawTeacher)
         .mapNotNull { part ->
-            val cleaned = COMBINED_BRACKETS_REGEX.replace(part, "")
-                .replace('\u00A0', ' ')
-                .replace(COMBINED_WHITESPACE_REGEX, " ")
-                .trim()
+            val cleaned = COMBINED_TEACHER_TITLE_REGEX.replace(
+                COMBINED_BRACKETS_REGEX.replace(part, "")
+                    .replace('\u00A0', ' ')
+                    .replace(COMBINED_WHITESPACE_REGEX, " ")
+                    .trim(),
+                ""
+            ).trim()
+            val normalizedMarker = normalizeCombinedText(cleaned)
             if (cleaned.isBlank() ||
-                cleaned == "-" ||
-                cleaned == "—" ||
-                cleaned == "–" ||
-                cleaned == "_" ||
-                cleaned.equals("вакансия", ignoreCase = true) ||
-                cleaned.startsWith("вакансия", ignoreCase = true)
+                normalizedMarker in COMBINED_IGNORED_MARKERS ||
+                normalizedMarker.startsWith("вакансия") ||
+                normalizedMarker.startsWith("исключен")
             ) {
                 return@mapNotNull null
             }
@@ -76,7 +85,14 @@ private fun normalizeRoomKey(rawRoom: String): String {
     if (trimmed.isBlank() || trimmed == "-" || trimmed == "—" || trimmed == "–" || trimmed == "_") {
         return ""
     }
-    return normalizeCombinedText(trimmed)
+    val normalizedText = normalizeCombinedText(trimmed)
+    COMBINED_DORM_ROOM_REGEX.matchEntire(normalizedText)?.let { match ->
+        return "общ${match.groupValues[1]}"
+    }
+    if (COMBINED_GYM_ROOM_REGEX.matches(normalizedText)) {
+        return "с/з"
+    }
+    return normalizedText
         .replace(COMBINED_WHITESPACE_REGEX, "")
         .replace("-", "")
         .replace("—", "")
@@ -101,6 +117,10 @@ private fun buildSlotKeysForUnit(
 
     val online = unit.onlineUrl?.trim()?.lowercase()?.takeIf { it.isNotBlank() }
     val roomKey = normalizeRoomKey(unit.room)
+    val buildingKey = normalizeCombinedText(unit.additional)
+        .replace(COMBINED_WHITESPACE_REGEX, "")
+        .trim()
+        .let { if (it in COMBINED_IGNORED_MARKERS || it.isBlank()) "" else it }
     val subjectRaw = unit.subject?.takeIf { it.isNotBlank() } ?: lesson.subject
     val subjectKey = normalizeCombinedText(subjectRaw)
         .replace(COMBINED_WHITESPACE_REGEX, " ")
@@ -108,7 +128,7 @@ private fun buildSlotKeysForUnit(
 
     val locationKey = when {
         online != null -> "url:$online"
-        roomKey.isNotEmpty() -> "room:$roomKey"
+        roomKey.isNotEmpty() -> if (buildingKey.isNotEmpty()) "room:$buildingKey:$roomKey" else "room:$roomKey"
         subjectKey.isNotEmpty() -> "subj:$subjectKey"
         else -> return emptyList()
     }
