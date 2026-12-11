@@ -88,7 +88,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -96,19 +96,19 @@
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Информатика",
+                "subject": "Химия",
                 "otUnits": [
                     {
-                        "teacher": "Шабранская П.Е.",
+                        "teacher": "Кравченко И.Ю.",
                         "group": "ИКС-13",
-                        "room": "303",
+                        "room": "410",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -116,19 +116,39 @@
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Химия",
+                "subject": "Математика",
                 "otUnits": [
                     {
-                        "teacher": "Кравченко И.Ю.",
+                        "teacher": "Марченко С.В.",
                         "group": "ИКС-13",
-                        "room": "411",
+                        "room": "114",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "Математика",
+                "otUnits": [
+                    {
+                        "teacher": "Марченко С.В.",
+                        "group": "ИКС-13",
+                        "room": "114",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
                 "combinedGroups": []
             }
         ]

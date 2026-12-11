@@ -71,6 +71,26 @@
         "lessons": [
             {
                 "date": "2026-12-12",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "Администрирование сетевых операционных систем",
+                "otUnits": [
+                    {
+                        "teacher": "Савчук И.С.",
+                        "group": "СА-35",
+                        "room": "303",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
@@ -79,14 +99,14 @@
                     {
                         "teacher": "Савчук И.С.",
                         "group": "СА-35",
-                        "room": "121",
+                        "room": "303",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -99,14 +119,14 @@
                     {
                         "teacher": "Савчук И.С.",
                         "group": "СА-35",
-                        "room": "121",
+                        "room": "303",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -119,14 +139,14 @@
                     {
                         "teacher": "Савчук И.С.",
                         "group": "СА-35",
-                        "room": "121",
+                        "room": "303",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -146,7 +166,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]
@@ -695,17 +715,17 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Новосельцева Е.Ф.",
+                        "teacher": "Ефремова О.П.",
                         "group": "СА-35",
-                        "room": "209а",
+                        "room": "111",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Ефремова О.П.",
+                        "teacher": "Новосельцева Е.Ф.",
                         "group": "СА-35",
-                        "room": "111",
+                        "room": "209а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

@@ -131,6 +131,26 @@
         "lessons": [
             {
                 "date": "2026-12-12",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "ФИЗКУЛЬТУРА",
+                "otUnits": [
+                    {
+                        "teacher": "Гузов А.В.",
+                        "group": "ИКС-51",
+                        "room": "с/з2",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
@@ -154,20 +174,22 @@
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Теоретические основы конвергенции логических, интеллектуальных сетей и инфокоммуникационных технолог",
+                "subject": "ФИЗКУЛЬТУРА",
                 "otUnits": [
                     {
-                        "teacher": "Файзуллин А.О.",
+                        "teacher": "Гузов А.В.",
                         "group": "ИКС-51",
-                        "room": "210а",
+                        "room": "с/з2",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "РУП-14"
+                ]
             },
             {
                 "date": "2026-12-12",
@@ -186,7 +208,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

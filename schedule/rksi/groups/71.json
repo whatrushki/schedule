@@ -33,7 +33,7 @@
                     {
                         "teacher": "Черевко А.Д.",
                         "group": "ИС-35",
-                        "room": "110а",
+                        "room": "410",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -53,7 +53,7 @@
                     {
                         "teacher": "Черевко А.Д.",
                         "group": "ИС-35",
-                        "room": "Общ1-4",
+                        "room": "324",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -146,7 +146,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -154,20 +154,22 @@
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "ФИЗКУЛЬТУРА",
+                "subject": "Разработка мобильных приложений",
                 "otUnits": [
                     {
-                        "teacher": "Гузов А.В.",
+                        "teacher": "Черевко А.Д.",
                         "group": "ИС-35",
-                        "room": "с/з3",
+                        "room": "422",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-34"
+                ]
             },
             {
                 "date": "2026-12-12",
@@ -187,7 +189,31 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ИС-34"
+                ]
+            },
+            {
+                "date": "2026-12-12",
+                "number": 7,
+                "startTime": "18:20",
+                "endTime": "19:50",
+                "subject": "Разработка мобильных приложений",
+                "otUnits": [
+                    {
+                        "teacher": "Черевко А.Д.",
+                        "group": "ИС-35",
+                        "room": "422",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ИС-34"
+                ]
             }
         ]
     },

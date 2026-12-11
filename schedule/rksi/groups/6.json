@@ -146,7 +146,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -179,15 +179,39 @@
                     {
                         "teacher": "Гончарова Ю.В.",
                         "group": "БУ-21",
-                        "room": "13",
+                        "room": "47",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "БУ-22"
+                ]
+            },
+            {
+                "date": "2026-12-12",
+                "number": 6,
+                "startTime": "16:40",
+                "endTime": "18:10",
+                "subject": "Правовое обеспечение профессиональной деятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Хачикян Л.Г.",
+                        "group": "БУ-21",
+                        "room": "32",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ТД-22"
+                ]
             }
         ]
     },

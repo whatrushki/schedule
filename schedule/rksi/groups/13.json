@@ -91,22 +91,42 @@
         "lessons": [
             {
                 "date": "2026-12-12",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "История",
+                "otUnits": [
+                    {
+                        "teacher": "Ерёменко О.А.",
+                        "group": "ИБА-22",
+                        "room": "43",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Информатика",
+                "subject": "История",
                 "otUnits": [
                     {
-                        "teacher": "Сенчукова Н.А.",
+                        "teacher": "Ерёменко О.А.",
                         "group": "ИБА-22",
-                        "room": "21",
+                        "room": "43",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -126,7 +146,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -146,7 +166,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]
