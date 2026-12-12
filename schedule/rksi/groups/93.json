@@ -96,27 +96,19 @@
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Иностранный язык в профессиональной деятельности",
+                "subject": "Дискретная математика с элементами математической логики",
                 "otUnits": [
                     {
-                        "teacher": "Лебедева М.В.",
+                        "teacher": "Долгополая А.С.",
                         "group": "СА-24",
-                        "room": "106",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Черноштан О.Н.",
-                        "group": "СА-24",
-                        "room": "109",
+                        "room": "121",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -125,37 +117,40 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Шабранская П.Е.",
+                        "group": "СА-24",
+                        "room": "122",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИКС-33"
+                ]
             },
             {
                 "date": "2026-12-14",
                 "number": 4,
                 "startTime": "14:10",
                 "endTime": "15:40",
-                "subject": "Иностранный язык в профессиональной деятельности",
+                "subject": "Дискретная математика с элементами математической логики",
                 "otUnits": [
                     {
-                        "teacher": "Лебедева М.В.",
+                        "teacher": "Долгополая А.С.",
                         "group": "СА-24",
-                        "room": "104",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Черноштан О.Н.",
-                        "group": "СА-24",
-                        "room": "315а",
+                        "room": "121",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -166,16 +161,16 @@
                 "subject": "Элементы высшей математики",
                 "otUnits": [
                     {
-                        "teacher": "Долгополая А.С.",
+                        "teacher": "Долгополая А.С",
                         "group": "СА-24",
-                        "room": "210",
+                        "room": "121",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -186,16 +181,16 @@
                 "subject": "Элементы высшей математики",
                 "otUnits": [
                     {
-                        "teacher": "Долгополая А.С.",
+                        "teacher": "Долгополая А.С",
                         "group": "СА-24",
-                        "room": "210",
+                        "room": "121",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]

@@ -5,6 +5,26 @@
         "lessons": [
             {
                 "date": "2026-12-14",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Информационная безопасность",
+                "otUnits": [
+                    {
+                        "teacher": "Бойнар И.Н.",
+                        "group": "СА-19",
+                        "room": "401",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-14",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
@@ -13,14 +33,14 @@
                     {
                         "teacher": "Студенникова Д.А.",
                         "group": "СА-19",
-                        "room": "213",
+                        "room": "314",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -33,14 +53,14 @@
                     {
                         "teacher": "Студенникова Д.А.",
                         "group": "СА-19",
-                        "room": "213",
+                        "room": "314",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -49,29 +69,40 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Трищук С.А.",
+                        "group": "СА-19",
+                        "room": "213",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "СА-35"
+                ]
             },
             {
                 "date": "2026-12-14",
                 "number": 4,
                 "startTime": "14:10",
                 "endTime": "15:40",
-                "subject": "Стандартизация, сертификация и техническое документоведение",
+                "subject": "Информационная безопасность",
                 "otUnits": [
                     {
-                        "teacher": "Романенко Е.Л.",
+                        "teacher": "Бойнар И.Н.",
                         "group": "СА-19",
-                        "room": "418",
+                        "room": "110",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -91,7 +122,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

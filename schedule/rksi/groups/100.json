@@ -94,10 +94,10 @@
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Программное обеспечение компьютерных сетей",
+                "subject": "Администрирование сетевых операционных систем",
                 "otUnits": [
                     {
-                        "teacher": "Болгов Д.Р.",
+                        "teacher": "Хараманов Н.В.",
                         "group": "СА-34",
                         "room": "401",
                         "additional": "1",
@@ -106,7 +106,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -115,10 +115,21 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Грицай О.П",
+                        "group": "СА-34",
+                        "room": "404",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-25"
+                ]
             },
             {
                 "date": "2026-12-14",
@@ -240,17 +251,17 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Новосельцева Е.Ф.",
+                        "teacher": "Лебедева М.В.",
                         "group": "СА-34",
-                        "room": "209а",
+                        "room": "109",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Лебедева М.В.",
+                        "teacher": "Новосельцева Е.Ф.",
                         "group": "СА-34",
-                        "room": "109",
+                        "room": "209а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

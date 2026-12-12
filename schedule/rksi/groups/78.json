@@ -48,7 +48,7 @@
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Бизнес-аналитика",
+                "subject": "Предмет не указан",
                 "otUnits": [
                     {
                         "teacher": "Чумаченко С.Г.",
@@ -70,7 +70,7 @@
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Бизнес-аналитика",
+                "subject": "Предмет не указан",
                 "otUnits": [
                     {
                         "teacher": "Чумаченко С.Г.",
@@ -143,14 +143,14 @@
                     {
                         "teacher": "Корбан С.Н.",
                         "group": "ИС-45",
-                        "room": "с/з3",
+                        "room": "с/з2",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -159,10 +159,21 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Золотовская М.Ю.",
+                        "group": "ИС-45",
+                        "room": "319",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-35"
+                ]
             },
             {
                 "date": "2026-12-14",

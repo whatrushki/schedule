@@ -1,7 +1,7 @@
 [
     {
         "date": "2026-12-14",
-        "scheduleType": "COMMON",
+        "scheduleType": "WITH_CLASS_HOUR",
         "lessons": [
             {
                 "date": "2026-12-14",
@@ -11,16 +11,24 @@
                 "subject": "Бизнес-аналитика",
                 "otUnits": [
                     {
-                        "teacher": "Сулавко Сергей Николаевич",
+                        "teacher": "Сулавко С.Н.",
+                        "group": "ИС-28",
+                        "room": "122",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Сулавко С.Н.",
                         "group": "ИС-41",
-                        "room": "415",
+                        "room": "122",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -40,7 +48,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -61,6 +69,34 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-14",
+                "number": 0,
+                "startTime": "13:05",
+                "endTime": "14:05",
+                "subject": "Классный час",
+                "otUnits": [
+                    {
+                        "teacher": "Сулавко С.Н.",
+                        "group": "ИС-28",
+                        "room": "415",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Сулавко С.Н.",
+                        "group": "ИС-31",
+                        "room": "415",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "CLASS_HOUR",
+                "state": "ADDED",
                 "combinedGroups": []
             },
             {

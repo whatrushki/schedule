@@ -13,7 +13,7 @@
                     {
                         "teacher": "Ерёменко О.А.",
                         "group": "ИБА-24",
-                        "room": "42",
+                        "room": "43",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
@@ -94,19 +94,19 @@
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Элементы математической логики",
+                "subject": "Основы информационной безопасности",
                 "otUnits": [
                     {
-                        "teacher": "Наскалова О.В.",
+                        "teacher": "Шабалта А.В.",
                         "group": "ИБА-24",
-                        "room": "36",
+                        "room": "30",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -114,37 +114,6 @@
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "ФИЗКУЛЬТУРА",
-                "otUnits": [
-                    {
-                        "teacher": "Гузов А.В.",
-                        "group": "ИБА-24",
-                        "room": "с/з2",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [],
-                "type": "CLASS_HOUR",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 4,
-                "startTime": "14:10",
-                "endTime": "15:40",
                 "subject": "История",
                 "otUnits": [
                     {
@@ -157,7 +126,49 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-14",
+                "number": 0,
+                "startTime": "13:05",
+                "endTime": "14:05",
+                "subject": "Классный час",
+                "otUnits": [
+                    {
+                        "teacher": "Леонова И.Ю.",
+                        "group": "ИБА-24",
+                        "room": "44",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "CLASS_HOUR",
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "БУ-22"
+                ]
+            },
+            {
+                "date": "2026-12-14",
+                "number": 4,
+                "startTime": "14:10",
+                "endTime": "15:40",
+                "subject": "Доп.занятие",
+                "otUnits": [
+                    {
+                        "teacher": "Зурова А.Е.",
+                        "group": "ИБА-24",
+                        "room": "17",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -165,19 +176,19 @@
                 "number": 5,
                 "startTime": "16:00",
                 "endTime": "17:30",
-                "subject": "Основы информационной безопасности",
+                "subject": "Доп.занятие",
                 "otUnits": [
                     {
-                        "teacher": "Шабалта А.В.",
+                        "teacher": "Зурова А.Е.",
                         "group": "ИБА-24",
-                        "room": "33",
+                        "room": "17",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]

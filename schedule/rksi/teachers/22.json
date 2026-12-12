@@ -1,7 +1,7 @@
 [
     {
         "date": "2026-12-14",
-        "scheduleType": "COMMON",
+        "scheduleType": "WITH_CLASS_HOUR",
         "lessons": [
             {
                 "date": "2026-12-14",
@@ -11,16 +11,16 @@
                 "subject": "История",
                 "otUnits": [
                     {
-                        "teacher": "Грицай Ольга Петровна",
+                        "teacher": "Грицай О.П.",
                         "group": "РУП-12",
-                        "room": "412",
+                        "room": "410",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -31,16 +31,16 @@
                 "subject": "История",
                 "otUnits": [
                     {
-                        "teacher": "Грицай Ольга Петровна",
+                        "teacher": "Грицай О.П.",
                         "group": "ТЭС-12",
-                        "room": "412",
+                        "room": "410",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -51,16 +51,52 @@
                 "subject": "Обществознание",
                 "otUnits": [
                     {
-                        "teacher": "Грицай Ольга Петровна",
+                        "teacher": "Грицай О.П.",
+                        "group": "РУП-15",
+                        "room": "406",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Грицай О.П.",
                         "group": "ТЭС-12",
-                        "room": "412",
+                        "room": "406",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-14",
+                "number": 0,
+                "startTime": "13:05",
+                "endTime": "14:05",
+                "subject": "Классный час",
+                "otUnits": [
+                    {
+                        "teacher": "Грицай О.П",
+                        "group": "ИС-25",
+                        "room": "404",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Грицай О.П",
+                        "group": "СА-34",
+                        "room": "404",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "CLASS_HOUR",
+                "state": "ADDED",
                 "combinedGroups": []
             },
             {
@@ -71,16 +107,16 @@
                 "subject": "История России",
                 "otUnits": [
                     {
-                        "teacher": "Грицай Ольга Петровна",
+                        "teacher": "Грицай О.П.,",
                         "group": "ИКС-21",
-                        "room": "412",
+                        "room": "406",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]

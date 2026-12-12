@@ -95,10 +95,21 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Королькова О.В.",
+                        "group": "СА-21",
+                        "room": "401",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "СА-11"
+                ]
             }
         ]
     },
@@ -114,17 +125,17 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Ужегова Е.А.",
+                        "teacher": "Новосельцева Е.Ф.",
                         "group": "СА-21",
-                        "room": "307",
+                        "room": "209а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Новосельцева Е.Ф.",
+                        "teacher": "Ужегова Е.А.",
                         "group": "СА-21",
-                        "room": "209а",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

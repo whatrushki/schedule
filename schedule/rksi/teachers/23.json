@@ -1,7 +1,7 @@
 [
     {
         "date": "2026-12-14",
-        "scheduleType": "COMMON",
+        "scheduleType": "WITH_CLASS_HOUR",
         "lessons": [
             {
                 "date": "2026-12-14",
@@ -28,10 +28,10 @@
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Литература",
+                "subject": "Русский язык",
                 "otUnits": [
                     {
-                        "teacher": "Гуденко Ольга Николаевна",
+                        "teacher": "Гуденко О.Н.,",
                         "group": "ИКС-11",
                         "room": "310",
                         "additional": "1",
@@ -40,7 +40,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -61,6 +61,26 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-14",
+                "number": 0,
+                "startTime": "13:05",
+                "endTime": "14:05",
+                "subject": "Классный час",
+                "otUnits": [
+                    {
+                        "teacher": "Гуденко О.Н.",
+                        "group": "ИКС-22",
+                        "room": "310",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "CLASS_HOUR",
+                "state": "ADDED",
                 "combinedGroups": []
             }
         ]

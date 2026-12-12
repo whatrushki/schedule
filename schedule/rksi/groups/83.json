@@ -79,14 +79,14 @@
                     {
                         "teacher": "Троилина В.С.",
                         "group": "СА-11",
-                        "room": "103",
+                        "room": "305",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -94,19 +94,19 @@
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "ФИЗКУЛЬТУРА",
+                "subject": "История",
                 "otUnits": [
                     {
-                        "teacher": "Махаева П.А.",
+                        "teacher": "Иваненков П.П.",
                         "group": "СА-11",
-                        "room": "с/з1",
+                        "room": "415",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -119,14 +119,14 @@
                     {
                         "teacher": "Путинцева Ю.М.",
                         "group": "СА-11",
-                        "room": "305",
+                        "room": "318",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -135,10 +135,21 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Королькова О.В.",
+                        "group": "СА-11",
+                        "room": "401",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "СА-21"
+                ]
             }
         ]
     },
@@ -306,17 +317,17 @@
                 "subject": "Иностранный язык",
                 "otUnits": [
                     {
-                        "teacher": "Ужегова Е.А.",
+                        "teacher": "Прыгунова Т.А.",
                         "group": "СА-11",
-                        "room": "307",
+                        "room": "104",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Прыгунова Т.А.",
+                        "teacher": "Ужегова Е.А.",
                         "group": "СА-11",
-                        "room": "104",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

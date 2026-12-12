@@ -1,8 +1,28 @@
 [
     {
         "date": "2026-12-14",
-        "scheduleType": "COMMON",
+        "scheduleType": "WITH_CLASS_HOUR",
         "lessons": [
+            {
+                "date": "2026-12-14",
+                "number": 0,
+                "startTime": "13:05",
+                "endTime": "14:05",
+                "subject": "Классный час",
+                "otUnits": [
+                    {
+                        "teacher": "Хачикян Л.Г.",
+                        "group": "ИБА-34",
+                        "room": "32",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "CLASS_HOUR",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-14",
                 "number": 4,
@@ -11,17 +31,19 @@
                 "subject": "Базы данных",
                 "otUnits": [
                     {
-                        "teacher": "_______",
+                        "teacher": "Кротенко Е.М.",
                         "group": "ИБА-34",
-                        "room": "вак6",
-                        "additional": "вак6",
+                        "room": "220",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИБА-32"
+                ]
             },
             {
                 "date": "2026-12-14",
@@ -31,17 +53,41 @@
                 "subject": "Базы данных",
                 "otUnits": [
                     {
-                        "teacher": "_______",
+                        "teacher": "Кротенко Е.М.",
                         "group": "ИБА-34",
-                        "room": "вак6",
-                        "additional": "вак6",
+                        "room": "220",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИБА-32"
+                ]
+            },
+            {
+                "date": "2026-12-14",
+                "number": 6,
+                "startTime": "17:40",
+                "endTime": "19:10",
+                "subject": "Базы данных",
+                "otUnits": [
+                    {
+                        "teacher": "Кротенко Е.М.",
+                        "group": "ИБА-34",
+                        "room": "220",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ИБА-32"
+                ]
             }
         ]
     },
@@ -229,17 +275,17 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Крылова О.В.",
+                        "teacher": "Ляшенко Д.И.",
                         "group": "ИБА-34",
-                        "room": "13",
+                        "room": "27",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Ляшенко Д.И.",
+                        "teacher": "Крылова О.В.",
                         "group": "ИБА-34",
-                        "room": "27",
+                        "room": "13",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null

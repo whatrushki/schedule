@@ -73,7 +73,7 @@
                     {
                         "teacher": "Барна Н.В.",
                         "group": "СА-13",
-                        "room": "406",
+                        "room": "104",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -81,9 +81,7 @@
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
-                "combinedGroups": [
-                    "СА-16"
-                ]
+                "combinedGroups": []
             }
         ]
     },
@@ -96,19 +94,19 @@
                 "number": 1,
                 "startTime": "08:00",
                 "endTime": "09:30",
-                "subject": "Биология",
+                "subject": "Физика",
                 "otUnits": [
                     {
-                        "teacher": "Кравченко И.Ю.",
+                        "teacher": "Барна Н.В.",
                         "group": "СА-13",
-                        "room": "411",
+                        "room": "114",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -121,14 +119,14 @@
                     {
                         "teacher": "Барна Н.В.",
                         "group": "СА-13",
-                        "room": "122",
+                        "room": "114",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -141,14 +139,14 @@
                     {
                         "teacher": "Щербакова Э.Н.",
                         "group": "СА-13",
-                        "room": "с/з2",
+                        "room": "с/з4",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -157,10 +155,21 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Зурова А.Е.",
+                        "group": "СА-13",
+                        "room": "422",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "СА-17"
+                ]
             }
         ]
     },

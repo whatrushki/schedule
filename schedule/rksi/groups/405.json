@@ -74,19 +74,19 @@
                 "number": 1,
                 "startTime": "08:00",
                 "endTime": "09:30",
-                "subject": "Основы безопасности и защиты Родины",
+                "subject": "Физика",
                 "otUnits": [
                     {
-                        "teacher": "Самохвалова Д.Ю.",
+                        "teacher": "Пятибратов Д.В.",
                         "group": "РУП-16",
-                        "room": "416",
+                        "room": "216",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -99,14 +99,14 @@
                     {
                         "teacher": "Пятибратов Д.В.",
                         "group": "РУП-16",
-                        "room": "114",
+                        "room": "216",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -119,14 +119,14 @@
                     {
                         "teacher": "Муравьева М.П.",
                         "group": "РУП-16",
-                        "room": "312",
+                        "room": "325",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -135,10 +135,21 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Джалагония М.Ш.",
+                        "group": "РУП-16",
+                        "room": "323",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-27"
+                ]
             }
         ]
     },

@@ -79,14 +79,14 @@
                     {
                         "teacher": "Пильгун И.С.",
                         "group": "ИКС-11",
-                        "room": "410",
+                        "room": "404",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -97,7 +97,7 @@
                 "subject": "Литература",
                 "otUnits": [
                     {
-                        "teacher": "Гуденко О.Н.",
+                        "teacher": "Гуденко О.Н.,",
                         "group": "ИКС-11",
                         "room": "310",
                         "additional": "1",
@@ -106,7 +106,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -114,19 +114,19 @@
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Биология",
+                "subject": "География",
                 "otUnits": [
                     {
-                        "teacher": "Кравченко И.Ю.",
+                        "teacher": "Иваненков П.П.",
                         "group": "ИКС-11",
-                        "room": "411",
+                        "room": "415",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -135,10 +135,21 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Романенко Е.Л.",
+                        "group": "ИКС-11",
+                        "room": "418",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИКС-51"
+                ]
             },
             {
                 "date": "2026-12-14",
@@ -150,14 +161,14 @@
                     {
                         "teacher": "Гвоздецкая Г.И.",
                         "group": "ИКС-11",
-                        "room": "411",
+                        "room": "412",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]
@@ -280,17 +291,17 @@
                 "subject": "Иностранный язык",
                 "otUnits": [
                     {
-                        "teacher": "Чубарова А.Б.",
+                        "teacher": "Новосельцева Е.Ф.",
                         "group": "ИКС-11",
-                        "room": "106",
+                        "room": "209а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Новосельцева Е.Ф.",
+                        "teacher": "Чубарова А.Б.",
                         "group": "ИКС-11",
-                        "room": "209а",
+                        "room": "106",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

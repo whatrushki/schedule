@@ -8,19 +8,19 @@
                 "number": 1,
                 "startTime": "08:00",
                 "endTime": "09:30",
-                "subject": "Информационные технологии",
+                "subject": "Элементы высшей математики",
                 "otUnits": [
                     {
-                        "teacher": "Бурда Е.Г.",
+                        "teacher": "Мальцева И.Е.",
                         "group": "ИС-26",
-                        "room": "312",
+                        "room": "412",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -42,6 +42,28 @@
                 "type": "COMMON",
                 "state": "CHANGED",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "Информационные технологии",
+                "otUnits": [
+                    {
+                        "teacher": "Бурда Е.Г.",
+                        "group": "ИС-26",
+                        "room": "312",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ИС-24"
+                ]
             }
         ]
     },
@@ -55,9 +77,40 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Арутюнян М.М.",
+                        "group": "ИС-26",
+                        "room": "217",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-37"
+                ]
+            },
+            {
+                "date": "2026-12-14",
+                "number": 4,
+                "startTime": "14:10",
+                "endTime": "15:40",
+                "subject": "Доп.занятие",
+                "otUnits": [
+                    {
+                        "teacher": "Арутюнян М.М.",
+                        "group": "ИС-26",
+                        "room": "217",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
                 "combinedGroups": []
             },
             {
@@ -65,19 +118,19 @@
                 "number": 5,
                 "startTime": "16:00",
                 "endTime": "17:30",
-                "subject": "ФИЗКУЛЬТУРА",
+                "subject": "Психология общения",
                 "otUnits": [
                     {
-                        "teacher": "Щербакова Э.Н.",
+                        "teacher": "Марышева О.В.",
                         "group": "ИС-26",
-                        "room": "с/з1",
+                        "room": "416",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -90,14 +143,14 @@
                     {
                         "teacher": "Ревнивцева О.А.",
                         "group": "ИС-26",
-                        "room": "415",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]
@@ -352,17 +405,17 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Ефремова О.П.",
+                        "teacher": "Прыгунова Т.А.",
                         "group": "ИС-26",
-                        "room": "315а",
+                        "room": "104",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Прыгунова Т.А.",
+                        "teacher": "Ефремова О.П.",
                         "group": "ИС-26",
-                        "room": "104",
+                        "room": "315а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

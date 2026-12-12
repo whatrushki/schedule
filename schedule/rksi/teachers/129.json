@@ -1,7 +1,7 @@
 [
     {
         "date": "2026-12-14",
-        "scheduleType": "COMMON",
+        "scheduleType": "WITH_CLASS_HOUR",
         "lessons": [
             {
                 "date": "2026-12-14",
@@ -11,16 +11,44 @@
                 "subject": "Статистика",
                 "otUnits": [
                     {
-                        "teacher": "Шумина Ольга Олеговна",
+                        "teacher": "Шумина О.О.",
                         "group": "БУ-22",
-                        "room": "17",
+                        "room": "41",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-14",
+                "number": 0,
+                "startTime": "13:05",
+                "endTime": "14:05",
+                "subject": "Классный час",
+                "otUnits": [
+                    {
+                        "teacher": "Шумина О.О.",
+                        "group": "БД-21",
+                        "room": "17",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Шумина О.О.",
+                        "group": "БУ-11",
+                        "room": "17",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "CLASS_HOUR",
+                "state": "ADDED",
                 "combinedGroups": []
             },
             {
@@ -31,16 +59,16 @@
                 "subject": "Статистика",
                 "otUnits": [
                     {
-                        "teacher": "Шумина Ольга Олеговна",
+                        "teacher": "Шумина О.О.",
                         "group": "БУ-22",
-                        "room": "17",
+                        "room": "41",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -51,16 +79,16 @@
                 "subject": "Статистика",
                 "otUnits": [
                     {
-                        "teacher": "Шумина Ольга Олеговна",
+                        "teacher": "Шумина О.О.",
                         "group": "БУ-21",
-                        "room": "17",
+                        "room": "41",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -71,16 +99,16 @@
                 "subject": "Статистика",
                 "otUnits": [
                     {
-                        "teacher": "Шумина Ольга Олеговна",
+                        "teacher": "Шумина О.О.",
                         "group": "БУ-22",
-                        "room": "17",
+                        "room": "13",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]

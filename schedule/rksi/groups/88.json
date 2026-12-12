@@ -33,7 +33,7 @@
                     {
                         "teacher": "Барна Н.В.",
                         "group": "СА-16",
-                        "room": "406",
+                        "room": "118",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -55,7 +55,7 @@
                     {
                         "teacher": "Барна Н.В.",
                         "group": "СА-16",
-                        "room": "406",
+                        "room": "106",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -75,7 +75,7 @@
                     {
                         "teacher": "Барна Н.В.",
                         "group": "СА-16",
-                        "room": "406",
+                        "room": "106",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -83,9 +83,7 @@
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
-                "combinedGroups": [
-                    "СА-13"
-                ]
+                "combinedGroups": []
             }
         ]
     },
@@ -103,14 +101,14 @@
                     {
                         "teacher": "Арутюнян М.А.",
                         "group": "СА-16",
-                        "room": "324",
+                        "room": "418",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -123,14 +121,14 @@
                     {
                         "teacher": "Арутюнян М.А.",
                         "group": "СА-16",
-                        "room": "325",
+                        "room": "418",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -143,14 +141,14 @@
                     {
                         "teacher": "Коханова Л.Н.",
                         "group": "СА-16",
-                        "room": "303",
+                        "room": "416",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -159,9 +157,18 @@
                 "startTime": "13:05",
                 "endTime": "14:05",
                 "subject": "Классный час",
-                "otUnits": [],
+                "otUnits": [
+                    {
+                        "teacher": "Авдеева Т.И.",
+                        "group": "СА-16",
+                        "room": "209а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
                 "type": "CLASS_HOUR",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -172,16 +179,16 @@
                 "subject": "Доп.занятие",
                 "otUnits": [
                     {
-                        "teacher": "Муравьева М.П.",
+                        "teacher": "Муравьева М.П.,",
                         "group": "СА-16",
-                        "room": "318",
+                        "room": "325",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]
