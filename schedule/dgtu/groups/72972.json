@@ -6216,36 +6216,16 @@
         "lessons": [
             {
                 "date": "2026-12-14",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "пр Теория решения инженерных задач",
                 "otUnits": [
                     {
                         "teacher": "Пономарь Е. Ю.",
                         "group": "АП21",
-                        "room": "031",
+                        "room": "445",
                         "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "пр Теоретическая механика",
-                "otUnits": [
-                    {
-                        "teacher": "Недина Е. А.",
-                        "group": "АП21",
-                        "room": "502",
-                        "additional": "6",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -6293,6 +6273,30 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": [
+                    "АП22",
+                    "АП23"
+                ]
+            },
+            {
+                "date": "2026-12-14",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Аналитическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Бурлакова В. Э.",
+                        "group": "АП21",
+                        "room": "223",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АБ21",
                     "АП22",
                     "АП23"
                 ]
@@ -6398,38 +6402,12 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Безопасность жизнедеятельности",
+                "subject": "лек Технология пищевых производств",
                 "otUnits": [
                     {
-                        "teacher": "Климов П. В.",
+                        "teacher": "Тупольских Т. И.",
                         "group": "АП21",
-                        "room": "224",
-                        "additional": "8",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-17",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-17",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "лек Аналитическая химия",
-                "otUnits": [
-                    {
-                        "teacher": "Бурлакова В. Э.",
-                        "group": "АП21",
-                        "room": "313",
+                        "room": "421",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -6442,7 +6420,13 @@
                     "АП22",
                     "АП23"
                 ]
-            },
+            }
+        ]
+    },
+    {
+        "date": "2026-12-17",
+        "scheduleType": "COMMON",
+        "lessons": [
             {
                 "date": "2026-12-17",
                 "number": 2,
@@ -6621,15 +6605,15 @@
         "lessons": [
             {
                 "date": "2026-12-19",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "лек Технология пищевых производств",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Теоретическая механика",
                 "otUnits": [
                     {
-                        "teacher": "Тупольских Т. И.",
+                        "teacher": "Недина Е. А.",
                         "group": "АП21",
-                        "room": "223",
+                        "room": "458",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -6637,35 +6621,7 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "АБ21",
-                    "АП22",
-                    "АП23"
-                ]
-            },
-            {
-                "date": "2026-12-19",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "лек Технология пищевых производств",
-                "otUnits": [
-                    {
-                        "teacher": "Тупольских Т. И.",
-                        "group": "АП21",
-                        "room": "421",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "АБ21",
-                    "АП22",
-                    "АП23"
-                ]
+                "combinedGroups": []
             }
         ]
     },
