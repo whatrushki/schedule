@@ -5371,7 +5371,7 @@
                     {
                         "teacher": "Пивоварова И. А.",
                         "group": "АТК12",
-                        "room": "507",
+                        "room": "016",
                         "additional": "8",
                         "onlineUrl": null,
                         "subject": null
@@ -5452,16 +5452,36 @@
             },
             {
                 "date": "2026-12-18",
-                "number": 3,
-                "startTime": "12:00",
-                "endTime": "13:35",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "пр История России",
                 "otUnits": [
                     {
                         "teacher": "Горбунова Л. Н.",
                         "group": "АТК12",
-                        "room": "303",
-                        "additional": "2",
+                        "room": "217",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "АТК12",
+                        "room": "489",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -5473,20 +5493,20 @@
         ]
     },
     {
-        "date": "2026-12-19",
+        "date": "2026-12-21",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-19",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "лаб Химия",
+                "date": "2026-12-21",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зач Основы инклюзивной культуры и дефектологических знаний",
                 "otUnits": [
                     {
-                        "teacher": "Малай В. И.",
+                        "teacher": "Астапенко Е. В.",
                         "group": "АТК12",
-                        "room": "476а",
+                        "room": "019",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -5497,16 +5517,16 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-19",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "пр Высшая математика",
+                "date": "2026-12-21",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "зач Химия",
                 "otUnits": [
                     {
-                        "teacher": "Смирнова И. Ю.",
+                        "teacher": "Малай В. И.",
                         "group": "АТК12",
-                        "room": "282",
+                        "room": "427а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -5522,6 +5542,26 @@
         "date": "2026-12-22",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-22",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зач История России",
+                "otUnits": [
+                    {
+                        "teacher": "Горбунова Л. Н.",
+                        "group": "АТК12",
+                        "room": "402",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-22",
                 "number": 3,
@@ -5554,6 +5594,78 @@
                     "АПМ11",
                     "АТК11"
                 ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-23",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-23",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зчО Основы российской государственности",
+                "otUnits": [
+                    {
+                        "teacher": "Лихотинский В. А.",
+                        "group": "АТК12",
+                        "room": "420",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-23",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "зач Права человека",
+                "otUnits": [
+                    {
+                        "teacher": "Анциферова Н. А.",
+                        "group": "АТК12",
+                        "room": "351",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-24",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-24",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зчО Поиск решений повышения эффективности работы автомобилей и тракторов в агропромышленном комплексе",
+                "otUnits": [
+                    {
+                        "teacher": "Бабаджанян А. С.",
+                        "group": "АТК12",
+                        "room": "257",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     }

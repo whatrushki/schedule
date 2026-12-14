@@ -4566,7 +4566,7 @@
                     {
                         "teacher": "Горбач С. Р.",
                         "group": "ГП33",
-                        "room": "406",
+                        "room": "317",
                         "additional": "8",
                         "onlineUrl": null,
                         "subject": null
@@ -4581,12 +4581,12 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Старославянский язык",
+                "subject": "лек Диалектология",
                 "otUnits": [
                     {
-                        "teacher": "Мекушкин А. А.",
+                        "teacher": "Косякова Я. С.",
                         "group": "ГП33",
-                        "room": "142",
+                        "room": "412",
                         "additional": "8",
                         "onlineUrl": null,
                         "subject": null
@@ -4594,7 +4594,10 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ГП32",
+                    "ГП34"
+                ]
             },
             {
                 "date": "2026-12-15",
@@ -4652,8 +4655,8 @@
                     {
                         "teacher": "Шалков Д. Ю.",
                         "group": "ГП33",
-                        "room": "257",
-                        "additional": "1",
+                        "room": "142",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -4672,8 +4675,8 @@
                     {
                         "teacher": "Шалков Д. Ю.",
                         "group": "ГП33",
-                        "room": "122",
-                        "additional": "1",
+                        "room": "142",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -4692,8 +4695,8 @@
                     {
                         "teacher": "Косякова Я. С.",
                         "group": "ГП33",
-                        "room": "310",
-                        "additional": "1",
+                        "room": "402",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -4710,12 +4713,12 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лек Диалектология",
+                "subject": "пр Старославянский язык",
                 "otUnits": [
                     {
-                        "teacher": "Косякова Я. С.",
+                        "teacher": "Мекушкин А. А.",
                         "group": "ГП33",
-                        "room": "423",
+                        "room": "422",
                         "additional": "8",
                         "onlineUrl": null,
                         "subject": null
@@ -4723,10 +4726,7 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "ГП32",
-                    "ГП34"
-                ]
+                "combinedGroups": []
             }
         ]
     },
@@ -4773,15 +4773,15 @@
             },
             {
                 "date": "2026-12-17",
-                "number": 3,
-                "startTime": "12:00",
-                "endTime": "13:35",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "лек Морфология",
                 "otUnits": [
                     {
                         "teacher": "Захарчук О. Е.",
                         "group": "ГП33",
-                        "room": "226",
+                        "room": "331",
                         "additional": "8",
                         "onlineUrl": null,
                         "subject": null
@@ -4836,7 +4836,7 @@
                     {
                         "teacher": "Рецов В. В.",
                         "group": "ГП33",
-                        "room": "302",
+                        "room": "224",
                         "additional": "8",
                         "onlineUrl": null,
                         "subject": null
@@ -4848,6 +4848,124 @@
                     "ГП32",
                     "ГП34"
                 ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-21",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-21",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зач Логика",
+                "otUnits": [
+                    {
+                        "teacher": "Агапов Е. П.",
+                        "group": "ГП33",
+                        "room": "313",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-22",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-22",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "зач Диалектология",
+                "otUnits": [
+                    {
+                        "teacher": "Косякова Я. С.",
+                        "group": "ГП33",
+                        "room": "606",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-22",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зач Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Сюртукова М. А.",
+                        "group": "ГП33",
+                        "room": "020",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-24",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-24",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "зчО История зарубежной литературы XVII-XVIII веков",
+                "otUnits": [
+                    {
+                        "teacher": "Шалков Д. Ю.",
+                        "group": "ГП33",
+                        "room": "430а",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-24",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "зач Методика воспитательной работы",
+                "otUnits": [
+                    {
+                        "teacher": "Захарчук О. Е.",
+                        "group": "ГП33",
+                        "room": "430а",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     }

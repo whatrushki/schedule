@@ -4139,32 +4139,18 @@
                     "ЕВ31",
                     "ЕВ33"
                 ]
-            },
+            }
+        ]
+    },
+    {
+        "date": "2026-12-16",
+        "scheduleType": "COMMON",
+        "lessons": [
             {
-                "date": "2026-12-15",
-                "number": 5,
-                "startTime": "16:00",
-                "endTime": "17:35",
-                "subject": "лаб Общая патология",
-                "otUnits": [
-                    {
-                        "teacher": "Ярушникова Ю. А.",
-                        "group": "ЕВ32",
-                        "room": "406",
-                        "additional": "6",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 6,
-                "startTime": "17:45",
-                "endTime": "19:20",
+                "date": "2026-12-16",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
                 "subject": "лаб Общая патология",
                 "otUnits": [
                     {
@@ -4180,32 +4166,6 @@
                 "state": "COMMON",
                 "combinedGroups": []
             },
-            {
-                "date": "2026-12-15",
-                "number": 7,
-                "startTime": "19:30",
-                "endTime": "21:05",
-                "subject": "лаб Дерматология",
-                "otUnits": [
-                    {
-                        "teacher": "Тресницкая В. А.",
-                        "group": "ЕВ32",
-                        "room": "403",
-                        "additional": "6",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-16",
-        "scheduleType": "COMMON",
-        "lessons": [
             {
                 "date": "2026-12-16",
                 "number": 4,
@@ -4347,7 +4307,7 @@
                     {
                         "teacher": "Аносова Л. С.",
                         "group": "ЕВ32",
-                        "room": "507",
+                        "room": "302а",
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null
@@ -4367,8 +4327,8 @@
                     {
                         "teacher": "Дубравная Г. А.",
                         "group": "ЕВ32",
-                        "room": "801",
-                        "additional": "2",
+                        "room": "507",
+                        "additional": "6",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -4386,6 +4346,26 @@
         "date": "2026-12-18",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-18",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Дерматология",
+                "otUnits": [
+                    {
+                        "teacher": "Тресницкая В. А.",
+                        "group": "ЕВ32",
+                        "room": "403",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-18",
                 "number": 4,
@@ -4462,23 +4442,25 @@
         "lessons": [
             {
                 "date": "2026-12-19",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "пр Гуманизм: Биоэтика",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Гуманизм: Биоэтика",
                 "otUnits": [
                     {
                         "teacher": "Аносова Л. С.",
                         "group": "ЕВ32",
-                        "room": "319а",
-                        "additional": "1",
+                        "room": "204",
+                        "additional": "6",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ЕВ31"
+                ]
             },
             {
                 "date": "2026-12-19",
@@ -4524,6 +4506,130 @@
                 "combinedGroups": [
                     "ЕВ31"
                 ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-21",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-21",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "зач Клиническая диагностика",
+                "otUnits": [
+                    {
+                        "teacher": "Усачева А. А.",
+                        "group": "ЕВ32",
+                        "room": "505",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-21",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "зач Ветеринарная фармакология. Токсикология",
+                "otUnits": [
+                    {
+                        "teacher": "Хлопонин Д. П.",
+                        "group": "ЕВ32",
+                        "room": "505",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-22",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-22",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зчО Оперативная хирургия с топографической анатомией",
+                "otUnits": [
+                    {
+                        "teacher": "Петренко Р. А.",
+                        "group": "ЕВ32",
+                        "room": "403",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-23",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-23",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "зчО Дерматология",
+                "otUnits": [
+                    {
+                        "teacher": "Тресницкая В. А.",
+                        "group": "ЕВ32",
+                        "room": "505",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-24",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-24",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зач Гуманизм: Биоэтика",
+                "otUnits": [
+                    {
+                        "teacher": "Аносова Л. С.",
+                        "group": "ЕВ32",
+                        "room": "505",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     }

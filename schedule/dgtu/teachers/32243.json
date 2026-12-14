@@ -5476,26 +5476,6 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 7,
-                "startTime": "19:30",
-                "endTime": "21:05",
-                "subject": "лаб Общая патология",
-                "otUnits": [
-                    {
-                        "teacher": "Дубравная Г. А.",
-                        "group": "ЕОЗВ31",
-                        "room": "305",
-                        "additional": "6",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
             }
         ]
     },
@@ -5513,8 +5493,8 @@
                     {
                         "teacher": "Дубравная Г. А.",
                         "group": "ЕБ41",
-                        "room": "375",
-                        "additional": "1",
+                        "room": "302б",
+                        "additional": "6",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -5565,6 +5545,26 @@
             },
             {
                 "date": "2026-12-16",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лаб Общая патология",
+                "otUnits": [
+                    {
+                        "teacher": "Дубравная Г. А.",
+                        "group": "ЕОЗВ31",
+                        "room": "406",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
                 "number": 7,
                 "startTime": "19:30",
                 "endTime": "21:05",
@@ -5573,7 +5573,7 @@
                     {
                         "teacher": "Дубравная Г. А.",
                         "group": "ЕОЗВ31",
-                        "room": "305",
+                        "room": "406",
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null
@@ -5599,7 +5599,7 @@
                     {
                         "teacher": "Дубравная Г. А.",
                         "group": "ЕВ21",
-                        "room": "507",
+                        "room": "402",
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null
@@ -5619,8 +5619,8 @@
                     {
                         "teacher": "Дубравная Г. А.",
                         "group": "ЕВ31, ЕВ32, ЕВ33",
-                        "room": "801",
-                        "additional": "2",
+                        "room": "507",
+                        "additional": "6",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -5665,7 +5665,7 @@
                     {
                         "teacher": "Дубравная Г. А.",
                         "group": "ЕОЗВ31",
-                        "room": "507",
+                        "room": "502",
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null
@@ -5751,7 +5751,7 @@
                     {
                         "teacher": "Дубравная Г. А.",
                         "group": "ЕОЗВ41",
-                        "room": "502",
+                        "room": "302б",
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null
@@ -5791,7 +5791,7 @@
                     {
                         "teacher": "Дубравная Г. А.",
                         "group": "ЕФ31, ЕФ32",
-                        "room": "406",
+                        "room": "403",
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null
@@ -5812,6 +5812,118 @@
                         "teacher": "Дубравная Г. А.",
                         "group": "ЕВ41, ЕВ42, ЕВ43",
                         "room": "507",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-22",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-22",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "зач Общая патология",
+                "otUnits": [
+                    {
+                        "teacher": "Дубравная Г. А.",
+                        "group": "ЕБ41",
+                        "room": "205",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-22",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зач Внутренние незаразные болезни",
+                "otUnits": [
+                    {
+                        "teacher": "Дубравная Г. А.",
+                        "group": "ЕВ43",
+                        "room": "302б",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-26",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-26",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "зач Анатомия животных",
+                "otUnits": [
+                    {
+                        "teacher": "Дубравная Г. А.",
+                        "group": "ЕВ11",
+                        "room": "204",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-26",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зач Анатомия животных",
+                "otUnits": [
+                    {
+                        "teacher": "Дубравная Г. А.",
+                        "group": "ЕВ12",
+                        "room": "505",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-26",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "зач Анатомия животных",
+                "otUnits": [
+                    {
+                        "teacher": "Дубравная Г. А.",
+                        "group": "ЕВ13",
+                        "room": "505",
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null

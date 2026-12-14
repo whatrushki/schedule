@@ -5652,26 +5652,6 @@
             },
             {
                 "date": "2026-12-14",
-                "number": 5,
-                "startTime": "16:00",
-                "endTime": "17:35",
-                "subject": "лаб Физика",
-                "otUnits": [
-                    {
-                        "teacher": "Вернигоров Ю. М.",
-                        "group": "ВПМ22",
-                        "room": "438",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
                 "number": 6,
                 "startTime": "17:45",
                 "endTime": "19:20",
@@ -5706,8 +5686,8 @@
                     {
                         "teacher": "Аведян А. А.",
                         "group": "ВПМ22",
-                        "room": "803",
-                        "additional": "2",
+                        "room": "171",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -5804,8 +5784,8 @@
                     {
                         "teacher": "Швидченко С. А.",
                         "group": "ВПМ22",
-                        "room": "367а",
-                        "additional": "1",
+                        "room": "016",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -5832,7 +5812,7 @@
                     {
                         "teacher": "Пендюрина Л. П.",
                         "group": "ВПМ22",
-                        "room": "305",
+                        "room": "327",
                         "additional": "8",
                         "onlineUrl": null,
                         "subject": null
@@ -5874,8 +5854,8 @@
                     {
                         "teacher": "Друковская М. В.",
                         "group": "ВПМ22",
-                        "room": "458",
-                        "additional": "1",
+                        "room": "327",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -5914,8 +5894,8 @@
                     {
                         "teacher": "Друковская М. В.",
                         "group": "ВПМ22",
-                        "room": "458",
-                        "additional": "1",
+                        "room": "217",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -5940,7 +5920,7 @@
                     {
                         "teacher": "Швидченко С. А.",
                         "group": "ВПМ22",
-                        "room": "424",
+                        "room": "467",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -5960,7 +5940,7 @@
                     {
                         "teacher": "Попова И. Г.",
                         "group": "ВПМ22",
-                        "room": "433",
+                        "room": "238",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -5975,9 +5955,55 @@
         ]
     },
     {
+        "date": "2026-12-21",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-21",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "зач Теория функций комплексного переменного",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВПМ22",
+                        "room": "171",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-12-22",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-22",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "зач Права человека",
+                "otUnits": [
+                    {
+                        "teacher": "Аведян А. А.",
+                        "group": "ВПМ22",
+                        "room": "477",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-22",
                 "number": 2,
@@ -6047,6 +6073,32 @@
                     "ВПР23",
                     "ВПР24"
                 ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-24",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-24",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "зчО Основы программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Швидченко С. А.",
+                        "group": "ВПМ22",
+                        "room": "427а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     }

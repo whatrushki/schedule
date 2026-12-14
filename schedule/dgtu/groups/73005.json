@@ -6243,7 +6243,7 @@
                     {
                         "teacher": "Богданец Д. А.",
                         "group": "ВКБ24",
-                        "room": "438",
+                        "room": "130",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -6263,8 +6263,8 @@
                     {
                         "teacher": "Ершов И. В.",
                         "group": "ВКБ24",
-                        "room": "605",
-                        "additional": "2",
+                        "room": "438",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -6381,17 +6381,15 @@
                     {
                         "teacher": "Ершов И. В.",
                         "group": "ВКБ24",
-                        "room": "805",
-                        "additional": "2",
+                        "room": "413",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "ТКТ21"
-                ]
+                "combinedGroups": []
             }
         ]
     },
@@ -6409,7 +6407,7 @@
                     {
                         "teacher": "Позднышева Е. Е.",
                         "group": "ВКБ24",
-                        "room": "492",
+                        "room": "292",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -6537,7 +6535,7 @@
                     {
                         "teacher": "Ермилова О. В.",
                         "group": "ВКБ24",
-                        "room": "130",
+                        "room": "219",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -6545,7 +6543,9 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ИПБП11"
+                ]
             },
             {
                 "date": "2026-12-18",
@@ -6658,9 +6658,101 @@
         ]
     },
     {
+        "date": "2026-12-21",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-21",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "зач Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Хлебунов С. А.",
+                        "group": "ВКБ24",
+                        "room": "305",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-21",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "зач Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Позднышева Е. Е.",
+                        "group": "ВКБ24",
+                        "room": "218а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-22",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-22",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "зчО Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-12-23",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-23",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "зчО Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "317",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-23",
                 "number": 2,
