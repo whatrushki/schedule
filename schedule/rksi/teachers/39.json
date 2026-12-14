@@ -5,6 +5,26 @@
         "lessons": [
             {
                 "date": "2026-12-15",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "История",
+                "otUnits": [
+                    {
+                        "teacher": "Иванов Д.Н.",
+                        "group": "ИБТ-11",
+                        "room": "42",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
@@ -31,16 +51,16 @@
                 "subject": "История",
                 "otUnits": [
                     {
-                        "teacher": "Иванов Дмитрий Николаевич",
-                        "group": "ИБА-21",
-                        "room": "28",
+                        "teacher": "Иванов Д.Н.",
+                        "group": "ТД-13",
+                        "room": "38",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -60,7 +80,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {

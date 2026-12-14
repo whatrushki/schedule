@@ -1,19 +1,19 @@
 [
     {
-        "date": "2026-12-14",
-        "scheduleType": "WITH_CLASS_HOUR",
+        "date": "2026-12-15",
+        "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-14",
+                "date": "2026-12-15",
                 "number": 1,
                 "startTime": "08:00",
                 "endTime": "09:30",
-                "subject": "Математическое моделирование",
+                "subject": "Web-программирование",
                 "otUnits": [
                     {
-                        "teacher": "Арутюнян М.М.",
+                        "teacher": "Каламбет В.Б.",
                         "group": "ИС-46",
-                        "room": "217",
+                        "room": "414",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -24,92 +24,6 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-14",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Web-программирование",
-                "otUnits": [
-                    {
-                        "teacher": "Каламбет В.Б.",
-                        "group": "ИС-46",
-                        "room": "414",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Технология разработки и защиты баз данных",
-                "otUnits": [
-                    {
-                        "teacher": "Малая М.А.",
-                        "group": "ИС-46",
-                        "room": "422",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [
-                    {
-                        "teacher": "Марышева О.В.",
-                        "group": "ИС-46",
-                        "room": "316",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "CLASS_HOUR",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 4,
-                "startTime": "14:10",
-                "endTime": "15:40",
-                "subject": "Математическое моделирование",
-                "otUnits": [
-                    {
-                        "teacher": "Арутюнян М.М.",
-                        "group": "ИС-46",
-                        "room": "217",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "REMOVED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-15",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
                 "date": "2026-12-15",
                 "number": 2,
                 "startTime": "09:40",
@@ -119,14 +33,14 @@
                     {
                         "teacher": "Павлова В.А.",
                         "group": "ИС-46",
-                        "room": "122",
+                        "room": "213",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -146,7 +60,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

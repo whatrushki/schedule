@@ -1,10 +1,10 @@
 [
     {
-        "date": "2026-12-14",
-        "scheduleType": "WITH_CLASS_HOUR",
+        "date": "2026-12-15",
+        "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-14",
+                "date": "2026-12-15",
                 "number": 1,
                 "startTime": "08:00",
                 "endTime": "09:30",
@@ -19,124 +19,12 @@
                         "subject": null
                     }
                 ],
-                "type": "COMMON",
-                "state": "REMOVED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Инструментальные средства разработки программного обеспечения",
-                "otUnits": [
-                    {
-                        "teacher": "Болгов Д.Р.",
-                        "group": "ИС-44",
-                        "room": "109",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "REMOVED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Математическое моделирование",
-                "otUnits": [
-                    {
-                        "teacher": "Арутюнян М.М.",
-                        "group": "ИС-44",
-                        "room": "217",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [
-                    {
-                        "teacher": "Котова Т.И.",
-                        "group": "ИС-44",
-                        "room": "216",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "CLASS_HOUR",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 4,
-                "startTime": "14:10",
-                "endTime": "15:40",
-                "subject": "Инструментальные средства разработки программного обеспечения",
-                "otUnits": [
-                    {
-                        "teacher": "Болгов Д.Р.",
-                        "group": "ИС-44",
-                        "room": "110а",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Болгов Д.Р.",
-                        "group": "ИС-44",
-                        "room": "306",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 6,
-                "startTime": "17:40",
-                "endTime": "19:10",
-                "subject": "Инструментальные средства разработки программного обеспечения",
-                "otUnits": [
-                    {
-                        "teacher": "Болгов Д.Р.",
-                        "group": "ИС-44",
-                        "room": "110",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
                 "type": "OTHER",
                 "state": "ADDED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-15",
-        "scheduleType": "COMMON",
-        "lessons": [
+                "combinedGroups": [
+                    "ИС-45"
+                ]
+            },
             {
                 "date": "2026-12-15",
                 "number": 2,
@@ -147,14 +35,14 @@
                     {
                         "teacher": "Трифанкова А.А.",
                         "group": "ИС-44",
-                        "room": "418",
+                        "room": "303",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -167,43 +55,39 @@
                     {
                         "teacher": "Трифанкова А.А.",
                         "group": "ИС-44",
-                        "room": "404",
+                        "room": "303",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-38"
+                ]
             },
             {
                 "date": "2026-12-15",
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Иностранный язык в профессиональной деятельности",
+                "subject": "Web-программирование",
                 "otUnits": [
                     {
-                        "teacher": "Лебедева М.В.",
+                        "teacher": "Трифанкова А.А.",
                         "group": "ИС-44",
-                        "room": "320",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Ужегова Е.А.",
-                        "group": "ИС-44",
-                        "room": "307",
+                        "room": "401",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-38"
+                ]
             },
             {
                 "date": "2026-12-15",
@@ -222,7 +106,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

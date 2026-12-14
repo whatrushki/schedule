@@ -1,97 +1,5 @@
 [
     {
-        "date": "2026-12-14",
-        "scheduleType": "WITH_CLASS_HOUR",
-        "lessons": [
-            {
-                "date": "2026-12-14",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [
-                    {
-                        "teacher": "Сулавко С.Н.",
-                        "group": "ИС-31",
-                        "room": "415",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "CLASS_HOUR",
-                "state": "CHANGED",
-                "combinedGroups": [
-                    "ИС-28"
-                ]
-            },
-            {
-                "date": "2026-12-14",
-                "number": 4,
-                "startTime": "14:10",
-                "endTime": "15:40",
-                "subject": "Разработка мобильных приложений",
-                "otUnits": [
-                    {
-                        "teacher": "Черевко А.Д.",
-                        "group": "ИС-31",
-                        "room": "Общ1-1",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 5,
-                "startTime": "16:00",
-                "endTime": "17:30",
-                "subject": "Разработка программных модулей",
-                "otUnits": [
-                    {
-                        "teacher": "Трифанкова А.А.",
-                        "group": "ИС-31",
-                        "room": "Общ1-1",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": [
-                    "ИС-36"
-                ]
-            },
-            {
-                "date": "2026-12-14",
-                "number": 6,
-                "startTime": "17:40",
-                "endTime": "19:10",
-                "subject": "Разработка программных модулей",
-                "otUnits": [
-                    {
-                        "teacher": "Трифанкова А.А.",
-                        "group": "ИС-31",
-                        "room": "Общ1-4",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": [
-                    "ИС-36"
-                ]
-            }
-        ]
-    },
-    {
         "date": "2026-12-15",
         "scheduleType": "COMMON",
         "lessons": [
@@ -100,19 +8,19 @@
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "ФИЗКУЛЬТУРА",
+                "subject": "Системное программирование",
                 "otUnits": [
                     {
-                        "teacher": "Корбан С.Н.",
+                        "teacher": "Кошкина А.А.",
                         "group": "ИС-31",
-                        "room": "с/з1",
+                        "room": "415",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -133,26 +41,28 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ИС-36"
+                ]
             },
             {
                 "date": "2026-12-15",
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Разработка программных модулей",
+                "subject": "Системное программирование",
                 "otUnits": [
                     {
-                        "teacher": "Трифанкова А.А.",
+                        "teacher": "Кошкина А.А.",
                         "group": "ИС-31",
-                        "room": "420",
+                        "room": "415",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -165,15 +75,17 @@
                     {
                         "teacher": "Кошкина А.А.",
                         "group": "ИС-31",
-                        "room": "314",
+                        "room": "415",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-36"
+                ]
             }
         ]
     },

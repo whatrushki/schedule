@@ -1,111 +1,5 @@
 [
     {
-        "date": "2026-12-14",
-        "scheduleType": "WITH_CLASS_HOUR",
-        "lessons": [
-            {
-                "date": "2026-12-14",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "История России",
-                "otUnits": [
-                    {
-                        "teacher": "Пильгун И.С.",
-                        "group": "ИКС-23",
-                        "room": "404",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [
-                    {
-                        "teacher": "Гузов А.В.",
-                        "group": "ИКС-23",
-                        "room": "106",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "CLASS_HOUR",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 4,
-                "startTime": "14:10",
-                "endTime": "15:40",
-                "subject": "История России",
-                "otUnits": [
-                    {
-                        "teacher": "Пильгун И.С.",
-                        "group": "ИКС-23",
-                        "room": "410",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 5,
-                "startTime": "16:00",
-                "endTime": "17:30",
-                "subject": "ФИЗКУЛЬТУРА",
-                "otUnits": [
-                    {
-                        "teacher": "Щербакова Э.Н.",
-                        "group": "ИКС-23",
-                        "room": "с/з2",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 6,
-                "startTime": "17:40",
-                "endTime": "19:10",
-                "subject": "Теория электрических цепей",
-                "otUnits": [
-                    {
-                        "teacher": "Иванов В.С.",
-                        "group": "ИКС-23",
-                        "room": "323",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-15",
         "scheduleType": "COMMON",
         "lessons": [
@@ -154,19 +48,27 @@
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Компьютерное моделирование",
+                "subject": "Предмет не указан",
                 "otUnits": [
+                    {
+                        "teacher": "ремонт",
+                        "group": "ИКС-23",
+                        "room": "103",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Шабранская П.Е.",
                         "group": "ИКС-23",
-                        "room": "103",
+                        "room": "322",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -186,7 +88,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]
@@ -249,17 +151,17 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Черноштан О.Н.",
+                        "teacher": "Крупицкая Н.А.",
                         "group": "ИКС-23",
-                        "room": "307",
+                        "room": "111",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Крупицкая Н.А.",
+                        "teacher": "Черноштан О.Н.",
                         "group": "ИКС-23",
-                        "room": "111",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

@@ -1,19 +1,19 @@
 [
     {
-        "date": "2026-12-14",
-        "scheduleType": "WITH_CLASS_HOUR",
+        "date": "2026-12-15",
+        "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-14",
-                "number": 1,
-                "startTime": "08:00",
-                "endTime": "09:30",
+                "date": "2026-12-15",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
                 "subject": "Физика",
                 "otUnits": [
                     {
                         "teacher": "Барна Н.В.",
-                        "group": "СА-13",
-                        "room": "114",
+                        "group": "СА-16",
+                        "room": "118",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -24,80 +24,6 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-14",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Физика",
-                "otUnits": [
-                    {
-                        "teacher": "Барна Н.В.",
-                        "group": "СА-13",
-                        "room": "114",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Физика",
-                "otUnits": [
-                    {
-                        "teacher": "Барна Н.В.",
-                        "group": "СА-12",
-                        "room": "114",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [
-                    {
-                        "teacher": "Барна Н.В.",
-                        "group": "СА-22",
-                        "room": "314",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Барна Н.В.",
-                        "group": "СА-46",
-                        "room": "314",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "CLASS_HOUR",
-                "state": "ADDED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-15",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
                 "date": "2026-12-15",
                 "number": 3,
                 "startTime": "11:30",
@@ -105,16 +31,24 @@
                 "subject": "Физика",
                 "otUnits": [
                     {
-                        "teacher": "Барна Наталья Владимировна",
+                        "teacher": "Барна Н.В.",
                         "group": "СА-16",
-                        "room": "312",
+                        "room": "118",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Барна Н.В.",
+                        "group": "СА-13",
+                        "room": "118",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]

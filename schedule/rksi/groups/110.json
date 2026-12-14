@@ -1,115 +1,5 @@
 [
     {
-        "date": "2026-12-14",
-        "scheduleType": "WITH_CLASS_HOUR",
-        "lessons": [
-            {
-                "date": "2026-12-14",
-                "number": 1,
-                "startTime": "08:00",
-                "endTime": "09:30",
-                "subject": "Информатика",
-                "otUnits": [
-                    {
-                        "teacher": "Селезень И.В.",
-                        "group": "ТД-11",
-                        "room": "28",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "REMOVED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Математика",
-                "otUnits": [
-                    {
-                        "teacher": "Гончарова Ю.В.",
-                        "group": "ТД-11",
-                        "room": "47",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": [
-                    "БД-11"
-                ]
-            },
-            {
-                "date": "2026-12-14",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Обществознание",
-                "otUnits": [
-                    {
-                        "teacher": "Арсеньева Е.А.",
-                        "group": "ТД-11",
-                        "room": "27",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [
-                    {
-                        "teacher": "Павленко С.Е.",
-                        "group": "ТД-11",
-                        "room": "13",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "CLASS_HOUR",
-                "state": "CHANGED",
-                "combinedGroups": [
-                    "ИБТ-21"
-                ]
-            },
-            {
-                "date": "2026-12-14",
-                "number": 4,
-                "startTime": "14:10",
-                "endTime": "15:40",
-                "subject": "Обществознание",
-                "otUnits": [
-                    {
-                        "teacher": "Арсеньева Е.А.",
-                        "group": "ТД-11",
-                        "room": "27",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "OTHER",
-                "state": "ADDED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-15",
         "scheduleType": "COMMON",
         "lessons": [
@@ -123,7 +13,7 @@
                     {
                         "teacher": "Марченко С.П.",
                         "group": "ТД-11",
-                        "room": "13",
+                        "room": "38",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
@@ -131,14 +21,14 @@
                     {
                         "teacher": "Ляшенко Д.И.",
                         "group": "ТД-11",
-                        "room": "44",
+                        "room": "47",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -146,39 +36,41 @@
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "ФИЗКУЛЬТУРА",
+                "subject": "Математика",
                 "otUnits": [
                     {
-                        "teacher": "Растороцкий В.В.",
+                        "teacher": "Гончарова Ю.В.",
                         "group": "ТД-11",
-                        "room": "с/з1",
+                        "room": "28",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "БУ-11"
+                ]
             },
             {
                 "date": "2026-12-15",
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Биология",
+                "subject": "Математика",
                 "otUnits": [
                     {
-                        "teacher": "Хайлова Л.В.",
+                        "teacher": "Гончарова Ю.В.",
                         "group": "ТД-11",
-                        "room": "34",
+                        "room": "42",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -186,19 +78,19 @@
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Доп.занятие",
+                "subject": "Русский язык",
                 "otUnits": [
                     {
-                        "teacher": "Доценко Л.А.",
+                        "teacher": "Лашкова Г.И.",
                         "group": "ТД-11",
-                        "room": "38",
+                        "room": "36",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
-                "type": "PRACTICE",
-                "state": "COMMON",
+                "type": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]

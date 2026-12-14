@@ -1,71 +1,20 @@
 [
     {
-        "date": "2026-12-14",
-        "scheduleType": "WITH_CLASS_HOUR",
+        "date": "2026-12-15",
+        "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-14",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Приемопередающие устройства, линейные сооружения связи и источники электропитания",
+                "date": "2026-12-15",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "Электротехника",
                 "otUnits": [
                     {
-                        "teacher": "Толкачев В.Н.",
+                        "teacher": "Скороходов Г.Ю.",
                         "group": "ИБТ-33",
-                        "room": "316",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [],
-                "type": "CLASS_HOUR",
-                "state": "REMOVED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 4,
-                "startTime": "14:10",
-                "endTime": "15:40",
-                "subject": "Приемопередающие устройства, линейные сооружения связи и источники электропитания",
-                "otUnits": [
-                    {
-                        "teacher": "Толкачев В.Н.",
-                        "group": "ИБТ-33",
-                        "room": "316",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 5,
-                "startTime": "16:00",
-                "endTime": "17:30",
-                "subject": "Приемопередающие устройства, линейные сооружения связи и источники электропитания",
-                "otUnits": [
-                    {
-                        "teacher": "Толкачев В.Н.",
-                        "group": "ИБТ-33",
-                        "room": "316",
-                        "additional": "1",
+                        "room": "41",
+                        "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -73,13 +22,47 @@
                 "type": "OTHER",
                 "state": "ADDED",
                 "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-15",
-        "scheduleType": "COMMON",
-        "lessons": [
+            },
+            {
+                "date": "2026-12-15",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Скороходов Г.Ю.",
+                        "group": "ИБТ-33",
+                        "room": "41",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Скороходов Г.Ю.",
+                        "group": "ИБТ-33",
+                        "room": "41",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-15",
                 "number": 5,
@@ -97,7 +80,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -117,7 +100,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

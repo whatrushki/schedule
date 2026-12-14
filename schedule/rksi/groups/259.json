@@ -1,113 +1,5 @@
 [
     {
-        "date": "2026-12-14",
-        "scheduleType": "WITH_CLASS_HOUR",
-        "lessons": [
-            {
-                "date": "2026-12-14",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Статистика",
-                "otUnits": [
-                    {
-                        "teacher": "Шумина О.О.",
-                        "group": "БУ-22",
-                        "room": "41",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [
-                    {
-                        "teacher": "Леонова И.Ю.",
-                        "group": "БУ-22",
-                        "room": "44",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "CLASS_HOUR",
-                "state": "CHANGED",
-                "combinedGroups": [
-                    "ИБА-24"
-                ]
-            },
-            {
-                "date": "2026-12-14",
-                "number": 4,
-                "startTime": "14:10",
-                "endTime": "15:40",
-                "subject": "Статистика",
-                "otUnits": [
-                    {
-                        "teacher": "Шумина О.О.",
-                        "group": "БУ-22",
-                        "room": "41",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 5,
-                "startTime": "16:00",
-                "endTime": "17:30",
-                "subject": "Математика",
-                "otUnits": [
-                    {
-                        "teacher": "Гончарова Ю.В.",
-                        "group": "БУ-22",
-                        "room": "47",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-14",
-                "number": 6,
-                "startTime": "17:40",
-                "endTime": "19:10",
-                "subject": "Статистика",
-                "otUnits": [
-                    {
-                        "teacher": "Шумина О.О.",
-                        "group": "БУ-22",
-                        "room": "13",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-15",
         "scheduleType": "COMMON",
         "lessons": [
@@ -156,10 +48,10 @@
                 "number": 6,
                 "startTime": "16:40",
                 "endTime": "18:10",
-                "subject": "Основы финансовой грамотности",
+                "subject": "Математика",
                 "otUnits": [
                     {
-                        "teacher": "Каверзнева Е.Ю.",
+                        "teacher": "Гончарова Ю.В.",
                         "group": "БУ-22",
                         "room": "47",
                         "additional": "2",
@@ -168,7 +60,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -176,20 +68,22 @@
                 "number": 7,
                 "startTime": "18:20",
                 "endTime": "19:50",
-                "subject": "Основы финансовой грамотности",
+                "subject": "Математика",
                 "otUnits": [
                     {
-                        "teacher": "Каверзнева Е.Ю.",
+                        "teacher": "Гончарова Ю.В.",
                         "group": "БУ-22",
-                        "room": "47",
+                        "room": "35",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "БУ-21"
+                ]
             }
         ]
     },
