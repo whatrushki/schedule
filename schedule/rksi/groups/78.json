@@ -1,10 +1,10 @@
 [
     {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-15",
+                "date": "2026-12-16",
                 "number": 1,
                 "startTime": "08:00",
                 "endTime": "09:30",
@@ -19,38 +19,34 @@
                         "subject": null
                     }
                 ],
-                "type": "COMMON",
-                "state": "CHANGED",
+                "type": "OTHER",
+                "state": "ADDED",
                 "combinedGroups": [
                     "ИС-44"
                 ]
             },
             {
-                "date": "2026-12-15",
+                "date": "2026-12-16",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Web-программирование",
+                "subject": "ФИЗКУЛЬТУРА",
                 "otUnits": [
                     {
-                        "teacher": "Каламбет В.Б.",
+                        "teacher": "Корбан С.Н.",
                         "group": "ИС-45",
-                        "room": "414",
+                        "room": "с/з2",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-16",
-        "scheduleType": "COMMON",
-        "lessons": [
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ИС-42"
+                ]
+            },
             {
                 "date": "2026-12-16",
                 "number": 3,
@@ -68,7 +64,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -96,7 +92,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

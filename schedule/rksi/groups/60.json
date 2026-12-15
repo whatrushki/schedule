@@ -1,71 +1,5 @@
 [
     {
-        "date": "2026-12-15",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-15",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Численные методы",
-                "otUnits": [
-                    {
-                        "teacher": "Арутюнян А.Э.",
-                        "group": "ИС-23",
-                        "room": "114",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "OTHER",
-                "state": "ADDED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Доп.занятие",
-                "otUnits": [
-                    {
-                        "teacher": "Арутюнян М.М.",
-                        "group": "ИС-23",
-                        "room": "217",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Элементы высшей математики",
-                "otUnits": [
-                    {
-                        "teacher": "Наливайко Е.П.",
-                        "group": "ИС-23",
-                        "room": "322",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "REMOVED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-16",
         "scheduleType": "COMMON",
         "lessons": [
@@ -74,20 +8,22 @@
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Экономика отрасли",
+                "subject": "Основы кибернетики и робототехники",
                 "otUnits": [
                     {
-                        "teacher": "Григорьева Л.Ф.",
+                        "teacher": "Сулавко С.Н.",
                         "group": "ИС-23",
-                        "room": "408",
+                        "room": "122",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-25"
+                ]
             },
             {
                 "date": "2026-12-16",
@@ -115,26 +51,36 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "СА-19"
+                ]
             },
             {
                 "date": "2026-12-16",
                 "number": 6,
                 "startTime": "16:40",
                 "endTime": "18:10",
-                "subject": "Операционные системы и среды",
+                "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Малая М.А.",
+                        "teacher": "Прыгунова Т.А.",
                         "group": "ИС-23",
-                        "room": "422",
+                        "room": "104",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Чубарова А.Б.",
+                        "group": "ИС-23",
+                        "room": "106",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -147,14 +93,14 @@
                     {
                         "teacher": "Арутюнян А.Э.",
                         "group": "ИС-23",
-                        "room": "216",
+                        "room": "217",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]

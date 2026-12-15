@@ -1,111 +1,5 @@
 [
     {
-        "date": "2026-12-15",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-15",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Эксплуатация компьютерных сетей",
-                "otUnits": [
-                    {
-                        "teacher": "Смолянинов К.А.",
-                        "group": "ИБА-31",
-                        "room": "44",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "OTHER",
-                "state": "ADDED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Эксплуатация компьютерных сетей",
-                "otUnits": [
-                    {
-                        "teacher": "Смолянинов К.А.",
-                        "group": "ИБА-31",
-                        "room": "44",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "OTHER",
-                "state": "ADDED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Эксплуатация компьютерных сетей",
-                "otUnits": [
-                    {
-                        "teacher": "Смолянинов К.А.",
-                        "group": "ИБА-31",
-                        "room": "44",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "OTHER",
-                "state": "ADDED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "Программные и программно-аппаратные средства защиты информации",
-                "otUnits": [
-                    {
-                        "teacher": "Шабалта А.В.",
-                        "group": "ИБА-31",
-                        "room": "30",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 6,
-                "startTime": "16:40",
-                "endTime": "18:10",
-                "subject": "Эксплуатация компьютерных сетей",
-                "otUnits": [
-                    {
-                        "teacher": "Смолянинов К.А.",
-                        "group": "ИБА-31",
-                        "room": "34",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "REMOVED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-16",
         "scheduleType": "COMMON",
         "lessons": [
@@ -126,7 +20,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -146,7 +40,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -157,17 +51,19 @@
                 "subject": "Базы данных",
                 "otUnits": [
                     {
-                        "teacher": "_______",
+                        "teacher": "Кротенко Е.М.",
                         "group": "ИБА-31",
-                        "room": "Вак1",
-                        "additional": "Вак1",
+                        "room": "220",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИБА-33"
+                ]
             },
             {
                 "date": "2026-12-16",
@@ -177,17 +73,63 @@
                 "subject": "Базы данных",
                 "otUnits": [
                     {
-                        "teacher": "_______",
+                        "teacher": "Кротенко Е.М.",
                         "group": "ИБА-31",
-                        "room": "Вак1",
-                        "additional": "Вак1",
+                        "room": "220",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИБА-33"
+                ]
+            },
+            {
+                "date": "2026-12-16",
+                "number": 6,
+                "startTime": "16:40",
+                "endTime": "18:10",
+                "subject": "Базы данных",
+                "otUnits": [
+                    {
+                        "teacher": "Кротенко Е.М.",
+                        "group": "ИБА-31",
+                        "room": "220",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ИБА-33"
+                ]
+            },
+            {
+                "date": "2026-12-16",
+                "number": 7,
+                "startTime": "18:20",
+                "endTime": "19:50",
+                "subject": "Базы данных",
+                "otUnits": [
+                    {
+                        "teacher": "Кротенко Е.М.",
+                        "group": "ИБА-31",
+                        "room": "220",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ИБА-33"
+                ]
             }
         ]
     },
@@ -203,17 +145,17 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Савченко А.А.",
+                        "teacher": "Крылова О.В.",
                         "group": "ИБА-31",
-                        "room": "38",
+                        "room": "13",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Крылова О.В.",
+                        "teacher": "Савченко А.А.",
                         "group": "ИБА-31",
-                        "room": "13",
+                        "room": "38",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null

@@ -1,71 +1,5 @@
 [
     {
-        "date": "2026-12-15",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-15",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "История России",
-                "otUnits": [
-                    {
-                        "teacher": "Пильгун И.С.",
-                        "group": "БД-21",
-                        "room": "29",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Основы экономической теории",
-                "otUnits": [
-                    {
-                        "teacher": "Шемякина Н.Ю.",
-                        "group": "БД-21",
-                        "room": "43",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "Основы экономической теории",
-                "otUnits": [
-                    {
-                        "teacher": "Шемякина Н.Ю.",
-                        "group": "БД-21",
-                        "room": "43",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-16",
         "scheduleType": "COMMON",
         "lessons": [
@@ -74,19 +8,19 @@
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Статистика",
+                "subject": "Безопасность жизнедеятельности",
                 "otUnits": [
                     {
-                        "teacher": "Шумина О.О.",
+                        "teacher": "Бодло А.О.",
                         "group": "БД-21",
-                        "room": "17",
+                        "room": "38",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -94,19 +28,19 @@
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Документационное обеспечение управления",
+                "subject": "Безопасность жизнедеятельности",
                 "otUnits": [
                     {
-                        "teacher": "Селезень И.В.",
+                        "teacher": "Бодло А.О.",
                         "group": "БД-21",
-                        "room": "32",
+                        "room": "38",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -127,6 +61,26 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
+                "number": 5,
+                "startTime": "15:00",
+                "endTime": "16:30",
+                "subject": "Статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Шумина О.О.",
+                        "group": "БД-21",
+                        "room": "17",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
                 "combinedGroups": []
             }
         ]

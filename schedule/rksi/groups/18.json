@@ -1,71 +1,5 @@
 [
     {
-        "date": "2026-12-15",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-15",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Эксплуатация компьютерных сетей",
-                "otUnits": [
-                    {
-                        "teacher": "Голенко Д.А.",
-                        "group": "ИБА-33",
-                        "room": "21",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "Эксплуатация компьютерных сетей",
-                "otUnits": [
-                    {
-                        "teacher": "Голенко Д.А.",
-                        "group": "ИБА-33",
-                        "room": "21",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 6,
-                "startTime": "16:40",
-                "endTime": "18:10",
-                "subject": "Программные и программно-аппаратные средства защиты информации",
-                "otUnits": [
-                    {
-                        "teacher": "Шабалта А.В.",
-                        "group": "ИБА-33",
-                        "room": "44",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "REMOVED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-16",
         "scheduleType": "COMMON",
         "lessons": [
@@ -87,7 +21,9 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ИБА-31"
+                ]
             },
             {
                 "date": "2026-12-16",
@@ -107,7 +43,53 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ИБА-31"
+                ]
+            },
+            {
+                "date": "2026-12-16",
+                "number": 6,
+                "startTime": "16:40",
+                "endTime": "18:10",
+                "subject": "Базы данных",
+                "otUnits": [
+                    {
+                        "teacher": "Кротенко Е.М.",
+                        "group": "ИБА-33",
+                        "room": "220",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ИБА-31"
+                ]
+            },
+            {
+                "date": "2026-12-16",
+                "number": 7,
+                "startTime": "18:20",
+                "endTime": "19:50",
+                "subject": "Базы данных",
+                "otUnits": [
+                    {
+                        "teacher": "Кротенко Е.М.",
+                        "group": "ИБА-33",
+                        "room": "220",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ИБА-31"
+                ]
             }
         ]
     },

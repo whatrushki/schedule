@@ -1,51 +1,5 @@
 [
     {
-        "date": "2026-12-15",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-15",
-                "number": 1,
-                "startTime": "08:00",
-                "endTime": "09:30",
-                "subject": "Инженерная и компьютерная графика",
-                "otUnits": [
-                    {
-                        "teacher": "Пустоветова Светлана Юрьевна",
-                        "group": "ИКС-14",
-                        "room": "325",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "REMOVED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Инженерная и компьютерная графика",
-                "otUnits": [
-                    {
-                        "teacher": "Пустоветова Светлана Юрьевна",
-                        "group": "ИКС-11",
-                        "room": "325",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-16",
         "scheduleType": "COMMON",
         "lessons": [
@@ -66,7 +20,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -77,16 +31,16 @@
                 "subject": "Инженерная и компьютерная графика",
                 "otUnits": [
                     {
-                        "teacher": "Пустоветова Светлана Юрьевна",
+                        "teacher": "Пустоветова С.Ю.",
                         "group": "ИБТ-12",
-                        "room": "47",
+                        "room": "31",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -97,16 +51,36 @@
                 "subject": "Инженерная и компьютерная графика",
                 "otUnits": [
                     {
-                        "teacher": "Пустоветова Светлана Юрьевна",
+                        "teacher": "Пустоветова С.Ю.",
                         "group": "ИБТ-11",
-                        "room": "40",
+                        "room": "31",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Пустоветова С.Ю.",
+                        "group": "ИБТ-11",
+                        "room": "31",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
                 "combinedGroups": []
             }
         ]

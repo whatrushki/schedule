@@ -1,10 +1,32 @@
 [
     {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-15",
+                "date": "2026-12-16",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Системное программирование",
+                "otUnits": [
+                    {
+                        "teacher": "Кошкина А.А.",
+                        "group": "ИС-31",
+                        "room": "Общ1-1",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ИС-36"
+                ]
+            },
+            {
+                "date": "2026-12-16",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
@@ -13,86 +35,18 @@
                     {
                         "teacher": "Кошкина А.А.",
                         "group": "ИС-31",
-                        "room": "415",
+                        "room": "Общ1-2",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Разработка мобильных приложений",
-                "otUnits": [
-                    {
-                        "teacher": "Черевко А.Д.",
-                        "group": "ИС-31",
-                        "room": "306",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
+                "type": "OTHER",
+                "state": "ADDED",
                 "combinedGroups": [
                     "ИС-36"
                 ]
             },
-            {
-                "date": "2026-12-15",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Системное программирование",
-                "otUnits": [
-                    {
-                        "teacher": "Кошкина А.А.",
-                        "group": "ИС-31",
-                        "room": "415",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "Системное программирование",
-                "otUnits": [
-                    {
-                        "teacher": "Кошкина А.А.",
-                        "group": "ИС-31",
-                        "room": "415",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": [
-                    "ИС-36"
-                ]
-            }
-        ]
-    },
-    {
-        "date": "2026-12-16",
-        "scheduleType": "COMMON",
-        "lessons": [
             {
                 "date": "2026-12-16",
                 "number": 5,
@@ -110,7 +64,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -130,7 +84,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]
@@ -167,17 +121,17 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Чубарова А.Б.",
+                        "teacher": "Лебедева М.В.",
                         "group": "ИС-31",
-                        "room": "106",
+                        "room": "320",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Лебедева М.В.",
+                        "teacher": "Чубарова А.Б.",
                         "group": "ИС-31",
-                        "room": "320",
+                        "room": "106",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null

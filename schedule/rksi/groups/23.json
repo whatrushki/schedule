@@ -1,71 +1,5 @@
 [
     {
-        "date": "2026-12-15",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-15",
-                "number": 1,
-                "startTime": "08:00",
-                "endTime": "09:30",
-                "subject": "Литература",
-                "otUnits": [
-                    {
-                        "teacher": "Лашкова Г.И.",
-                        "group": "ИБТ-11",
-                        "room": "36",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "История",
-                "otUnits": [
-                    {
-                        "teacher": "Иванов Д.Н.",
-                        "group": "ИБТ-11",
-                        "room": "42",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Физика",
-                "otUnits": [
-                    {
-                        "teacher": "Карпова О.В.",
-                        "group": "ИБТ-11",
-                        "room": "20",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-16",
         "scheduleType": "COMMON",
         "lessons": [
@@ -87,7 +21,9 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ИБТ-12"
+                ]
             },
             {
                 "date": "2026-12-16",
@@ -99,15 +35,17 @@
                     {
                         "teacher": "Смирнов В.П.",
                         "group": "ИБТ-11",
-                        "room": "44",
+                        "room": "17",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИБА-12"
+                ]
             },
             {
                 "date": "2026-12-16",
@@ -119,14 +57,14 @@
                     {
                         "teacher": "Пустоветова С.Ю.",
                         "group": "ИБТ-11",
-                        "room": "40",
+                        "room": "31",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -134,19 +72,19 @@
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "История",
+                "subject": "Инженерная и компьютерная графика",
                 "otUnits": [
                     {
-                        "teacher": "Иванов Д.Н.",
+                        "teacher": "Пустоветова С.Ю.",
                         "group": "ИБТ-11",
-                        "room": "28",
+                        "room": "31",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]

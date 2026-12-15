@@ -1,63 +1,19 @@
 [
     {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-15",
+                "date": "2026-12-16",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Доп.занятие",
+                "subject": "Предмет не указан",
                 "otUnits": [
                     {
                         "teacher": "Попова А.Ю.",
                         "group": "СА-19",
                         "room": "121",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "СА-18"
-                ]
-            },
-            {
-                "date": "2026-12-15",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Доп.занятие",
-                "otUnits": [
-                    {
-                        "teacher": "Попова А.Ю.",
-                        "group": "СА-19",
-                        "room": "121",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "СА-18"
-                ]
-            },
-            {
-                "date": "2026-12-15",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Элементы высшей математики",
-                "otUnits": [
-                    {
-                        "teacher": "Долгополая А.С.",
-                        "group": "СА-19",
-                        "room": "416",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -65,14 +21,10 @@
                 ],
                 "type": "OTHER",
                 "state": "ADDED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-16",
-        "scheduleType": "COMMON",
-        "lessons": [
+                "combinedGroups": [
+                    "СА-18"
+                ]
+            },
             {
                 "date": "2026-12-16",
                 "number": 3,
@@ -81,17 +33,17 @@
                 "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Лебедева М.В.",
+                        "teacher": "Прыгунова Т.А.",
                         "group": "СА-19",
-                        "room": "320",
+                        "room": "104",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Прыгунова Т.А.",
+                        "teacher": "Лебедева М.В.",
                         "group": "СА-19",
-                        "room": "104",
+                        "room": "320",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -106,40 +58,61 @@
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Основы теории информации",
+                "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Карачевцева Д.Г.",
+                        "teacher": "Прыгунова Т.А.",
                         "group": "СА-19",
-                        "room": "326",
+                        "room": "104",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лебедева М.В.",
+                        "group": "СА-19",
+                        "room": "320",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-21"
+                ]
             },
             {
                 "date": "2026-12-16",
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Элементы высшей математики",
+                "subject": "Иностранный язык в профессиональной деятельности",
                 "otUnits": [
                     {
-                        "teacher": "Долгополая А.С.",
+                        "teacher": "Прыгунова Т.А.",
                         "group": "СА-19",
-                        "room": "404",
+                        "room": "104",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лебедева М.В.",
+                        "group": "СА-19",
+                        "room": "320",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-23",
+                    "СА-34"
+                ]
             }
         ]
     },

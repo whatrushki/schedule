@@ -1,19 +1,39 @@
 [
     {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-15",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Элементы математической логики",
+                "date": "2026-12-16",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "Социальная психология",
                 "otUnits": [
                     {
-                        "teacher": "Наскалова О.В.",
+                        "teacher": "Рыбак Е.Ю.",
                         "group": "ИБА-23",
-                        "room": "34",
+                        "room": "33",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "Доп.занятие",
+                "otUnits": [
+                    {
+                        "teacher": "Зурова А.Е.",
+                        "group": "ИБА-23",
+                        "room": "40",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
@@ -24,52 +44,6 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-15",
-                "number": 5,
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "subject": "История",
-                "otUnits": [
-                    {
-                        "teacher": "Иванов Д.Н.",
-                        "group": "ИБА-23",
-                        "room": "28",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "REMOVED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-16",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-16",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Социальная психология",
-                "otUnits": [
-                    {
-                        "teacher": "Рыбак Е.Ю.",
-                        "group": "ИБА-23",
-                        "room": "44",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
                 "date": "2026-12-16",
                 "number": 4,
                 "startTime": "13:10",
@@ -79,14 +53,14 @@
                     {
                         "teacher": "Зурова А.Е.",
                         "group": "ИБА-23",
-                        "room": "32",
+                        "room": "21",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -99,14 +73,14 @@
                     {
                         "teacher": "Зурова А.Е.",
                         "group": "ИБА-23",
-                        "room": "32",
+                        "room": "21",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]

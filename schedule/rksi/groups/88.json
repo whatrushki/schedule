@@ -1,10 +1,10 @@
 [
     {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-15",
+                "date": "2026-12-16",
                 "number": 1,
                 "startTime": "08:00",
                 "endTime": "09:30",
@@ -19,58 +19,10 @@
                         "subject": null
                     }
                 ],
-                "type": "COMMON",
-                "state": "COMMON",
+                "type": "OTHER",
+                "state": "ADDED",
                 "combinedGroups": []
             },
-            {
-                "date": "2026-12-15",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Физика",
-                "otUnits": [
-                    {
-                        "teacher": "Барна Н.В.",
-                        "group": "СА-16",
-                        "room": "118",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-15",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Физика",
-                "otUnits": [
-                    {
-                        "teacher": "Барна Н.В.",
-                        "group": "СА-16",
-                        "room": "118",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": [
-                    "СА-13"
-                ]
-            }
-        ]
-    },
-    {
-        "date": "2026-12-16",
-        "scheduleType": "COMMON",
-        "lessons": [
             {
                 "date": "2026-12-16",
                 "number": 2,
@@ -81,14 +33,14 @@
                     {
                         "teacher": "Барна Н.В.",
                         "group": "СА-16",
-                        "room": "210",
+                        "room": "114",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -109,6 +61,26 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Барна Н.В.",
+                        "group": "СА-16",
+                        "room": "114",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
                 "combinedGroups": []
             }
         ]
@@ -211,17 +183,17 @@
                 "subject": "Иностранный язык",
                 "otUnits": [
                     {
-                        "teacher": "Ефремова О.П.",
+                        "teacher": "Крупицкая Н.А.",
                         "group": "СА-16",
-                        "room": "315а",
+                        "room": "111",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Крупицкая Н.А.",
+                        "teacher": "Ефремова О.П.",
                         "group": "СА-16",
-                        "room": "111",
+                        "room": "315а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
