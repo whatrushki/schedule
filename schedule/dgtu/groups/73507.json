@@ -681,10 +681,10 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр Инженерная и компьютерная графика, п/г 2",
+                "subject": "пр Инженерная и компьютерная графика, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Хомич И. М.",
+                        "teacher": "Партко С. А.",
                         "group": "УНЭ11",
                         "room": "305",
                         "additional": "1",
@@ -692,7 +692,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Партко С. А.",
+                        "teacher": "Хомич И. М.",
                         "group": "УНЭ11",
                         "room": "305",
                         "additional": "1",
@@ -3625,7 +3625,7 @@
                 "subject": "лаб Инженерная и компьютерная графика",
                 "otUnits": [
                     {
-                        "teacher": "Партко С. А.",
+                        "teacher": "Курочкина В. А.",
                         "group": "УНЭ11",
                         "room": "330",
                         "additional": "1",
@@ -5530,7 +5530,7 @@
                 "subject": "пр История России",
                 "otUnits": [
                     {
-                        "teacher": "Горбунова Л. Н.",
+                        "teacher": "Кальниченко В. Н.",
                         "group": "УНЭ11",
                         "room": "303",
                         "additional": "2",
@@ -5538,7 +5538,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Кальниченко В. Н.",
+                        "teacher": "Горбунова Л. Н.",
                         "group": "УНЭ11",
                         "room": "303",
                         "additional": "2",
@@ -5547,7 +5547,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             },
             {
@@ -6134,28 +6134,6 @@
         "lessons": [
             {
                 "date": "2026-12-17",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "лек Программирование и основы алгоритмизации",
-                "otUnits": [
-                    {
-                        "teacher": "Богданова Н. Ю.",
-                        "group": "УНЭ11",
-                        "room": "283",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "УНИ11"
-                ]
-            },
-            {
-                "date": "2026-12-17",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
@@ -6179,20 +6157,22 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр Основы проектной деятельности (Проект математической модели и ее численной реализации на основе алгоритмов прикладной математики)",
+                "subject": "лек Программирование и основы алгоритмизации",
                 "otUnits": [
                     {
-                        "teacher": "Ибадов Р. Р.",
+                        "teacher": "Богданова Н. Ю.",
                         "group": "УНЭ11",
-                        "room": "803",
-                        "additional": "2",
+                        "room": "419",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "УНИ11"
+                ]
             },
             {
                 "date": "2026-12-17",
@@ -6206,6 +6186,26 @@
                         "group": "УНЭ11",
                         "room": "422",
                         "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Основы проектной деятельности (Проект математической модели и ее численной реализации на основе алгоритмов прикладной математики)",
+                "otUnits": [
+                    {
+                        "teacher": "Ибадов Р. Р.",
+                        "group": "УНЭ11",
+                        "room": "803",
+                        "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -6272,8 +6272,8 @@
                     {
                         "teacher": "Тимукина В. Н.",
                         "group": "УНЭ11",
-                        "room": "304",
-                        "additional": "8",
+                        "room": "303",
+                        "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -6546,16 +6546,16 @@
         "lessons": [
             {
                 "date": "2026-12-25",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "зач Программирование и основы алгоритмизации",
                 "otUnits": [
                     {
                         "teacher": "Богданова Н. Ю.",
                         "group": "УНЭ11",
-                        "room": "171",
-                        "additional": "1",
+                        "room": "232",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -6566,16 +6566,16 @@
             },
             {
                 "date": "2026-12-25",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
                 "subject": "зач Программирование и основы алгоритмизации",
                 "otUnits": [
                     {
                         "teacher": "Богданова Н. Ю.",
                         "group": "УНЭ11",
-                        "room": "171",
-                        "additional": "1",
+                        "room": "232",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }
