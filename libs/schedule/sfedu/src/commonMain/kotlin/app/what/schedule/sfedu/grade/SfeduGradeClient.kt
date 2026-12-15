@@ -12,6 +12,8 @@ class SfeduGradeClient(
     private val client: HttpClient,
     private val baseUrl: String = "https://grade.sfedu.ru/api/v1/student"
 ) {
+    private val siteBaseUrl: String = baseUrl.substringBefore("/api").trimEnd('/')
+
     private val json = Json {
         ignoreUnknownKeys = true
         isLenient = true
@@ -78,5 +80,26 @@ class SfeduGradeClient(
         } catch (e: Exception) {
             throw e
         }
+    }
+
+    suspend fun fetchProfileByToken(token: String): SfeduParsedProfile? {
+        val cleanToken = token.trim()
+        if (cleanToken.isBlank()) return null
+        val candidateUrls = listOf(
+            "$siteBaseUrl/student?token=$cleanToken",
+            "$siteBaseUrl/?token=$cleanToken",
+            "$siteBaseUrl/profile?token=$cleanToken"
+        )
+        for (url in candidateUrls) {
+            try {
+                val html = client.get(url).bodyAsText()
+                val parsed = SfeduProfileParser.parse(html)
+                if (parsed != null && (parsed.fullName.isNotBlank() || parsed.faculty != null || parsed.direction != null)) {
+                    return parsed
+                }
+            } catch (_: Exception) {
+            }
+        }
+        return null
     }
 }

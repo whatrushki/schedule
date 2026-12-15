@@ -8,9 +8,21 @@ import app.what.foundation.data.settings.KeyValueStorage
 import app.what.foundation.data.settings.Named
 import app.what.foundation.data.settings.PreferenceEncryptor
 import app.what.foundation.data.settings.PreferenceStorage
+import app.what.foundation.utils.currentLocalDate
+import app.what.domain.models.AccountWidgetSnapshot
 import app.what.domain.models.ScheduleSearch
+import app.what.foundation.utils.currentTimeMillis
+import kotlinx.datetime.LocalDate
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.json.Json
+
+/**
+ * Сезонное новогоднее оформление активно с 1 декабря по 10 января включительно.
+ */
+fun isHolidaySeason(date: LocalDate = currentLocalDate()): Boolean =
+    date.monthNumber == 12 || (date.monthNumber == 1 && date.dayOfMonth <= 10)
 
 @Serializable
 enum class ThemeType(override val displayName: String) : Named {
@@ -156,6 +168,11 @@ class AppValues(
         "Вкладка профиля", "Отображать вкладку профиля в панели навигации"
     )
 
+    val holidayDecoration = createValue(
+        "holiday_decoration", true, Boolean.serializer(),
+        "Новогоднее оформление", "Гирлянда и снег в приложении"
+    )
+
     val enableUniversityNotifications = createValue(
         "enable_university_notifications", false, Boolean.serializer(),
         "Уведомления из ЛК", "Периодически проверять сообщения и уведомления в личном кабинете"
@@ -214,6 +231,12 @@ class AppValues(
         isEncrypted = true,
     )
 
+    val dgtuLastKnownUnreadMailIds = createValue(
+        "dgtu_last_known_unread_mail_ids",
+        "",
+        String.serializer(),
+    )
+
     // RKSI ---------------
     val rksiCookies = createValue(
         "rksi_cookies",
@@ -234,6 +257,18 @@ class AppValues(
         null,
         String.serializer(),
         isEncrypted = true,
+    )
+
+    val rksiLastKnownEnquiries = createValue(
+        "rksi_last_known_enquiries",
+        "",
+        String.serializer(),
+    )
+
+    val rksiLastKnownReAttestations = createValue(
+        "rksi_last_known_re_attestations",
+        "",
+        String.serializer(),
     )
 
     // SFEDU Grade ---------------
@@ -282,6 +317,34 @@ class AppValues(
         String.serializer(),
         "Кэш списка изменений", "Содержимое последнего release-notes.json"
     )
+
+    val accountWidgetSnapshots = createValue(
+        "account_widget_snapshots",
+        emptyMap(),
+        MapSerializer(String.serializer(), AccountWidgetSnapshot.serializer()),
+        "Кэш виджета ЛК",
+        "Снимки данных личных кабинетов для виджетов"
+    )
+
+    fun getAccountWidgetSnapshot(institutionId: String): AccountWidgetSnapshot? =
+        accountWidgetSnapshots.get()?.get(institutionId.lowercase())
+
+    fun saveAccountWidgetSnapshot(snapshot: AccountWidgetSnapshot) {
+        val key = snapshot.institutionId.lowercase()
+        val current = accountWidgetSnapshots.get()?.toMutableMap() ?: mutableMapOf()
+        val existingNormalized = current[key]?.copy(updatedAtMillis = 0L)
+        val incomingNormalized = snapshot.copy(updatedAtMillis = 0L)
+        if (existingNormalized == incomingNormalized) return
+        current[key] = snapshot.copy(updatedAtMillis = currentTimeMillis())
+        accountWidgetSnapshots.set(current)
+    }
+
+    fun clearAccountWidgetSnapshot(institutionId: String) {
+        val current = accountWidgetSnapshots.get()?.toMutableMap() ?: return
+        if (current.remove(institutionId.lowercase()) != null) {
+            accountWidgetSnapshots.set(current)
+        }
+    }
 }
 
 

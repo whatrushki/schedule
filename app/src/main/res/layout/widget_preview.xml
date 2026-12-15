@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:padding="14dp"
     android:background="@drawable/widget_preview_bg">
 
     <!-- Header -->
@@ -12,73 +12,183 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginBottom="12dp">
+        android:layout_marginBottom="10dp">
 
-        <TextView
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Сегодня"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="@color/widget_preview_text_primary" />
+            android:orientation="vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="‹   ›"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="@color/widget_preview_text_secondary" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Сегодня"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_preview_text_primary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ИС-33"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_preview_accent" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/widget_preview_btn_bg">
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_widget_settings"
+                android:tint="@color/widget_preview_text_primary"
+                android:contentDescription="@null" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/widget_preview_btn_bg">
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_widget_refresh"
+                android:tint="@color/widget_preview_text_primary"
+                android:contentDescription="@null" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/widget_preview_btn_bg">
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_widget_prev"
+                android:tint="@color/widget_preview_text_primary"
+                android:contentDescription="@null" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:background="@drawable/widget_preview_btn_bg">
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_widget_next"
+                android:tint="@color/widget_preview_text_primary"
+                android:contentDescription="@null" />
+        </FrameLayout>
     </LinearLayout>
 
-    <!-- Lesson 1 -->
+    <!-- Lesson 1 (ongoing) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="@drawable/widget_preview_card_bg"
-        android:padding="12dp"
+        android:background="@drawable/widget_preview_primary_container_bg"
+        android:padding="11dp"
         android:layout_marginBottom="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:gravity="center"
+                android:background="@drawable/widget_preview_badge_bg"
+                android:text="2"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_preview_on_accent" />
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="08:30 — 10:00"
-                android:textSize="13sp"
+                android:layout_marginStart="7dp"
+                android:text="09:40–11:10"
+                android:textSize="12sp"
                 android:textStyle="bold"
                 android:textColor="@color/widget_preview_accent" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="каб. 302"
-                android:textSize="12sp"
-                android:textColor="@color/widget_preview_text_secondary" />
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:background="@drawable/widget_preview_badge_bg"
+                android:text="Сейчас"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_preview_on_accent" />
         </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="Высшая математика"
-            android:textSize="15sp"
+            android:layout_marginTop="5dp"
+            android:text="Разработка ПО"
+            android:textSize="14sp"
             android:textStyle="bold"
-            android:textColor="@color/widget_preview_text_primary" />
+            android:textColor="@color/widget_preview_on_primary_container" />
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="Иванов И. И."
-            android:textSize="12sp"
-            android:textColor="@color/widget_preview_text_secondary" />
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:src="@drawable/ic_widget_teacher"
+                android:tint="@color/widget_preview_text_secondary"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="10dp"
+                android:text="Павлова В.А."
+                android:textSize="11sp"
+                android:textColor="@color/widget_preview_text_secondary" />
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:src="@drawable/ic_widget_room"
+                android:tint="@color/widget_preview_text_secondary"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="3dp"
+                android:text="ауд. 325"
+                android:textSize="11sp"
+                android:textColor="@color/widget_preview_text_secondary" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- Lesson 2 -->
@@ -87,46 +197,94 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/widget_preview_card_bg"
-        android:padding="12dp">
+        android:padding="11dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:gravity="center"
+                android:background="@drawable/widget_preview_badge_bg"
+                android:text="3"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_preview_on_accent" />
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="10:15 — 11:45"
-                android:textSize="13sp"
+                android:layout_marginStart="7dp"
+                android:text="11:30–13:00"
+                android:textSize="12sp"
                 android:textStyle="bold"
-                android:textColor="@color/widget_preview_accent" />
+                android:textColor="@color/widget_preview_text_primary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="каб. 415"
-                android:textSize="12sp"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:background="@drawable/widget_preview_chip_bg"
+                android:text="Лекция"
+                android:textSize="10sp"
+                android:textStyle="bold"
                 android:textColor="@color/widget_preview_text_secondary" />
         </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="Информатика и ИКТ"
-            android:textSize="15sp"
+            android:layout_marginTop="5dp"
+            android:text="Web-программирование"
+            android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="@color/widget_preview_text_primary" />
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="Петров П. П."
-            android:textSize="12sp"
-            android:textColor="@color/widget_preview_text_secondary" />
-    </LinearLayout>
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:src="@drawable/ic_widget_teacher"
+                android:tint="@color/widget_preview_text_secondary"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="10dp"
+                android:text="Иванов И.И."
+                android:textSize="11sp"
+                android:textColor="@color/widget_preview_text_secondary" />
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:src="@drawable/ic_widget_room"
+                android:tint="@color/widget_preview_text_secondary"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="3dp"
+                android:text="ауд. 204"
+                android:textSize="11sp"
+                android:textColor="@color/widget_preview_text_secondary" />
+        </LinearLayout>
+    </LinearLayout>
 </LinearLayout>

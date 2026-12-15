@@ -171,8 +171,10 @@ class ScheduleRepositoryImpl(
             }
         }
 
-        if (toUpdate.isNotEmpty()) db.groupsDao.update(toUpdate)
-        if (toInsert.isNotEmpty()) db.groupsDao.insert(toInsert)
+        db.withTransaction {
+            if (toUpdate.isNotEmpty()) db.groupsDao.update(toUpdate)
+            if (toInsert.isNotEmpty()) db.groupsDao.insert(toInsert)
+        }
         Auditor.debug(dbTag, "Каталог групп $targetFilialId синхронизирован: добавлено=${toInsert.size}, обновлено=${toUpdate.size}")
     }
 
@@ -271,8 +273,10 @@ class ScheduleRepositoryImpl(
             }
         }
 
-        if (toUpdate.isNotEmpty()) db.teachersDao.update(toUpdate)
-        if (toInsert.isNotEmpty()) db.teachersDao.insert(toInsert)
+        db.withTransaction {
+            if (toUpdate.isNotEmpty()) db.teachersDao.update(toUpdate)
+            if (toInsert.isNotEmpty()) db.teachersDao.insert(toInsert)
+        }
         Auditor.debug(dbTag, "Каталог преподавателей $targetFilialId синхронизирован: добавлено=${toInsert.size}, обновлено=${toUpdate.size}")
     }
 
@@ -458,16 +462,19 @@ class ScheduleRepositoryImpl(
             "Сохранение расписания в БД: запрос=$query, дней=${daySchedules.size}, последнее изменение=$lastModified"
         )
         
-        val requestId = db.requestsDao.insert(
-            RequestDBO(
-                institutionId = institutionId,
-                query = query,
-                lastModified = lastModified
+        db.withTransaction {
+            val requestId = db.requestsDao.insert(
+                RequestDBO(
+                    institutionId = institutionId,
+                    query = query,
+                    lastModified = lastModified
+                )
             )
-        )
-        Auditor.debug(dbTag, "Создан запрос с ID: $requestId")
-        
-        try {
+            Auditor.debug(dbTag, "Создан запрос с ID: $requestId")
+
+            val groupIdCache = HashMap<String, Long>()
+            val teacherIdCache = HashMap<String, Long>()
+
             for (daySchedule in daySchedules) {
                 val dayScheduleId = db.daySchedulesDao.insert(
                     DayScheduleDBO(
@@ -476,12 +483,12 @@ class ScheduleRepositoryImpl(
                         scheduleType = daySchedule.scheduleType
                     )
                 )
-                
+
                 if (dayScheduleId <= 0) {
                     Auditor.err(dbTag, "Не удалось вставить DayScheduleDBO для запроса $requestId")
                     continue
                 }
-                
+
                 for (lesson in daySchedule.lessons) {
                     val lessonId = db.lessonsDao.insert(
                         LessonDBO(
@@ -495,16 +502,16 @@ class ScheduleRepositoryImpl(
                             combinedGroups = lesson.combinedGroups
                         )
                     )
-                    
+
                     if (lessonId <= 0) {
                         Auditor.err(dbTag, "Не удалось вставить LessonDBO для daySchedule $dayScheduleId")
                         continue
                     }
-                    
+
                     val otUnitsToInsert = mutableListOf<OneTimeUnitDBO>()
                     for (otUnit in lesson.otUnits) {
-                        val groupId = getOrCreateGroupId(institutionId, otUnit.group)
-                        val teacherId = getOrCreateTeacherId(institutionId, otUnit.teacher)
+                        val groupId = getOrCreateGroupId(institutionId, otUnit.group, groupIdCache)
+                        val teacherId = getOrCreateTeacherId(institutionId, otUnit.teacher, teacherIdCache)
                         otUnitsToInsert.add(
                             OneTimeUnitDBO(
                                 lessonId = lessonId,
@@ -522,31 +529,34 @@ class ScheduleRepositoryImpl(
                     }
                 }
             }
-            
+
             // Удаляем старые запросы только после успешного сохранения нового (строго старше текущего)
             db.requestsDao.deleteOldRequests(institutionId, query, requestId)
-            
+
             val totalLessons = daySchedules.sumOf { it.lessons.size }
             Auditor.debug(
                 dbTag,
                 "Расписание сохранено: дней=${daySchedules.size}, уроков=$totalLessons"
             )
-        } catch (e: Exception) {
-            Auditor.err(dbTag, "Ошибка при сохранении расписания в БД, откат созданного запроса $requestId", e)
-            val created = db.requestsDao.selectLastWithData(requestId)
-            if (created != null) {
-                db.requestsDao.delete(created.request)
-            }
-            throw e
         }
     }
 
-    private suspend fun getOrCreateGroupId(institutionId: String, group: Group): Long {
+    private suspend fun getOrCreateGroupId(
+        institutionId: String,
+        group: Group,
+        cache: MutableMap<String, Long>
+    ): Long {
         val trimmedGroupName = group.name.trim().ifEmpty { "—" }
         val groupIdKey = group.id.trim().ifEmpty { trimmedGroupName }
+        val cacheKey = "$groupIdKey|$trimmedGroupName"
+        cache[cacheKey]?.let { return it }
+
         val existing = db.groupsDao.selectIdByGroupId(institutionId, groupIdKey)
             ?: db.groupsDao.selectByName(institutionId, trimmedGroupName)?.id
-        if (existing != null) return existing
+        if (existing != null) {
+            cache[cacheKey] = existing
+            return existing
+        }
 
         val newId = db.groupsDao.insert(
             GroupDBO(
@@ -557,18 +567,31 @@ class ScheduleRepositoryImpl(
                 inCatalog = false
             )
         )
-        if (newId != -1L) return newId
-        return db.groupsDao.selectIdByGroupId(institutionId, groupIdKey)
-            ?: db.groupsDao.selectByName(institutionId, trimmedGroupName)?.id
-            ?: 0L
+        val resolved = if (newId != -1L) newId else {
+            db.groupsDao.selectIdByGroupId(institutionId, groupIdKey)
+                ?: db.groupsDao.selectByName(institutionId, trimmedGroupName)?.id
+                ?: 0L
+        }
+        cache[cacheKey] = resolved
+        return resolved
     }
 
-    private suspend fun getOrCreateTeacherId(institutionId: String, teacher: Teacher): Long {
+    private suspend fun getOrCreateTeacherId(
+        institutionId: String,
+        teacher: Teacher,
+        cache: MutableMap<String, Long>
+    ): Long {
         val trimmedTeacherName = teacher.name.trim().ifEmpty { "—" }
         val teacherIdKey = teacher.id.trim().ifEmpty { trimmedTeacherName }
+        val cacheKey = "$teacherIdKey|$trimmedTeacherName"
+        cache[cacheKey]?.let { return it }
+
         val existing = db.teachersDao.selectIdByTeacherId(institutionId, teacherIdKey)
             ?: db.teachersDao.selectByName(institutionId, trimmedTeacherName)?.id
-        if (existing != null) return existing
+        if (existing != null) {
+            cache[cacheKey] = existing
+            return existing
+        }
 
         val newId = db.teachersDao.insert(
             TeacherDBO(
@@ -578,10 +601,13 @@ class ScheduleRepositoryImpl(
                 inCatalog = false
             )
         )
-        if (newId != -1L) return newId
-        return db.teachersDao.selectIdByTeacherId(institutionId, teacherIdKey)
-            ?: db.teachersDao.selectByName(institutionId, trimmedTeacherName)?.id
-            ?: 0L
+        val resolved = if (newId != -1L) newId else {
+            db.teachersDao.selectIdByTeacherId(institutionId, teacherIdKey)
+                ?: db.teachersDao.selectByName(institutionId, trimmedTeacherName)?.id
+                ?: 0L
+        }
+        cache[cacheKey] = resolved
+        return resolved
     }
 
     override suspend fun clearScheduleCache() {

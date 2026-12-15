@@ -2,7 +2,10 @@ package app.what.schedule.features.insts.rksi.domain
 import app.what.foundation.services.AppLogger.Companion.Auditor
 
 import androidx.lifecycle.viewModelScope
+import app.what.domain.models.AccountWidgetItem
+import app.what.domain.models.AccountWidgetSnapshot
 import app.what.domain.models.ScheduleSearch
+import app.what.features.account.AccountLaunchTarget
 import app.what.foundation.core.UIController
 import app.what.foundation.data.RemoteState
 import app.what.foundation.utils.launchSafe
@@ -176,6 +179,7 @@ class RksiController(
         ) {
             val prof = withReLogin { accountClient.getProfile() }
             updateState { copy(profileFetchState = RemoteState.Success, profile = prof) }
+            syncAccountWidgetSnapshot()
         }
     }
 
@@ -183,6 +187,7 @@ class RksiController(
         appValues.rksiCookies.set(null)
         appValues.rksiLogin.set(null)
         appValues.rksiPassword.set(null)
+        appValues.clearAccountWidgetSnapshot("rksi")
         accountClient.sessionCookies = emptyList()
         updateState { RksiState() }
         setAction(RksiAction.OpenAuth)
@@ -204,6 +209,7 @@ class RksiController(
                     enquiryTypes = types
                 )
             }
+            syncAccountWidgetSnapshot()
         }
     }
 
@@ -233,6 +239,7 @@ class RksiController(
         ) {
             val list = withReLogin { accountClient.getReAttestations() }
             updateState { copy(reAttestationsFetchState = RemoteState.Success, reAttestations = list) }
+            syncAccountWidgetSnapshot()
         }
     }
 
@@ -380,5 +387,75 @@ class RksiController(
                 loadProfileEditor()
             }
         }
+    }
+
+    private fun syncAccountWidgetSnapshot() {
+        val prof = viewState.profile
+        val enquiries = viewState.enquiries
+        val reAtts = viewState.reAttestations
+        if (prof == null && enquiries.isEmpty() && reAtts.isEmpty()) return
+
+        val studentName = prof?.let {
+            listOf(it.surname, it.name).filter { p -> p.isNotBlank() }.joinToString(" ").ifBlank { it.fullName }
+        }
+        val groupName = prof?.group?.takeIf { it.isNotBlank() }
+
+        val primaryLabel: String
+        val primaryValue: String
+        val badge: String?
+        if (reAtts.isNotEmpty()) {
+            primaryLabel = "Пересдачи"
+            primaryValue = reAtts.size.toString()
+            badge = if (enquiries.isNotEmpty()) "Справок: ${enquiries.size}" else null
+        } else {
+            primaryLabel = "Справки"
+            primaryValue = enquiries.size.toString()
+            badge = "Долгов: 0"
+        }
+
+        val items = buildList {
+            reAtts.take(3).forEach { r ->
+                add(
+                    AccountWidgetItem(
+                        title = r.discipline,
+                        subtitle = r.teacher.takeIf { it.isNotBlank() },
+                        value = r.deadlineDate.takeIf { it.isNotBlank() },
+                        deepLink = AccountLaunchTarget.buildUri("rksi", "reattestations")
+                    )
+                )
+            }
+            if (size < 4) {
+                enquiries.take(4 - size).forEach { e ->
+                    add(
+                        AccountWidgetItem(
+                            title = e.title,
+                            subtitle = e.pickupLocation.takeIf { it.isNotBlank() } ?: e.orderDate.takeIf { it.isNotBlank() },
+                            value = e.status.takeIf { it.isNotBlank() },
+                            deepLink = AccountLaunchTarget.buildUri("rksi", "enquiries")
+                        )
+                    )
+                }
+            }
+        }
+
+        val primaryDeepLink = if (reAtts.isNotEmpty()) {
+            AccountLaunchTarget.buildUri("rksi", "reattestations")
+        } else {
+            AccountLaunchTarget.buildUri("rksi", "enquiries")
+        }
+
+        appValues.saveAccountWidgetSnapshot(
+            AccountWidgetSnapshot(
+                institutionId = "rksi",
+                institutionName = "РКСИ",
+                studentName = studentName,
+                groupName = groupName,
+                primaryLabel = primaryLabel,
+                primaryValue = primaryValue,
+                secondaryBadge = badge,
+                primaryDeepLink = primaryDeepLink,
+                items = items
+            )
+        )
     }
 }

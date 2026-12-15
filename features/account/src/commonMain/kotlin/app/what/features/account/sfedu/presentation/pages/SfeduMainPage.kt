@@ -1,5 +1,6 @@
 package app.what.schedule.features.insts.sfedu.presentation.pages
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -45,16 +46,21 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.what.features.account.AccountLaunchTarget
 import app.what.features.account.components.InfoBlock
 import app.what.features.account.components.KeyValueList
 import app.what.features.account.components.NewItemView
@@ -68,12 +74,15 @@ import app.what.foundation.ui.bclick
 import app.what.foundation.ui.controllers.rememberDialogController
 import app.what.foundation.ui.controllers.rememberSheetController
 import app.what.foundation.ui.useState
+import app.what.schedule.features.insts.sfedu.domain.SfeduController
 import app.what.schedule.features.insts.sfedu.domain.models.SfeduEvent
+import org.koin.compose.koinInject
 import app.what.schedule.features.insts.sfedu.domain.models.SfeduState
 import app.what.schedule.sfedu.grade.SfeduGradeDiscipline
 import app.what.schedule.ui.components.StyledTextField
 import app.what.foundation.ui.icons.WHATIcons
 import app.what.foundation.ui.icons.filled.Features
+import app.what.foundation.ui.icons.filled.Person as FilledPersonIcon
 
 import app.what.features.account.components.rememberStackDialogController
 import app.what.features.account.components.rememberStackSheetController
@@ -88,8 +97,59 @@ internal fun SfeduMainScreen(
     val shimmer = rememberShimmer()
     val uriHandler = LocalUriHandler.current
     
+    val openDisciplineDetail: (Int) -> Unit = { disciplineId ->
+        listener(SfeduEvent.DisciplineClicked(disciplineId))
+        dialog.open(full = true, inStack = true) {
+            val liveState = koinInject<SfeduController>().collectStates()
+            SfeduDisciplineDetailPage(
+                state = liveState,
+                onBack = {
+                    listener(SfeduEvent.DisciplineDetailClosed)
+                    dialog.back()
+                },
+                onDisposeReset = {
+                    listener(SfeduEvent.DisciplineDetailClosed)
+                }
+            )
+        }
+    }
+
+    val openBrsDialog: () -> Unit = {
+        dialog.open(true) {
+            val liveState = koinInject<SfeduController>().collectStates()
+            SfeduBrsDialog(
+                state = liveState,
+                listener = listener,
+                onBack = { dialog.close() },
+                onDisciplineClick = { discipline ->
+                    openDisciplineDetail(discipline.ID)
+                }
+            )
+        }
+    }
+
     LaunchedEffect(Unit) {
         listener(SfeduEvent.MainOpened)
+    }
+
+    val pendingSection by AccountLaunchTarget.pendingSection.collectAsState()
+    LaunchedEffect(pendingSection?.requestId) {
+        val target = pendingSection ?: return@LaunchedEffect
+        if (target.institutionId != null && target.institutionId != "sfedu") return@LaunchedEffect
+        when (target.section) {
+            "grades", "brs" -> {
+                AccountLaunchTarget.consumeSection(target.requestId)
+                openBrsDialog()
+            }
+            "discipline" -> {
+                AccountLaunchTarget.consumeSection(target.requestId)
+                val discId = target.itemId?.toIntOrNull()
+                openBrsDialog()
+                if (discId != null) {
+                    openDisciplineDetail(discId)
+                }
+            }
+        }
     }
     
     if (state.value.disciplinesFetchState is RemoteState.Error && state.value.disciplines.isEmpty()) {
@@ -233,16 +293,44 @@ internal fun SfeduMainScreen(
                         
                         Gap(16)
                         
-                        Column {
-                            // ФИ (например: Владислав Паршин)
-                            Text(
-                                text = state.value.displayShortName,
-                                color = colorScheme.onSurface,
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                        Column(
+                            modifier = Modifier.bclick(enabled = state.value.studentName.isNullOrBlank()) {
+                                dialog.open(false) {
+                                    SfeduProfileEditDialog(
+                                        currentName = "",
+                                        currentGroup = state.value.displayGroup ?: "",
+                                        currentDirection = state.value.displayDirection ?: "",
+                                        onSave = { name, group, direction ->
+                                            listener(SfeduEvent.SaveProfile(name, group, direction))
+                                            dialog.close()
+                                        },
+                                        onClose = { dialog.close() }
+                                    )
+                                }
+                            }
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(
+                                    text = state.value.displayShortName,
+                                    color = colorScheme.onSurface,
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f, fill = false)
+                                )
+                                if (state.value.studentName.isNullOrBlank()) {
+                                    Icon(
+                                        imageVector = Icons.Default.Edit,
+                                        contentDescription = "Указать ФИО",
+                                        tint = colorScheme.primary,
+                                        modifier = Modifier.size(15.dp)
+                                    )
+                                }
+                            }
                             
                             // Курс и степень обучения (например: 2 курс • Бакалавриат)
                             val courseAndDegree = buildList {
@@ -400,25 +488,7 @@ internal fun SfeduMainScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 14.dp)
         ) {
-            dialog.open(true) {
-                SfeduBrsDialog(
-                    state = state,
-                    listener = listener,
-                    onBack = { dialog.close() },
-                    onDisciplineClick = { discipline ->
-                        listener(SfeduEvent.DisciplineClicked(discipline.ID))
-                        dialog.open(full = true, inStack = true) {
-                            SfeduDisciplineDetailPage(
-                                state = state,
-                                onBack = {
-                                    listener(SfeduEvent.DisciplineDetailClosed)
-                                    dialog.back()
-                                }
-                            )
-                        }
-                    }
-                )
-            }
+            openBrsDialog()
         }
         
         Gap(12)
@@ -513,75 +583,136 @@ private fun SfeduBrsDialog(
         modifier = Modifier
             .fillMaxSize()
             .background(colorScheme.surface)
-            .statusBarsPadding()
-            .systemBarsPadding()
+            .wrapContentWidth(Alignment.CenterHorizontally)
+            .widthIn(max = 860.dp)
     ) {
-        // Заголовок диалога
-        Row(
+        // Единая тональная шапка в стиле DgtuMainPage / DgtuZachBookPage
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .clip(RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp))
+                .background(colorScheme.surfaceContainer)
         ) {
-            IconButton(onClick = onBack) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Назад",
-                    tint = colorScheme.onSurface
-                )
-            }
-            
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "Баллы",
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colorScheme.onSurface
-                )
-                Text(
-                    text = "${state.value.currentSemesterDisciplines.size} дисциплин",
-                    fontSize = 12.sp,
-                    color = colorScheme.onSurfaceVariant
-                )
-            }
-        }
-        
-        // Переключатель семестров
-        if (state.value.semesters.isNotEmpty()) {
-            LazyRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(bottom = 14.dp)
             ) {
-                items(state.value.semesters) { semester ->
-                    val isSelected = semester.ID == state.value.selectedSemesterId
-                    val seasonName = when (semester.Season) {
-                        "autumn" -> "Осень"
-                        "spring" -> "Весна"
-                        else -> semester.Season
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Назад",
+                            tint = colorScheme.onSurface
+                        )
                     }
+
+                    Text(
+                        text = "Баллы БРС",
+                        style = typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = colorScheme.onSurface,
+                        modifier = Modifier.weight(1f)
+                    )
+
                     Box(
                         modifier = Modifier
-                            .clip(shapes.medium)
-                            .background(
-                                if (isSelected) colorScheme.primary
-                                else colorScheme.surfaceContainerHigh
-                            )
-                            .bclick { listener(SfeduEvent.SemesterSelected(semester.ID)) }
-                            .padding(horizontal = 14.dp, vertical = 7.dp)
+                            .padding(end = 10.dp)
+                            .clip(CircleShape)
+                            .background(colorScheme.primary.copy(alpha = 0.14f))
+                            .padding(horizontal = 10.dp, vertical = 4.dp)
                     ) {
                         Text(
-                            text = "$seasonName ${semester.CalendarYear}",
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                            fontSize = 13.sp,
-                            color = if (isSelected) colorScheme.onPrimary else colorScheme.onSurface
+                            text = "${state.value.currentSemesterDisciplines.size} предм.",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colorScheme.primary
+                        )
+                    }
+                }
+
+                Gap(6)
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                ) {
+                    val avgRate = state.value.averageRate
+                    val avgText = if (avgRate != null) {
+                        val rounded = (avgRate * 10).toInt() / 10.0
+                        if (rounded % 1.0 == 0.0) "${rounded.toInt()}" else "$rounded"
+                    } else "—"
+
+                    StatBox(
+                        data = avgText,
+                        text = "Ср. балл",
+                        accentColor = colorScheme.primary,
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    StatBox(
+                        data = state.value.currentSemesterDisciplines.size.toString(),
+                        text = "Дисциплин",
+                        accentColor = colorScheme.secondary,
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    StatBox(
+                        data = state.value.examCount.toString(),
+                        text = "Экзаменов",
+                        accentColor = colorScheme.tertiary,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        }
+
+        // Переключатель семестров (при 1-2 семестрах тянем по всей ширине)
+        if (state.value.semesters.isNotEmpty()) {
+            val semesters = state.value.semesters
+            if (semesters.size <= 2) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    semesters.forEach { semester ->
+                        SfeduSemesterChip(
+                            semester = semester,
+                            isSelected = semester.ID == state.value.selectedSemesterId,
+                            modifier = Modifier.weight(1f),
+                            onClick = { listener(SfeduEvent.SemesterSelected(semester.ID)) }
+                        )
+                    }
+                }
+            } else {
+                LazyRow(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 12.dp, bottom = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    contentPadding = PaddingValues(horizontal = 16.dp)
+                ) {
+                    items(semesters, key = { it.ID }) { semester ->
+                        SfeduSemesterChip(
+                            semester = semester,
+                            isSelected = semester.ID == state.value.selectedSemesterId,
+                            onClick = { listener(SfeduEvent.SemesterSelected(semester.ID)) }
                         )
                     }
                 }
             }
-            Gap(6)
         }
-        
+
         // Список дисциплин
         if (state.value.disciplinesFetchState == RemoteState.Loading && state.value.disciplines.isEmpty()) {
             Box(
@@ -607,45 +738,82 @@ private fun SfeduBrsDialog(
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
             ) {
-                items(state.value.currentSemesterDisciplines) { discipline ->
-                    val mark = state.value.marks[discipline.ID.toString()]
+                items(state.value.currentSemesterDisciplines, key = { it.ID }) { discipline ->
+                    val mark = state.value.currentSemesterMarks[discipline.ID.toString()]
                     CompactDisciplineCard(
                         discipline = discipline,
-                        ectsGrade = mark,
-                        onClick = {
-                            onDisciplineClick(discipline)
-                        }
+                        rawMark = mark,
+                        onClick = { onDisciplineClick(discipline) }
                     )
+                }
+
+                item {
+                    SystemBarsGap()
                 }
             }
         }
     }
 }
 
+@Composable
+private fun SfeduSemesterChip(
+    semester: app.what.schedule.sfedu.grade.SfeduGradeSemester,
+    isSelected: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    val seasonName = when (semester.Season) {
+        "autumn" -> "Осень"
+        "spring" -> "Весна"
+        else -> semester.Season
+    }
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .clip(CircleShape)
+            .background(
+                if (isSelected) colorScheme.primary
+                else colorScheme.surfaceContainerHigh
+            )
+            .bclick(block = onClick)
+            .padding(horizontal = 14.dp, vertical = 8.dp)
+    ) {
+        Text(
+            text = "$seasonName ${semester.CalendarYear}",
+            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+            fontSize = 13.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            color = if (isSelected) colorScheme.onPrimary else colorScheme.onSurface
+        )
+    }
+}
+
 /**
- * Компактная карточка дисциплины с круговым индикатором и ECTS оценкой внутри
+ * Карточка дисциплины в стиле приложения: числовой балл в прогресс-кольце и бейдж оценки
  */
 @Composable
 private fun CompactDisciplineCard(
     discipline: SfeduGradeDiscipline,
-    ectsGrade: String?,
+    rawMark: String?,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     val progress = if (discipline.MaxCurrentRate > 0) {
         (discipline.Rate.toFloat() / discipline.MaxCurrentRate.toFloat()).coerceIn(0f, 1f)
     } else 0f
-    
-    val gradeColor = getEctsColor(ectsGrade ?: "")
-    val gradeText = formatEctsGrade(ectsGrade ?: "Undefined")
-    
+
+    val markLabel = formatSfeduMark(rawMark)
+    val accentColor = getSfeduScoreColor(rawMark, discipline.Rate)
+    val trackColor = colorScheme.surfaceContainerHighest
+
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(shapes.medium)
+            .clip(shapes.large)
             .background(colorScheme.surfaceContainer)
             .bclick(block = onClick)
             .padding(14.dp),
@@ -664,40 +832,52 @@ private fun CompactDisciplineCard(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
-            
-            Gap(4)
-            
+
+            Gap(6)
+
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                val controlType = when (discipline.Type) {
-                    "exam" -> "Экзамен"
-                    "credit" -> "Зачёт"
-                    "credit_grade", "grading_credit" -> "Дифф. зачёт"
-                    else -> discipline.Type
+                val controlType = formatSfeduControlType(discipline.Type)
+                if (controlType.isNotBlank()) {
+                    Text(
+                        text = controlType,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colorScheme.primary
+                    )
+                    Text(
+                        text = "•",
+                        fontSize = 12.sp,
+                        color = colorScheme.onSurfaceVariant
+                    )
                 }
-                Text(
-                    text = controlType,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = colorScheme.primary
-                )
-                
-                Text(
-                    text = "•",
-                    fontSize = 12.sp,
-                    color = colorScheme.onSurfaceVariant
-                )
-                
+
                 Text(
                     text = "${discipline.Rate} / ${discipline.MaxCurrentRate} б.",
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colorScheme.onSurface
+                    fontWeight = FontWeight.Medium,
+                    color = colorScheme.onSurfaceVariant
                 )
+
+                if (markLabel != null) {
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(accentColor.copy(alpha = 0.14f))
+                            .padding(horizontal = 7.dp, vertical = 2.dp)
+                    ) {
+                        Text(
+                            text = markLabel,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = accentColor
+                        )
+                    }
+                }
             }
-            
+
             // Преподаватель
             val teacherName = buildString {
                 if (discipline.LastName.isNotBlank()) {
@@ -711,36 +891,59 @@ private fun CompactDisciplineCard(
                 }
             }
             if (teacherName.isNotBlank()) {
-                Gap(2)
-                Text(
-                    text = teacherName,
-                    fontSize = 11.sp,
-                    color = colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                Gap(4)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(
+                        imageVector = WHATIcons.FilledPersonIcon,
+                        contentDescription = null,
+                        tint = colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Text(
+                        text = teacherName,
+                        fontSize = 12.sp,
+                        color = colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
-        
+
         Gap(12)
-        
-        // Круговой прогресс с оценкой внутри
+
+        // Чистый числовой прогресс-индикатор (всегда цифры баллов внутри)
         Box(
-            modifier = Modifier.size(48.dp),
+            modifier = Modifier.size(50.dp),
             contentAlignment = Alignment.Center
         ) {
-            CircularProgressIndicator(
-                progress = { progress },
-                modifier = Modifier.fillMaxSize(),
-                color = gradeColor,
-                trackColor = colorScheme.surfaceContainerHighest,
-                strokeWidth = 3.5.dp
-            )
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val strokeWidth = 4.dp.toPx()
+                drawArc(
+                    color = trackColor,
+                    startAngle = 0f,
+                    sweepAngle = 360f,
+                    useCenter = false,
+                    style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
+                )
+                if (progress > 0f) {
+                    drawArc(
+                        color = accentColor,
+                        startAngle = -90f,
+                        sweepAngle = 360f * progress,
+                        useCenter = false,
+                        style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
+                    )
+                }
+            }
             Text(
-                text = gradeText,
+                text = if (discipline.MaxCurrentRate > 0 || discipline.Rate > 0) "${discipline.Rate}" else "—",
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
-                color = gradeColor
+                color = accentColor
             )
         }
     }
@@ -908,23 +1111,54 @@ private fun SfeduProfileEditDialog(
     }
 }
 
-private fun formatEctsGrade(grade: String): String = when (grade) {
-    "ECTS-A" -> "A"
-    "ECTS-B" -> "B"
-    "ECTS-C" -> "C"
-    "ECTS-D" -> "D"
-    "ECTS-E" -> "E"
-    "ECTS-F" -> "F"
-    "Undefined" -> "—"
-    else -> if (grade.isBlank()) "—" else grade
+private fun formatSfeduControlType(type: String): String = when (type.trim().lowercase()) {
+    "exam" -> "Экзамен"
+    "credit" -> "Зачёт"
+    "credit_grade", "grading_credit", "diff_credit", "differentiated_credit" -> "Дифф. зачёт"
+    "course_work" -> "Курсовая работа"
+    "course_project" -> "Курсовой проект"
+    "practice" -> "Практика"
+    "state_exam" -> "Госэкзамен"
+    else -> type.trim()
 }
 
-private fun getEctsColor(grade: String): Color = when (grade) {
-    "ECTS-A" -> Color(0xFF2E7D32)
-    "ECTS-B" -> Color(0xFF388E3C)
-    "ECTS-C" -> Color(0xFF1976D2)
-    "ECTS-D" -> Color(0xFFE65100)
-    "ECTS-E" -> Color(0xFFEF6C00)
-    "ECTS-F" -> Color(0xFFD32F2F)
-    else -> Color(0xFF757575)
+private fun formatSfeduMark(rawMark: String?): String? {
+    val norm = rawMark?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    val upper = norm.uppercase()
+    return when (upper) {
+        "UNDEFINED", "NONE", "NULL", "N/A", "NA", "NOMARK", "NO_MARK", "NOT_SET" -> null
+        "ECTS-A", "ECTS_A", "A" -> "A"
+        "ECTS-B", "ECTS_B", "B" -> "B"
+        "ECTS-C", "ECTS_C", "C" -> "C"
+        "ECTS-D", "ECTS_D", "D" -> "D"
+        "ECTS-E", "ECTS_E", "E" -> "E"
+        "ECTS-F", "ECTS_F", "ECTS-FX", "ECTS_FX", "F", "FX" -> if (upper.endsWith("FX")) "FX" else "F"
+        "CREDIT", "PASSED", "PASS", "CREDIT_PASSED", "ЗАЧЁТ", "ЗАЧЕТ", "ЗАЧТЕНО" -> "Зачёт"
+        "NOTCREDIT", "NOCREDIT", "NOT_CREDIT", "NO_CREDIT", "NOT_PASSED", "FAILED", "FAIL", "НЕЗАЧЁТ", "НЕЗАЧЕТ", "НЕ ЗАЧТЕНО" -> "Незачёт"
+        "EXCELLENT", "ОТЛИЧНО", "ОТЛ", "5" -> "Отл"
+        "GOOD", "ХОРОШО", "ХОР", "4" -> "Хор"
+        "SATISFACTORY", "УДОВЛЕТВОРИТЕЛЬНО", "УДОВЛ", "3" -> "Удовл"
+        "UNSATISFACTORY", "НЕУДОВЛЕТВОРИТЕЛЬНО", "НЕУД", "2" -> "Неуд"
+        "ABSENT", "НЕЯВКА" -> "Неявка"
+        "NOTADMITTED", "NOT_ADMITTED", "НЕДОПУСК" -> "Недопуск"
+        else -> null
+    }
+}
+
+private fun getSfeduScoreColor(rawMark: String?, rate: Int): Color = when (rawMark?.trim()?.uppercase()) {
+    "ECTS-A", "ECTS_A", "A", "EXCELLENT", "5" -> Color(0xFF22C55E)
+    "ECTS-B", "ECTS_B", "B", "GOOD", "4" -> Color(0xFF3B82F6)
+    "ECTS-C", "ECTS_C", "C" -> Color(0xFF0EA5E9)
+    "ECTS-D", "ECTS_D", "D", "ECTS-E", "ECTS_E", "E", "SATISFACTORY", "3" -> Color(0xFFF59E0B)
+    "CREDIT", "PASSED", "PASS", "CREDIT_PASSED", "ЗАЧЁТ", "ЗАЧЕТ", "ЗАЧТЕНО" -> Color(0xFF14B8A6)
+    "ECTS-F", "ECTS_F", "ECTS-FX", "ECTS_FX", "F", "FX",
+    "NOTCREDIT", "NOCREDIT", "NOT_CREDIT", "NO_CREDIT", "NOT_PASSED", "FAILED", "FAIL",
+    "UNSATISFACTORY", "2", "ABSENT", "NOTADMITTED", "NOT_ADMITTED", "НЕЗАЧЁТ", "НЕЗАЧЕТ", "НЕ ЗАЧТЕНО" -> Color(0xFFEF4444)
+    else -> when {
+        rate >= 85 -> Color(0xFF22C55E)
+        rate >= 71 -> Color(0xFF3B82F6)
+        rate >= 60 -> Color(0xFFF59E0B)
+        rate > 0 -> Color(0xFF64748B)
+        else -> Color(0xFF8E8E93)
+    }
 }

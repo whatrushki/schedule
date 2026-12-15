@@ -9,23 +9,32 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
@@ -47,8 +56,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.what.foundation.data.settings.types.asSheet
 import app.what.foundation.data.settings.types.asSwitch
+import app.what.data.ui.InstitutionFavicon
 import app.what.foundation.ui.Gap
 import app.what.foundation.ui.Show
 import app.what.foundation.ui.bclick
@@ -143,7 +154,12 @@ fun IntroPage() {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
-        modifier = Modifier.padding(32.dp)
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .displayCutoutPadding()
+            .verticalScroll(rememberScrollState())
+            .padding(32.dp)
     ) {
         Box(contentAlignment = Alignment.Center) {
             Canvas(modifier = Modifier.size(200.dp)) {
@@ -180,7 +196,12 @@ fun LegalAndAnalyticsPage() {
     val app = rememberAppValues()
     
     Column(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .displayCutoutPadding()
+            .verticalScroll(rememberScrollState())
+            .padding(vertical = 24.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -225,31 +246,41 @@ fun InstitutionSelectionPage(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp)
-            .padding(top = 24.dp),
+            .wrapContentWidth(Alignment.CenterHorizontally)
+            .widthIn(max = 760.dp)
+            .statusBarsPadding()
+            .displayCutoutPadding()
+            .padding(horizontal = 20.dp)
+            .padding(top = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            "Где вы учитесь?",
-            style = typography.headlineSmall,
+            text = "Где вы учитесь?",
+            style = typography.headlineMedium,
             color = colorScheme.onSurface,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
         )
+        Gap(4)
         Text(
-            "Это необходимо для загрузки расписания",
+            text = "Выберите учебное заведение для загрузки расписания",
             style = typography.bodyMedium,
-            color = colorScheme.secondary
+            color = colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
         )
-        
-        Gap(24)
-        
+
+        Gap(16)
+
         LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.fillMaxWidth()
+            columns = GridCells.Adaptive(minSize = 156.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(top = 4.dp, bottom = 12.dp),
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
         ) {
-            items(state.institutions) { inst ->
+            items(state.institutions, key = { it.metadata.id }) { inst ->
                 InstitutionCard(
                     institution = inst,
                     isSelected = state.selectedInstitutionId == inst.metadata.id,
@@ -267,52 +298,85 @@ fun InstitutionCard(
     onClick: () -> Unit
 ) {
     val borderColor by animateColorAsState(
-        if (isSelected) colorScheme.primary else colorScheme.outlineVariant.copy(
-            0.2f
-        )
+        if (isSelected) colorScheme.primary else colorScheme.outlineVariant.copy(alpha = 0.35f)
     )
     val containerColor by animateColorAsState(
-        if (isSelected) colorScheme.primaryContainer.copy(0.3f) else colorScheme.surfaceContainer
+        if (isSelected) colorScheme.primaryContainer.copy(alpha = 0.55f) else colorScheme.surfaceContainerHigh.copy(alpha = 0.72f)
     )
-    
+    val badgeBg by animateColorAsState(
+        if (isSelected) colorScheme.primary.copy(alpha = 0.22f) else colorScheme.primary.copy(alpha = 0.12f)
+    )
+    val badgeFg by animateColorAsState(
+        if (isSelected) colorScheme.primary else colorScheme.primary.copy(alpha = 0.92f)
+    )
+    val shape = RoundedCornerShape(18.dp)
+
     Column(
         modifier = Modifier
-            .clip(MaterialTheme.shapes.medium)
+            .fillMaxWidth()
+            .clip(shape)
             .background(containerColor)
-            .border(2.dp, borderColor, MaterialTheme.shapes.medium)
+            .border(if (isSelected) 1.5.dp else 1.dp, borderColor, shape)
             .bclick(block = onClick)
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+            .padding(14.dp)
     ) {
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .background(colorScheme.primary.copy(0.1f), CircleShape),
-            contentAlignment = Alignment.Center
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                institution.metadata.name.take(1),
-                style = typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = colorScheme.primary
-            )
+            Box(
+                modifier = Modifier
+                    .size(38.dp)
+                    .background(badgeBg, RoundedCornerShape(11.dp))
+                    .padding(6.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                InstitutionFavicon(
+                    institutionId = institution.metadata.id,
+                    fallbackName = institution.metadata.name,
+                    tintColor = badgeFg,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+
+            if (isSelected) {
+                Icon(
+                    imageVector = Icons.Rounded.CheckCircle,
+                    contentDescription = "Выбрано",
+                    tint = colorScheme.primary,
+                    modifier = Modifier.size(20.dp)
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(20.dp)
+                        .border(1.5.dp, colorScheme.outlineVariant.copy(alpha = 0.6f), CircleShape)
+                )
+            }
         }
-        Gap(12)
+
+        Gap(10)
+
         Text(
-            institution.metadata.name,
+            text = institution.metadata.name,
             style = typography.titleMedium,
-            color = colorScheme.onSurface,
+            color = if (isSelected) colorScheme.onPrimaryContainer else colorScheme.onSurface,
             fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center
-        )
-        Text(
-            institution.metadata.fullName,
-            style = typography.labelSmall,
-            color = colorScheme.secondary,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis
+        )
+
+        Gap(2)
+
+        Text(
+            text = institution.metadata.fullName,
+            style = typography.labelSmall,
+            color = if (isSelected) colorScheme.onPrimaryContainer.copy(alpha = 0.8f) else colorScheme.onSurfaceVariant,
+            minLines = 2,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            lineHeight = 14.sp
         )
     }
 }

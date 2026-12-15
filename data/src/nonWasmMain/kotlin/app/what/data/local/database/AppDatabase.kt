@@ -6,6 +6,8 @@ import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
 import androidx.room.TypeConverters
 import androidx.room.migration.Migration
+import androidx.room.immediateTransaction
+import androidx.room.useWriterConnection
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
 
@@ -49,6 +51,13 @@ abstract class AppDatabase : RoomDatabase(), AppDatabaseSource {
     abstract override val teachersDao: TeachersDAO
     abstract override val requestsDao: RequestsDAO
     abstract override val daySchedulesDao: DayScheduleDAO
+
+    override suspend fun <T> withTransaction(block: suspend () -> T): T =
+        useWriterConnection { transactor ->
+            transactor.immediateTransaction {
+                block()
+            }
+        }
 }
 
 @Suppress("NO_ACTUAL_FOR_EXPECT")

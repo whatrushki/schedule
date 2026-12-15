@@ -1,7 +1,9 @@
 package app.what.features.account.components
 
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import app.what.navigation.core.AppNavigator
 import app.what.navigation.core.NavStackHost
 import app.what.foundation.ui.controllers.rememberDialogController
@@ -26,8 +28,13 @@ class StackModalControllerImpl(
 
     override fun open(full: Boolean, inStack: Boolean, content: @Composable () -> Unit) {
         navigator.open(full = full, inStack = inStack, content = content)
-        openBase(full) {
-            NavStackHost(navigator = navigator)
+        if (!inStack || navigator.size == 1) {
+            openBase(full) {
+                NavStackHost(
+                    navigator = navigator,
+                    modifier = if (full) Modifier.fillMaxSize() else Modifier
+                )
+            }
         }
     }
 
@@ -49,7 +56,7 @@ typealias StackSheetController = StackModalController
 @Composable
 fun rememberStackDialogController(): StackDialogController {
     val base = rememberDialogController()
-    val nav = remember { AppNavigator() }
+    val nav = remember(base) { AppNavigator(onDismissRequest = { base.close() }) }
     return remember(base, nav) {
         StackModalControllerImpl(
             navigator = nav,
@@ -62,7 +69,7 @@ fun rememberStackDialogController(): StackDialogController {
 @Composable
 fun rememberStackSheetController(): StackSheetController {
     val base = rememberSheetController()
-    val nav = remember { AppNavigator() }
+    val nav = remember(base) { AppNavigator(onDismissRequest = { base.close() }) }
     return remember(base, nav) {
         StackModalControllerImpl(
             navigator = nav,

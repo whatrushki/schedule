@@ -99,6 +99,7 @@ import app.what.schedule.data.local.settings.NotificationPeriod
 import app.what.schedule.data.local.settings.SubgroupPreference
 import app.what.schedule.data.local.settings.ThemeStyle
 import app.what.schedule.data.local.settings.ThemeType
+import app.what.schedule.data.local.settings.isHolidaySeason
 import app.what.schedule.features.settings.domain.models.SettingsEvent
 import app.what.schedule.features.settings.domain.models.SettingsState
 import app.what.schedule.features.settings.presentation.components.AboutAppContent
@@ -492,20 +493,35 @@ fun getSettingsList(
         
         category(
             "Внешний вид", "тема, цвета, вкладки", WHATIcons.ImageRoller,
-            content = listOf(
-                app.themeType.asSingleChoice(enumValues<ThemeType>(), { it.displayName }) {
-                    Analytics.logSettingChanged(app.themeType.key, it.toString())
-                },
-                app.themeStyle.asSingleChoice(enumValues<ThemeStyle>(), { it.displayName }) {
-                    Analytics.logSettingChanged(app.themeStyle.key, it.toString())
-                },
-                app.themeColor.asColorPalette {
-                    Analytics.logSettingChanged(app.themeColor.key, it.toString())
-                }.dependsOn(app.themeStyle) { it == ThemeStyle.CustomColor },
-                app.enableProfileTab.asSwitch {
-                    Analytics.logSettingChanged(app.enableProfileTab.key, it.toString())
+            content = buildList {
+                add(
+                    app.themeType.asSingleChoice(enumValues<ThemeType>(), { it.displayName }) {
+                        Analytics.logSettingChanged(app.themeType.key, it.toString())
+                    }
+                )
+                add(
+                    app.themeStyle.asSingleChoice(enumValues<ThemeStyle>(), { it.displayName }) {
+                        Analytics.logSettingChanged(app.themeStyle.key, it.toString())
+                    }
+                )
+                add(
+                    app.themeColor.asColorPalette {
+                        Analytics.logSettingChanged(app.themeColor.key, it.toString())
+                    }.dependsOn(app.themeStyle) { it == ThemeStyle.CustomColor }
+                )
+                add(
+                    app.enableProfileTab.asSwitch {
+                        Analytics.logSettingChanged(app.enableProfileTab.key, it.toString())
+                    }
+                )
+                if (isHolidaySeason()) {
+                    add(
+                        app.holidayDecoration.asSwitch {
+                            Analytics.logSettingChanged(app.holidayDecoration.key, it.toString())
+                        }
+                    )
                 }
-            )
+            }
         ),
         
         category(
@@ -522,7 +538,7 @@ fun getSettingsList(
                     { it.displayName }
                 ) {
                     Analytics.logSettingChanged(app.replacementNotificationsPeriod.key, it.toString())
-                }.dependsOn(app.enableReplacementNotifications) { it == true },
+                },
                 app.enableUniversityNotifications.asSwitch {
                     Analytics.logSettingChanged(app.enableUniversityNotifications.key, it.toString())
                 },

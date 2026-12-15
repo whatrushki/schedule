@@ -47,6 +47,12 @@
                     android:scheme="app.what.auth"
                     android:host="callback" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="whatschedule" />
+            </intent-filter>
         </activity>
 
         <!-- Основной / Тёмный алиас (дефолтная иконка) -->
@@ -143,6 +149,9 @@
         <activity
             android:name=".features.widget.ScheduleWidgetConfigurationActivity"
             android:exported="true"
+            android:noHistory="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
             android:theme="@style/Theme.WHATSchedule">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
@@ -160,6 +169,31 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_info" />
+        </receiver>
+
+        <activity
+            android:name=".features.widget.AccountWidgetConfigurationActivity"
+            android:exported="true"
+            android:noHistory="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.WHATSchedule">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".features.widget.AccountWidgetReceiver"
+            android:exported="true"
+            android:label="@string/account_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/account_widget_info" />
         </receiver>
 
         <receiver

@@ -13,6 +13,7 @@ import app.what.domain.models.toScheduleSearch
 import app.what.domain.repositories.ScheduleRepository
 import app.what.schedule.features.schedule.domain.models.ScheduleAction
 import app.what.schedule.features.schedule.domain.models.ScheduleEvent
+import app.what.schedule.features.schedule.domain.models.ScheduleLaunchTarget
 import app.what.schedule.features.schedule.domain.models.ScheduleState
 import app.what.foundation.utils.LogCat
 import app.what.foundation.utils.LogScope
@@ -49,13 +50,17 @@ class ScheduleController(
                 cloudSync = true
             )
             
-            ScheduleEvent.OnRefresh -> syncSchedule(viewState.selectedSearch, useCache = false, forceLive = true, isUserRefresh = true)
+            ScheduleEvent.OnRefresh -> syncSchedule(viewState.selectedSearch, useCache = false, forceLive = false, isUserRefresh = true)
             ScheduleEvent.OnRefreshSearches -> updateSearches(showLoading = true, forceReload = true)
             is ScheduleEvent.OnSearchClicked -> {
                 val isSameGroup = viewEvent.value == viewState.selectedSearch
-                syncSchedule(viewEvent.value, useCache = !isSameGroup, forceLive = isSameGroup)
+                if (viewEvent.targetDate != null) {
+                    updateState { copy(targetDayDate = viewEvent.targetDate) }
+                }
+                syncSchedule(viewEvent.value, useCache = !isSameGroup || viewEvent.targetDate != null, forceLive = false)
             }
             is ScheduleEvent.OnSearchLongPressed -> toggleFavorites(viewEvent.value)
+            is ScheduleEvent.SelectDayDate -> updateState { copy(targetDayDate = viewEvent.date) }
         }
     }
     
@@ -144,9 +149,11 @@ class ScheduleController(
         }
         Auditor.debug(scheduleTag, "ScheduleController.init() called! lastSearch=$lastSearch, institution=$currentInst")
 
+        val pendingDate = ScheduleLaunchTarget.pendingDayDate?.also { ScheduleLaunchTarget.pendingDayDate = null }
+
         updateState {
-            if (lastSearch == null) copy(scheduleState = RemoteState.Idle)
-            else copy(selectedSearch = lastSearch)
+            if (lastSearch == null) copy(scheduleState = RemoteState.Idle, targetDayDate = pendingDate)
+            else copy(selectedSearch = lastSearch, targetDayDate = pendingDate)
         }
 
         updateSearches()
@@ -157,7 +164,11 @@ class ScheduleController(
         val currentInst = settings.institution.get()
         if (currentLoadedInstitution != currentInst) {
             handleInstitutionChange(currentInst)
-            return
+        }
+
+        val pendingDate = ScheduleLaunchTarget.pendingDayDate?.also { ScheduleLaunchTarget.pendingDayDate = null }
+        if (pendingDate != null) {
+            updateState { copy(targetDayDate = pendingDate) }
         }
 
         val lastSearch = settings.lastSearch.get()?.takeIf {

@@ -1,16 +1,21 @@
 package app.what.schedule
 
+import android.graphics.Color as AndroidColor
 import android.os.Build
 import android.Manifest
 import android.content.pm.PackageManager
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import androidx.core.view.WindowCompat
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import app.what.schedule.data.local.settings.ThemeType
 import app.what.foundation.services.AppLogger.Companion.Auditor
 import app.what.navigation.core.NavigationHost
 import app.what.compose.ProvideAppDialog
@@ -32,9 +37,13 @@ import app.what.schedule.launcher.AppIconManager
 import app.what.schedule.utils.buildTag
 import android.content.Intent
 import app.what.domain.models.ScheduleSearch
+import app.what.features.account.AccountLaunchTarget
 import app.what.schedule.notifications.NotificationHelper
+import app.what.schedule.features.main.domain.MainController
+import app.what.schedule.features.main.domain.models.MainEvent
 import app.what.schedule.features.schedule.domain.ScheduleController
 import app.what.schedule.features.schedule.domain.models.ScheduleEvent
+import app.what.schedule.features.schedule.domain.models.ScheduleLaunchTarget
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
@@ -93,14 +102,20 @@ open class MainActivity : ComponentActivity() {
             whatAuthManager.checkAndSyncSso(clientId = "what-schedule")
         }
         
-        enableEdgeToEdge()
+        applyEdgeToEdge()
         setContent {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                window.setNavigationBarContrastEnforced(false)
-            }
-            
             val navigator = rememberHostNavigator()
             val settings = koinInject<AppValues>()
+            val themeType by settings.themeType.collect()
+            val isDarkTheme = when (themeType) {
+                ThemeType.Dark -> true
+                ThemeType.System -> isSystemInDarkTheme()
+                else -> false
+            }
+
+            LaunchedEffect(isDarkTheme) {
+                applyEdgeToEdge(isDarkTheme)
+            }
             
             LaunchedEffect(Unit) {
                 navigator.c.addOnDestinationChangedListener { _, destination, _ ->
@@ -229,8 +244,53 @@ open class MainActivity : ComponentActivity() {
 
     private fun handleNotificationIntent(intent: Intent?) {
         intent ?: return
-        val targetScreen = intent.getStringExtra(NotificationHelper.EXTRA_TARGET_SCREEN) ?: return
         val uiTag = buildTag(LogScope.UI, LogCat.NAV)
+
+        val deepLinkStr = intent.data?.toString()
+            ?.takeIf { it.startsWith("whatschedule://", ignoreCase = true) }
+            ?: intent.getStringExtra(NotificationHelper.EXTRA_DEEP_LINK)
+                ?.takeIf { it.startsWith("whatschedule://", ignoreCase = true) }
+
+        if (deepLinkStr != null) {
+            val uri = android.net.Uri.parse(deepLinkStr)
+            val parsedAccount = AccountLaunchTarget.parseUri(deepLinkStr)
+            if (parsedAccount != null) {
+                val targetInst = parsedAccount.institutionId
+                    ?: intent.getStringExtra(NotificationHelper.EXTRA_INSTITUTION_ID)?.lowercase()
+                    ?: appValues.institution.get()
+                Auditor.info(uiTag, "DeepLink LK: uri=$deepLinkStr inst=$targetInst section=${parsedAccount.section}")
+                if (targetInst != null) {
+                    appValues.institution.set(targetInst)
+                }
+                AccountLaunchTarget.request(
+                    institutionId = targetInst,
+                    section = parsedAccount.section,
+                    itemId = parsedAccount.itemId,
+                    secondaryId = parsedAccount.secondaryId
+                )
+                try {
+                    val mainController: MainController? = getKoin().getOrNull()
+                    mainController?.obtainEvent(MainEvent.RequestOpenAccount)
+                } catch (e: Exception) {
+                    Auditor.warn(uiTag, "Не удалось уведомить MainController: ${e.message}")
+                }
+                return
+            } else if (uri.host.equals("schedule", ignoreCase = true)) {
+                val pathInst = uri.pathSegments.firstOrNull()?.takeIf { it.isNotBlank() }
+                    ?: uri.getQueryParameter("institution")?.takeIf { it.isNotBlank() }
+                val targetDate = uri.getQueryParameter("date")?.takeIf { it.isNotBlank() }
+                Auditor.info(uiTag, "DeepLink Schedule: uri=$deepLinkStr inst=$pathInst date=$targetDate")
+                if (targetDate != null) {
+                    ScheduleLaunchTarget.pendingDayDate = targetDate
+                }
+                if (pathInst != null) {
+                    appValues.institution.set(pathInst)
+                }
+                return
+            }
+        }
+
+        val targetScreen = intent.getStringExtra(NotificationHelper.EXTRA_TARGET_SCREEN) ?: return
         Auditor.info(uiTag, "MainActivity handleNotificationIntent: targetScreen=$targetScreen")
 
         when (targetScreen) {
@@ -239,7 +299,11 @@ open class MainActivity : ComponentActivity() {
                 val searchName = intent.getStringExtra(NotificationHelper.EXTRA_SEARCH_NAME)
                 val searchType = intent.getStringExtra(NotificationHelper.EXTRA_SEARCH_TYPE)
                 val institutionId = intent.getStringExtra(NotificationHelper.EXTRA_INSTITUTION_ID)
+                val targetDate = intent.getStringExtra(NotificationHelper.EXTRA_TARGET_DATE)
 
+                if (targetDate != null) {
+                    ScheduleLaunchTarget.pendingDayDate = targetDate
+                }
                 if (institutionId != null) {
                     appValues.institution.set(institutionId)
                 }
@@ -252,17 +316,76 @@ open class MainActivity : ComponentActivity() {
                     appValues.lastSearch.set(search)
                     try {
                         val scheduleController: ScheduleController? = getKoin().getOrNull()
-                        scheduleController?.obtainEvent(ScheduleEvent.OnSearchClicked(search))
+                        scheduleController?.obtainEvent(ScheduleEvent.OnSearchClicked(search, targetDate))
                     } catch (e: Exception) {
                         Auditor.warn(uiTag, "Не удалось уведомить ScheduleController: ${e.message}")
                     }
                 }
             }
+            NotificationHelper.SCREEN_NOTIFICATIONS -> {
+                val institutionId = intent.getStringExtra(NotificationHelper.EXTRA_INSTITUTION_ID)
+                    ?: appValues.institution.get()
+                if (institutionId != null) {
+                    appValues.institution.set(institutionId)
+                }
+                AccountLaunchTarget.request(institutionId = institutionId)
+                try {
+                    val mainController: MainController? = getKoin().getOrNull()
+                    mainController?.obtainEvent(MainEvent.RequestOpenAccount)
+                } catch (e: Exception) {
+                    Auditor.warn(uiTag, "Не удалось уведомить MainController: ${e.message}")
+                }
+            }
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            val isDark = when (appValues.themeType.get()) {
+                ThemeType.Dark -> true
+                ThemeType.System -> (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+                else -> false
+            }
+            applyEdgeToEdge(isDark)
         }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         AppIconManager.updateIcon(this, appValues)
+        val isDark = when (appValues.themeType.get()) {
+            ThemeType.Dark -> true
+            ThemeType.System -> (newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+            else -> false
+        }
+        applyEdgeToEdge(isDark)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun applyEdgeToEdge(isDarkTheme: Boolean? = null) {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = AndroidColor.TRANSPARENT
+        window.navigationBarColor = AndroidColor.TRANSPARENT
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+            window.isStatusBarContrastEnforced = false
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            }
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+        }
+        val dark = isDarkTheme ?: (
+            (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        )
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
+        }
     }
 }

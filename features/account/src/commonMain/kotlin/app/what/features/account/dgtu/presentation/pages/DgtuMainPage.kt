@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -38,7 +39,6 @@ import androidx.compose.material.icons.filled.Mail
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.outlined.DateRange
 import androidx.compose.material.icons.outlined.LocationOn
-import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -53,6 +53,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -80,16 +82,20 @@ import app.what.foundation.ui.controllers.rememberDialogController
 import app.what.foundation.ui.controllers.rememberSheetController
 import app.what.foundation.ui.useState
 import app.what.foundation.utils.DateTimeUtils
+import app.what.schedule.features.insts.dgtu.domain.DgtuController
 import app.what.schedule.features.insts.dgtu.domain.models.DgtuEvent
+import org.koin.compose.koinInject
 import app.what.schedule.features.insts.dgtu.domain.models.DgtuState
 import app.what.schedule.features.insts.dgtu.domain.models.EventListItem
 import app.what.schedule.features.insts.dgtu.domain.models.Notification
+import app.what.features.account.AccountLaunchTarget
 import app.what.features.account.components.InfoBlock
 import app.what.features.account.components.KeyValueList
 import app.what.features.account.components.NewItemView
 import app.what.schedule.ui.components.AsyncImageWithFallback
 import app.what.foundation.ui.icons.WHATIcons
 import app.what.foundation.ui.icons.filled.Features
+import app.what.foundation.ui.icons.filled.Person
 import app.what.foundation.ui.icons.filled.Room
 import app.what.foundation.ui.icons.filled.Run
 import io.github.alexzhirkevich.qrose.rememberQrCodePainter
@@ -105,6 +111,95 @@ internal fun DGTUMainScreen(
     
     LaunchedEffect(Unit) {
         listener(DgtuEvent.MainOpened)
+    }
+
+    val pendingSection by AccountLaunchTarget.pendingSection.collectAsState()
+    LaunchedEffect(pendingSection?.requestId) {
+        val target = pendingSection ?: return@LaunchedEffect
+        if (target.institutionId != null && target.institutionId != "dgtu") return@LaunchedEffect
+        when (target.section) {
+            "mail" -> {
+                AccountLaunchTarget.consumeSection(target.requestId)
+                listener(DgtuEvent.MailsOpened)
+                val threadId = target.itemId?.toIntOrNull()
+                val msgId = target.secondaryId?.toIntOrNull()
+                if (threadId != null && msgId != null) {
+                    listener(DgtuEvent.MailOpened(threadId, msgId))
+                    dialog.open(true) {
+                        val liveController = koinInject<DgtuController>()
+                        val liveState = liveController.collectStates()
+                        DgtuMailDetailPage(
+                            threadId = threadId,
+                            messageId = msgId,
+                            state = liveState,
+                            listener = listener,
+                            onBack = {
+                                dialog.open(true) {
+                                    val backState = koinInject<DgtuController>().collectStates()
+                                    DgtuMailsPage(backState, listener, onBack = { dialog.close() })
+                                }
+                            }
+                        )
+                    }
+                } else {
+                    dialog.open(true) {
+                        val liveState = koinInject<DgtuController>().collectStates()
+                        DgtuMailsPage(liveState, listener, onBack = { dialog.close() })
+                    }
+                }
+            }
+            "zachbook" -> {
+                AccountLaunchTarget.consumeSection(target.requestId)
+                listener(DgtuEvent.ZachBookOpened)
+                dialog.open(true) {
+                    val liveState = koinInject<DgtuController>().collectStates()
+                    DgtuZachBookPage(liveState, listener, onBack = { dialog.close() })
+                }
+            }
+            "events" -> {
+                AccountLaunchTarget.consumeSection(target.requestId)
+                dialog.open(true) {
+                    val liveState = koinInject<DgtuController>().collectStates()
+                    EventsListPane(liveState) {
+                        listener(DgtuEvent.OnEventClicked(it.id.toString()))
+                        dialog.open(true) {
+                            val detailState = koinInject<DgtuController>().collectStates()
+                            EventDetailContent(detailState)
+                        }
+                    }
+                }
+            }
+            "event" -> {
+                AccountLaunchTarget.consumeSection(target.requestId)
+                val eventId = target.itemId
+                if (eventId != null) {
+                    listener(DgtuEvent.OnEventClicked(eventId))
+                    dialog.open(true) {
+                        val liveState = koinInject<DgtuController>().collectStates()
+                        EventDetailContent(liveState)
+                    }
+                } else {
+                    dialog.open(true) {
+                        val liveState = koinInject<DgtuController>().collectStates()
+                        EventsListPane(liveState) {
+                            listener(DgtuEvent.OnEventClicked(it.id.toString()))
+                            dialog.open(true) {
+                                val detailState = koinInject<DgtuController>().collectStates()
+                                EventDetailContent(detailState)
+                            }
+                        }
+                    }
+                }
+            }
+            "qr" -> {
+                AccountLaunchTarget.consumeSection(target.requestId)
+                listener(DgtuEvent.GenerateAccessQrCodeClicked)
+                dialog.open {
+                    val liveState = koinInject<DgtuController>().collectStates()
+                    AccessQrPane(liveState)
+                }
+            }
+        }
     }
     
     val studentInfo = state.value.studentInfo
@@ -756,14 +851,17 @@ fun EventsListPane(
     state: State<DgtuState>,
     onClick: (EventListItem) -> Unit
 ) = Box(
-    Modifier.fillMaxSize(),
+    Modifier
+        .fillMaxSize()
+        .systemBarsPadding(),
     contentAlignment = Alignment.TopCenter
 ) {
     LazyColumn(
-        Modifier
+        modifier = Modifier
             .fillMaxSize()
             .wrapContentWidth(Alignment.CenterHorizontally)
-            .widthIn(max = 760.dp)
+            .widthIn(max = 760.dp),
+        contentPadding = PaddingValues(vertical = 8.dp)
     ) {
         itemsIndexed(state.value.events, key = { i, it -> it.id }) { i, it ->
             EventListItemView(it, i) { onClick(it) }
@@ -866,7 +964,10 @@ fun EventDetailContent(
     
     if (event == null) {
         Box(
-            modifier = modifier.fillMaxSize().padding(40.dp),
+            modifier = modifier
+                .fillMaxSize()
+                .systemBarsPadding()
+                .padding(40.dp),
             contentAlignment = Alignment.Center
         ) {
             CircularProgressIndicator(color = colorScheme.primary)
@@ -888,7 +989,9 @@ fun EventDetailContent(
     }
     
     Box(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .systemBarsPadding(),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
@@ -946,7 +1049,7 @@ fun EventDetailContent(
                     event.initiator.name,
                     "Инициатор",
                 ) {
-                    Icons.Outlined.Person.Show(colorScheme.primary)
+                    WHATIcons.Person.Show(colorScheme.primary)
                 }
                 
                 Gap(20)

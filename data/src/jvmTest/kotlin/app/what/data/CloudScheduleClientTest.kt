@@ -159,4 +159,67 @@ class CloudScheduleClientTest {
             server.stop(0)
         }
     }
+
+    @Test
+    fun `AdaptedScheduleService uses valid cloud schedule when meta json fails without waiting on live fallback`() = runBlocking {
+        val liveCalls = AtomicInteger(0)
+        val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        server.createContext("/meta.json") { ex ->
+            ex.sendResponseHeaders(500, -1)
+        }
+        server.createContext("/groups/69.json") { ex ->
+            val body = """
+                [
+                  {
+                    "date": "2026-12-12",
+                    "scheduleType": "COMMON",
+                    "lessons": [
+                      {
+                        "date": "2026-12-12",
+                        "number": 1,
+                        "startTime": "08:00",
+                        "endTime": "09:30",
+                        "subject": "Программирование",
+                        "type": "LECTURE",
+                        "otUnits": [{"teacher": "Иванов И.И.", "group": "ИС-33", "room": "101"}]
+                      }
+                    ]
+                  }
+                ]
+            """.trimIndent().toByteArray()
+            ex.sendResponseHeaders(200, body.size.toLong())
+            ex.responseBody.use { it.write(body) }
+        }
+        server.start()
+
+        try {
+            val baseUrl = "http://127.0.0.1:${server.address.port}"
+            val cloudClient = CloudScheduleClient(
+                institutionId = "rksi",
+                httpClient = httpClient,
+                customBaseUrls = listOf(baseUrl),
+                includeDefaultMirrors = false
+            )
+            val liveClient = object : ScheduleClient {
+                override suspend fun getGroups(): List<GroupDto> = emptyList()
+                override suspend fun getTeachers(): List<TeacherDto> = emptyList()
+                override suspend fun getGroupSchedule(group: String, showReplacements: Boolean): List<DayScheduleDto> {
+                    liveCalls.incrementAndGet()
+                    throw RuntimeException("Should not hit live parser when group JSON succeeded")
+                }
+                override suspend fun getTeacherSchedule(teacher: String, showReplacements: Boolean): List<DayScheduleDto> {
+                    liveCalls.incrementAndGet()
+                    throw RuntimeException("Should not hit live parser")
+                }
+            }
+
+            val service = AdaptedScheduleService(liveClient, cloudClient)
+            val res = service.getGroupSchedule("69", true)
+            assertTrue(res is ScheduleResponse.Available.FromSource, "Expected cloud response even when meta.json returns 500")
+            assertEquals(1, res.schedules.size)
+            assertEquals(0, liveCalls.get(), "Live parser must not be called when cloud schedule loaded cleanly")
+        } finally {
+            server.stop(0)
+        }
+    }
 }

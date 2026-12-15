@@ -13,6 +13,8 @@ data class DgtuState(
     val token: String? = null,
     val studentId: Int? = null,
     val mailsFetchState: RemoteState = RemoteState.Idle,
+    val isMailsRefreshing: Boolean = false,
+    val mailsHasNextPage: Boolean = true,
     val mails: List<Mail> = emptyList(),
     val mailsPage: Int = 1,
     val mailDetailFetchState: RemoteState = RemoteState.Idle,

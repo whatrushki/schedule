@@ -18,7 +18,12 @@ object LocalDateTimeSerializer : KSerializer<LocalDateTime> {
     }
 
     override fun deserialize(decoder: Decoder): LocalDateTime {
-        return LocalDateTime.parse(decoder.decodeString())
+        val raw = decoder.decodeString().trim()
+        val normalized = raw
+            .replace(' ', 'T')
+            .removeSuffix("Z")
+            .replace(Regex("""[+-]\d{2}:\d{2}$"""), "")
+        return LocalDateTime.parse(normalized)
     }
 }
 

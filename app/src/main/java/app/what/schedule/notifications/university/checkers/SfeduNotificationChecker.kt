@@ -1,5 +1,6 @@
 package app.what.schedule.notifications.university.checkers
 
+import app.what.features.account.AccountLaunchTarget
 import app.what.schedule.data.local.settings.AppValues
 import app.what.schedule.notifications.university.UniversityNotification
 import app.what.schedule.notifications.university.UniversityNotificationChecker
@@ -24,8 +25,18 @@ class SfeduNotificationChecker(
         val token = appValues.sfeduGradeToken.get() ?: return emptyList()
 
         val disciplines = try {
-            val studentData = sfeduGradeClient.getStudentData(token)
-            studentData.Disciplines.filter { !it.Hidden && !it.WasRemoved }
+            val defaultData = sfeduGradeClient.getStudentData(token)
+            val defaultVisible = defaultData.Disciplines.filter { !it.Hidden && !it.WasRemoved }
+            if (defaultVisible.isNotEmpty()) {
+                defaultVisible
+            } else {
+                val semesters = sfeduGradeClient.getSemesters(token).values.sortedByDescending { it.ID }
+                semesters.firstNotNullOfOrNull { sem ->
+                    val semVisible = sfeduGradeClient.getStudentData(token, sem.ID)
+                        .Disciplines.filter { !it.Hidden && !it.WasRemoved }
+                    semVisible.takeIf { it.isNotEmpty() }
+                } ?: emptyList()
+            }
         } catch (_: SfeduGradeTokenInvalidException) {
             return emptyList()
         } catch (e: Exception) {
@@ -87,7 +98,9 @@ class SfeduNotificationChecker(
                     id = notifId,
                     title = title,
                     content = text,
-                    bigText = text
+                    bigText = text,
+                    institutionId = institutionId,
+                    deepLink = AccountLaunchTarget.buildUri(institutionId, "discipline", change.id.toString())
                 )
             )
         } else {
@@ -103,7 +116,9 @@ class SfeduNotificationChecker(
                     id = notifId,
                     title = title,
                     content = summary,
-                    bigText = "$summary\n$details"
+                    bigText = "$summary\n$details",
+                    institutionId = institutionId,
+                    deepLink = AccountLaunchTarget.buildUri(institutionId, "grades")
                 )
             )
         }

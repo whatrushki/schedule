@@ -45,6 +45,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,6 +54,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.what.features.account.AccountLaunchTarget
 import app.what.features.account.components.InfoBlock
 import app.what.features.account.components.KeyValueList
 import app.what.features.account.components.NewItemView
@@ -64,7 +67,9 @@ import app.what.foundation.ui.animations.rememberShimmer
 import app.what.foundation.ui.bclick
 import app.what.foundation.ui.controllers.rememberDialogController
 import app.what.foundation.ui.controllers.rememberSheetController
+import app.what.schedule.features.insts.rksi.domain.RksiController
 import app.what.schedule.features.insts.rksi.domain.models.RksiEvent
+import org.koin.compose.koinInject
 import app.what.schedule.features.insts.rksi.domain.models.RksiState
 
 @Composable
@@ -78,6 +83,35 @@ internal fun RksiMainScreen(
 
     LaunchedEffect(Unit) {
         listener(RksiEvent.MainOpened)
+    }
+
+    val pendingSection by AccountLaunchTarget.pendingSection.collectAsState()
+    LaunchedEffect(pendingSection?.requestId) {
+        val target = pendingSection ?: return@LaunchedEffect
+        if (target.institutionId != null && target.institutionId != "rksi") return@LaunchedEffect
+        when (target.section) {
+            "enquiries" -> {
+                AccountLaunchTarget.consumeSection(target.requestId)
+                dialog.open(true) {
+                    val liveState = koinInject<RksiController>().collectStates()
+                    RksiEnquiriesDialog(liveState, listener, onBack = { dialog.close() })
+                }
+            }
+            "reattestations" -> {
+                AccountLaunchTarget.consumeSection(target.requestId)
+                dialog.open(true) {
+                    val liveState = koinInject<RksiController>().collectStates()
+                    RksiReAttestationDialog(liveState, listener, onBack = { dialog.close() })
+                }
+            }
+            "qr" -> {
+                AccountLaunchTarget.consumeSection(target.requestId)
+                dialog.open(true) {
+                    val liveState = koinInject<RksiController>().collectStates()
+                    RksiPaymentQrDialog(liveState, listener, onBack = { dialog.close() })
+                }
+            }
+        }
     }
 
     val profile = state.value.profile

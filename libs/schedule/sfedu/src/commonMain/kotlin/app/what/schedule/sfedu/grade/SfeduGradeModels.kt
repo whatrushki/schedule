@@ -7,7 +7,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.intOrNull
+import kotlinx.serialization.json.doubleOrNull
 
 @Serializable
 data class SfeduGradeStudentData(
@@ -120,9 +120,9 @@ data class SfeduGradeSubmodule(
     @SerialName("Title")
     val Title: String = "",
     @SerialName("MaxRate")
-    val MaxRate: Int = 0,
+    val MaxRate: Double = 0.0,
     @SerialName("Rate")
-    val Rate: Int? = null,
+    val Rate: Double? = null,
     @SerialName("Date")
     val Date: String? = null,
     @SerialName("Epo")
@@ -179,10 +179,12 @@ data class SfeduGradeDisciplineDetail(
     @SerialName("Submodules")
     private val rawSubmodules: JsonElement? = null,
     @SerialName("ExtraRate")
-    val ExtraRate: Int = 0,
+    private val rawExtraRate: JsonElement? = null,
     @SerialName("Semester")
     val Semester: SfeduGradeSemester
 ) {
+    val ExtraRate: Double
+        get() = (rawExtraRate as? JsonPrimitive)?.doubleOrNull ?: 0.0
     val Submodules: Map<String, SfeduGradeSubmodule>
         get() {
             val obj = rawSubmodules as? JsonObject ?: return emptyMap()
@@ -191,8 +193,8 @@ data class SfeduGradeDisciplineDetail(
                 if (value is JsonObject) {
                     try {
                         val title = (value["Title"] as? JsonPrimitive)?.content ?: ""
-                        val maxRate = (value["MaxRate"] as? JsonPrimitive)?.intOrNull ?: 0
-                        val rate = (value["Rate"] as? JsonPrimitive)?.intOrNull
+                        val maxRate = (value["MaxRate"] as? JsonPrimitive)?.doubleOrNull ?: 0.0
+                        val rate = (value["Rate"] as? JsonPrimitive)?.doubleOrNull
                         val date = (value["Date"] as? JsonPrimitive)?.contentOrNull
                         val epo = (value["Epo"] as? JsonPrimitive)?.contentOrNull
                         result[key] = SfeduGradeSubmodule(

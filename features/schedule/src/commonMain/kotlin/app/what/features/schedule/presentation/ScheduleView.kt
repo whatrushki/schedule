@@ -385,7 +385,7 @@ fun ScheduleView(
 
         
 
-        LaunchedEffect(state.value.schedules, state.value.selectedSearch?.id) {
+        LaunchedEffect(state.value.schedules, state.value.selectedSearch?.id, state.value.targetDayDate) {
 
             val schedules = state.value.schedules
 
@@ -394,6 +394,22 @@ fun ScheduleView(
             
 
             val currentSearchId = state.value.selectedSearch?.id
+
+            val requestedDate = state.value.targetDayDate?.let { dateStr ->
+                runCatching { LocalDate.parse(dateStr) }.getOrNull()
+            }
+
+            if (requestedDate != null) {
+                hasNavigatedToTodayInitially = true
+                lastNavigatedSearchId = currentSearchId
+                val requestedIndex = schedules.indexOfFirst { it.date == requestedDate }
+                    .takeIf { it != -1 }
+                    ?: schedules.indexOfFirst { it.date >= requestedDate }.takeIf { it != -1 }
+                    ?: 0
+                daysPagerState.scrollToPage(requestedIndex)
+                listener(ScheduleEvent.SelectDayDate(null))
+                return@LaunchedEffect
+            }
 
             val isInitialForSearch =
 
@@ -588,8 +604,9 @@ fun ScheduleView(
             
 
             val showLoadingBar =
-
-                state.value.scheduleState == RemoteState.Loading && state.value.schedules.isNotEmpty()
+                !state.value.isRefreshing &&
+                    state.value.scheduleState == RemoteState.Loading &&
+                    state.value.schedules.isNotEmpty()
 
             val showOfflineBanner = state.value.isOffline && state.value.schedules.isNotEmpty()
 

@@ -71,9 +71,9 @@ class AdaptedScheduleService(
                 Auditor.warn(tag, "[AdaptedScheduleService] Cloud sync is UNHEALTHY or outdated for $label, skipping cloud and using live parser")
             } else {
                 cloudAttempted = true
-                val (isCloudHealthy, cloudSchedules) = coroutineScope {
-                    val healthDeferred = if (cachedHealth == true) null else async {
-                        cloud?.isSyncHealthy() ?: true
+                val (syncHealth, cloudSchedules) = coroutineScope {
+                    val healthDeferred = if (cloud == null || cachedHealth == true) null else async {
+                        cloud.checkSyncHealth()
                     }
                     val scheduleDeferred = async {
                         try {
@@ -84,16 +84,18 @@ class AdaptedScheduleService(
                             null
                         }
                     }
-                    val healthy = healthDeferred?.await() ?: true
-                    healthy to scheduleDeferred.await()
+                    val resolvedHealth = healthDeferred?.await()
+                    resolvedHealth to scheduleDeferred.await()
                 }
 
-                if (isCloudHealthy && !cloudSchedules.isNullOrEmpty()) {
+                // Не выбрасываем уже загруженный JSON, если meta.json временно не ответил (syncHealth == null),
+                // но уходим в live, если meta.json явно подтвердил устаревший/упавший статус (syncHealth == false).
+                if (syncHealth != false && !cloudSchedules.isNullOrEmpty()) {
                     Auditor.debug(tag, "[AdaptedScheduleService] Loaded schedule for $label from cloud source")
                     return transform(cloudSchedules).toDomainResponse()
                 }
 
-                if (!isCloudHealthy) {
+                if (syncHealth == false) {
                     Auditor.warn(tag, "[AdaptedScheduleService] Cloud sync is UNHEALTHY or outdated for $label, falling back to live parser")
                     preloadedCloudFallback = cloudSchedules
                 }

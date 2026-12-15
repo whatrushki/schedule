@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,6 +18,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -82,51 +84,105 @@ fun DgtuMailsPage(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
+                        .statusBarsPadding()
                         .wrapContentWidth(Alignment.CenterHorizontally)
                         .widthIn(max = 860.dp)
                 ) {
+                    val isInitialLoading =
+                        state.value.mailsFetchState == RemoteState.Loading && state.value.mails.isEmpty()
+
+                    LaunchedEffect(Unit) {
+                        if (state.value.mails.isEmpty() && state.value.mailsFetchState == RemoteState.Idle) {
+                            listener(DgtuEvent.MailsOpened)
+                        }
+                    }
+
                     AppPullToRefresh(
-                        isRefreshing = state.value.mailsFetchState == RemoteState.Loading,
+                        isRefreshing = state.value.isMailsRefreshing,
                         onRefresh = { listener(DgtuEvent.MailsOpened) },
                         modifier = Modifier.fillMaxSize()
                     ) {
                         val lazyListState = rememberLazyListState()
-                        
-                        LaunchedEffect(lazyListState.canScrollForward) {
-                            if (!lazyListState.canScrollForward && state.value.mailsFetchState != RemoteState.Loading)
-                                listener(DgtuEvent.OnMailsListEndingScrolled)
-                        }
-                        
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            state = lazyListState
+
+                        LaunchedEffect(
+                            lazyListState.canScrollForward,
+                            state.value.mails.size,
+                            state.value.mailsHasNextPage,
+                            state.value.mailsFetchState
                         ) {
-                            when (state.value.mailsFetchState) {
-                                is RemoteState.Error -> item {
-                                    Fallback(
-                                        "Произошла непредвиденная ошибка",
-                                        Modifier.fillMaxSize(),
-                                        "Попробовать снова" to { listener(DgtuEvent.MailsOpened) }
-                                    )
+                            if (
+                                state.value.mails.isNotEmpty() &&
+                                state.value.mailsHasNextPage &&
+                                !lazyListState.canScrollForward &&
+                                state.value.mailsFetchState != RemoteState.Loading
+                            ) {
+                                listener(DgtuEvent.OnMailsListEndingScrolled)
+                            }
+                        }
+
+                        when {
+                            isInitialLoading -> {
+                                Box(
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    CircularProgressIndicator(color = colorScheme.primary)
                                 }
-                                
-                                RemoteState.Success, RemoteState.Loading -> items(
-                                    state.value.mails,
-                                    key = { it.id }) { mail ->
-                                    MailListItem(
-                                        data = mail,
-                                        modifier = Modifier.animateItem(),
-                                        onClick = {
-                                            selectedMail = mail.id to mail.messageId
-                                            listener(DgtuEvent.MailOpened(mail.id, mail.messageId))
-                                            coroutineScope.launch {
-                                                pagerState.animateScrollToPage(1)
+                            }
+
+                            state.value.mailsFetchState is RemoteState.Error && state.value.mails.isEmpty() -> {
+                                Fallback(
+                                    "Произошла непредвиденная ошибка",
+                                    Modifier.fillMaxSize(),
+                                    "Попробовать снова" to { listener(DgtuEvent.MailsOpened) }
+                                )
+                            }
+
+                            state.value.mailsFetchState == RemoteState.Success && state.value.mails.isEmpty() -> {
+                                Fallback(
+                                    "Нет сообщений",
+                                    Modifier.fillMaxSize(),
+                                    "Обновить" to { listener(DgtuEvent.MailsOpened) }
+                                )
+                            }
+
+                            else -> {
+                                LazyColumn(
+                                    modifier = Modifier.fillMaxSize(),
+                                    state = lazyListState
+                                ) {
+                                    items(state.value.mails, key = { it.id }) { mail ->
+                                        MailListItem(
+                                            data = mail,
+                                            token = state.value.token,
+                                            modifier = Modifier.animateItem(),
+                                            onClick = {
+                                                selectedMail = mail.id to mail.messageId
+                                                listener(DgtuEvent.MailOpened(mail.id, mail.messageId))
+                                                coroutineScope.launch {
+                                                    pagerState.animateScrollToPage(1)
+                                                }
+                                            }
+                                        )
+                                    }
+
+                                    if (state.value.mailsFetchState == RemoteState.Loading && !state.value.isMailsRefreshing) {
+                                        item(key = "mails_loading_more") {
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .padding(vertical = 16.dp),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                CircularProgressIndicator(
+                                                    modifier = Modifier.size(24.dp),
+                                                    strokeWidth = 2.5.dp,
+                                                    color = colorScheme.primary
+                                                )
                                             }
                                         }
-                                    )
+                                    }
                                 }
-                                
-                                else -> Unit
                             }
                         }
                     }
@@ -158,6 +214,7 @@ fun DgtuMailsPage(
 @Composable
 fun MailListItem(
     data: Mail,
+    token: String? = null,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {}
 ) = Box(
@@ -165,6 +222,11 @@ fun MailListItem(
         .fillMaxWidth()
         .bclick { onClick() }
 ) {
+    val authHeaders = remember(token) {
+        token?.let {
+            mapOf("Authorization" to "Bearer $it", "authToken" to "Bearer $it")
+        } ?: emptyMap()
+    }
     Row(
         Modifier
             .fillMaxWidth()
@@ -172,6 +234,7 @@ fun MailListItem(
     ) {
         AsyncImageWithFallback(
             data.photoLink,
+            headers = authHeaders,
             modifier = Modifier
                 .size(54.dp)
                 .clip(CircleShape)

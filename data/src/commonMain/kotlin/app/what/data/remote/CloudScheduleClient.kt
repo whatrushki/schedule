@@ -9,6 +9,9 @@ import app.what.schedule.core.models.DayScheduleDto
 import app.what.schedule.core.models.GroupDto
 import app.what.schedule.core.models.TeacherDto
 import io.ktor.client.HttpClient
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.pluginOrNull
+import io.ktor.client.plugins.timeout
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.encodeURLPathPart
@@ -122,7 +125,15 @@ class CloudScheduleClient(
         for (url in urls) {
             try {
                 Auditor.debug(tag, "[CloudScheduleClient] Fetching: $url")
-                val response = httpClient.get(url)
+                val response = httpClient.get(url) {
+                    if (httpClient.pluginOrNull(HttpTimeout) != null) {
+                        timeout {
+                            connectTimeoutMillis = 3_500L
+                            socketTimeoutMillis = 5_500L
+                            requestTimeoutMillis = 7_000L
+                        }
+                    }
+                }
                 if (response.status.isSuccess()) {
                     val text = response.bodyAsText()
                     if (text.isNotBlank()) {
@@ -159,6 +170,18 @@ class CloudScheduleClient(
         val meta = getMeta() ?: return false
         // Для РКСИ замен больше, проверяем за последние 16 часов (учитывая ночной перерыв с 19 до 07 МСК)
         // Для остальных вузов синхронизация идет 1-2 раза в сутки, даем окно в 30 часов
+        val maxAge = if (institutionId.equals("rksi", ignoreCase = true)) 16L else 30L
+        return meta.isHealthy(maxAge)
+    }
+
+    /**
+     * Проверяет здоровье облачной синхронизации, различая:
+     * - true: meta.json загружен и актуален
+     * - false: meta.json загружен и устарел / FAILED
+     * - null: meta.json недоступен (ошибка сети/404)
+     */
+    suspend fun checkSyncHealth(): Boolean? {
+        val meta = getMeta() ?: return null
         val maxAge = if (institutionId.equals("rksi", ignoreCase = true)) 16L else 30L
         return meta.isHealthy(maxAge)
     }

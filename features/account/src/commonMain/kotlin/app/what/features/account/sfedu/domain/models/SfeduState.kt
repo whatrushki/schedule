@@ -28,6 +28,8 @@ data class SfeduState(
 
     val semesters: List<SfeduGradeSemester> = emptyList(),
     val selectedSemesterId: Int? = null,
+    val semesterDisciplines: Map<Int, List<SfeduGradeDiscipline>> = emptyMap(),
+    val semesterMarks: Map<Int, Map<String, String>> = emptyMap(),
 
     val disciplineDetailFetchState: RemoteState = RemoteState.Idle,
     val disciplineDetail: SfeduGradeDisciplineDetail? = null,
@@ -41,8 +43,12 @@ data class SfeduState(
     val currentSemesterDisciplines: List<SfeduGradeDiscipline>
         get() {
             val semId = selectedSemesterId ?: return disciplines
-            return disciplines.filter { it.SemesterID == semId }
+            return semesterDisciplines[semId]
+                ?: disciplines.filter { it.SemesterID == semId }
         }
+
+    val currentSemesterMarks: Map<String, String>
+        get() = selectedSemesterId?.let { semesterMarks[it] } ?: marks
 
     val displayStudentName: String
         get() = studentName?.takeIf { it.isNotBlank() } ?: "Студент ЮФУ"

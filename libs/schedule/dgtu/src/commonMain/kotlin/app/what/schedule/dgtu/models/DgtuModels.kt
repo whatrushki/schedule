@@ -317,8 +317,8 @@ object DGTUApi {
     object Mails {
         @Serializable
         data class GetUnreadIdsResponse(
-            val messagesIDs: List<Int>,
-            val count: Int
+            val messagesIDs: List<Int> = emptyList(),
+            val count: Int = 0
         )
         
         @Serializable
@@ -339,11 +339,11 @@ object DGTUApi {
         
         @Serializable
         data class GetAllResponse(
-            val page: Int,
-            val totalPages: Int,
-            val hiddenNextPage: Boolean,
-            val showParent: Boolean,
-            @SerialName("messages") val messageThreads: List<Models.MessageThread>
+            val page: Int = 1,
+            val totalPages: Int = 1,
+            val hiddenNextPage: Boolean = false,
+            val showParent: Boolean = false,
+            @SerialName("messages") val messageThreads: List<Models.MessageThread> = emptyList()
         )
     }
     
@@ -451,136 +451,136 @@ object DGTUApi {
         
         @Serializable
         data class ZachBook(
-            val studentID: Int,
-            val zachBook: String
+            val studentID: Int = 0,
+            val zachBook: String = ""
         )
         
         @Serializable
         data class StudentInfo(
-            val name: String,
-            val group: String,
-            val specialty: String
+            val name: String = "",
+            val group: String = "",
+            val specialty: String = ""
         )
         
         @Serializable
         data class ZachGroupedItem(
-            val key: String,
-            val year: String,
-            val session: Int,
-            val course: Int,
-            val sem: Int,
-            val controlForm: String,
-            val marks: List<ZachItem>,
-            val order: Int
+            val key: String = "",
+            val year: String = "",
+            val session: Int = 0,
+            val course: Int = 0,
+            val sem: Int = 0,
+            val controlForm: String = "",
+            val marks: List<ZachItem> = emptyList(),
+            val order: Int = 0
         )
         
         @Serializable
         data class ZachItem(
-            val key: Int,
-            val course: Int,
-            val sem: Int,
-            val session: Int,
-            val dis: String,
-            val mark: String,
-            val hours: Int,
-            val vedID: Int,
-            val block: String,
-            val controlForm: String,
-            val date: String,
-            val teacherName: String,
-            val year: String,
-            val markNumber: Int,
-            val zet: Float,
-            val closed: Boolean
+            val key: Int = 0,
+            val course: Int = 0,
+            val sem: Int = 0,
+            val session: Int = 0,
+            val dis: String = "",
+            val mark: String = "",
+            val hours: Int = 0,
+            val vedID: Int = 0,
+            val block: String = "",
+            val controlForm: String = "",
+            val date: String = "",
+            val teacherName: String = "",
+            val year: String = "",
+            val markNumber: Int = 0,
+            val zet: Float = 0f,
+            val closed: Boolean = false
         )
         
         @Serializable
         data class AvgCourse(
-            val course: Int,
-            val avg: Float
+            val course: Int = 0,
+            val avg: Float = 0f
         )
         
         @Serializable
         data class MarkCount(
-            val mark: String,
-            val count: Int,
-            val percent: Float
+            val mark: String = "",
+            val count: Int = 0,
+            val percent: Float = 0f
         )
         
         @Serializable
         data class ProfileGroup(
-            val item1: String,
-            val item2: Int,
-            val formID: Int
+            val item1: String = "",
+            val item2: Int = 0,
+            val formID: Int = 0
         )
         
         @Serializable
         data class ProfilePlan(
-            val item1: String,
-            val item2: Int,
-            val item3: Boolean
+            val item1: String = "",
+            val item2: Int = 0,
+            val item3: Boolean = false
         )
         
         @Serializable
         data class ProfileKafedra(
-            val kafID: Int,
-            val kafName: String,
-            val aud: String,
-            val phone: String
+            val kafID: Int = 0,
+            val kafName: String = "",
+            val aud: String = "",
+            val phone: String = ""
         )
         
         @Serializable
         data class ProfileFacul(
-            val faculID: Int,
-            val faculName: String,
-            val aud: String,
-            val phone: String
+            val faculID: Int = 0,
+            val faculName: String = "",
+            val aud: String = "",
+            val phone: String = ""
         )
         
         @Serializable
         data class MarkCountItem(
-            val mark: Int,
-            val markName: String,
-            val count: Int,
-            val avg: Float
+            val mark: Int = 0,
+            val markName: String = "",
+            val count: Int = 0,
+            val avg: Float = 0f
         )
         
         @Serializable
         data class MessageThread(
-            val id: Int,
-            val folderID: Int?,
-            val recipientID: Int,
-            val recipientsCount: Int,
-            val photoLinkRecipientID: String,
-            val photoLinkUserID: String,
-            val isDelete: Int?,
+            val id: Int = 0,
+            val folderID: Int? = null,
+            val recipientID: Int = 0,
+            val recipientsCount: Int = 0,
+            val photoLinkRecipientID: String = "",
+            val photoLinkUserID: String = "",
+            val isDelete: Int? = null,
             @Serializable(LocalDateTimeSerializer::class)
-            val dateRead: LocalDateTime?,
-            val starMessage: Int?,
-            val userIdFromMessage: String,
-            val userIdGroupFromMessage: String,
-            val userIdGroupToMessage: String,
-            val userIdToMessage: String,
-            val emailUserID: String,
-            val emailRecipientID: String,
-            val messageID: Int,
+            val dateRead: LocalDateTime? = null,
+            val starMessage: Int? = null,
+            val userIdFromMessage: String = "",
+            val userIdGroupFromMessage: String = "",
+            val userIdGroupToMessage: String = "",
+            val userIdToMessage: String = "",
+            val emailUserID: String = "",
+            val emailRecipientID: String = "",
+            val messageID: Int = 0,
             @Serializable(LocalDateTimeSerializer::class)
-            val dispatchDate: LocalDateTime,
-            val userID: Int,
-            val typeID: Int?,
-            val typeName: String,
-            val theme: String,
-            val messageName: String,
-            val messageIsDelete: Int?,
+            val dispatchDate: LocalDateTime? = null,
+            val userID: Int = 0,
+            val typeID: Int? = null,
+            val typeName: String = "",
+            val theme: String = "",
+            val messageName: String = "",
+            val messageIsDelete: Int? = null,
 //            val recipient: Any?,
-            val message: Message,
+            val message: Message = Message(),
 //            val type: Any?,
             val files: List<File> = emptyList()
         )
         
         @Serializable
         data class Message(
-            val messageID: Int,
+            val messageID: Int = 0,
             val userID: Int = 0,
             val typeID: Int = 0,
             val parentID: Int? = null,
@@ -590,7 +590,7 @@ object DGTUApi {
             val markdownMessage: String? = null,
             val message: String = "",
             @Serializable(LocalDateTimeSerializer::class)
-            val dispatchDate: LocalDateTime,
+            val dispatchDate: LocalDateTime? = null,
             val messageImportant: Boolean? = null,
             val isDelete: Int? = null,
             val disciplineID: Int? = null,

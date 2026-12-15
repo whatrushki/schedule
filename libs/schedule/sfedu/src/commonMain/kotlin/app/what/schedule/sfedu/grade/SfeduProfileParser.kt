@@ -16,9 +16,10 @@ object SfeduProfileParser {
     fun parse(html: String): SfeduParsedProfile? {
         return try {
             val doc = Ksoup.parse(html)
-            val username = doc.select(".username").text().trim().ifBlank {
+            val rawUsername = doc.select(".username").text().trim().ifBlank {
                 doc.select("#username").text().trim()
             }
+            val username = rawUsername.replace(Regex("""\s+"""), " ").trim()
 
             var faculty: String? = null
             var direction: String? = null
@@ -30,7 +31,7 @@ object SfeduProfileParser {
             val rows = doc.select(".clearFix, #profileInfo > div")
             for (row in rows) {
                 val label = row.select(".label").text().trim()
-                val content = row.select(".content").text().trim()
+                val content = row.select(".content").text().replace(Regex("""\s+"""), " ").trim()
                 if (label.isBlank() || content.isBlank()) continue
 
                 when {

@@ -7,4 +7,6 @@ interface AppDatabaseSource {
     val teachersDao: TeachersDAO
     val requestsDao: RequestsDAO
     val daySchedulesDao: DayScheduleDAO
+
+    suspend fun <T> withTransaction(block: suspend () -> T): T = block()
 }

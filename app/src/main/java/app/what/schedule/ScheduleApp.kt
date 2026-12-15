@@ -40,7 +40,9 @@ import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.appwidget.updateAll
 import androidx.datastore.preferences.core.longPreferencesKey
+import app.what.schedule.features.widget.AccountWidget
 import app.what.schedule.features.widget.ScheduleWidget
+import app.what.schedule.features.widget.pushWidgetUpdateAll
 import app.what.schedule.notifications.FirstLessonScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -68,6 +70,7 @@ import app.what.schedule.feedback.AndroidFeedbackSharer
 import app.what.schedule.launcher.AppIconManager
 import app.what.schedule.notifications.university.UniversityNotificationManager
 import app.what.schedule.notifications.university.checkers.DgtuNotificationChecker
+import app.what.schedule.notifications.university.checkers.RksiNotificationChecker
 import app.what.schedule.notifications.university.checkers.SfeduNotificationChecker
 import app.what.schedule.updater.AppGitHubUpdateManager
 import app.what.schedule.updater.AppRuStoreUpdateManager
@@ -181,9 +184,23 @@ class ScheduleApp : Application(), Configuration.Provider {
                                 }
                             } catch (_: Exception) {}
                         }
-                        ScheduleWidget.instance.updateAll(this@ScheduleApp)
+                        ScheduleWidget.instance.pushWidgetUpdateAll<ScheduleWidget>(this@ScheduleApp)
+                        AccountWidget.instance.pushWidgetUpdateAll<AccountWidget>(this@ScheduleApp)
                     } catch (e: Exception) {
                         Auditor.debug(initTag, "Не удалось обновить виджеты при смене темы: ${e.message}")
+                    }
+                }
+        }
+
+        appScope.launch {
+            appValues.accountWidgetSnapshots.observe()
+                .drop(1)
+                .debounce(300.milliseconds)
+                .collect {
+                    try {
+                        AccountWidget.instance.pushWidgetUpdateAll<AccountWidget>(this@ScheduleApp)
+                    } catch (e: Exception) {
+                        Auditor.debug(initTag, "Не удалось обновить виджет ЛК: ${e.message}")
                     }
                 }
         }
@@ -210,7 +227,7 @@ class ScheduleApp : Application(), Configuration.Provider {
                 .debounce(500.milliseconds)
                 .collect {
                     try {
-                        ScheduleWidget.instance.updateAll(this@ScheduleApp)
+                        ScheduleWidget.instance.pushWidgetUpdateAll<ScheduleWidget>(this@ScheduleApp)
                         Auditor.debug(initTag, "Виджеты успешно обновлены после получения нового расписания")
                     } catch (e: Exception) {
                         Auditor.debug(initTag, "Не удалось обновить виджеты при получении расписания: ${e.message}")
@@ -225,7 +242,7 @@ class ScheduleApp : Application(), Configuration.Provider {
                 .debounce(350)
                 .collect {
                     try {
-                        ScheduleWidget.instance.updateAll(this@ScheduleApp)
+                        ScheduleWidget.instance.pushWidgetUpdateAll<ScheduleWidget>(this@ScheduleApp)
                     } catch (e: Exception) {
                         Auditor.debug(initTag, "Не удалось обновить виджеты при смене группы: ${e.message}")
                     }
@@ -348,7 +365,8 @@ val appModule = module {
         UniversityNotificationManager(
             listOf(
                 DgtuNotificationChecker(get(), get()),
-                SfeduNotificationChecker(get(), get())
+                SfeduNotificationChecker(get(), get()),
+                RksiNotificationChecker(get(), get())
             )
         )
     }

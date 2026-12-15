@@ -4,12 +4,17 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.displayCutoutPadding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import app.what.foundation.utils.isDesktop
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
@@ -18,6 +23,7 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -43,9 +49,12 @@ import app.what.navigation.core.bottom_navigation.NavAction
 import app.what.navigation.core.bottom_navigation.NavItem
 import app.what.navigation.core.bottom_navigation.navItem
 import app.what.navigation.core.rememberHostNavigator
+import app.what.features.account.AccountLaunchTarget
+import app.what.schedule.data.local.settings.isHolidaySeason
 import app.what.schedule.data.local.settings.rememberAppValues
 import app.what.schedule.features.dev.navigation.DevProvider
 import app.what.schedule.features.dev.navigation.devRegistry
+import app.what.schedule.features.main.presentation.components.SeasonalHolidayOverlay
 import app.what.schedule.features.main.domain.MainController
 import app.what.schedule.features.main.domain.models.MainEvent
 import app.what.schedule.features.main.navigation.MainProvider
@@ -158,6 +167,8 @@ class MainFeature(
         val navigator = rememberHostNavigator()
         val appValues = rememberAppValues()
         val devFeaturesEnabled by appValues.devPanelEnabled.collect()
+        val useAnimation by appValues.useAnimation.collect()
+        val holidayDecoration by appValues.holidayDecoration.collect()
         val currentInstitution by appValues.institution.collect()
         val dgtuToken by appValues.dgtuToken.collect()
         val rksiCookies by appValues.rksiCookies.collect()
@@ -193,8 +204,47 @@ class MainFeature(
             }
         }
 
+        var handledAccountTrigger by useState(0L)
+        val pendingAccountTarget by AccountLaunchTarget.pendingMain.collectAsState()
+
+        LaunchedEffect(pendingAccountTarget, state.value.hasProfilePage, currentInstitution) {
+            val target = pendingAccountTarget ?: return@LaunchedEffect
+            if (!state.value.hasProfilePage) return@LaunchedEffect
+            val activeInst = currentInstitution?.lowercase()
+            if (target.institutionId != null && activeInst != target.institutionId) return@LaunchedEffect
+            AccountLaunchTarget.consumeMain(target.requestId)
+            navigator.c.navigate(AccountProvider) {
+                popUpTo(navigator.c.graph.startDestinationId) {
+                    inclusive = false
+                }
+                launchSingleTop = true
+            }
+        }
+
+        LaunchedEffect(state.value.openAccountTrigger, state.value.hasProfilePage) {
+            val trigger = state.value.openAccountTrigger
+            if (trigger > handledAccountTrigger && state.value.hasProfilePage) {
+                handledAccountTrigger = trigger
+                kotlinx.coroutines.delay(50)
+                navigator.c.navigate(AccountProvider) {
+                    popUpTo(navigator.c.graph.startDestinationId) {
+                        inclusive = false
+                    }
+                    launchSingleTop = true
+                }
+            }
+        }
+
+        val dialog = rememberDialogController()
         LaunchedEffect(Unit) {
             appValues.institution.observe().drop(1).collect {
+                dialog.close()
+                if (
+                    AccountLaunchTarget.pendingMain.value != null ||
+                    controller.getState().openAccountTrigger > handledAccountTrigger
+                ) {
+                    return@collect
+                }
                 navigator.c.navigate(ScheduleProvider()) {
                     popUpTo(navigator.c.graph.startDestinationId) {
                         inclusive = false
@@ -203,7 +253,6 @@ class MainFeature(
                 }
             }
         }
-        val dialog = rememberDialogController()
         val appUpdateManager = remember { getKoin().getOrNull<AppUpdateManager>() }
         val installSource = remember { getKoin().getOrNull<InstallSource>() }
         val appCloser = remember { getKoin().getOrNull<AppCloser>() }
@@ -317,24 +366,38 @@ class MainFeature(
 
                 if (isWideScreen) {
                     Row(
-                        Modifier
-                            .fillMaxSize()
-                            .displayCutoutPadding()
-                            .systemBarsPadding()
+                        Modifier.fillMaxSize()
                     ) {
-                        SideNavBar(
-                            navigator = navigator,
-                            screens = screens,
-                            modifier = Modifier.padding(start = 8.dp, end = 8.dp)
+                        Box(
+                            modifier = Modifier
+                                .windowInsetsPadding(
+                                    WindowInsets.safeDrawing.only(
+                                        WindowInsetsSides.Vertical + WindowInsetsSides.Start
+                                    )
+                                )
+                                .consumeWindowInsets(WindowInsets.systemBars)
                         ) {
-                            if (!devFeaturesEnabled!!) null
-                            else NavAction("Для разработчиков", WHATIcons.FrameBug) {
-                                Analytics.logDevPanelOpen()
-                                navigator.c.navigate(DevProvider)
+                            SideNavBar(
+                                navigator = navigator,
+                                screens = screens,
+                                modifier = Modifier.padding(start = 8.dp, end = 8.dp)
+                            ) {
+                                if (!devFeaturesEnabled!!) null
+                                else NavAction("Для разработчиков", WHATIcons.FrameBug) {
+                                    Analytics.logDevPanelOpen()
+                                    navigator.c.navigate(DevProvider)
+                                }
                             }
                         }
 
-                        Box(Modifier.weight(1f).fillMaxHeight()) {
+                        Box(
+                            Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .windowInsetsPadding(
+                                    WindowInsets.safeDrawing.only(WindowInsetsSides.End)
+                                )
+                        ) {
                             NavigationHost(
                                 modifier = Modifier.fillMaxSize(),
                                 navigator = navigator,
@@ -378,6 +441,15 @@ class MainFeature(
                         .padding(top = 8.dp)
                         .zIndex(99f)
                 )
+
+                if (isHolidaySeason() && holidayDecoration != false) {
+                    SeasonalHolidayOverlay(
+                        animated = useAnimation != false,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .zIndex(50f)
+                    )
+                }
 
                 if ((isMandatory && updateInfo != null && appUpdateManager != null) || TestUpdateController.showTestScreen) {
                     val activeInfo = if (TestUpdateController.showTestScreen) TestUpdateController.testInfo else updateInfo!!

@@ -27,6 +27,8 @@ object NotificationHelper {
     const val EXTRA_SEARCH_NAME = "extra_search_name"
     const val EXTRA_SEARCH_TYPE = "extra_search_type"
     const val EXTRA_INSTITUTION_ID = "extra_institution_id"
+    const val EXTRA_TARGET_DATE = "extra_target_date"
+    const val EXTRA_DEEP_LINK = "extra_deep_link"
 
     const val SCREEN_SCHEDULE = "screen_schedule"
     const val SCREEN_NOTIFICATIONS = "screen_notifications"
@@ -134,7 +136,9 @@ object NotificationHelper {
         title: String,
         content: String,
         bigText: String? = null,
-        notificationId: Int = 3001
+        notificationId: Int = 3001,
+        institutionId: String? = null,
+        deepLink: String? = null
     ) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(
@@ -148,6 +152,14 @@ object NotificationHelper {
 
         val intent = getLaunchIntent(context).apply {
             putExtra(EXTRA_TARGET_SCREEN, SCREEN_NOTIFICATIONS)
+            if (institutionId != null) {
+                putExtra(EXTRA_INSTITUTION_ID, institutionId)
+            }
+            if (!deepLink.isNullOrBlank()) {
+                action = Intent.ACTION_VIEW
+                data = android.net.Uri.parse(deepLink)
+                putExtra(EXTRA_DEEP_LINK, deepLink)
+            }
         }
         val pendingIntent = PendingIntent.getActivity(
             context,

@@ -40,6 +40,7 @@ kotlin {
             implementation(compose.foundation)
             implementation(compose.material3)
             implementation(compose.ui)
+            implementation(compose.components.resources)
 
             implementation(libs.room.common)
             implementation(libs.ktor.core)
@@ -109,4 +110,8 @@ android {
             isMinifyEnabled = false
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "app.what.data.generated.resources"
 }

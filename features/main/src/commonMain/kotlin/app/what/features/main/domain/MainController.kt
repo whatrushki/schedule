@@ -33,6 +33,8 @@ class MainController(
     }
     
     override fun obtainEvent(viewEvent: MainEvent) = when (viewEvent) {
-        else -> {}
+        MainEvent.RequestOpenAccount -> {
+            updateState { copy(openAccountTrigger = openAccountTrigger + 1L) }
+        }
     }
 }

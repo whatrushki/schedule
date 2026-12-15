@@ -20,7 +20,9 @@ class UniversityNotificationManager(
                         title = notification.title,
                         content = notification.content,
                         bigText = notification.bigText,
-                        notificationId = notification.id
+                        notificationId = notification.id,
+                        institutionId = notification.institutionId ?: checker.institutionId,
+                        deepLink = notification.deepLink
                     )
                     Auditor.info(tag, "UniversityNotificationManager: отправлено уведомление [${checker.institutionId}]: ${notification.title}")
                 }

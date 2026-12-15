@@ -111,6 +111,19 @@ fun DgtuMailDetailPage(
                         
                         Gap(16)
                         
+                        val rawPhoto = thread.photoLinkUserID.takeIf {
+                            it.isNotBlank() && it != "/photo/" && it != "/photoP/"
+                        } ?: when {
+                            thread.message.userID > 0 -> "/api/UserInfo/Photo?userID=${thread.message.userID}&miniature=true"
+                            thread.userID > 0 -> "/api/UserInfo/Photo?userID=${thread.userID}&miniature=true"
+                            else -> ""
+                        }
+                        val photoUrl = if (rawPhoto.isNotBlank()) {
+                            "https://lk.donstu.ru$rawPhoto"
+                        } else ""
+                        val authHeaders = state.value.token?.let {
+                            mapOf("Authorization" to "Bearer $it", "authToken" to "Bearer $it")
+                        } ?: emptyMap()
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
@@ -124,12 +137,9 @@ fun DgtuMailDetailPage(
                                 )
                                 .padding(14.dp)
                         ) {
-                            val photoUrl = if (thread.photoLinkUserID.isNotBlank()) {
-                                "https://lk.donstu.ru${thread.photoLinkUserID}"
-                            } else ""
-                            
                             AsyncImageWithFallback(
                                 photoUrl,
+                                headers = authHeaders,
                                 modifier = Modifier
                                     .size(46.dp)
                                     .clip(CircleShape)
@@ -155,12 +165,14 @@ fun DgtuMailDetailPage(
                                     
                                     Gap(8)
                                     
-                                    Text(
-                                        text = formatDateTime(thread.dispatchDate),
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        color = colorScheme.onSurfaceVariant
-                                    )
+                                    (thread.dispatchDate ?: thread.message.dispatchDate)?.let { dt ->
+                                        Text(
+                                            text = formatDateTime(dt),
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Medium,
+                                            color = colorScheme.onSurfaceVariant
+                                        )
+                                    }
                                 }
                                 
                                 if (thread.userIdToMessage.isNotBlank()) {

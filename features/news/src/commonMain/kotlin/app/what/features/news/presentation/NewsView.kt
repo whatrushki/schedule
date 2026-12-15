@@ -81,7 +81,7 @@ fun NewsView(
         val topSpacing = if (isWide) 0.dp else (maxHeight * 0.15f).coerceIn(36.dp, 130.dp)
 
         AppPullToRefresh(
-            isRefreshing = state.newsState == RemoteState.Loading,
+            isRefreshing = state.newsState == RemoteState.Loading && state.news.isNotEmpty(),
             onRefresh = { listener(NewsEvent.OnRefresh) },
             modifier = Modifier.fillMaxSize()
         ) {

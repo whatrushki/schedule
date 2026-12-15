@@ -13,19 +13,26 @@ import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.Url
 import io.ktor.http.contentType
+import kotlinx.serialization.json.Json
 import kotlin.math.absoluteValue
 
 class DGTUAccountClient(
     private val client: HttpClient,
     private val accountBaseUrl: String = "https://lk.donstu.ru/api"
 ) {
+    private val queryJson = Json { encodeDefaults = true }
+
     fun generateImageLink(url: String): String {
+        val trimmed = url.trim()
+        if (trimmed.isEmpty() || trimmed == "/photo/" || trimmed == "/photoP/") return ""
+        if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed
         val host = try {
             Url(accountBaseUrl).host
         } catch (_: Exception) {
             "lk.donstu.ru"
         }
-        return "https://$host$url"
+        val normalizedPath = if (trimmed.startsWith("/")) trimmed else "/$trimmed"
+        return "https://$host$normalizedPath"
     }
 
     suspend fun auth(
@@ -47,7 +54,7 @@ class DGTUAccountClient(
         data: DGTUApi.Mails.GetAllRequest
     ): ApiResponse<DGTUApi.Mails.GetAllResponse> = client.get("$accountBaseUrl/Mail/InboxMail") {
         bearerAuth(token)
-        setData(data)
+        setData(data, queryJson)
     }.body()
 
     suspend fun getDetailMail(
@@ -62,7 +69,7 @@ class DGTUAccountClient(
     }.body()
 
     suspend fun getZachBook(token: String): ApiResponse<DGTUApi.ZachBook.GetResponse> =
-        client.get("$accountBaseUrl/EducationalActivity/ZachBook?studentID=undefined") {
+        client.get("$accountBaseUrl/EducationalActivity/ZachBook") {
             bearerAuth(token)
             parameter("studentID", "undefined")
         }.body()

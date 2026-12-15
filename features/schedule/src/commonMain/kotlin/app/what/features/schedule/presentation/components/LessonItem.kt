@@ -3,9 +3,7 @@ package app.what.schedule.features.schedule.presentation.components
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -313,14 +311,15 @@ private fun CommonView(
     Box(
         modifier
             .fillMaxWidth()
-            .applyIf(!expanded, elseBlock = {
-                height(IntrinsicSize.Min)
-            }) { height(150.dp) }
             .clip(shapes.large)
             .background(
                 if (data.state == LessonState.REMOVED) colorScheme.surfaceVariant
                 else colorScheme.surfaceContainer
             )
+            .animateContentSize()
+            .applyIf(!expanded, elseBlock = {
+                height(IntrinsicSize.Min)
+            }) { height(150.dp) }
             .bclick(canExpand) {
                 setExpanded(!expanded)
             }
@@ -387,18 +386,16 @@ private fun CommonView(
                     modifier = if (!expanded) Modifier.weight(1f) else Modifier
                 )
 
-                AnimatedVisibility(expanded && hasCombined) {
-                    Column {
-                        Gap(8)
-                        CombinedGroupsExpandedSection(
-                            combinedGroups = data.combinedGroups,
-                            accentColor = commonViewAccentColor,
-                            modifier = Modifier.padding(bottom = 28.dp),
-                            onGroupClicked = { groupName ->
-                                listener(ScheduleEvent.OnSearchClicked(ScheduleSearch.Group(groupName)))
-                            }
-                        )
-                    }
+                if (expanded && hasCombined) {
+                    Gap(8)
+                    CombinedGroupsExpandedSection(
+                        combinedGroups = data.combinedGroups,
+                        accentColor = commonViewAccentColor,
+                        modifier = Modifier.padding(bottom = 28.dp),
+                        onGroupClicked = { groupName ->
+                            listener(ScheduleEvent.OnSearchClicked(ScheduleSearch.Group(groupName)))
+                        }
+                    )
                 }
             }
         }
@@ -464,7 +461,6 @@ private fun CombinedGroupsChip(
         .clip(CircleShape)
         .height(24.dp)
         .background(accentColor.copy(alpha = .14f))
-        .border(BorderStroke(1.dp, accentColor.copy(alpha = .35f)), CircleShape)
 ) {
     Row(
         modifier = Modifier.padding(horizontal = 8.dp),

@@ -130,8 +130,10 @@ val dataModule = module {
             followRedirects = true
             install(HttpRequestRetry) {
                 maxRetries = 1
-                retryOnExceptionIf { _, cause ->
-                    cause is ConnectException || cause is SocketTimeoutException
+                retryOnExceptionIf { request, cause ->
+                    val host = request.url.host
+                    val isCloudMirror = host == "raw.githubusercontent.com" || host == "cdn.jsdelivr.net"
+                    !isCloudMirror && (cause is ConnectException || cause is SocketTimeoutException)
                 }
                 retryOnServerErrors(maxRetries = 1)
                 exponentialDelay(baseDelayMs = 250L, maxDelayMs = 1000L)
