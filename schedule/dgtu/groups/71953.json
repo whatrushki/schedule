@@ -427,7 +427,7 @@
                 "subject": "лек Проектирование конструктивной модели зданий",
                 "otUnits": [
                     {
-                        "teacher": "Чубка П. Ю.",
+                        "teacher": "Кожевникова Е. М.",
                         "group": "АМЦПЗ21",
                         "room": "219",
                         "additional": "23",
@@ -435,7 +435,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Кожевникова Е. М.",
+                        "teacher": "Чубка П. Ю.",
                         "group": "АМЦПЗ21",
                         "room": "219",
                         "additional": "23",
@@ -444,7 +444,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -1451,7 +1451,7 @@
                 "subject": "лек Управление проектами",
                 "otUnits": [
                     {
-                        "teacher": "Ширкин В. В.",
+                        "teacher": "Воробьева А. М.",
                         "group": "АМЦПЗ21",
                         "room": "602",
                         "additional": "24",
@@ -1459,7 +1459,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Воробьева А. М.",
+                        "teacher": "Ширкин В. В.",
                         "group": "АМЦПЗ21",
                         "room": "602",
                         "additional": "24",
@@ -1468,7 +1468,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": [
                     "АМГР21"
                 ]
@@ -1481,7 +1481,7 @@
                 "subject": "пр Управление проектами",
                 "otUnits": [
                     {
-                        "teacher": "Ширкин В. В.",
+                        "teacher": "Воробьева А. М.",
                         "group": "АМЦПЗ21",
                         "room": "603",
                         "additional": "24",
@@ -1489,7 +1489,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Воробьева А. М.",
+                        "teacher": "Ширкин В. В.",
                         "group": "АМЦПЗ21",
                         "room": "603",
                         "additional": "24",
@@ -1498,7 +1498,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]
@@ -1721,6 +1721,14 @@
                         "additional": "24",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Никора Н. И.",
+                        "group": "АМЦПЗ21",
+                        "room": "604",
+                        "additional": "24",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -1744,6 +1752,14 @@
                     },
                     {
                         "teacher": "Кожевникова Е. М.",
+                        "group": "АМЦПЗ21",
+                        "room": "604",
+                        "additional": "24",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Никора Н. И.",
                         "group": "АМЦПЗ21",
                         "room": "604",
                         "additional": "24",
@@ -2017,7 +2033,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Рудковская В. А.",
+                        "teacher": "Сахно О. В.",
                         "group": "АМЦПЗ21",
                         "room": "601",
                         "additional": "24",
@@ -2045,7 +2061,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Рудковская В. А.",
+                        "teacher": "Сахно О. В.",
                         "group": "АМЦПЗ21",
                         "room": "601",
                         "additional": "24",
@@ -2217,7 +2233,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Рудковская В. А.",
+                        "teacher": "Сахно О. В.",
                         "group": "АМЦПЗ21",
                         "room": "601",
                         "additional": "24",
@@ -2245,7 +2261,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Рудковская В. А.",
+                        "teacher": "Сахно О. В.",
                         "group": "АМЦПЗ21",
                         "room": "601",
                         "additional": "24",
@@ -2988,6 +3004,58 @@
                         "teacher": "Воробьева А. М.",
                         "group": "АМЦПЗ21",
                         "room": "601",
+                        "additional": "24",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-22",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-22",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "зач Информационное моделирование в проектировании зданий",
+                "otUnits": [
+                    {
+                        "teacher": "Рудковская В. А.",
+                        "group": "АМЦПЗ21",
+                        "room": "904",
+                        "additional": "24",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-24",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-24",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "зач Современные инженерные решения в проектировании зданий",
+                "otUnits": [
+                    {
+                        "teacher": "Кожевникова Е. М.",
+                        "group": "АМЦПЗ21",
+                        "room": "602",
                         "additional": "24",
                         "onlineUrl": null,
                         "subject": null

@@ -1690,16 +1690,8 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лаб Защита информации от утечки по техническим каналам, п/г 2",
+                "subject": "лаб Защита информации от утечки по техническим каналам, п/г 1",
                 "otUnits": [
-                    {
-                        "teacher": "Симорин А. И.",
-                        "group": "ВИБ31",
-                        "room": "333",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Симорин А. И.",
                         "group": "ВИБ31",
@@ -1715,10 +1707,18 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Симорин А. И.",
+                        "group": "ВИБ31",
+                        "room": "333",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -2620,7 +2620,7 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лаб Защита информации от утечки по техническим каналам, п/г 2",
+                "subject": "лаб Защита информации от утечки по техническим каналам, п/г 1",
                 "otUnits": [
                     {
                         "teacher": "Симорин А. И.",
@@ -2640,7 +2640,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -3486,6 +3486,72 @@
                         "teacher": "Симорин А. И.",
                         "group": "ВИБ32",
                         "room": "204",
+                        "additional": "10",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-25",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-25",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зчО Цифровая грамотность информационной безопасности",
+                "otUnits": [
+                    {
+                        "teacher": "Симорин А. И.",
+                        "group": "ВИБТ11",
+                        "room": "204",
+                        "additional": "10",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-25",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "зач Интерфейсы информационных и телекоммуникационных систем",
+                "otUnits": [
+                    {
+                        "teacher": "Симорин А. И.",
+                        "group": "ВИБТ41",
+                        "room": "204",
+                        "additional": "10",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-25",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "зач Интерфейсы информационных и телекоммуникационных систем",
+                "otUnits": [
+                    {
+                        "teacher": "Симорин А. И.",
+                        "group": "ВИБТ42",
+                        "room": "215",
                         "additional": "10",
                         "onlineUrl": null,
                         "subject": null

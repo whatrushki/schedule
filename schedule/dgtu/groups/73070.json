@@ -2245,7 +2245,7 @@
                     {
                         "teacher": "Раскита Е. П.",
                         "group": "ЕК21",
-                        "room": "манеж",
+                        "room": "манеж1",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -2253,7 +2253,7 @@
                     {
                         "teacher": "Раскита Е. П.",
                         "group": "ЕК21",
-                        "room": "манеж1",
+                        "room": "манеж",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -2660,7 +2660,7 @@
                     {
                         "teacher": "Раскита Е. П.",
                         "group": "ЕК21",
-                        "room": "манеж",
+                        "room": "манеж1",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -2668,7 +2668,7 @@
                     {
                         "teacher": "Раскита Е. П.",
                         "group": "ЕК21",
-                        "room": "манеж1",
+                        "room": "манеж",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -3293,7 +3293,7 @@
                     {
                         "teacher": "Раскита Е. П.",
                         "group": "ЕК21",
-                        "room": "манеж",
+                        "room": "манеж1",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -3301,7 +3301,7 @@
                     {
                         "teacher": "Раскита Е. П.",
                         "group": "ЕК21",
-                        "room": "манеж1",
+                        "room": "манеж",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -3581,6 +3581,14 @@
                         "teacher": "Раскита Е. П.",
                         "group": "ЕК21",
                         "room": "манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Раскита Е. П.",
+                        "group": "ЕК21",
+                        "room": "Л/А Манеж",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -5031,8 +5039,8 @@
                     {
                         "teacher": "Белошицкая И. В.",
                         "group": "ЕК21",
-                        "room": "305",
-                        "additional": "6",
+                        "room": "406",
+                        "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -5257,6 +5265,33 @@
         "date": "2026-12-23",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-23",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "зач Общая физическая подготовка (ОФП2)",
+                "otUnits": [
+                    {
+                        "teacher": "Раскита Е. П.",
+                        "group": "ЕК21",
+                        "room": "Л/А Манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЕБ21",
+                    "ЕВ21",
+                    "ЕВ22",
+                    "ЕВ23",
+                    "ЕИ21",
+                    "ЕФ21"
+                ]
+            },
             {
                 "date": "2026-12-23",
                 "number": 4,

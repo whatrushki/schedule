@@ -1251,26 +1251,26 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лек Физика",
+                "subject": "лек Физика, п/г 1",
                 "otUnits": [
                     {
+                        "teacher": "Бажин И. В.",
+                        "group": "УНИ21",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Бажин И. В.",
+                        "group": "УНИ21",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
                         "teacher": "Благин А. В.",
-                        "group": "УНИ21",
-                        "room": "421",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Бажин И. В.",
-                        "group": "УНИ21",
-                        "room": "421",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Бажин И. В.",
                         "group": "УНИ21",
                         "room": "421",
                         "additional": "1",
@@ -1279,7 +1279,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": [
                     "УМТ21",
                     "УНЭ21",
@@ -1823,7 +1823,7 @@
                 "subject": "пр Права человека",
                 "otUnits": [
                     {
-                        "teacher": "Алехина Е. С.",
+                        "teacher": "Резникова А. В.",
                         "group": "УНИ21",
                         "room": "489",
                         "additional": "1",
@@ -1831,7 +1831,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Резникова А. В.",
+                        "teacher": "Алехина Е. С.",
                         "group": "УНИ21",
                         "room": "489",
                         "additional": "1",
@@ -1840,7 +1840,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -2673,7 +2673,7 @@
                 "subject": "лек Права человека",
                 "otUnits": [
                     {
-                        "teacher": "Алехина Е. С.",
+                        "teacher": "Казанцева О. Г.",
                         "group": "УНИ21",
                         "room": "313",
                         "additional": "1",
@@ -2681,7 +2681,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Казанцева О. Г.",
+                        "teacher": "Алехина Е. С.",
                         "group": "УНИ21",
                         "room": "313",
                         "additional": "1",
@@ -2690,7 +2690,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": [
                     "УЛ21",
                     "УНЭ21"
@@ -2704,7 +2704,7 @@
                 "subject": "пр Права человека",
                 "otUnits": [
                     {
-                        "teacher": "Алехина Е. С.",
+                        "teacher": "Казанцева О. Г.",
                         "group": "УНИ21",
                         "room": "165",
                         "additional": "1",
@@ -2712,7 +2712,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Казанцева О. Г.",
+                        "teacher": "Алехина Е. С.",
                         "group": "УНИ21",
                         "room": "165",
                         "additional": "1",
@@ -2721,7 +2721,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -3501,6 +3501,14 @@
                         "subject": null
                     },
                     {
+                        "teacher": "Стёпичева Н. В.",
+                        "group": "УНИ21",
+                        "room": "Л/А Манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
                         "teacher": "Алехина Е. С.",
                         "group": "УНИ21",
                         "room": "383б",
@@ -3927,8 +3935,16 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр Психология командной работы и лидерства",
+                "subject": "пр Общая физическая подготовка (ОФП1)",
                 "otUnits": [
+                    {
+                        "teacher": "Стёпичева Н. В.",
+                        "group": "УНИ21",
+                        "room": "Л/А Манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Друковская М. В.",
                         "group": "УНИ21",
@@ -3940,7 +3956,19 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "УА21",
+                    "УА22",
+                    "УЛ21",
+                    "УМР21",
+                    "УМР22",
+                    "УМТ21",
+                    "УМФ21",
+                    "УНЭ21",
+                    "УП21",
+                    "УТС21",
+                    "УЭМ21"
+                ]
             },
             {
                 "date": "2026-11-17",
@@ -3997,26 +4025,26 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лек Физика",
+                "subject": "лек Физика, п/г 1",
                 "otUnits": [
                     {
+                        "teacher": "Попова И. Г.",
+                        "group": "УНИ21",
+                        "room": "384",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Попова И. Г.",
+                        "group": "УНИ21",
+                        "room": "384",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
                         "teacher": "Благин А. В.",
-                        "group": "УНИ21",
-                        "room": "384",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Попова И. Г.",
-                        "group": "УНИ21",
-                        "room": "384",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Попова И. Г.",
                         "group": "УНИ21",
                         "room": "384",
                         "additional": "1",
@@ -4025,7 +4053,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": [
                     "УМТ21",
                     "УНЭ21",
@@ -4265,6 +4293,14 @@
                         "teacher": "Стёпичева Н. В.",
                         "group": "УНИ21",
                         "room": "манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Стёпичева Н. В.",
+                        "group": "УНИ21",
+                        "room": "Л/А Манеж",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -4535,26 +4571,26 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лек Физика",
+                "subject": "лек Физика, п/г 1",
                 "otUnits": [
                     {
+                        "teacher": "Бажин И. В.",
+                        "group": "УНИ21",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Бажин И. В.",
+                        "group": "УНИ21",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
                         "teacher": "Благин А. В.",
-                        "group": "УНИ21",
-                        "room": "421",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Бажин И. В.",
-                        "group": "УНИ21",
-                        "room": "421",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Бажин И. В.",
                         "group": "УНИ21",
                         "room": "421",
                         "additional": "1",
@@ -4563,7 +4599,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": [
                     "УМТ21",
                     "УНЭ21",
@@ -4657,6 +4693,14 @@
                         "teacher": "Стёпичева Н. В.",
                         "group": "УНИ21",
                         "room": "манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Стёпичева Н. В.",
+                        "group": "УНИ21",
+                        "room": "Л/А Манеж",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -4958,6 +5002,14 @@
                         "teacher": "Стёпичева Н. В.",
                         "group": "УНИ21",
                         "room": "манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Стёпичева Н. В.",
+                        "group": "УНИ21",
+                        "room": "Л/А Манеж",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -5355,6 +5407,14 @@
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Стёпичева Н. В.",
+                        "group": "УНИ21",
+                        "room": "Л/А Манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -5660,8 +5720,16 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "зчО Математические пакеты для решения телекоммуникационных и электротехнических задач",
+                "subject": "зач Общая физическая подготовка (ОФП1)",
                 "otUnits": [
+                    {
+                        "teacher": "Стёпичева Н. В.",
+                        "group": "УНИ21",
+                        "room": "Л/А Манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Воржев В. Б.",
                         "group": "УНИ21",
@@ -5673,7 +5741,19 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "УА21",
+                    "УА22",
+                    "УЛ21",
+                    "УМР21",
+                    "УМР22",
+                    "УМТ21",
+                    "УМФ21",
+                    "УНЭ21",
+                    "УП21",
+                    "УТС21",
+                    "УЭМ21"
+                ]
             }
         ]
     },

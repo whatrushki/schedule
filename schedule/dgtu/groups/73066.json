@@ -2171,7 +2171,7 @@
                     {
                         "teacher": "Раскита Е. П.",
                         "group": "ЕВ21",
-                        "room": "манеж",
+                        "room": "манеж1",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -2179,7 +2179,7 @@
                     {
                         "teacher": "Раскита Е. П.",
                         "group": "ЕВ21",
-                        "room": "манеж1",
+                        "room": "манеж",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -3676,6 +3676,14 @@
                         "teacher": "Раскита Е. П.",
                         "group": "ЕВ21",
                         "room": "манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Раскита Е. П.",
+                        "group": "ЕВ21",
+                        "room": "Л/А Манеж",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -5247,8 +5255,16 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "зчО Иностранный язык в профессиональной сфере (английский)",
+                "subject": "зач Общая физическая подготовка (ОФП2)",
                 "otUnits": [
+                    {
+                        "teacher": "Раскита Е. П.",
+                        "group": "ЕВ21",
+                        "room": "Л/А Манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Фомина О. А.",
                         "group": "ЕВ21",
@@ -5260,7 +5276,14 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ЕБ21",
+                    "ЕВ22",
+                    "ЕВ23",
+                    "ЕИ21",
+                    "ЕК21",
+                    "ЕФ21"
+                ]
             }
         ]
     },

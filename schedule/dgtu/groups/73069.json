@@ -3706,6 +3706,14 @@
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Раскита Е. П.",
+                        "group": "ЕИ21",
+                        "room": "Л/А Манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -4192,7 +4200,7 @@
                 "subject": "пр Квантовая механика",
                 "otUnits": [
                     {
-                        "teacher": "Дымов-Иванов В. В.",
+                        "teacher": "Попова И. Г.",
                         "group": "ЕИ21",
                         "room": "446",
                         "additional": "1",
@@ -4200,7 +4208,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Попова И. Г.",
+                        "teacher": "Дымов-Иванов В. В.",
                         "group": "ЕИ21",
                         "room": "446",
                         "additional": "1",
@@ -4209,7 +4217,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -5450,6 +5458,39 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-23",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-23",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "зач Общая физическая подготовка (ОФП2)",
+                "otUnits": [
+                    {
+                        "teacher": "Раскита Е. П.",
+                        "group": "ЕИ21",
+                        "room": "Л/А Манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЕБ21",
+                    "ЕВ21",
+                    "ЕВ22",
+                    "ЕВ23",
+                    "ЕК21",
+                    "ЕФ21"
+                ]
             }
         ]
     },
