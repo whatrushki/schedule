@@ -108,7 +108,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -116,19 +116,19 @@
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Литература",
+                "subject": "Химия",
                 "otUnits": [
                     {
-                        "teacher": "Лашкова Г.И.",
+                        "teacher": "Мугутдинова Н.Ш.",
                         "group": "ТД-11",
-                        "room": "36",
+                        "room": "32",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -141,15 +141,39 @@
                     {
                         "teacher": "Гончарова Ю.В.",
                         "group": "ТД-11",
-                        "room": "29",
+                        "room": "47",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "БУ-11"
+                ]
+            },
+            {
+                "date": "2026-12-17",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "Математика",
+                "otUnits": [
+                    {
+                        "teacher": "Гончарова Ю.В.",
+                        "group": "ТД-11",
+                        "room": "47",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "БУ-11"
+                ]
             }
         ]
     },
