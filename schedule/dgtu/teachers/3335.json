@@ -3122,16 +3122,8 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр Иностранный язык (английский), п/г 1",
+                "subject": "пр Иностранный язык (английский), п/г 2",
                 "otUnits": [
-                    {
-                        "teacher": "Животкова И. А.",
-                        "group": "ИПБК11",
-                        "room": "290",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Животкова И. А.",
                         "group": "ИПБК11",
@@ -3139,10 +3131,18 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Животкова И. А.",
+                        "group": "ИПБК11",
+                        "room": "290",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -3176,16 +3176,8 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Иностранный язык (английский), п/г 1",
+                "subject": "пр Иностранный язык (английский), п/г 2",
                 "otUnits": [
-                    {
-                        "teacher": "Животкова И. А.",
-                        "group": "ИПБК11",
-                        "room": "219а",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Животкова И. А.",
                         "group": "ИПБК11",
@@ -3193,10 +3185,18 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Животкова И. А.",
+                        "group": "ИПБК11",
+                        "room": "219а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]
@@ -4077,7 +4077,7 @@
                     {
                         "teacher": "Животкова И. А.",
                         "group": "МЛП11, МСМ11",
-                        "room": "448",
+                        "room": "489",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -4097,7 +4097,7 @@
                     {
                         "teacher": "Животкова И. А.",
                         "group": "МЛП11, МСМ11",
-                        "room": "448",
+                        "room": "489",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -4210,12 +4210,12 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "зач Иностранный язык (английский)",
+                "subject": "зач Иностранный язык (английский), п/г 1",
                 "otUnits": [
                     {
                         "teacher": "Животкова И. А.",
                         "group": "ИПБК11",
-                        "room": "115",
+                        "room": "123",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -4230,13 +4230,79 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "зач Иностранный язык (английский)",
+                "subject": "зач Иностранный язык (английский), п/г 1",
                 "otUnits": [
                     {
                         "teacher": "Животкова И. А.",
                         "group": "ИПБК11",
-                        "room": "115",
+                        "room": "123",
                         "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-23",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-23",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "зач Профессиональная коммуникация на иностранном языке, английский",
+                "otUnits": [
+                    {
+                        "teacher": "Животкова И. А.",
+                        "group": "МЛП11",
+                        "room": "406",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-23",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "зач Профессиональная коммуникация на иностранном языке, английский",
+                "otUnits": [
+                    {
+                        "teacher": "Животкова И. А.",
+                        "group": "МОЗККМ11",
+                        "room": "406",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-23",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "зач Профессиональная коммуникация на иностранном языке, английский",
+                "otUnits": [
+                    {
+                        "teacher": "Животкова И. А.",
+                        "group": "МСМ11",
+                        "room": "406",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }
