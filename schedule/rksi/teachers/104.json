@@ -33,7 +33,7 @@
                     {
                         "teacher": "Смирнова Д.В.",
                         "group": "РУП-16",
-                        "room": "406",
+                        "room": "412",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -51,6 +51,26 @@
         "lessons": [
             {
                 "date": "2026-12-17",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Обществознание",
+                "otUnits": [
+                    {
+                        "teacher": "Смирнова Д.В.",
+                        "group": "ТЭС-13",
+                        "room": "114",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
@@ -66,7 +86,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -86,7 +106,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

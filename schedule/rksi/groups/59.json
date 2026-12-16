@@ -8,20 +8,22 @@
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "ФИЗКУЛЬТУРА",
+                "subject": "Психология общения",
                 "otUnits": [
                     {
-                        "teacher": "Щербакова Э.Н.",
+                        "teacher": "Золотовская М.Ю.",
                         "group": "ИС-22",
-                        "room": "с/з1",
+                        "room": "319",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-28"
+                ]
             },
             {
                 "date": "2026-12-16",
@@ -91,6 +93,26 @@
         "lessons": [
             {
                 "date": "2026-12-17",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "Элементы высшей математики",
+                "otUnits": [
+                    {
+                        "teacher": "Степанец В.В.",
+                        "group": "ИС-22",
+                        "room": "412",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
@@ -99,14 +121,14 @@
                     {
                         "teacher": "Степанец В.В.",
                         "group": "ИС-22",
-                        "room": "114",
+                        "room": "412",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -127,14 +149,14 @@
                     {
                         "teacher": "Лебедева М.В.",
                         "group": "ИС-22",
-                        "room": "320",
+                        "room": "310",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -174,7 +196,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

@@ -53,14 +53,14 @@
                     {
                         "teacher": "Згонникова Т.Ф.",
                         "group": "ИКС-52",
-                        "room": "114а",
+                        "room": "411",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             },
             {
@@ -73,7 +73,7 @@
                     {
                         "teacher": "Згонникова Т.Ф.",
                         "group": "ИКС-52",
-                        "room": "114а",
+                        "room": "411",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -91,23 +91,45 @@
         "lessons": [
             {
                 "date": "2026-12-17",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Предмет не указан",
+                "otUnits": [
+                    {
+                        "teacher": "Якубенко С.Я.",
+                        "group": "ИКС-52",
+                        "room": "216",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Психология общения",
+                "subject": "Предмет не указан",
                 "otUnits": [
                     {
-                        "teacher": "Марышева О.В.",
+                        "teacher": "Якубенко С.Я.",
                         "group": "ИКС-52",
-                        "room": "118",
+                        "room": "216а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИКС-31"
+                ]
             },
             {
                 "date": "2026-12-17",
@@ -126,7 +148,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]
