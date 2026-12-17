@@ -98,19 +98,19 @@
                 "number": 1,
                 "startTime": "08:00",
                 "endTime": "09:30",
-                "subject": "Математика",
+                "subject": "Информатика",
                 "otUnits": [
                     {
-                        "teacher": "Степанец В.В.",
+                        "teacher": "Дущенков Д.А",
                         "group": "ИБА-11",
-                        "room": "35",
+                        "room": "21",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -118,20 +118,22 @@
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Физика",
+                "subject": "Информатика",
                 "otUnits": [
                     {
-                        "teacher": "Карпова О.В.",
+                        "teacher": "Дущенков Д.А",
                         "group": "ИБА-11",
-                        "room": "20",
+                        "room": "21",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИБА-13"
+                ]
             },
             {
                 "date": "2026-12-18",
@@ -150,7 +152,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

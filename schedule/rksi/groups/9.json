@@ -98,26 +98,6 @@
                 "number": 1,
                 "startTime": "08:00",
                 "endTime": "09:30",
-                "subject": "Физика",
-                "otUnits": [
-                    {
-                        "teacher": "Карпова О.В.",
-                        "group": "ИБА-12",
-                        "room": "20",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-18",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
                 "subject": "Математика",
                 "otUnits": [
                     {
@@ -130,7 +110,27 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "Доп.занятие",
+                "otUnits": [
+                    {
+                        "teacher": "Карпова О. В.",
+                        "group": "ИБА-12",
+                        "room": "20",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -143,14 +143,14 @@
                     {
                         "teacher": "Дущенков Д.А.",
                         "group": "ИБА-12",
-                        "room": "33",
+                        "room": "21",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -170,7 +170,7 @@
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

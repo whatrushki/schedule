@@ -113,7 +113,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -126,14 +126,14 @@
                     {
                         "teacher": "Гончарова Ю.В.",
                         "group": "БД-11",
-                        "room": "30",
+                        "room": "47",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -141,23 +141,40 @@
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Доп.занятие",
+                "subject": "Предмет не указан",
                 "otUnits": [
                     {
-                        "teacher": "Доценко Л.А.",
+                        "teacher": "Троилина В.С",
                         "group": "БД-11",
-                        "room": "28",
+                        "room": "36",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "БУ-11",
-                    "ТД-13"
-                ]
+                "type": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "Предмет не указан",
+                "otUnits": [
+                    {
+                        "teacher": "Троилина В.С.",
+                        "group": "БД-11",
+                        "room": "36",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
             }
         ]
     },
