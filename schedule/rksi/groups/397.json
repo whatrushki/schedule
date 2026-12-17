@@ -102,20 +102,22 @@
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Основы электротехники",
+                "subject": "Предмет не указан",
                 "otUnits": [
                     {
-                        "teacher": "Иванов В.С.",
+                        "teacher": "Попова А.Ю.",
                         "group": "СА-18",
-                        "room": "324",
+                        "room": "121",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "СА-19"
+                ]
             },
             {
                 "date": "2026-12-18",
@@ -127,15 +129,17 @@
                     {
                         "teacher": "Долгополая А.С.",
                         "group": "СА-18",
-                        "room": "411",
+                        "room": "401",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "СА-21"
+                ]
             },
             {
                 "date": "2026-12-18",
@@ -147,14 +151,34 @@
                     {
                         "teacher": "Долгополая А.С.",
                         "group": "СА-18",
-                        "room": "411",
+                        "room": "401",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 7,
+                "startTime": "18:20",
+                "endTime": "19:50",
+                "subject": "Элементы высшей математики",
+                "otUnits": [
+                    {
+                        "teacher": "Долгополая А.С.",
+                        "group": "СА-18",
+                        "room": "401",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
                 "combinedGroups": []
             }
         ]

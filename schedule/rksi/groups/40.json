@@ -91,6 +91,36 @@
         "lessons": [
             {
                 "date": "2026-12-18",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Ефремова О.П.",
+                        "group": "ИКС-24",
+                        "room": "114",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Крупицкая Н.А.",
+                        "group": "ИКС-24",
+                        "room": "307",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "РУП-16"
+                ]
+            },
+            {
+                "date": "2026-12-18",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
@@ -99,14 +129,14 @@
                     {
                         "teacher": "Зурова А.Е.",
                         "group": "ИКС-24",
-                        "room": "314",
+                        "room": "214",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -119,14 +149,14 @@
                     {
                         "teacher": "Зурова А.Е.",
                         "group": "ИКС-24",
-                        "room": "314",
+                        "room": "214",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -134,19 +164,19 @@
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Основы электронной и вычислительной техники",
+                "subject": "Предмет не указан",
                 "otUnits": [
                     {
-                        "teacher": "Пузыревский И.А.",
+                        "teacher": "Тодорова А.В.",
                         "group": "ИКС-24",
-                        "room": "314",
+                        "room": "110",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -166,7 +196,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

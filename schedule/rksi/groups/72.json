@@ -119,6 +119,28 @@
         "lessons": [
             {
                 "date": "2026-12-18",
+                "number": 5,
+                "startTime": "15:00",
+                "endTime": "16:30",
+                "subject": "Разработка мобильных приложений",
+                "otUnits": [
+                    {
+                        "teacher": "Черевко А.Д.",
+                        "group": "ИС-36",
+                        "room": "420",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ИС-31"
+                ]
+            },
+            {
+                "date": "2026-12-18",
                 "number": 6,
                 "startTime": "16:40",
                 "endTime": "18:10",
@@ -127,14 +149,14 @@
                     {
                         "teacher": "Кошкина А.А.",
                         "group": "ИС-36",
-                        "room": "414",
+                        "room": "325",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -154,7 +176,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

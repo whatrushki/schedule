@@ -190,7 +190,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -201,16 +201,24 @@
                 "subject": "Web-программирование",
                 "otUnits": [
                     {
-                        "teacher": "Трифанкова Анастасия Алексеевна",
+                        "teacher": "Трифанкова А.А.",
+                        "group": "ИС-44",
+                        "room": "415",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Трифанкова А.А.",
                         "group": "ИС-41",
-                        "room": "418",
+                        "room": "415",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -221,16 +229,16 @@
                 "subject": "Web-программирование",
                 "otUnits": [
                     {
-                        "teacher": "Трифанкова Анастасия Алексеевна",
+                        "teacher": "Трифанкова А.А.",
                         "group": "ИС-41",
-                        "room": "418",
+                        "room": "415",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -241,16 +249,44 @@
                 "subject": "Разработка программных модулей",
                 "otUnits": [
                     {
-                        "teacher": "Трифанкова Анастасия Алексеевна",
-                        "group": "ИС-31",
-                        "room": "110",
+                        "teacher": "Трифанкова А.А.",
+                        "group": "ИС-38",
+                        "room": "415",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 5,
+                "startTime": "15:00",
+                "endTime": "16:30",
+                "subject": "Разработка программных модулей",
+                "otUnits": [
+                    {
+                        "teacher": "Трифанкова А.А.",
+                        "group": "ИС-38",
+                        "room": "415",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Трифанкова А.А.",
+                        "group": "ИС-32",
+                        "room": "415",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
                 "combinedGroups": []
             }
         ]

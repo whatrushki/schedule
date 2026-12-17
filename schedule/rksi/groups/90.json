@@ -68,7 +68,7 @@
                 "number": 6,
                 "startTime": "16:40",
                 "endTime": "18:10",
-                "subject": "Операционные системы",
+                "subject": "Технические средства информатизации",
                 "otUnits": [
                     {
                         "teacher": "Рыбалка В.В.",
@@ -91,13 +91,53 @@
         "lessons": [
             {
                 "date": "2026-12-18",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "Стандартизация, сертификация и техническое документоведение",
+                "otUnits": [
+                    {
+                        "teacher": "Романенко Е.Л.",
+                        "group": "СА-21",
+                        "room": "418",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "История России",
+                "subject": "Основы теории информации",
                 "otUnits": [
                     {
-                        "teacher": "Иваненков П.П.",
+                        "teacher": "Толкачев В.Н.",
+                        "group": "СА-21",
+                        "room": "316",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "Основы финансовой грамотности",
+                "otUnits": [
+                    {
+                        "teacher": "Каверзнева Е.Ю.",
                         "group": "СА-21",
                         "room": "404",
                         "additional": "1",
@@ -106,27 +146,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-18",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Дискретная математика с элементами математической логики",
-                "otUnits": [
-                    {
-                        "teacher": "Долгополая А.С.",
-                        "group": "СА-21",
-                        "room": "411",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -134,20 +154,22 @@
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Элементы высшей математики",
+                "subject": "Дискретная математика с элементами математической логики",
                 "otUnits": [
                     {
-                        "teacher": "Путинцева Ю.М.",
+                        "teacher": "Долгополая А.С.",
                         "group": "СА-21",
-                        "room": "216",
+                        "room": "401",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "СА-18"
+                ]
             }
         ]
     },
