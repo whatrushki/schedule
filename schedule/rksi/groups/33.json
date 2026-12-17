@@ -1,79 +1,5 @@
 [
     {
-        "date": "2026-12-16",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-16",
-                "number": 1,
-                "startTime": "08:00",
-                "endTime": "09:30",
-                "subject": "Литература",
-                "otUnits": [
-                    {
-                        "teacher": "Гуденко О.Н.",
-                        "group": "ИКС-11",
-                        "room": "310",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-16",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Информатика",
-                "otUnits": [
-                    {
-                        "teacher": "Шабранская П.Е.",
-                        "group": "ИКС-11",
-                        "room": "415",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-16",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Иностранный язык",
-                "otUnits": [
-                    {
-                        "teacher": "Чубарова А.Б.",
-                        "group": "ИКС-11",
-                        "room": "106",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Новосельцева Е.Ф.",
-                        "group": "ИКС-11",
-                        "room": "209а",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-17",
         "scheduleType": "COMMON",
         "lessons": [
@@ -107,7 +33,7 @@
                     {
                         "teacher": "Гуденко О.Н.",
                         "group": "ИКС-11",
-                        "room": "312",
+                        "room": "408",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -115,7 +41,9 @@
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ИКС-12"
+                ]
             },
             {
                 "date": "2026-12-17",
