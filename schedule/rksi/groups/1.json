@@ -99,14 +99,14 @@
                     {
                         "teacher": "Гончарова Ю.В.",
                         "group": "БД-11",
-                        "room": "24",
+                        "room": "43",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -114,20 +114,22 @@
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "ФИЗКУЛЬТУРА",
+                "subject": "Математика",
                 "otUnits": [
                     {
-                        "teacher": "Растороцкий В.В.",
+                        "teacher": "Гончарова Ю.В.",
                         "group": "БД-11",
-                        "room": "с/з2",
+                        "room": "43",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "БУ-11"
+                ]
             },
             {
                 "date": "2026-12-19",
@@ -137,23 +139,45 @@
                 "subject": "Индивидуальный проект",
                 "otUnits": [
                     {
-                        "teacher": "Бережная А.В.",
+                        "teacher": "Бережная А.В",
                         "group": "БД-11",
-                        "room": "33",
+                        "room": "40",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "Математика",
+                "otUnits": [
+                    {
+                        "teacher": "Гончарова Ю.В.",
+                        "group": "БД-11",
+                        "room": "43",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ТД-11"
+                ]
             }
         ]
     },
     {
         "date": "2026-12-21",
-        "scheduleType": "WITH_CLASS_HOUR",
+        "scheduleType": "COMMON",
         "lessons": [
             {
                 "date": "2026-12-21",
@@ -212,17 +236,6 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-21",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [],
-                "type": "CLASS_HOUR",
                 "state": "COMMON",
                 "combinedGroups": []
             }

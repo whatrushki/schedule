@@ -68,7 +68,7 @@
                 "number": 6,
                 "startTime": "16:40",
                 "endTime": "18:10",
-                "subject": "Предмет не указан",
+                "subject": "Математика",
                 "otUnits": [
                     {
                         "teacher": "Гончарова Ю.В.",
@@ -91,22 +91,62 @@
         "lessons": [
             {
                 "date": "2026-12-19",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "История",
+                "otUnits": [
+                    {
+                        "teacher": "Ерёменко О.А.",
+                        "group": "БУ-21",
+                        "room": "31",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "Предмет не указан",
+                "otUnits": [
+                    {
+                        "teacher": "Каверзнева Е.Ю.",
+                        "group": "БУ-21",
+                        "room": "47",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "ФИЗКУЛЬТУРА",
+                "subject": "Предмет не указан",
                 "otUnits": [
                     {
-                        "teacher": "Беспалова Н.В.",
+                        "teacher": "Каверзнева Е.Ю.",
                         "group": "БУ-21",
-                        "room": "с/з3",
+                        "room": "47",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -126,7 +166,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

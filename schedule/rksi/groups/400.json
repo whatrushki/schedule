@@ -96,19 +96,19 @@
                 "number": 1,
                 "startTime": "08:00",
                 "endTime": "09:30",
-                "subject": "Химия",
+                "subject": "Предмет не указан",
                 "otUnits": [
                     {
-                        "teacher": "Натыкач И.А.",
+                        "teacher": "Токарева Ю.А.",
                         "group": "РУП-11",
-                        "room": "406",
+                        "room": "422",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -121,14 +121,22 @@
                     {
                         "teacher": "Иваненков П.П.",
                         "group": "РУП-11",
-                        "room": "416",
+                        "room": "406",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Муравьева М.П.",
+                        "group": "РУП-11",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -141,21 +149,21 @@
                     {
                         "teacher": "Пятибратов Д.В.",
                         "group": "РУП-11",
-                        "room": "404",
+                        "room": "216",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]
     },
     {
         "date": "2026-12-21",
-        "scheduleType": "WITH_CLASS_HOUR",
+        "scheduleType": "COMMON",
         "lessons": [
             {
                 "date": "2026-12-21",
@@ -214,17 +222,6 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-21",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [],
-                "type": "CLASS_HOUR",
                 "state": "COMMON",
                 "combinedGroups": []
             }

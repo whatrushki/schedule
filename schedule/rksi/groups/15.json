@@ -28,7 +28,7 @@
                 "number": 5,
                 "startTime": "15:00",
                 "endTime": "16:30",
-                "subject": "Предмет не указан",
+                "subject": "Доп.занятие",
                 "otUnits": [
                     {
                         "teacher": "Шабалта А.В.",
@@ -48,7 +48,7 @@
                 "number": 6,
                 "startTime": "16:40",
                 "endTime": "18:10",
-                "subject": "Предмет не указан",
+                "subject": "Доп.занятие",
                 "otUnits": [
                     {
                         "teacher": "Шабалта А.В.",
@@ -68,7 +68,7 @@
                 "number": 7,
                 "startTime": "18:20",
                 "endTime": "19:50",
-                "subject": "Предмет не указан",
+                "subject": "Доп.занятие",
                 "otUnits": [
                     {
                         "teacher": "Шабалта А.В.",
@@ -91,6 +91,26 @@
         "lessons": [
             {
                 "date": "2026-12-19",
+                "number": 2,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "История",
+                "otUnits": [
+                    {
+                        "teacher": "Ерёменко О.А.",
+                        "group": "ИБА-24",
+                        "room": "31",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
@@ -99,14 +119,22 @@
                     {
                         "teacher": "Зурова А.Е.",
                         "group": "ИБА-24",
-                        "room": "326",
+                        "room": "214",
                         "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Зурова А.Е.",
+                        "group": "ИБА-24",
+                        "room": "17",
+                        "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -119,14 +147,22 @@
                     {
                         "teacher": "Зурова А.Е.",
                         "group": "ИБА-24",
-                        "room": "326",
+                        "room": "214",
                         "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Зурова А.Е.",
+                        "group": "ИБА-24",
+                        "room": "17",
+                        "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "PRACTICE",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -146,7 +182,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -166,7 +202,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

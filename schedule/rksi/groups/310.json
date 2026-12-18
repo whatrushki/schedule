@@ -68,7 +68,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -76,20 +76,22 @@
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Разработка мобильных приложений",
+                "subject": "Разработка программных модулей",
                 "otUnits": [
                     {
-                        "teacher": "Черевко А.Д.",
+                        "teacher": "Трифанкова А.А.",
                         "group": "ИС-38",
-                        "room": "104",
+                        "room": "415",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-32"
+                ]
             },
             {
                 "date": "2026-12-19",
@@ -101,17 +103,37 @@
                     {
                         "teacher": "Трифанкова А.А.",
                         "group": "ИС-38",
-                        "room": "414",
+                        "room": "415",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": [
                     "ИС-32"
                 ]
+            },
+            {
+                "date": "2026-12-19",
+                "number": 5,
+                "startTime": "15:00",
+                "endTime": "16:30",
+                "subject": "Разработка программных модулей",
+                "otUnits": [
+                    {
+                        "teacher": "Трифанкова А.А.",
+                        "group": "ИС-38",
+                        "room": "415",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
             }
         ]
     }

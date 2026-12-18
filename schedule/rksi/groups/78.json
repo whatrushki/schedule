@@ -110,7 +110,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             },
             {
@@ -123,14 +123,14 @@
                     {
                         "teacher": "Ухов П.Э.",
                         "group": "ИС-45",
-                        "room": "213",
+                        "room": "420",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -141,23 +141,47 @@
                 "subject": "Бизнес-аналитика",
                 "otUnits": [
                     {
-                        "teacher": "_______",
+                        "teacher": "Чумаченко С.Г.",
                         "group": "ИС-45",
-                        "room": "Вак2",
-                        "additional": "Вак2",
+                        "room": "213",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИС-44"
+                ]
+            },
+            {
+                "date": "2026-12-19",
+                "number": 5,
+                "startTime": "15:00",
+                "endTime": "16:30",
+                "subject": "Бизнес-аналитика",
+                "otUnits": [
+                    {
+                        "teacher": "Чумаченко С.Г.",
+                        "group": "ИС-45",
+                        "room": "213",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": [
+                    "ИС-44"
+                ]
             }
         ]
     },
     {
         "date": "2026-12-21",
-        "scheduleType": "WITH_CLASS_HOUR",
+        "scheduleType": "COMMON",
         "lessons": [
             {
                 "date": "2026-12-21",
@@ -221,20 +245,9 @@
             },
             {
                 "date": "2026-12-21",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [],
-                "type": "CLASS_HOUR",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-21",
                 "number": 4,
-                "startTime": "14:10",
-                "endTime": "15:40",
+                "startTime": "13:10",
+                "endTime": "14:40",
                 "subject": "Web-программирование",
                 "otUnits": [
                     {
