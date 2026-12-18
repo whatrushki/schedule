@@ -1,91 +1,5 @@
 [
     {
-        "date": "2026-12-17",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-17",
-                "number": 1,
-                "startTime": "08:00",
-                "endTime": "09:30",
-                "subject": "Индивидуальный проект",
-                "otUnits": [
-                    {
-                        "teacher": "Григорьева Л.Ф.",
-                        "group": "ИКС-14",
-                        "room": "415",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-17",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Литература",
-                "otUnits": [
-                    {
-                        "teacher": "Иваненков П.П.",
-                        "group": "ИКС-14",
-                        "room": "404",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-17",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Инженерная и компьютерная графика",
-                "otUnits": [
-                    {
-                        "teacher": "Пустоветова С.Ю.",
-                        "group": "ИКС-14",
-                        "room": "325",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-17",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Физика",
-                "otUnits": [
-                    {
-                        "teacher": "Нохрина Ю.В.",
-                        "group": "ИКС-14",
-                        "room": "415",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "OTHER",
-                "state": "ADDED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-18",
         "scheduleType": "COMMON",
         "lessons": [
@@ -114,20 +28,12 @@
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Иностранный язык",
+                "subject": "Предмет не указан",
                 "otUnits": [
                     {
                         "teacher": "Ефремова О.П.",
                         "group": "ИКС-14",
                         "room": "320",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Арутюнян М.А.",
-                        "group": "ИКС-14",
-                        "room": "418",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -163,7 +69,9 @@
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "СА-17"
+                ]
             }
         ]
     },
