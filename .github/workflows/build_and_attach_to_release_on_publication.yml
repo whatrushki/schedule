@@ -352,13 +352,39 @@ jobs:
         with:
           path: 'wasmApp/build/dist/wasmJs/productionExecutable'
 
+      - name: Wait for Pages Artifact Indexing
+        if: success() && hashFiles('wasmApp/build/dist/wasmJs/productionExecutable/**') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for i in $(seq 1 12); do
+            if gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '.artifacts[].name' | grep -qx "github-pages"; then
+              echo "github-pages artifact indexed (attempt $i)"
+              sleep 5
+              exit 0
+            fi
+            echo "Waiting for github-pages artifact metadata (attempt $i/12)..."
+            sleep 5
+          done
+          echo "Proceeding to deploy-pages after wait"
+
       - name: Deploy to GitHub Pages (Actions)
         if: success() && hashFiles('wasmApp/build/dist/wasmJs/productionExecutable/**') != ''
+        id: deployment_primary
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Retry Wait for Pages Artifact
+        if: steps.deployment_primary.outcome == 'failure' && hashFiles('wasmApp/build/dist/wasmJs/productionExecutable/**') != ''
+        run: sleep 15
+
+      - name: Deploy to GitHub Pages (Retry)
+        if: steps.deployment_primary.outcome == 'failure' && hashFiles('wasmApp/build/dist/wasmJs/productionExecutable/**') != ''
         id: deployment
         uses: actions/deploy-pages@v4
 
       - name: Deploy to gh-pages Branch (Fallback)
-        if: success() && hashFiles('wasmApp/build/dist/wasmJs/productionExecutable/**') != ''
+        if: always() && !cancelled() && hashFiles('wasmApp/build/dist/wasmJs/productionExecutable/**') != ''
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

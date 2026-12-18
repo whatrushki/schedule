@@ -63,9 +63,8 @@ fun UpdateChangelogSheet(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .padding(horizontal = 20.dp, vertical = 16.dp)
+            .heightIn(max = 560.dp)
+            .padding(horizontal = 20.dp, vertical = 12.dp)
     ) {
         // Заголовок с кнопкой закрытия
         Row(
@@ -141,7 +140,6 @@ fun UpdateChangelogSheet(
         Column(
             modifier = Modifier
                 .weight(1f, fill = false)
-                .heightIn(max = 340.dp)
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(8.dp)

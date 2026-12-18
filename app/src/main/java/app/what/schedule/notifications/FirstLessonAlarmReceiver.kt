@@ -3,6 +3,8 @@ package app.what.schedule.notifications
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import app.what.data.managers.WorkerHistoryStore
+import app.what.domain.services.WorkerRunStatus
 import app.what.foundation.services.AppLogger.Companion.Auditor
 import app.what.foundation.utils.LogCat
 import app.what.foundation.utils.LogScope
@@ -52,6 +54,15 @@ class FirstLessonAlarmReceiver : BroadcastReceiver(), KoinComponent {
             title = title,
             content = summary,
             bigText = bigText
+        )
+
+        getKoin().getOrNull<WorkerHistoryStore>()?.recordInstant(
+            workerName = "FirstLessonAlarmReceiver",
+            title = "Напоминание о первой паре",
+            trigger = "alarm",
+            status = WorkerRunStatus.SUCCESS,
+            summary = summary,
+            details = bigText
         )
 
         // Планируем напоминание на следующий учебный день

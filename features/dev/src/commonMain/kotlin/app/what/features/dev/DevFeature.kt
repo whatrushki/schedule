@@ -38,18 +38,18 @@ import app.what.foundation.ui.icons.WHATIcons
 import app.what.foundation.ui.icons.filled.Features
 import app.what.foundation.ui.icons.filled.Logs
 import app.what.foundation.ui.icons.filled.Network
-import androidx.compose.material.icons.filled.CheckCircle
-import app.what.schedule.features.dev.presentation.HealthCheckPane
+import androidx.compose.material.icons.filled.Refresh
+import app.what.schedule.features.dev.presentation.WorkersPane
 
 enum class DevToolsTab(
     val title: String, val icon: ImageVector
 ) {
     LOGS("Логи", WHATIcons.Logs),
     NETWORK("Сеть", WHATIcons.Network),
-    HEALTH("Тесты", Icons.Default.CheckCircle);
+    WORKERS("Воркеры", Icons.Default.Refresh);
     
     companion object {
-        fun all() = listOf(LOGS, NETWORK, HEALTH)
+        fun all() = listOf(LOGS, NETWORK, WORKERS)
     }
 }
 
@@ -128,7 +128,7 @@ fun DevFeature(
         when (devToolsTabs.getOrNull(page) ?: DevToolsTab.LOGS) {
             DevToolsTab.LOGS -> LogsPane(Modifier.fillMaxSize())
             DevToolsTab.NETWORK -> NetworksPane(Modifier.fillMaxSize())
-            DevToolsTab.HEALTH -> HealthCheckPane(Modifier.fillMaxSize())
+            DevToolsTab.WORKERS -> WorkersPane(Modifier.fillMaxSize())
         }
     }
 }

@@ -64,11 +64,12 @@ import app.what.foundation.ui.useState
 import app.what.foundation.utils.LogCat
 import app.what.foundation.utils.LogScope
 import app.what.foundation.utils.buildTag
+import app.what.foundation.theming.client.SeasonalThemeManager
+import app.what.foundation.theming.ui.ProvideSeasonalTheme
 import app.what.schedule.data.local.settings.AppValues
 import app.what.schedule.data.local.settings.ProvideGLobalAppValues
 import app.what.schedule.data.local.settings.ThemeType
-import app.what.schedule.data.local.settings.isHolidaySeason
-import app.what.schedule.features.main.presentation.components.SeasonalHolidayOverlay
+import app.what.schedule.features.settings.navigation.buildSeasonalThemeAppContext
 import app.what.schedule.ui.theme.AppTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -116,6 +117,7 @@ class AccountWidgetConfigurationActivity : ComponentActivity() {
         applyEdgeToEdge()
         setContent {
             val settings = koinInject<AppValues>()
+            val seasonalThemeManager = koinInject<SeasonalThemeManager>()
             val themeType by settings.themeType.collect()
             val holidayDecoration by settings.holidayDecoration.collect()
             val useAnimation by settings.useAnimation.collect()
@@ -172,11 +174,17 @@ class AccountWidgetConfigurationActivity : ComponentActivity() {
 
             ProvideGLobalAppValues(settings) {
                 AppTheme {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(colorScheme.background)
+                    ProvideSeasonalTheme(
+                        manager = seasonalThemeManager,
+                        appContext = buildSeasonalThemeAppContext(),
+                        enabled = holidayDecoration != false,
+                        animated = useAnimation != false
                     ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(colorScheme.background)
+                        ) {
                         if (!isCheckingAutoCreate) {
                             Column(
                                 modifier = Modifier
@@ -334,15 +342,7 @@ class AccountWidgetConfigurationActivity : ComponentActivity() {
                                 }
                             }
                         }
-
-                        if (isHolidaySeason() && holidayDecoration != false) {
-                            SeasonalHolidayOverlay(
-                                animated = useAnimation != false,
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .zIndex(50f)
-                            )
-                        }
+                    }
                     }
                 }
             }

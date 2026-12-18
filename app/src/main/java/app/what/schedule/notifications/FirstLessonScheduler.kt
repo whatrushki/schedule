@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import app.what.data.managers.WorkerHistoryStore
 import app.what.domain.models.LessonState
 import app.what.domain.models.ScheduleResponse
 import app.what.domain.models.toScheduleSearch
@@ -48,6 +49,7 @@ object FirstLessonScheduler : KoinComponent {
                 pendingCancel.cancel()
                 Auditor.debug(tag, "FirstLessonScheduler: уведомления выключены, будильник снят")
             }
+            getKoin().getOrNull<WorkerHistoryStore>()?.updateNextAlarm(null, "Выключено в настройках")
             return
         }
 
@@ -113,10 +115,15 @@ object FirstLessonScheduler : KoinComponent {
                         )
 
                         val diffMinutes = (triggerMillis - nowMillis) / 60000
+                        getKoin().getOrNull<WorkerHistoryStore>()?.updateNextAlarm(
+                            triggerAtMs = triggerMillis,
+                            details = "${day.date} ${firstLesson.startTime} • ${firstLesson.subject}"
+                        )
                         Auditor.info(tag, "FirstLessonScheduler: запланировано напоминание на ${day.date} ${firstLesson.startTime} (через $diffMinutes мин) о ${firstLesson.subject}")
                         return@launch
                     }
                 }
+                getKoin().getOrNull<WorkerHistoryStore>()?.updateNextAlarm(null, "Нет предстоящих первых пар")
                 Auditor.debug(tag, "FirstLessonScheduler: нет предстоящих первых пар")
             } catch (e: Exception) {
                 Auditor.err(tag, "FirstLessonScheduler: ошибка планирования", e)

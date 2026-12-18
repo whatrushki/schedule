@@ -3,6 +3,11 @@ package app.what.schedule.features.schedule.presentation.components
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.shrinkHorizontally
+import app.what.foundation.theming.model.ThemeAccessorySlots
+import app.what.foundation.theming.ui.ThemedBoxWithAccessory
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -190,6 +195,7 @@ private fun EventView(
             state = data.state,
             combinedGroups = data.combinedGroups,
             viewType = viewType,
+            expanded = expanded,
             accentColor = commonViewAccentColor,
             modifier = Modifier
                 .align(
@@ -265,7 +271,7 @@ private fun EventView(
                             combinedGroups = data.combinedGroups,
                             accentColor = commonViewAccentColor,
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier.padding(bottom = 28.dp),
+                            modifier = Modifier.padding(bottom = if (data.state != LessonState.COMMON) 28.dp else 4.dp),
                             onGroupClicked = { groupName ->
                                 listener(ScheduleEvent.OnSearchClicked(ScheduleSearch.Group(groupName)))
                             }
@@ -328,6 +334,7 @@ private fun CommonView(
             state = data.state,
             combinedGroups = data.combinedGroups,
             viewType = viewType,
+            expanded = expanded,
             accentColor = commonViewAccentColor,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
@@ -391,7 +398,7 @@ private fun CommonView(
                     CombinedGroupsExpandedSection(
                         combinedGroups = data.combinedGroups,
                         accentColor = commonViewAccentColor,
-                        modifier = Modifier.padding(bottom = 28.dp),
+                        modifier = Modifier.padding(bottom = if (data.state != LessonState.COMMON) 28.dp else 4.dp),
                         onGroupClicked = { groupName ->
                             listener(ScheduleEvent.OnSearchClicked(ScheduleSearch.Group(groupName)))
                         }
@@ -429,6 +436,7 @@ private fun LessonStatusAndCombinedRow(
     state: LessonState,
     combinedGroups: List<String>,
     viewType: ViewType,
+    expanded: Boolean,
     accentColor: Color,
     modifier: Modifier = Modifier
 ) {
@@ -445,7 +453,17 @@ private fun LessonStatusAndCombinedRow(
             Tag(state = state, accentColor = accentColor)
         }
         if (showCombined) {
-            CombinedGroupsChip(count = combinedGroups.size, accentColor = accentColor)
+            AnimatedVisibility(
+                visible = !expanded,
+                enter = expandHorizontally(tween(240), expandFrom = Alignment.End) +
+                    slideInHorizontally(tween(240)) { it / 2 } +
+                    fadeIn(tween(220)),
+                exit = slideOutHorizontally(tween(200)) { it / 2 } +
+                    shrinkHorizontally(tween(240), shrinkTowards = Alignment.End) +
+                    fadeOut(tween(180))
+            ) {
+                CombinedGroupsChip(count = combinedGroups.size, accentColor = accentColor)
+            }
         }
     }
 }
@@ -934,14 +952,22 @@ private fun AdditionalInfo(
 
 @Composable
 fun BreakInfo(minutes: Int, active: Boolean = false) = Row(
-    Modifier.padding(horizontal = 20.dp),
+    Modifier.padding(start = 20.dp, end = 20.dp, top = 5.dp, bottom = 2.dp),
     verticalAlignment = Alignment.CenterVertically
 ) {
-    WHATIcons.Run.Show(
-        modifier = Modifier.size(20.dp),
-        color = if (active) colorScheme.primary
-        else colorScheme.outline
-    )
+    ThemedBoxWithAccessory(
+        slot = ThemeAccessorySlots.HEADWEAR,
+        anchorXRatio = 540f / 960f,
+        anchorYRatio = 80f / 960f,
+        baseSize = 8.dp,
+        defaultAngleDeg = -8f
+    ) {
+        WHATIcons.Run.Show(
+            modifier = Modifier.size(20.dp),
+            color = if (active) colorScheme.primary
+            else colorScheme.outline
+        )
+    }
     
     Gap(10)
     

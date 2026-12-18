@@ -78,12 +78,13 @@ import app.what.foundation.utils.LogCat
 import app.what.foundation.utils.LogScope
 import app.what.foundation.utils.buildTag
 import app.what.foundation.utils.currentLocalDate
+import app.what.foundation.theming.client.SeasonalThemeManager
+import app.what.foundation.theming.ui.ProvideSeasonalTheme
 import app.what.schedule.data.local.settings.AppValues
 import app.what.schedule.data.local.settings.ProvideGLobalAppValues
 import app.what.schedule.data.local.settings.ThemeType
-import app.what.schedule.data.local.settings.isHolidaySeason
 import app.what.schedule.data.remote.api.InstitutionManager
-import app.what.schedule.features.main.presentation.components.SeasonalHolidayOverlay
+import app.what.schedule.features.settings.navigation.buildSeasonalThemeAppContext
 import app.what.schedule.ui.components.ScheduleSearchData
 import app.what.schedule.ui.components.ScheduleSearchPane
 import app.what.schedule.ui.theme.AppTheme
@@ -131,6 +132,7 @@ class ScheduleWidgetConfigurationActivity : ComponentActivity() {
         applyEdgeToEdge()
         setContent {
             val settings = koinInject<AppValues>()
+            val seasonalThemeManager = koinInject<SeasonalThemeManager>()
             val institutionManager = koinInject<InstitutionManager>()
             val scheduleRepository = koinInject<ScheduleRepository>()
 
@@ -194,7 +196,13 @@ class ScheduleWidgetConfigurationActivity : ComponentActivity() {
 
             ProvideGLobalAppValues(settings) {
                 AppTheme {
-                    LaunchedEffect(selectedInstitutionId) {
+                    ProvideSeasonalTheme(
+                        manager = seasonalThemeManager,
+                        appContext = buildSeasonalThemeAppContext(),
+                        enabled = holidayDecoration != false,
+                        animated = useAnimation != false
+                    ) {
+                        LaunchedEffect(selectedInstitutionId) {
                         searchItems = emptyList()
                         selectedSearch = null
                         isSearchesLoading = true
@@ -258,15 +266,7 @@ class ScheduleWidgetConfigurationActivity : ComponentActivity() {
                                 )
                             }
                         )
-
-                        if (isHolidaySeason() && holidayDecoration != false) {
-                            SeasonalHolidayOverlay(
-                                animated = useAnimation != false,
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .zIndex(50f)
-                            )
-                        }
+                    }
                     }
                 }
             }

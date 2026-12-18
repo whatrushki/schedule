@@ -20,6 +20,7 @@ object NotificationHelper {
     const val CHANNEL_ID = "schedule_replacements"
     const val CHANNEL_UNIVERSITY_ID = "university_notifications"
     const val CHANNEL_FIRST_LESSON_ID = "first_lesson_notifications"
+    const val CHANNEL_ECOSYSTEM_ID = "ecosystem_notifications"
     const val NOTIFICATION_FIRST_LESSON_ID = 4001
 
     const val EXTRA_TARGET_SCREEN = "extra_target_screen"
@@ -32,6 +33,7 @@ object NotificationHelper {
 
     const val SCREEN_SCHEDULE = "screen_schedule"
     const val SCREEN_NOTIFICATIONS = "screen_notifications"
+    const val SCREEN_DELIVERY_NOTIFICATIONS = "screen_delivery_notifications"
 
     fun createNotificationChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -64,6 +66,17 @@ object NotificationHelper {
                 enableVibration(true)
             }
             notificationManager.createNotificationChannel(flChannel)
+
+            val ecoChannel = NotificationChannel(
+                CHANNEL_ECOSYSTEM_ID,
+                "Новости и опросы WHAT",
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply {
+                description = "Опросы, анонсы и важные уведомления экосистемы WHAT"
+                enableLights(true)
+                enableVibration(true)
+            }
+            notificationManager.createNotificationChannel(ecoChannel)
         }
     }
 
@@ -173,6 +186,52 @@ object NotificationHelper {
             .setContentTitle(title)
             .setContentText(content)
             .setStyle(NotificationCompat.BigTextStyle().bigText(bigText ?: content))
+            .setAutoCancel(true)
+            .setContentIntent(pendingIntent)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+
+        try {
+            NotificationManagerCompat.from(context).notify(notificationId, builder.build())
+        } catch (_: SecurityException) {
+        }
+    }
+
+    fun showEcosystemNotification(
+        context: Context,
+        title: String,
+        content: String,
+        notificationId: Int,
+        deepLink: String? = null
+    ) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                return
+            }
+        }
+
+        val resolvedLink = deepLink?.takeIf { it.isNotBlank() } ?: "whatschedule://notifications"
+        val intent = getLaunchIntent(context).apply {
+            action = Intent.ACTION_VIEW
+            data = android.net.Uri.parse(resolvedLink)
+            putExtra(EXTRA_DEEP_LINK, resolvedLink)
+            putExtra(EXTRA_TARGET_SCREEN, SCREEN_DELIVERY_NOTIFICATIONS)
+        }
+        val pendingIntent = PendingIntent.getActivity(
+            context,
+            notificationId,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val builder = NotificationCompat.Builder(context, CHANNEL_ECOSYSTEM_ID)
+            .setSmallIcon(R.drawable.ic_launcher_monochrome)
+            .setContentTitle(title)
+            .setContentText(content)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(content))
             .setAutoCancel(true)
             .setContentIntent(pendingIntent)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)

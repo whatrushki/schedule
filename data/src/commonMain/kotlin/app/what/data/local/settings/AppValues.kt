@@ -170,7 +170,7 @@ class AppValues(
 
     val holidayDecoration = createValue(
         "holiday_decoration", true, Boolean.serializer(),
-        "Новогоднее оформление", "Гирлянда и снег в приложении"
+        "Тематическое оформление", "Сезонные и праздничные эффекты в приложении"
     )
 
     val enableUniversityNotifications = createValue(

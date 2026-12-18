@@ -43,7 +43,11 @@ import app.what.schedule.features.main.domain.MainController
 import app.what.schedule.features.main.domain.models.MainEvent
 import app.what.schedule.features.schedule.domain.ScheduleController
 import app.what.schedule.features.schedule.domain.models.ScheduleEvent
+import app.what.foundation.theming.client.SeasonalThemeManager
+import app.what.foundation.theming.ui.ProvideSeasonalTheme
 import app.what.schedule.features.schedule.domain.models.ScheduleLaunchTarget
+import app.what.schedule.features.settings.navigation.DeliveryLaunchTarget
+import app.what.schedule.features.settings.navigation.buildSeasonalThemeAppContext
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
@@ -106,6 +110,9 @@ open class MainActivity : ComponentActivity() {
         setContent {
             val navigator = rememberHostNavigator()
             val settings = koinInject<AppValues>()
+            val seasonalThemeManager = koinInject<SeasonalThemeManager>()
+            val holidayDecoration by settings.holidayDecoration.collect()
+            val useAnimation by settings.useAnimation.collect()
             val themeType by settings.themeType.collect()
             val isDarkTheme = when (themeType) {
                 ThemeType.Dark -> true
@@ -144,16 +151,23 @@ open class MainActivity : ComponentActivity() {
             
             ProvideGLobalAppValues(settings) {
                 AppTheme {
-                    ProvideAppDialog {
-                        ProvideGlobalSheet {
-                            NavigationHost(
-                                navigator = navigator,
-                                start = if (settings.isFirstLaunch.get() == true) OnboardingProvider
-                                else MainProvider
-                            ) {
-                                mainRegistry()
-                                newsDetailRegistry()
-                                onboardingRegistry()
+                    ProvideSeasonalTheme(
+                        manager = seasonalThemeManager,
+                        appContext = buildSeasonalThemeAppContext(),
+                        enabled = holidayDecoration != false,
+                        animated = useAnimation != false
+                    ) {
+                        ProvideAppDialog {
+                            ProvideGlobalSheet {
+                                NavigationHost(
+                                    navigator = navigator,
+                                    start = if (settings.isFirstLaunch.get() == true) OnboardingProvider
+                                    else MainProvider
+                                ) {
+                                    mainRegistry()
+                                    newsDetailRegistry()
+                                    onboardingRegistry()
+                                }
                             }
                         }
                     }
@@ -280,12 +294,13 @@ open class MainActivity : ComponentActivity() {
                     ?: uri.getQueryParameter("institution")?.takeIf { it.isNotBlank() }
                 val targetDate = uri.getQueryParameter("date")?.takeIf { it.isNotBlank() }
                 Auditor.info(uiTag, "DeepLink Schedule: uri=$deepLinkStr inst=$pathInst date=$targetDate")
-                if (targetDate != null) {
-                    ScheduleLaunchTarget.pendingDayDate = targetDate
-                }
                 if (pathInst != null) {
                     appValues.institution.set(pathInst)
                 }
+                ScheduleLaunchTarget.request(institutionId = pathInst, targetDate = targetDate)
+                return
+            } else if (DeliveryLaunchTarget.handleUri(deepLinkStr)) {
+                Auditor.info(uiTag, "DeepLink Delivery: uri=$deepLinkStr")
                 return
             }
         }
@@ -334,6 +349,12 @@ open class MainActivity : ComponentActivity() {
                     mainController?.obtainEvent(MainEvent.RequestOpenAccount)
                 } catch (e: Exception) {
                     Auditor.warn(uiTag, "Не удалось уведомить MainController: ${e.message}")
+                }
+            }
+            NotificationHelper.SCREEN_DELIVERY_NOTIFICATIONS -> {
+                val deepLink = intent.getStringExtra(NotificationHelper.EXTRA_DEEP_LINK)
+                if (!DeliveryLaunchTarget.handleUri(deepLink)) {
+                    DeliveryLaunchTarget.requestNotifications()
                 }
             }
         }

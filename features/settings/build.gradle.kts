@@ -6,6 +6,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(libs.foundation.delivery)
+            implementation(libs.foundation.theming)
             implementation(libs.foundation.auth)
             implementation(project(":features:onboarding"))
         }

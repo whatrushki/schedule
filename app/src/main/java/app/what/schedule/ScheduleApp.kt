@@ -59,7 +59,9 @@ import com.jakewharton.processphoenix.ProcessPhoenix
 import android.content.res.Configuration as AndroidConfiguration
 import android.util.Log
 import app.what.data.managers.PlatformFileStorageCleaner
+import app.what.data.managers.WorkerHistoryStore
 import app.what.domain.services.AppCloser
+import app.what.domain.services.BackgroundWorkerMonitor
 import app.what.domain.services.FeedbackSharer
 import app.what.foundation.auth.client.WhatAuthManager
 import app.what.foundation.auth.di.createAndroidAuthPreferences
@@ -68,6 +70,7 @@ import app.what.foundation.auth.model.WhatAuthConfig
 import app.what.foundation.utils.CurrentActivityHolder
 import app.what.schedule.feedback.AndroidFeedbackSharer
 import app.what.schedule.launcher.AppIconManager
+import app.what.schedule.notifications.AndroidBackgroundWorkerMonitor
 import app.what.schedule.notifications.university.UniversityNotificationManager
 import app.what.schedule.notifications.university.checkers.DgtuNotificationChecker
 import app.what.schedule.notifications.university.checkers.RksiNotificationChecker
@@ -263,14 +266,10 @@ class ScheduleApp : Application(), Configuration.Provider {
                 .collect { (repEnabled, uniEnabled, period) ->
                     val isFirst = isFirstCollection
                     isFirstCollection = false
-                    if (repEnabled || uniEnabled) {
-                        val hours = period?.hours ?: 3
-                        ScheduleWorkManager.schedulePeriodicCheck(this@ScheduleApp, hours, forceUpdate = !isFirst)
-                        if (!isFirst) {
-                            ScheduleWorkManager.triggerImmediateCheck(this@ScheduleApp)
-                        }
-                    } else {
-                        ScheduleWorkManager.cancelPeriodicCheck(this@ScheduleApp)
+                    val hours = if (repEnabled || uniEnabled) (period?.hours ?: 3) else 12
+                    ScheduleWorkManager.schedulePeriodicCheck(this@ScheduleApp, hours, forceUpdate = !isFirst)
+                    if (!isFirst && (repEnabled || uniEnabled)) {
+                        ScheduleWorkManager.triggerImmediateCheck(this@ScheduleApp)
                     }
                 }
         }
@@ -305,6 +304,8 @@ class ScheduleApp : Application(), Configuration.Provider {
 
 val appModule = module {
     singleOf(::AppUtils)
+    single { WorkerHistoryStore(get()) }
+    single<BackgroundWorkerMonitor> { AndroidBackgroundWorkerMonitor(androidContext(), get(), get()) }
     single<AppCloser> { AppCloser { CurrentActivityHolder.currentActivity?.finishAffinity() } }
     single<PlatformFileStorageCleaner> { AndroidPlatformFileStorageCleaner(androidContext()) }
     single<FeedbackSharer> { AndroidFeedbackSharer(androidContext(), get()) }
