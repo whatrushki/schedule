@@ -1,73 +1,5 @@
 [
     {
-        "date": "2026-12-18",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-18",
-                "number": 1,
-                "startTime": "08:00",
-                "endTime": "09:30",
-                "subject": "Информатика",
-                "otUnits": [
-                    {
-                        "teacher": "Дущенков Д.А",
-                        "group": "ИБА-11",
-                        "room": "21",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-18",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Информатика",
-                "otUnits": [
-                    {
-                        "teacher": "Дущенков Д.А",
-                        "group": "ИБА-11",
-                        "room": "21",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": [
-                    "ИБА-13"
-                ]
-            },
-            {
-                "date": "2026-12-18",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "География",
-                "otUnits": [
-                    {
-                        "teacher": "Видинеева Е.А.",
-                        "group": "ИБА-11",
-                        "room": "32",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "REMOVED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-19",
         "scheduleType": "COMMON",
         "lessons": [
@@ -131,16 +63,14 @@
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
-                "combinedGroups": [
-                    "ИБА-12"
-                ]
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-19",
                 "number": 4,
                 "startTime": "13:10",
                 "endTime": "14:40",
-                "subject": "Иностранный язык",
+                "subject": "Предмет не указан",
                 "otUnits": [
                     {
                         "teacher": "Крылова О.В.",
@@ -168,39 +98,41 @@
                 "number": 1,
                 "startTime": "08:00",
                 "endTime": "09:30",
-                "subject": "История",
+                "subject": "Информатика",
                 "otUnits": [
                     {
-                        "teacher": "Ерёменко О.А.",
+                        "teacher": "Дущенков Д.А",
                         "group": "ИБА-11",
-                        "room": "29",
+                        "room": "21",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИБА-12"
+                ]
             },
             {
                 "date": "2026-12-21",
                 "number": 2,
                 "startTime": "09:40",
                 "endTime": "11:10",
-                "subject": "Основы информационной безопасности",
+                "subject": "Информатика",
                 "otUnits": [
                     {
-                        "teacher": "Кузнецова А.В.",
+                        "teacher": "Дущенков Д.А",
                         "group": "ИБА-11",
-                        "room": "31",
+                        "room": "21",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -220,7 +152,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

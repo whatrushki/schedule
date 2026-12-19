@@ -1,91 +1,5 @@
 [
     {
-        "date": "2026-12-18",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-18",
-                "number": 1,
-                "startTime": "08:00",
-                "endTime": "09:30",
-                "subject": "Доп.занятие",
-                "otUnits": [
-                    {
-                        "teacher": "Шабалта А.В.",
-                        "group": "ИБТ-12",
-                        "room": "30",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-18",
-                "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "Информатика",
-                "otUnits": [
-                    {
-                        "teacher": "Сенчукова Н.А.",
-                        "group": "ИБТ-12",
-                        "room": "45",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-18",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Информатика",
-                "otUnits": [
-                    {
-                        "teacher": "Сенчукова Н.А.",
-                        "group": "ИБТ-12",
-                        "room": "45",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-18",
-                "number": 4,
-                "startTime": "13:10",
-                "endTime": "14:40",
-                "subject": "Математика",
-                "otUnits": [
-                    {
-                        "teacher": "Марченко С.В.",
-                        "group": "ИБТ-12",
-                        "room": "42",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "OTHER",
-                "state": "ADDED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-12-19",
         "scheduleType": "COMMON",
         "lessons": [
@@ -183,16 +97,16 @@
                 "subject": "Основы безопасности и защиты Родины",
                 "otUnits": [
                     {
-                        "teacher": "Смирнов В.П.",
+                        "teacher": "Смирнов В.П",
                         "group": "ИБТ-12",
-                        "room": "17",
+                        "room": "13",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -205,14 +119,14 @@
                     {
                         "teacher": "Хайлова Л.В.",
                         "group": "ИБТ-12",
-                        "room": "20",
+                        "room": "34",
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -232,7 +146,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]
