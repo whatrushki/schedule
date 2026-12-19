@@ -21,7 +21,7 @@ class RGUPSProvider(
         fullName = "Ростовский государственный университет путей сообщения",
         description = "Ростовский государственный университет путей сообщения (г. Ростов-на-Дону)",
         sourceTypes = setOf(SourceTypeDto.PARSER),
-        sourceUrl = "https://www.rgups.ru/services/time/",
+        sourceUrl = "https://www.rgups.ru/services/schedule/",
         hasAccountService = false
     )
 

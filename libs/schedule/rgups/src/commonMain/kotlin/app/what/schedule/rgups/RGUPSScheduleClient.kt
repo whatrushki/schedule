@@ -8,6 +8,7 @@ import app.what.schedule.rgups.models.*
 import io.ktor.client.HttpClient
 import io.ktor.client.request.forms.submitForm
 import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.parameters
 import kotlinx.coroutines.async
@@ -18,6 +19,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.datetime.Clock
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.json.Json
@@ -35,6 +37,8 @@ class RGUPSScheduleClient(
         explicitNulls = false
         coerceInputValues = true
     }
+
+    private val scheduleUrl: String get() = "$baseUrl/services/schedule/"
 
     private var cachedGroups: List<RgupsGroup>? = null
     private val groupsMutex = Mutex()
@@ -59,46 +63,51 @@ class RGUPSScheduleClient(
             }
 
             try {
-                log?.invoke("Fetching faculties from RGUPS...")
-                val initialHtml = client.get("$baseUrl/services/time/").bodyAsText()
-                val faculties = RgupsHtmlParser.parseFaculties(initialHtml)
-                log?.invoke("Found ${faculties.size} faculties")
+                log?.invoke("Fetching faculties from RGUPS ($scheduleUrl)...")
+                val initialHtml = client.get(scheduleUrl).bodyAsText()
+                val facultyEduPairs = RgupsHtmlParser.parseFacultiesByEduType(initialHtml)
+                log?.invoke("Found ${facultyEduPairs.size} faculty/eduType entries")
 
-                val eduTypes = listOf("internal", "distance")
-                val facultySemaphore = Semaphore(4)
+                val semaphore = Semaphore(4)
                 val groupsFromAllFaculties = coroutineScope {
-                    faculties.map { fac ->
+                    facultyEduPairs.map { (fac, eduType) ->
                         async {
-                            facultySemaphore.withPermit {
+                            semaphore.withPermit {
                                 val facGroups = mutableListOf<RgupsGroup>()
-                                for (eduType in eduTypes) {
-                                    try {
-                                        val courseResp = client.submitForm(
-                                            url = "$baseUrl/services/time/",
-                                            formParameters = parameters {
-                                                append("action", "course")
-                                                append("fac-id", fac.id)
-                                                append("edu-type", eduType)
-                                            }
-                                        ).bodyAsText()
-                                        val courses = RgupsHtmlParser.parseCourses(courseResp).ifEmpty { listOf(1, 2, 3, 4, 5) }
-
-                                        for (courseId in courses) {
-                                            try {
-                                                val groupsResp = client.submitForm(
-                                                    url = "$baseUrl/services/time/",
-                                                    formParameters = parameters {
-                                                        append("action", "groups")
-                                                        append("fac-id", fac.id)
-                                                        append("course-id", courseId.toString())
-                                                        append("edu-type", eduType)
-                                                    }
-                                                ).bodyAsText()
-                                                val groups = RgupsHtmlParser.parseGroups(groupsResp, fac.id, courseId, eduType)
-                                                facGroups.addAll(groups)
-                                            } catch (_: Exception) {}
+                                try {
+                                    val coursesJson = client.submitForm(
+                                        url = scheduleUrl,
+                                        formParameters = parameters {
+                                            append("action", "get-courses")
+                                            append("eduType", eduType)
+                                            append("facId", fac.id)
                                         }
-                                    } catch (_: Exception) {}
+                                    ) {
+                                        header("X-Requested-With", "XMLHttpRequest")
+                                    }.bodyAsText().trim()
+
+                                    if (coursesJson.startsWith("{")) {
+                                        val byCourse = json.decodeFromString<Map<String, List<RgupsCourseGroup>>>(coursesJson)
+                                        for ((courseKey, groups) in byCourse) {
+                                            val courseId = courseKey.trim().toIntOrNull() ?: 0
+                                            for (g in groups) {
+                                                val title = g.title.trim()
+                                                if (title.isNotEmpty()) {
+                                                    facGroups.add(
+                                                        RgupsGroup(
+                                                            id = g.id.toString(),
+                                                            name = title,
+                                                            courseId = courseId,
+                                                            facId = fac.id,
+                                                            eduType = eduType
+                                                        )
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                } catch (e: Exception) {
+                                    log?.invoke("Error fetching RGUPS groups for fac=${fac.id} ($eduType): ${e.message}")
                                 }
                                 facGroups
                             }
@@ -151,18 +160,23 @@ class RGUPSScheduleClient(
         val target = resolveGroup(group, rgupsGroups) ?: return emptyList()
 
         return try {
-            val responseHtml = client.submitForm(
-                url = "$baseUrl/services/time/",
-                formParameters = parameters {
-                    append("action", "timetable")
-                    append("fac-id", target.facId)
-                    append("course-id", target.courseId.toString())
-                    append("group-id", target.id)
-                    append("edu-type", target.eduType)
-                }
-            ).bodyAsText()
-
             val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+            val visitId = if (target.eduType == "distance") {
+                resolveActiveVisitId(target.id, today) ?: return emptyList()
+            } else null
+
+            val responseHtml = client.submitForm(
+                url = scheduleUrl,
+                formParameters = parameters {
+                    append("action", "show-timetable")
+                    append("eduType", target.eduType)
+                    append("groupId", target.id)
+                    if (visitId != null) append("visitId", visitId.toString())
+                }
+            ) {
+                header("X-Requested-With", "XMLHttpRequest")
+            }.bodyAsText()
+
             val schedule = RgupsHtmlParser.parseTimetable(responseHtml, today, target.name)
             schedule.forEach { day ->
                 day.lessons.forEach { lesson ->
@@ -191,6 +205,50 @@ class RGUPSScheduleClient(
             } catch (_: Exception) {}
         }
         return emptyList()
+    }
+
+    private suspend fun resolveActiveVisitId(groupId: String, today: LocalDate): Int? {
+        return try {
+            val visitsJson = client.submitForm(
+                url = scheduleUrl,
+                formParameters = parameters {
+                    append("action", "get-visits")
+                    append("eduType", "distance")
+                    append("groupId", groupId)
+                }
+            ) {
+                header("X-Requested-With", "XMLHttpRequest")
+            }.bodyAsText().trim()
+
+            if (!visitsJson.startsWith("[")) return null
+            val visits = json.decodeFromString<List<RgupsVisit>>(visitsJson)
+            if (visits.isEmpty()) return null
+
+            val parsed = visits.map { visit ->
+                val range = parseVisitRange(visit.date)
+                visit to range
+            }
+            parsed.firstOrNull { (_, range) -> range != null && today in range.first..range.second }?.first?.id
+                ?: parsed.firstOrNull { (_, range) -> range != null && range.first >= today }?.first?.id
+                ?: visits.last().id
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun parseVisitRange(raw: String): Pair<LocalDate, LocalDate>? {
+        val parts = raw.split("-").map { it.trim() }
+        if (parts.size != 2) return null
+        val start = parseShortRuDate(parts[0]) ?: return null
+        val end = parseShortRuDate(parts[1]) ?: return null
+        return start to end
+    }
+
+    private fun parseShortRuDate(raw: String): LocalDate? {
+        val nums = raw.split(".").mapNotNull { it.trim().toIntOrNull() }
+        if (nums.size != 3) return null
+        val year = if (nums[2] < 100) 2000 + nums[2] else nums[2]
+        return runCatching { LocalDate(year, nums[1], nums[0]) }.getOrNull()
     }
 
     private fun resolveGroup(query: String, groups: List<RgupsGroup>): RgupsGroup? {

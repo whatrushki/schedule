@@ -337,5 +337,73 @@ class RGUPSScheduleClientTest {
         val text = (detail.contentBlocks[0] as NewContentBlockDto.Text).html
         assertTrue(text.startsWith("24.09.26 г."))
     }
+
+    @Test
+    fun testParseNewScheduleMarkupWithWeekDisabledAndEduTabs() {
+        val pageHtml = """
+        <div id="scheduleFaculties">
+            <div role="tabpanel" class="tab-pane active" id="fulltime_vo" data-edu-type="internal">
+                <a href="#" data-element="schedule" data-fac-id="8" /></a>
+            </div>
+            <div role="tabpanel" class="tab-pane" id="fulltime_spo" data-edu-type="internal">
+                <a href="#" data-element="schedule" data-fac-id="430" /></a>
+            </div>
+            <div role="tabpanel" class="tab-pane" id="parttime" data-edu-type="distance">
+                <a href="#" data-element="schedule" data-fac-id="8" /></a>
+            </div>
+        </div>
+        """.trimIndent()
+
+        val pairs = RgupsHtmlParser.parseFacultiesByEduType(pageHtml)
+        assertEquals(3, pairs.size)
+        assertEquals("8" to "internal", pairs[0].first.id to pairs[0].second)
+        assertEquals("430" to "internal", pairs[1].first.id to pairs[1].second)
+        assertEquals("8" to "distance", pairs[2].first.id to pairs[2].second)
+
+        val tableHtml = """
+        <table class="schedule__table table">
+            <tbody>
+                <tr><th class="day--active" colspan="6"><div class="day-label">Понедельник</div></th></tr>
+                <tr>
+                    <td class="lesson-number" rowspan="2">2</td>
+                    <td class="lesson-time" rowspan="2">10.00-11.30</td>
+                    <td class="lesson-weekParity odd-week">над чертой</td>
+                    <td class="lesson__subject odd-week"><div class="lesson__subject-meta">Русский язык (ПРАК)</div></td>
+                    <td class="odd-week">Полякова О.А.</td>
+                    <td class="odd-week">С119</td>
+                </tr>
+                <tr>
+                    <td class="lesson-weekParity even-week week--disabled">под чертой</td>
+                    <td class="even-week week--disabled">&#151;</td>
+                    <td class="even-week week--disabled"></td>
+                    <td class="even-week week--disabled"></td>
+                </tr>
+                <tr>
+                    <td class="lesson-number" rowspan="2">3</td>
+                    <td class="lesson-time" rowspan="2">12.00-13.30</td>
+                    <td class="lesson-weekParity odd-week week--disabled">над чертой</td>
+                    <td class="lesson__subject odd-week week--disabled"><div class="lesson__subject-meta">История России (ПРАК)</div></td>
+                    <td class="odd-week week--disabled">Василенко Е.И.</td>
+                    <td class="odd-week week--disabled">С404</td>
+                </tr>
+                <tr>
+                    <td class="lesson-weekParity even-week">под чертой</td>
+                    <td class="even-week">&#151;</td>
+                    <td class="even-week"></td>
+                    <td class="even-week"></td>
+                </tr>
+            </tbody>
+        </table>
+        """.trimIndent()
+
+        val monday = LocalDate(2026, 12, 14)
+        val schedule = RgupsHtmlParser.parseTimetable(tableHtml, monday, groupName = "ГГБ-1-009")
+        assertEquals(1, schedule.size)
+        assertEquals(2, schedule[0].lessons.size)
+        assertEquals(LessonStateDto.CHANGED, schedule[0].lessons[0].state)
+        assertEquals("Русский язык (практика)", schedule[0].lessons[0].subject)
+        assertEquals(LessonStateDto.REMOVED, schedule[0].lessons[1].state)
+        assertEquals("История России (практика)", schedule[0].lessons[1].subject)
+    }
 }
 

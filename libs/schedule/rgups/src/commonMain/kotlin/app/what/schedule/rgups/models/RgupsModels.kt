@@ -16,3 +16,15 @@ data class RgupsGroup(
     val facId: String,
     val eduType: String = "internal"
 )
+
+@Serializable
+data class RgupsCourseGroup(
+    val id: Int,
+    val title: String
+)
+
+@Serializable
+data class RgupsVisit(
+    val id: Int,
+    val date: String
+)

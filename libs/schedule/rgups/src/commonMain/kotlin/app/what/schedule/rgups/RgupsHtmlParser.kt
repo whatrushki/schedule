@@ -34,6 +34,24 @@ object RgupsHtmlParser {
         }.distinctBy { it.id }
     }
 
+    fun parseFacultiesByEduType(html: String): List<Pair<RgupsFaculty, String>> {
+        val doc = Ksoup.parse(html)
+        val panes = doc.select("#scheduleFaculties .tab-pane[data-edu-type]")
+        if (panes.isNotEmpty()) {
+            return panes.flatMap { pane ->
+                val eduType = pane.attr("data-edu-type").trim().ifEmpty { "internal" }
+                pane.select("a[data-fac-id]").mapNotNull { a ->
+                    val id = a.attr("data-fac-id").trim()
+                    val name = a.text().trim().ifEmpty { a.nextSibling()?.toString()?.trim().orEmpty() }
+                    if (id.isNotEmpty()) RgupsFaculty(id = id, name = name) to eduType else null
+                }
+            }.distinctBy { it.first.id to it.second }
+        }
+        return parseFaculties(html).flatMap { fac ->
+            listOf(fac to "internal", fac to "distance")
+        }
+    }
+
     fun parseCourses(html: String): List<Int> {
         val doc = Ksoup.parse(html)
         val links = doc.select("a[data-course-id]")
@@ -107,7 +125,7 @@ object RgupsHtmlParser {
                 continue
             }
 
-            val isDisabled = tds.any { it.hasClass("disable") }
+            val isDisabled = tds.any { it.hasClass("disable") || it.hasClass("week--disabled") }
             val firstText = tds[0].text().trim()
 
             if (tds.size >= 6 && firstText.toIntOrNull() != null) {
@@ -175,7 +193,7 @@ object RgupsHtmlParser {
                 val activeRows = slotRows.filter { !it.isDisabled }
                 val disabledRows = slotRows.filter { it.isDisabled }
 
-                val validActive = activeRows.filter { it.subject.isNotBlank() && it.subject != "—" }
+                val validActive = activeRows.filter { it.subject.isNotBlank() && it.subject != "—" && it.subject != "\u0097" }
 
                 if (validActive.isNotEmpty()) {
                     // Group valid active rows by subject (e.g. sub-groups [1] and [2])
@@ -200,7 +218,7 @@ object RgupsHtmlParser {
                     }
                 } else {
                     // Active week has no lesson (dash '—' or empty) -> pair is cancelled
-                    val validDisabled = disabledRows.filter { it.subject.isNotBlank() && it.subject != "—" }
+                    val validDisabled = disabledRows.filter { it.subject.isNotBlank() && it.subject != "—" && it.subject != "\u0097" }
                     if (validDisabled.isNotEmpty()) {
                         val bySubj = validDisabled.groupBy { it.subject }
                         for ((subjRaw, subjRows) in bySubj) {
@@ -249,12 +267,12 @@ object RgupsHtmlParser {
 
     fun cleanField(value: String?): String {
         val clean = value?.replace("\u00A0", " ")?.trim().orEmpty()
-        return if (clean.isEmpty() || clean == "_" || clean == "—" || clean == "–") "-" else clean
+        return if (clean.isEmpty() || clean == "_" || clean == "—" || clean == "–" || clean == "\u0097") "-" else clean
     }
 
     fun cleanTeacher(teacher: String?): String {
         val stripped = teacher?.replace(Regex("""\s*\[\d+\]"""), "")?.replace("\u00A0", " ")?.trim().orEmpty()
-        return if (stripped.isEmpty() || stripped == "_" || stripped == "—" || stripped == "–") "-" else stripped
+        return if (stripped.isEmpty() || stripped == "_" || stripped == "—" || stripped == "–" || stripped == "\u0097") "-" else stripped
     }
 
     private fun parseSubjectAndType(raw: String): Pair<String, LessonTypeDto> {

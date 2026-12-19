@@ -236,6 +236,21 @@ jobs:
             echo "has_files=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Preserve existing healthy meta.json on transient failures
+        if: steps.check_files.outputs.has_files == 'true'
+        run: |
+          for meta in build/schedule_out/schedule/*/meta.json; do
+            [ -f "$meta" ] || continue
+            inst=$(basename "$(dirname "$meta")")
+            if grep -q '"status": *"FAILED"' "$meta"; then
+              prev=$(curl -sf "https://raw.githubusercontent.com/whatrushki/schedule/gh-pages/schedule/${inst}/meta.json" || true)
+              if echo "$prev" | grep -q '"status": *"SUCCESS"'; then
+                echo "Preserving previous healthy meta.json for ${inst} (current run FAILED)"
+                rm -f "$meta"
+              fi
+            fi
+          done
+
       - name: Deploy Other Institutions to gh-pages Branch
         if: steps.check_files.outputs.has_files == 'true'
         uses: peaceiris/actions-gh-pages@v4
