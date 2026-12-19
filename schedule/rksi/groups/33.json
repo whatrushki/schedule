@@ -74,19 +74,19 @@
                 "number": 1,
                 "startTime": "08:00",
                 "endTime": "09:30",
-                "subject": "Инженерная и компьютерная графика",
+                "subject": "Предмет не указан",
                 "otUnits": [
                     {
-                        "teacher": "Пустоветова С.Ю.",
+                        "teacher": "Гуденко О.Н.",
                         "group": "ИКС-11",
-                        "room": "325",
+                        "room": "307",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -99,26 +99,6 @@
                     {
                         "teacher": "Пильгун И.С.",
                         "group": "ИКС-11",
-                        "room": "412",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-21",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "Химия",
-                "otUnits": [
-                    {
-                        "teacher": "Кравченко И.Ю.",
-                        "group": "ИКС-11",
                         "room": "411",
                         "additional": "1",
                         "onlineUrl": null,
@@ -126,7 +106,57 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-21",
+                "number": 3,
+                "startTime": "11:30",
+                "endTime": "13:00",
+                "subject": "Предмет не указан",
+                "otUnits": [
+                    {
+                        "teacher": "Чубарова А.Б.",
+                        "group": "ИКС-11",
+                        "room": "106",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Новосельцева Е.Ф.",
+                        "group": "ИКС-11",
+                        "room": "209а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "РУП-14"
+                ]
+            },
+            {
+                "date": "2026-12-21",
+                "number": 4,
+                "startTime": "13:10",
+                "endTime": "14:40",
+                "subject": "Предмет не указан",
+                "otUnits": [
+                    {
+                        "teacher": "Гвоздецкая Г.И.",
+                        "group": "ИКС-11",
+                        "room": "408",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
                 "combinedGroups": []
             }
         ]
