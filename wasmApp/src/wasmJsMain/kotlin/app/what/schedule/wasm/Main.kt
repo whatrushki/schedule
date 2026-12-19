@@ -257,11 +257,21 @@ private class WasmSkiaDecoder(
 @OptIn(ExperimentalComposeUiApi::class)
 @Suppress("DEPRECATION", "DEPRECATION_ERROR")
 fun main() {
+    val navTag = buildTag(LogScope.CORE, LogCat.NAV)
+
+    // Keep the Web UI alive on stray async/fetch rejections instead of leaving a dead canvas.
+    window.addEventListener("unhandledrejection") { event: Event ->
+        Auditor.warn(navTag, "[WebGuard] Prevented unhandled promise rejection: ${event.type}")
+        event.preventDefault()
+    }
+    window.addEventListener("error") { event: Event ->
+        Auditor.warn(navTag, "[WebGuard] Captured window error event: ${event.type}")
+    }
+
     startKoin {
         modules(dataModule, mainFeatureModule)
     }
 
-    val navTag = buildTag(LogScope.CORE, LogCat.NAV)
     Auditor.debug(navTag, "Wasm main() started, Koin initialized")
 
     val imageHttpClient = HttpClient {

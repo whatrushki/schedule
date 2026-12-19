@@ -215,6 +215,11 @@ class AppValues(
         "debug_mode", false, Boolean.serializer(),
         "Режим отладки", "Включение дополнительной информации для разработки"
     )
+
+    val devSeasonalThemeOverride = createValue(
+        "dev_seasonal_theme_override", "", String.serializer(),
+        "Тематическое оформление", "Принудительный выбор сезонной сцены"
+    )
     
     // DGTU ---------------
     val dgtuToken = createValue(

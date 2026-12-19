@@ -952,15 +952,15 @@ private fun AdditionalInfo(
 
 @Composable
 fun BreakInfo(minutes: Int, active: Boolean = false) = Row(
-    Modifier.padding(start = 20.dp, end = 20.dp, top = 5.dp, bottom = 2.dp),
+    Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 2.dp),
     verticalAlignment = Alignment.CenterVertically
 ) {
     ThemedBoxWithAccessory(
         slot = ThemeAccessorySlots.HEADWEAR,
         anchorXRatio = 540f / 960f,
-        anchorYRatio = 80f / 960f,
-        baseSize = 8.dp,
-        defaultAngleDeg = -8f
+        anchorYRatio = 104f / 960f,
+        baseSize = 6.2.dp,
+        defaultAngleDeg = 7f
     ) {
         WHATIcons.Run.Show(
             modifier = Modifier.size(20.dp),

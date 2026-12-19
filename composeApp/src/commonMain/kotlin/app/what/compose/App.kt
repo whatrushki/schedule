@@ -36,6 +36,7 @@ fun App(
     val settings = koinInject<AppValues>()
     val seasonalThemeManager = koinInject<SeasonalThemeManager>()
     val holidayDecoration by settings.holidayDecoration.collect()
+    val themeOverride by settings.devSeasonalThemeOverride.collect()
     val useAnimation by settings.useAnimation.collect()
 
     val navTag = buildTag(LogScope.CORE, LogCat.NAV)
@@ -53,7 +54,8 @@ fun App(
                 manager = seasonalThemeManager,
                 appContext = buildSeasonalThemeAppContext(),
                 enabled = holidayDecoration != false,
-                animated = useAnimation != false
+                animated = useAnimation != false,
+                overrideThemeId = themeOverride
             ) {
                 ProvideAppDialog {
                     ProvideGlobalSheet {

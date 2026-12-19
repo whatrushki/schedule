@@ -120,6 +120,7 @@ class AccountWidgetConfigurationActivity : ComponentActivity() {
             val seasonalThemeManager = koinInject<SeasonalThemeManager>()
             val themeType by settings.themeType.collect()
             val holidayDecoration by settings.holidayDecoration.collect()
+            val themeOverride by settings.devSeasonalThemeOverride.collect()
             val useAnimation by settings.useAnimation.collect()
             val isDarkTheme = when (themeType) {
                 ThemeType.Dark -> true
@@ -178,7 +179,8 @@ class AccountWidgetConfigurationActivity : ComponentActivity() {
                         manager = seasonalThemeManager,
                         appContext = buildSeasonalThemeAppContext(),
                         enabled = holidayDecoration != false,
-                        animated = useAnimation != false
+                        animated = useAnimation != false,
+                        overrideThemeId = themeOverride
                     ) {
                         Box(
                             modifier = Modifier

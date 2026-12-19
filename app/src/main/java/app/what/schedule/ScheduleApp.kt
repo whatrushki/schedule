@@ -305,7 +305,7 @@ class ScheduleApp : Application(), Configuration.Provider {
 val appModule = module {
     singleOf(::AppUtils)
     single { WorkerHistoryStore(get()) }
-    single<BackgroundWorkerMonitor> { AndroidBackgroundWorkerMonitor(androidContext(), get(), get()) }
+    single<BackgroundWorkerMonitor> { AndroidBackgroundWorkerMonitor(androidContext(), get(), get(), get()) }
     single<AppCloser> { AppCloser { CurrentActivityHolder.currentActivity?.finishAffinity() } }
     single<PlatformFileStorageCleaner> { AndroidPlatformFileStorageCleaner(androidContext()) }
     single<FeedbackSharer> { AndroidFeedbackSharer(androidContext(), get()) }

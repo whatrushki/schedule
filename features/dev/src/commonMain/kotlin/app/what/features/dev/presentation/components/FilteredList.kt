@@ -2,9 +2,11 @@ package app.what.schedule.features.dev.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,8 +15,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -41,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import app.what.foundation.ui.Gap
 import app.what.foundation.ui.Show
+import app.what.foundation.ui.bclick
 import app.what.foundation.ui.useState
 import app.what.schedule.ui.components.Fallback
 import app.what.schedule.ui.components.StyledTextField
@@ -82,7 +87,13 @@ fun <T> FilteredList(
     isMonitoringPaused: Boolean,
     filter: Filter<T>,
     filterHelpItems: List<Pair<String, String>>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    quickFilters: List<Pair<String, String>> = emptyList(),
+    showPauseButton: Boolean = true,
+    statusText: String? = null,
+    extraAction: (@Composable () -> Unit)? = null,
+    headerContent: (@Composable () -> Unit)? = null,
+    topListContent: (LazyListScope.() -> Unit)? = null
 ) {
     val (filterText, setFilterText) = useState("")
     var isHelpDialogExpanded by remember { mutableStateOf(false) }
@@ -139,7 +150,7 @@ fun <T> FilteredList(
                         )
                 )
                 Text(
-                    text = if (isMonitoringPaused) "Пауза" else "Запись",
+                    text = statusText ?: if (isMonitoringPaused) "Пауза" else "Запись",
                     style = typography.labelSmall,
                     color = colorScheme.onSurfaceVariant
                 )
@@ -183,26 +194,32 @@ fun <T> FilteredList(
                 }
             )
             
+            if (extraAction != null) {
+                extraAction()
+            }
+
             // Кнопка паузы/продолжения
-            IconButton(
-                onClick = {
-                    setIsMonitoringPaused(!isMonitoringPaused)
-                },
-                modifier = Modifier
-                    .size(48.dp)
-                    .background(
-                        if (isMonitoringPaused) colorScheme.errorContainer
-                        else colorScheme.primaryContainer,
-                        CircleShape
+            if (showPauseButton) {
+                IconButton(
+                    onClick = {
+                        setIsMonitoringPaused(!isMonitoringPaused)
+                    },
+                    modifier = Modifier
+                        .size(48.dp)
+                        .background(
+                            if (isMonitoringPaused) colorScheme.errorContainer
+                            else colorScheme.primaryContainer,
+                            CircleShape
+                        )
+                ) {
+                    Icon(
+                        modifier = Modifier.size(18.dp),
+                        imageVector = if (isMonitoringPaused) WHATIcons.Resume else WHATIcons.Pause,
+                        contentDescription = if (isMonitoringPaused) "Продолжить" else "Пауза",
+                        tint = if (isMonitoringPaused) colorScheme.onErrorContainer
+                        else colorScheme.onPrimaryContainer
                     )
-            ) {
-                Icon(
-                    modifier = Modifier.size(18.dp),
-                    imageVector = if (isMonitoringPaused) WHATIcons.Resume else WHATIcons.Pause,
-                    contentDescription = if (isMonitoringPaused) "Продолжить" else "Пауза",
-                    tint = if (isMonitoringPaused) colorScheme.onErrorContainer
-                    else colorScheme.onPrimaryContainer
-                )
+                }
             }
             
             // Кнопка очистки
@@ -226,8 +243,53 @@ fun <T> FilteredList(
             }
         }
         
+        if (quickFilters.isNotEmpty()) {
+            Gap(8)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                val activeTokens = filterText.trim().split("\\s+".toRegex()).filter { it.isNotBlank() }.toSet()
+                quickFilters.forEach { (label, token) ->
+                    val isSelected = activeTokens.any { it.equals(token, ignoreCase = true) }
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(
+                                if (isSelected) colorScheme.primaryContainer
+                                else colorScheme.surfaceContainerHigh
+                            )
+                            .bclick {
+                                val nextTokens = if (isSelected) {
+                                    activeTokens.filterNot { it.equals(token, ignoreCase = true) }
+                                } else {
+                                    activeTokens + token
+                                }
+                                setFilterText(nextTokens.joinToString(" "))
+                            }
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                    ) {
+                        Text(
+                            text = label,
+                            style = typography.labelSmall,
+                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                            color = if (isSelected) colorScheme.onPrimaryContainer else colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+
+        if (headerContent != null) {
+            Gap(8)
+            headerContent()
+        }
+
         Gap(8)
-        
+
         // Справка по фильтрам (expandable)
         if (isHelpDialogExpanded) {
             FilterHelpDialog(
@@ -235,18 +297,39 @@ fun <T> FilteredList(
                 onDismiss = { isHelpDialogExpanded = false }
             )
         }
-        
+
         // Список логов
-        if (filteredValues.isEmpty()) {
-            Fallback(
-                text = if (values.isEmpty()) "Записи отсутствуют"
-                else "Ничего не найдено по фильтру",
-                modifier = Modifier.fillMaxSize()
-            )
+        if (filteredValues.isEmpty() && topListContent == null) {
+            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                Fallback(
+                    text = if (values.isEmpty()) "Записи отсутствуют"
+                    else "Ничего не найдено по фильтру",
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
         } else {
-            LazyColumn(modifier = Modifier.weight(1f)) {
-                itemsIndexed(reversedValues, key = { index, item -> "${vKey(item)}_$index" }) { _, item ->
-                    vContent(item)
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(bottom = 100.dp)
+            ) {
+                topListContent?.invoke(this)
+                if (filteredValues.isEmpty()) {
+                    item(key = "filtered_list_empty_state") {
+                        Text(
+                            text = if (values.isEmpty()) "История запусков пока пуста"
+                            else "Ничего не найдено по фильтру",
+                            style = typography.bodyMedium,
+                            color = colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 24.dp, vertical = 28.dp)
+                        )
+                    }
+                } else {
+                    itemsIndexed(reversedValues, key = { index, item -> "${vKey(item)}_$index" }) { _, item ->
+                        vContent(item)
+                    }
                 }
             }
         }

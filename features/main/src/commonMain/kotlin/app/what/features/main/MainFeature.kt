@@ -54,7 +54,9 @@ import app.what.foundation.delivery.client.DeliveryClient
 import app.what.foundation.delivery.model.DeliveryType
 import app.what.foundation.delivery.ui.DeliveryNotificationsContent
 import app.what.foundation.delivery.ui.DeliveryPromptSheet
-import app.what.foundation.delivery.ui.SurveyContent
+import app.what.foundation.theming.ui.SeasonalThemeBackground
+import kotlinx.coroutines.CancellationException
+import app.what.schedule.features.settings.navigation.openDeliverySurvey
 import app.what.foundation.ui.controllers.rememberSheetController
 import app.what.schedule.features.schedule.domain.models.ScheduleLaunchTarget
 import app.what.schedule.features.settings.navigation.DeliveryDeepLink
@@ -80,13 +82,10 @@ import app.what.foundation.ui.icons.filled.News
 import app.what.domain.constants.AppConstants
 import app.what.domain.services.AppCloser
 import app.what.domain.services.InstallSource
-import app.what.domain.services.ReleaseNotes
 import app.what.domain.services.UpdatePolicy
 import app.what.features.onboarding.presentation.MandatoryUpdateScreen
 import app.what.features.onboarding.presentation.UpdateOnboardingContent
-import app.what.features.onboarding.presentation.loadBundledReleaseNotes
 import app.what.foundation.services.auto_update.AppUpdateManager
-import app.what.foundation.services.auto_update.GitHubUpdateService
 import app.what.foundation.ui.controllers.rememberDialogController
 import app.what.schedule.features.insts.dgtu.DgtuAccountContent
 import app.what.schedule.features.insts.dgtu.DgtuFeature
@@ -95,7 +94,6 @@ import app.what.schedule.features.insts.rksi.RksiFeature
 import app.what.schedule.features.insts.sfedu.SfeduAccountContent
 import app.what.schedule.features.insts.sfedu.SfeduFeature
 import app.what.schedule.ui.components.Fallback
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 
 import kotlinx.coroutines.flow.drop
@@ -178,7 +176,6 @@ class MainFeature(
         val navigator = rememberHostNavigator()
         val appValues = rememberAppValues()
         val deliveryClient: DeliveryClient = koinInject()
-        val unreadDeliveryCount by deliveryClient.unreadCount.collectAsState()
         val uriHandler = LocalUriHandler.current
         val coroutineScope = androidx.compose.runtime.rememberCoroutineScope()
         val devFeaturesEnabled by appValues.devPanelEnabled.collect()
@@ -194,13 +191,13 @@ class MainFeature(
             else -> false
         }
 
-        val screens = remember(isAccountAuthorized, state.value.hasProfilePage, enableProfileTab, unreadDeliveryCount) {
+        val screens = remember(isAccountAuthorized, state.value.hasProfilePage, enableProfileTab) {
             buildList {
                 if (!isAccountAuthorized) {
                     add(navItem("Новости", WHATIcons.News, NewsProvider))
                 }
                 add(navItem("Расписание", Icons.Default.DateRange, ScheduleProvider()))
-                add(navItem("Настройки", Icons.Default.Settings, SettingsProvider, hasBadge = unreadDeliveryCount > 0))
+                add(navItem("Настройки", Icons.Default.Settings, SettingsProvider))
                 if (state.value.hasProfilePage && enableProfileTab != false) {
                     add(0, navItem("Профиль", WHATIcons.Person, AccountProvider))
                 }
@@ -266,6 +263,8 @@ class MainFeature(
         }
         val pendingDeliveryLink by DeliveryLaunchTarget.pending.collectAsState()
         val pendingScheduleNav by ScheduleLaunchTarget.pendingNav.collectAsState()
+        val activeDeliveryItems by deliveryClient.notifications.collectAsState()
+        var promptHandledThisSession by useState(false)
 
         LaunchedEffect(pendingScheduleNav) {
             val target = pendingScheduleNav ?: return@LaunchedEffect
@@ -295,9 +294,14 @@ class MainFeature(
                     }
                 }
                 is DeliveryDeepLink.Notifications -> {
-                    val items = deliveryClient.fetchActiveNotifications(appCtx)
+                    val items = try {
+                        deliveryClient.fetchActiveNotifications(appCtx)
+                    } catch (e: Throwable) {
+                        if (e is CancellationException) throw e
+                        deliveryClient.notifications.value
+                    }
                     if (items.isNotEmpty()) {
-                        deliveryClient.markAllNotificationsAsRead(items.map { it.id })
+                        deliveryClient.markNonSurveyNotificationsAsRead(items)
                     }
                     dialog.open(full = true) {
                         val dialogNotifications by deliveryClient.notifications.collectAsState()
@@ -315,30 +319,23 @@ class MainFeature(
                                 if (!isRefreshing) {
                                     coroutineScope.launch {
                                         isRefreshing = true
-                                        deliveryClient.fetchActiveNotifications(appCtx, forceRefresh = true)
+                                        try {
+                                            deliveryClient.fetchActiveNotifications(appCtx, forceRefresh = true)
+                                        } catch (e: Throwable) {
+                                            if (e is CancellationException) throw e
+                                        }
                                         isRefreshing = false
                                     }
                                 }
                             },
                             isRefreshing = isRefreshing,
                             onSurveyClick = { notif ->
-                                notif.survey?.let { srv ->
-                                    dialog.push(full = true) {
-                                        SurveyContent(
-                                            survey = srv,
-                                            deliveryClient = deliveryClient,
-                                            userId = appValues.userId.get()?.ifBlank { "anonymous_user" } ?: "anonymous_user",
-                                            appId = "app.what.schedule",
-                                            appVersion = AppConstants.VERSION_NAME,
-                                            institution = appValues.institution.get().orEmpty(),
-                                            onDismiss = { dialog.pop() },
-                                            onSubmitSuccess = {
-                                                deliveryClient.dismissNotification(notif.id)
-                                                dialog.pop()
-                                            }
-                                        )
-                                    }
-                                }
+                                dialog.openDeliverySurvey(
+                                    notification = notif,
+                                    deliveryClient = deliveryClient,
+                                    appValues = appValues,
+                                    pushOnStack = true
+                                )
                             },
                             onActionClick = { url ->
                                 if (DeliveryLaunchTarget.handleUri(url)) {
@@ -353,28 +350,22 @@ class MainFeature(
                 }
                 is DeliveryDeepLink.Survey -> {
                     val items = deliveryClient.notifications.value.ifEmpty {
-                        deliveryClient.fetchActiveNotifications(appCtx)
+                        try {
+                            deliveryClient.fetchActiveNotifications(appCtx)
+                        } catch (e: Throwable) {
+                            if (e is CancellationException) throw e
+                            emptyList()
+                        }
                     }
                     val matched = items.firstOrNull { it.survey?.surveyId == link.surveyId || it.id == link.surveyId }
                         ?: items.firstOrNull { it.type == DeliveryType.SURVEY && it.survey != null }
-                    val srv = matched?.survey
-                    if (matched != null && srv != null) {
-                        deliveryClient.markNotificationAsRead(matched.id)
-                        dialog.open(full = true) {
-                            SurveyContent(
-                                survey = srv,
-                                deliveryClient = deliveryClient,
-                                userId = appValues.userId.get()?.ifBlank { "anonymous_user" } ?: "anonymous_user",
-                                appId = "app.what.schedule",
-                                appVersion = AppConstants.VERSION_NAME,
-                                institution = appValues.institution.get().orEmpty(),
-                                onDismiss = { dialog.close() },
-                                onSubmitSuccess = {
-                                    deliveryClient.dismissNotification(matched.id)
-                                    dialog.close()
-                                }
-                            )
-                        }
+                    if (matched?.survey != null) {
+                        dialog.openDeliverySurvey(
+                            notification = matched,
+                            deliveryClient = deliveryClient,
+                            appValues = appValues,
+                            pushOnStack = false
+                        )
                     } else {
                         DeliveryLaunchTarget.requestNotifications()
                     }
@@ -386,69 +377,71 @@ class MainFeature(
             try {
                 val appCtx = buildDeliveryAppContext(appValues)
                 deliveryClient.getCachedActiveNotifications(appCtx)
-                val activeItems = deliveryClient.fetchActiveNotifications(appCtx)
-                kotlinx.coroutines.delay(450)
-                val lastSeenVer = appValues.lastSeenVersion.get() ?: ""
-                val isFirstRun = appValues.isFirstLaunch.get() ?: true
-                val willShowUpdateOnboarding = !isFirstRun && lastSeenVer != AppConstants.VERSION_NAME
-                if (!isMandatory &&
-                    !willShowUpdateOnboarding &&
-                    !TestUpdateController.showTestOnboarding &&
-                    !dialog.opened &&
-                    !sheet.opened &&
-                    DeliveryLaunchTarget.pending.value == null &&
-                    AccountLaunchTarget.pendingMain.value == null
-                ) {
-                    val candidate = deliveryClient.getPromptCandidate(activeItems)
-                    if (candidate != null) {
-                        sheet.open(full = false, cancellable = true) {
-                            DeliveryPromptSheet(
+                deliveryClient.fetchActiveNotifications(appCtx)
+            } catch (e: Throwable) {
+                if (e is CancellationException) throw e
+            }
+        }
+
+        LaunchedEffect(
+            activeDeliveryItems,
+            dialog.opened,
+            sheet.opened,
+            isMandatory,
+            TestUpdateController.showTestOnboarding,
+            pendingDeliveryLink,
+            pendingAccountTarget,
+            promptHandledThisSession
+        ) {
+            if (promptHandledThisSession) return@LaunchedEffect
+            val isFirstRun = appValues.isFirstLaunch.get() ?: true
+            if (isFirstRun || isMandatory || TestUpdateController.showTestOnboarding) return@LaunchedEffect
+            if (dialog.opened || sheet.opened || pendingDeliveryLink != null || pendingAccountTarget != null) {
+                return@LaunchedEffect
+            }
+            val candidate = deliveryClient.getPromptCandidate(activeDeliveryItems) ?: return@LaunchedEffect
+            kotlinx.coroutines.delay(350)
+            if (dialog.opened || sheet.opened ||
+                DeliveryLaunchTarget.pending.value != null ||
+                AccountLaunchTarget.pendingMain.value != null
+            ) {
+                return@LaunchedEffect
+            }
+            promptHandledThisSession = true
+            sheet.open(full = false, cancellable = true) {
+                val srv = candidate.survey
+                DeliveryPromptSheet(
+                    notification = candidate,
+                    onPrimaryAction = {
+                        sheet.animateClose()
+                        if (candidate.type == DeliveryType.SURVEY && srv != null) {
+                            dialog.openDeliverySurvey(
                                 notification = candidate,
-                                onPrimaryAction = {
-                                    deliveryClient.markNotificationAsRead(candidate.id)
-                                    sheet.animateClose()
-                                    val srv = candidate.survey
-                                    if (candidate.type == DeliveryType.SURVEY && srv != null) {
-                                        dialog.open(full = true) {
-                                            SurveyContent(
-                                                survey = srv,
-                                                deliveryClient = deliveryClient,
-                                                userId = appValues.userId.get()?.ifBlank { "anonymous_user" } ?: "anonymous_user",
-                                                appId = "app.what.schedule",
-                                                appVersion = AppConstants.VERSION_NAME,
-                                                institution = appValues.institution.get().orEmpty(),
-                                                onDismiss = { dialog.close() },
-                                                onSubmitSuccess = {
-                                                    deliveryClient.dismissNotification(candidate.id)
-                                                    dialog.close()
-                                                }
-                                            )
-                                        }
-                                    } else {
-                                        val url = candidate.deepLink ?: candidate.actionUrl
-                                        if (!url.isNullOrBlank()) {
-                                            if (!DeliveryLaunchTarget.handleUri(url)) {
-                                                uriHandler.openUri(url)
-                                            }
-                                        }
-                                    }
-                                },
-                                onLater = {
-                                    deliveryClient.snoozePrompt(
-                                        candidate.id,
-                                        candidate.prompt?.cooldownHours ?: 24
-                                    )
-                                    sheet.animateClose()
-                                },
-                                onDismissForever = {
-                                    deliveryClient.dismissNotification(candidate.id)
-                                    sheet.animateClose()
-                                }
+                                deliveryClient = deliveryClient,
+                                appValues = appValues,
+                                pushOnStack = false
                             )
+                        } else {
+                            deliveryClient.markNotificationAsRead(candidate.id)
+                            val url = candidate.deepLink ?: candidate.actionUrl
+                            if (!url.isNullOrBlank() && !DeliveryLaunchTarget.handleUri(url)) {
+                                uriHandler.openUri(url)
+                            }
                         }
+                    },
+                    onLater = {
+                        deliveryClient.snoozePrompt(
+                            candidate.id,
+                            candidate.prompt?.cooldownHours ?: 24
+                        )
+                        sheet.animateClose()
+                    },
+                    onDismissForever = {
+                        deliveryClient.dismissNotification(candidate.id)
+                        sheet.animateClose()
                     }
-                }
-            } catch (_: Exception) {}
+                )
+            }
         }
 
         LaunchedEffect(Unit) {
@@ -469,65 +462,9 @@ class MainFeature(
             }
         }
         LaunchedEffect(Unit) {
-            val lastSeen = appValues.lastSeenVersion.get() ?: ""
             val currentVersion = AppConstants.VERSION_NAME
-            val isFirstLaunch = appValues.isFirstLaunch.get() ?: true
-            Auditor.debug(navTag, "Onboarding check: isFirstLaunch=$isFirstLaunch, lastSeen=$lastSeen, currentVersion=$currentVersion")
-
-            if (!isFirstLaunch && lastSeen != currentVersion && !isMandatory) {
-                val bundledNotes = loadBundledReleaseNotes()
-                val cachedJson = appValues.cachedReleaseNotes.get()
-                val cachedNotes = cachedJson?.let { ReleaseNotes.fromJson(it) }
-
-                val fromVer = if (lastSeen.isNotBlank()) lastSeen else "1.3.17"
-                // Пытаемся получить объединенные заметки через GitHubUpdateService с таймаутом
-                val fetchedMergedNotes = try {
-                    withTimeoutOrNull(2500) {
-                        val gitHubService = getKoin().getOrNull<GitHubUpdateService>()
-                            ?: GitHubUpdateService(getKoin().get())
-                        gitHubService.fetchMergedReleaseNotes(
-                            owner = "whatrushki",
-                            repo = "schedule",
-                            fromVersion = fromVer,
-                            toVersion = currentVersion
-                        )
-                    }
-                } catch (_: Exception) {
-                    null
-                }
-
-                val releaseNotes = fetchedMergedNotes
-                    ?: when {
-                        bundledNotes != null && cachedNotes != null -> bundledNotes.mergeWith(cachedNotes)
-                        bundledNotes != null && bundledNotes.version == currentVersion -> bundledNotes
-                        cachedNotes != null && cachedNotes.version == currentVersion -> cachedNotes
-                        else -> bundledNotes ?: cachedNotes
-                    }
-
-                Auditor.debug(navTag, "releaseNotes resolved: ${releaseNotes != null}")
-                if (releaseNotes != null) {
-                    dialog.open(full = true) {
-                        UpdateOnboardingContent(
-                            releaseNotes = releaseNotes,
-                            appValues = appValues,
-                            onDismiss = {
-                                appValues.lastSeenVersion.set(currentVersion)
-                                dialog.close()
-                            },
-                            onNavigate = { route ->
-                                appValues.lastSeenVersion.set(currentVersion)
-                                dialog.close()
-                                when (route.lowercase()) {
-                                    "profile" -> if (isAccountAuthorized) navigator.c.navigate(AccountProvider)
-                                    "settings" -> navigator.c.navigate(SettingsProvider)
-                                    else -> Unit
-                                }
-                            }
-                        )
-                    }
-                } else {
-                    appValues.lastSeenVersion.set(currentVersion)
-                }
+            if (appValues.lastSeenVersion.get() != currentVersion) {
+                appValues.lastSeenVersion.set(currentVersion)
             }
         }
 
@@ -560,6 +497,8 @@ class MainFeature(
                     .fillMaxSize()
                     .background(colorScheme.background)
             ) {
+                SeasonalThemeBackground(modifier = Modifier.fillMaxSize())
+
                 val isLandscape = maxWidth > maxHeight && maxWidth >= 480.dp
                 val isWideScreen = isDesktop || maxWidth >= 760.dp || isLandscape
                 Auditor.debug(navTag, "BoxWithConstraints: maxWidth=$maxWidth, maxHeight=$maxHeight, isLandscape=$isLandscape, isWideScreen=$isWideScreen")

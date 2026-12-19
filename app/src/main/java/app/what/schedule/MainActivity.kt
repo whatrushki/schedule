@@ -112,6 +112,7 @@ open class MainActivity : ComponentActivity() {
             val settings = koinInject<AppValues>()
             val seasonalThemeManager = koinInject<SeasonalThemeManager>()
             val holidayDecoration by settings.holidayDecoration.collect()
+            val themeOverride by settings.devSeasonalThemeOverride.collect()
             val useAnimation by settings.useAnimation.collect()
             val themeType by settings.themeType.collect()
             val isDarkTheme = when (themeType) {
@@ -155,7 +156,8 @@ open class MainActivity : ComponentActivity() {
                         manager = seasonalThemeManager,
                         appContext = buildSeasonalThemeAppContext(),
                         enabled = holidayDecoration != false,
-                        animated = useAnimation != false
+                        animated = useAnimation != false,
+                        overrideThemeId = themeOverride
                     ) {
                         ProvideAppDialog {
                             ProvideGlobalSheet {

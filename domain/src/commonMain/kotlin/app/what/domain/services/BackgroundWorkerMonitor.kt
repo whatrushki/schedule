@@ -17,8 +17,16 @@ data class WorkerQueueStatus(
     val id: String,
     val title: String,
     val state: String,
+    val workerClass: String = "",
+    val scheduleSummary: String = "",
     val runAttemptCount: Int = 0,
     val nextRunAtMs: Long? = null,
+    val lastRunAtMs: Long? = null,
+    val workUuid: String? = null,
+    val constraints: List<String> = emptyList(),
+    val tags: List<String> = emptyList(),
+    val monitoredTargets: List<String> = emptyList(),
+    val stopReasonText: String? = null,
     val details: String = "",
     val triggerable: Boolean = false
 )

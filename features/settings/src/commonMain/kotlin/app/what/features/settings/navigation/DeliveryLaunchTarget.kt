@@ -1,8 +1,13 @@
 package app.what.schedule.features.settings.navigation
 
+import androidx.compose.runtime.Composable
 import app.what.domain.constants.AppConstants
 import app.what.foundation.delivery.client.DeliveryAppContext
+import app.what.foundation.delivery.client.DeliveryClient
+import app.what.foundation.delivery.model.DeliveryNotification
+import app.what.foundation.delivery.ui.SurveyContent
 import app.what.foundation.theming.client.SeasonalThemeAppContext
+import app.what.foundation.ui.controllers.DialogController
 import app.what.foundation.utils.isDesktop
 import app.what.schedule.data.local.settings.AppValues
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -97,3 +102,55 @@ fun buildSeasonalThemeAppContext(): SeasonalThemeAppContext = SeasonalThemeAppCo
     versionCode = parseAppVersionCode(AppConstants.VERSION_NAME),
     platform = if (isDesktop) "desktop" else "android"
 )
+
+@Composable
+fun DeliverySurveyDialogBody(
+    notification: DeliveryNotification,
+    deliveryClient: DeliveryClient,
+    appValues: AppValues,
+    onClose: () -> Unit
+) {
+    val srv = notification.survey ?: return
+    SurveyContent(
+        survey = srv,
+        deliveryClient = deliveryClient,
+        userId = appValues.userId.get()?.ifBlank { "anonymous_user" } ?: "anonymous_user",
+        appId = "app.what.schedule",
+        appVersion = AppConstants.VERSION_NAME,
+        institution = appValues.institution.get().orEmpty(),
+        inBottomSheet = false,
+        onSubmitted = {
+            deliveryClient.markSurveyCompleted(notification.id)
+        },
+        onDismiss = onClose,
+        onSubmitSuccess = onClose
+    )
+}
+
+fun DialogController.openDeliverySurvey(
+    notification: DeliveryNotification,
+    deliveryClient: DeliveryClient,
+    appValues: AppValues,
+    pushOnStack: Boolean = false
+) {
+    if (notification.survey == null) return
+    if (pushOnStack) {
+        push(full = true, cancellable = true) {
+            DeliverySurveyDialogBody(
+                notification = notification,
+                deliveryClient = deliveryClient,
+                appValues = appValues,
+                onClose = { pop() }
+            )
+        }
+    } else {
+        open(full = true, cancellable = true) {
+            DeliverySurveyDialogBody(
+                notification = notification,
+                deliveryClient = deliveryClient,
+                appValues = appValues,
+                onClose = { close() }
+            )
+        }
+    }
+}

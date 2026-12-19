@@ -68,20 +68,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material3.IconButton
-import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.text.style.TextOverflow
-import app.what.domain.constants.AppConstants
-import app.what.foundation.delivery.client.DeliveryClient
-import app.what.foundation.delivery.model.DeliveryNotification
-import app.what.foundation.delivery.model.DeliveryType
-import app.what.foundation.delivery.ui.SurveyContent
-import org.koin.compose.koinInject
 
 import androidx.compose.material3.Button
 
@@ -275,16 +264,6 @@ fun ScheduleView(
         val dialog = rememberDialogController()
 
         val appValues = rememberAppValues()
-
-        val deliveryClient: DeliveryClient = koinInject()
-
-        val deliveryNotifications by deliveryClient.notifications.collectAsState()
-
-        val homeBanner = remember(deliveryNotifications) {
-            deliveryClient.getHomeBannerCandidate(deliveryNotifications)
-        }
-
-        val uriHandler = LocalUriHandler.current
 
         val showCancelledLessons by appValues.showCancelledLessons.collect()
 
@@ -626,45 +605,6 @@ fun ScheduleView(
 
                 }
 
-            }
-
-            if (homeBanner != null) {
-                DeliveryHomeBannerCard(
-                    notification = homeBanner,
-                    onClick = {
-                        deliveryClient.markNotificationAsRead(homeBanner.id)
-                        val srv = homeBanner.survey
-                        if (homeBanner.type == DeliveryType.SURVEY && srv != null) {
-                            dialog.open(full = true) {
-                                SurveyContent(
-                                    survey = srv,
-                                    deliveryClient = deliveryClient,
-                                    userId = appValues.userId.get()?.ifBlank { "anonymous_user" } ?: "anonymous_user",
-                                    appId = "app.what.schedule",
-                                    appVersion = AppConstants.VERSION_NAME,
-                                    institution = appValues.institution.get().orEmpty(),
-                                    onDismiss = { dialog.close() },
-                                    onSubmitSuccess = {
-                                        deliveryClient.dismissNotification(homeBanner.id)
-                                        dialog.close()
-                                    }
-                                )
-                            }
-                        } else {
-                            val targetUrl = homeBanner.deepLink ?: homeBanner.actionUrl
-                            if (!targetUrl.isNullOrBlank()) {
-                                uriHandler.openUri(targetUrl)
-                            }
-                        }
-                    },
-                    onDismiss = {
-                        deliveryClient.dismissNotification(homeBanner.id)
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp)
-                        .padding(top = 8.dp)
-                )
             }
 
             val showLoadingBar =
@@ -1378,80 +1318,5 @@ private fun formatLastModified(dt: kotlinx.datetime.LocalDateTime?): String {
 
     return "$day $monthName, $time"
 
-}
-
-@Composable
-private fun DeliveryHomeBannerCard(
-    notification: DeliveryNotification,
-    onClick: () -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val isSurvey = notification.type == DeliveryType.SURVEY && notification.survey != null
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
-        color = colorScheme.primaryContainer.copy(alpha = 0.55f),
-        border = androidx.compose.foundation.BorderStroke(
-            1.dp,
-            colorScheme.primary.copy(alpha = 0.25f)
-        ),
-        onClick = onClick
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 12.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(34.dp)
-                    .clip(CircleShape)
-                    .background(colorScheme.primary.copy(alpha = 0.14f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = if (isSurvey) Icons.Default.DateRange else Icons.Default.Notifications,
-                    contentDescription = null,
-                    tint = colorScheme.primary,
-                    modifier = Modifier.size(18.dp)
-                )
-            }
-
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = notification.title,
-                    style = typography.labelLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = notification.message,
-                    style = typography.bodySmall,
-                    color = colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-
-            if (notification.dismissible) {
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.size(32.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = "Скрыть",
-                        tint = colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(16.dp)
-                    )
-                }
-            }
-        }
-    }
 }
 

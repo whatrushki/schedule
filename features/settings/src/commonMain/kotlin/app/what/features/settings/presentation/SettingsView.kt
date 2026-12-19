@@ -46,11 +46,11 @@ import app.what.features.settings.presentation.components.FeedbackFormContent
 import app.what.features.settings.presentation.components.FeedbackSuccessContent
 import app.what.foundation.delivery.client.DeliveryAppContext
 import app.what.foundation.delivery.client.DeliveryClient
+import kotlinx.coroutines.CancellationException
 import app.what.foundation.delivery.model.DeliveryNotification
 import androidx.compose.foundation.layout.PaddingValues
 import app.what.foundation.delivery.ui.DeliveryNotificationsContent
-import app.what.foundation.delivery.ui.SurveyContent
-import app.what.foundation.delivery.ui.SurveyDialog
+import app.what.schedule.features.settings.navigation.openDeliverySurvey
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -77,6 +77,7 @@ import app.what.foundation.core.UIComponent
 import app.what.foundation.data.settings.dependsOn
 import app.what.foundation.data.settings.types.asColorPalette
 import app.what.foundation.data.settings.types.asSheet
+import app.what.foundation.data.settings.types.asDynamicSingleChoice
 import app.what.foundation.data.settings.types.asSingleChoice
 import app.what.foundation.data.settings.types.ChoiceDialogContent
 import app.what.foundation.data.settings.types.asSwitch
@@ -100,6 +101,7 @@ import app.what.schedule.data.local.settings.SubgroupPreference
 import app.what.schedule.data.local.settings.ThemeStyle
 import app.what.schedule.data.local.settings.ThemeType
 import app.what.domain.constants.AppConstants
+import app.what.foundation.theming.client.SeasonalThemeManager
 import app.what.foundation.theming.ui.rememberSeasonalThemeState
 import app.what.schedule.features.settings.navigation.DeliveryLaunchTarget
 import app.what.schedule.features.settings.navigation.buildDeliveryAppContext
@@ -156,7 +158,9 @@ fun SettingsView(
             val appContext = buildDeliveryAppContext(appValues)
             deliveryClient.getCachedActiveNotifications(appContext)
             deliveryClient.fetchActiveNotifications(appContext)
-        } catch (_: Exception) {}
+        } catch (e: Throwable) {
+            if (e is CancellationException) throw e
+        }
     }
 
     val rootComponents = getSettingsList(
@@ -260,97 +264,76 @@ fun SettingsView(
                             ) {
                                 // Кнопка уведомлений
                                 val unreadCount = activeNotifications.count { !readNotificationIds.contains(it.id) }
-                                Box {
-                                    Surface(
-                                        modifier = Modifier
-                                            .size(40.dp)
-                                            .clip(CircleShape)
-                                            .bclick {
-                                                if (activeNotifications.isNotEmpty()) {
-                                                    deliveryClient.markAllNotificationsAsRead(activeNotifications.map { it.id })
-                                                }
-                                                dialog.open(true) {
-                                                    val dialogNotifications by deliveryClient.notifications.collectAsState()
-                                                    val dialogReadIds by deliveryClient.readIds.collectAsState()
-                                                    var isRefreshing by remember { mutableStateOf(false) }
+                                Surface(
+                                    modifier = Modifier
+                                        .size(40.dp)
+                                        .clip(CircleShape)
+                                        .bclick {
+                                            if (activeNotifications.isNotEmpty()) {
+                                                deliveryClient.markNonSurveyNotificationsAsRead(activeNotifications)
+                                            }
+                                            dialog.open(true) {
+                                                val dialogNotifications by deliveryClient.notifications.collectAsState()
+                                                val dialogReadIds by deliveryClient.readIds.collectAsState()
+                                                var isRefreshing by remember { mutableStateOf(false) }
 
-                                                    DeliveryNotificationsContent(
-                                                        notifications = dialogNotifications,
-                                                        readNotificationIds = dialogReadIds,
-                                                        onNotificationDismiss = { id ->
-                                                            deliveryClient.dismissNotification(id)
-                                                        },
-                                                        onClearAll = {
-                                                            deliveryClient.dismissAllNotifications(dialogNotifications.map { it.id })
-                                                            dialog.close()
-                                                        },
-                                                        onRefresh = {
-                                                            if (!isRefreshing) {
-                                                                scope.launch {
-                                                                    isRefreshing = true
-                                                                    try {
-                                                                        deliveryClient.fetchActiveNotifications(
-                                                                            buildDeliveryAppContext(appValues),
-                                                                            forceRefresh = true
-                                                                        )
-                                                                    } catch (_: Exception) {}
-                                                                    isRefreshing = false
-                                                                }
-                                                            }
-                                                        },
-                                                        isRefreshing = isRefreshing,
-                                                        onSurveyClick = { notif ->
-                                                            notif.survey?.let { srv ->
-                                                                dialog.push(full = true) {
-                                                                    SurveyContent(
-                                                                        survey = srv,
-                                                                        deliveryClient = deliveryClient,
-                                                                        userId = appValues.userId.get()?.ifBlank { "anonymous_user" } ?: "anonymous_user",
-                                                                        appId = "app.what.schedule",
-                                                                        appVersion = AppConstants.VERSION_NAME,
-                                                                        institution = appValues.institution.get().orEmpty(),
-                                                                        onDismiss = { dialog.pop() },
-                                                                        onSubmitSuccess = {
-                                                                            deliveryClient.dismissNotification(notif.id)
-                                                                            dialog.pop()
-                                                                        }
+                                                DeliveryNotificationsContent(
+                                                    notifications = dialogNotifications,
+                                                    readNotificationIds = dialogReadIds,
+                                                    onNotificationDismiss = { id ->
+                                                        deliveryClient.dismissNotification(id)
+                                                    },
+                                                    onClearAll = {
+                                                        deliveryClient.dismissAllNotifications(dialogNotifications.map { it.id })
+                                                        dialog.close()
+                                                    },
+                                                    onRefresh = {
+                                                        if (!isRefreshing) {
+                                                            scope.launch {
+                                                                isRefreshing = true
+                                                                try {
+                                                                    deliveryClient.fetchActiveNotifications(
+                                                                        buildDeliveryAppContext(appValues),
+                                                                        forceRefresh = true
                                                                     )
+                                                                } catch (e: Throwable) {
+                                                                    if (e is CancellationException) throw e
                                                                 }
+                                                                isRefreshing = false
                                                             }
-                                                        },
-                                                        onActionClick = { url ->
-                                                            if (DeliveryLaunchTarget.handleUri(url)) {
-                                                                dialog.close()
-                                                            } else {
-                                                                uriHandler.openUri(url)
-                                                            }
-                                                        },
-                                                        onClose = { dialog.close() }
-                                                    )
-                                                }
-                                            },
-                                        shape = CircleShape,
-                                        color = MaterialTheme.colorScheme.surfaceContainerHigh
-                                    ) {
-                                        Box(contentAlignment = Alignment.Center) {
-                                            Icon(
-                                                imageVector = Icons.Default.Notifications,
-                                                contentDescription = "Уведомления",
-                                                tint = if (unreadCount > 0) MaterialTheme.colorScheme.primary
-                                                else MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.size(20.dp)
-                                            )
-                                        }
-                                    }
-
-                                    if (unreadCount > 0) {
-                                        Box(
-                                            modifier = Modifier
-                                                .align(Alignment.TopEnd)
-                                                .padding(2.dp)
-                                                .size(9.dp)
-                                                .clip(CircleShape)
-                                                .background(MaterialTheme.colorScheme.error)
+                                                        }
+                                                    },
+                                                    isRefreshing = isRefreshing,
+                                                    onSurveyClick = { notif ->
+                                                        dialog.openDeliverySurvey(
+                                                            notification = notif,
+                                                            deliveryClient = deliveryClient,
+                                                            appValues = appValues,
+                                                            pushOnStack = true
+                                                        )
+                                                    },
+                                                    onActionClick = { url ->
+                                                        if (DeliveryLaunchTarget.handleUri(url)) {
+                                                            dialog.close()
+                                                        } else {
+                                                            uriHandler.openUri(url)
+                                                        }
+                                                    },
+                                                    onClose = { dialog.close() }
+                                                )
+                                            }
+                                        },
+                                    shape = CircleShape,
+                                    color = if (unreadCount > 0) MaterialTheme.colorScheme.primaryContainer
+                                    else MaterialTheme.colorScheme.surfaceContainerHigh
+                                ) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Icon(
+                                            imageVector = Icons.Default.Notifications,
+                                            contentDescription = "Уведомления",
+                                            tint = if (unreadCount > 0) MaterialTheme.colorScheme.onPrimaryContainer
+                                            else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(20.dp)
                                         )
                                     }
                                 }
@@ -479,6 +462,7 @@ fun getSettingsList(
     utils: AppUtils
 ): List<UIComponent> {
     val dialog = rememberDialogController()
+    val themeManager: SeasonalThemeManager = koinInject()
     val isDevUnlocked by app.devSettingsUnlocked.collect()
     
     return listOf(
@@ -609,7 +593,24 @@ fun getSettingsList(
                 app.devSettingsUnlocked.asSwitch(),
                 app.isFirstLaunch.asSwitch(),
                 app.devPanelEnabled.asSwitch(),
-                app.debugMode.asSwitch()
+                app.debugMode.asSwitch(),
+                app.devSeasonalThemeOverride.asDynamicSingleChoice(
+                    optionsProvider = {
+                        val available = rememberSeasonalThemeState().availableThemes
+                        buildList {
+                            add("")
+                            add(SeasonalThemeManager.OVERRIDE_OFF)
+                            available.forEach { add(it.id) }
+                        }
+                    },
+                    onDisplay = { id ->
+                        when (id) {
+                            "" -> "Авто (по дате)"
+                            SeasonalThemeManager.OVERRIDE_OFF -> "Выключено"
+                            else -> themeManager.availableThemes.value.firstOrNull { it.id == id }?.title ?: id
+                        }
+                    }
+                )
             )
         ),
         

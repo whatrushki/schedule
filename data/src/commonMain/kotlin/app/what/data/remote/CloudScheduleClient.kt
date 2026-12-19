@@ -114,13 +114,13 @@ class CloudScheduleClient(
     private sealed class FetchResult {
         data class Success(val text: String) : FetchResult()
         object NotFound : FetchResult()
-        data class Error(val cause: Exception?) : FetchResult()
+        data class Error(val cause: Throwable?) : FetchResult()
     }
 
     private suspend fun fetchWithStatus(relativePath: String): FetchResult {
         val urls = getBaseUrls().map { "$it/$relativePath" }
         var is404 = false
-        var lastException: Exception? = null
+        var lastException: Throwable? = null
 
         for (url in urls) {
             try {
@@ -150,7 +150,7 @@ class CloudScheduleClient(
                         }
                     }
                 }
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 if (e is CancellationException) throw e
                 Auditor.warn(tag, "[CloudScheduleClient] Failed to fetch $url: ${e.message}")
                 lastException = e

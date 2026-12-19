@@ -5,6 +5,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
+            implementation(libs.foundation.theming)
             api(project(":features:schedule"))
             api(project(":features:news"))
             api(project(":features:settings"))

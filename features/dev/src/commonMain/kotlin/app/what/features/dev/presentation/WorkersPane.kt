@@ -2,13 +2,11 @@ package app.what.schedule.features.dev.presentation
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,11 +14,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Icon
@@ -40,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -52,6 +52,11 @@ import app.what.domain.services.WorkerRunStatus
 import app.what.foundation.ui.Gap
 import app.what.foundation.ui.bclick
 import app.what.foundation.ui.useState
+import app.what.foundation.utils.ShareData
+import app.what.foundation.utils.currentTimeMillis
+import app.what.foundation.utils.rememberShareManager
+import app.what.schedule.features.dev.presentation.components.Filter
+import app.what.schedule.features.dev.presentation.components.FilteredList
 import app.what.schedule.ui.components.Fallback
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -60,16 +65,56 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.koin.compose.getKoin
 
-private enum class HistoryFilter(val label: String) {
-    ALL("Все"),
-    SUCCESS("Успех"),
-    PROBLEMS("Предупр./Ошибки")
+private class WorkerFilter : Filter<WorkerRunRecord> {
+    private val statusFilters = mutableListOf<WorkerRunStatus>()
+    private val triggerFilters = mutableListOf<String>()
+    private val textFilters = mutableListOf<String>()
+
+    override fun clearFilters() {
+        statusFilters.clear()
+        triggerFilters.clear()
+        textFilters.clear()
+    }
+
+    override fun parseQuery(query: String) {
+        clearFilters()
+        if (query.isBlank()) return
+
+        query.trim().split("\\s+".toRegex()).forEach { rawToken ->
+            val token = rawToken.removeSurrounding("\"").removeSurrounding("'")
+            when {
+                token.startsWith("status:", ignoreCase = true) -> {
+                    val value = token.substringAfter(":").uppercase()
+                    WorkerRunStatus.entries.find { it.name == value }?.let(statusFilters::add)
+                }
+                token.startsWith("trigger:", ignoreCase = true) -> {
+                    val value = token.substringAfter(":").lowercase()
+                    if (value.isNotBlank()) triggerFilters.add(value)
+                }
+                else -> if (token.isNotBlank()) textFilters.add(token)
+            }
+        }
+    }
+
+    override fun matches(value: WorkerRunRecord): Boolean {
+        if (statusFilters.isNotEmpty() && value.status !in statusFilters) return false
+        if (triggerFilters.isNotEmpty() && triggerFilters.none { value.trigger.contains(it, ignoreCase = true) }) {
+            return false
+        }
+        if (textFilters.isNotEmpty()) {
+            val haystack = "${value.workerName} ${value.title} ${value.summary} ${value.details}"
+            if (textFilters.any { !haystack.contains(it, ignoreCase = true) }) return false
+        }
+        return true
+    }
 }
 
 @Composable
 fun WorkersPane(modifier: Modifier = Modifier) {
     val koin = getKoin()
     val monitor = remember(koin) { koin.getOrNull<BackgroundWorkerMonitor>() }
+    val shareManager = rememberShareManager()
+    val scope = rememberCoroutineScope()
 
     if (monitor == null || !monitor.isSupported) {
         Fallback(
@@ -81,160 +126,149 @@ fun WorkersPane(modifier: Modifier = Modifier) {
 
     val queues by monitor.queues.collectAsState()
     val history by monitor.history.collectAsState()
-    val scope = rememberCoroutineScope()
-    var filter by useState(HistoryFilter.ALL)
 
     LaunchedEffect(monitor) {
         monitor.refresh()
     }
 
-    val filteredHistory = remember(history, filter) {
-        when (filter) {
-            HistoryFilter.ALL -> history
-            HistoryFilter.SUCCESS -> history.filter { it.status == WorkerRunStatus.SUCCESS }
-            HistoryFilter.PROBLEMS -> history.filter {
-                it.status == WorkerRunStatus.FAILED || it.status == WorkerRunStatus.WARNING
-            }
-        }
+    // FilteredList разворачивает список (новейшие первыми), поэтому отдаём в хронологическом порядке
+    val chronologicalHistory = remember(history) {
+        history.sortedBy { it.startedAtMs }
     }
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        item(key = "queues_header") {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+    FilteredList(
+        title = "Фоновые воркеры",
+        values = chronologicalHistory,
+        vKey = { it.id },
+        vContent = { WorkerRunRecordItem(it) },
+        exportValues = {
+            val report = buildString {
+                appendLine("=== Очереди и задачи (${queues.size}) ===")
+                queues.forEach { q ->
+                    appendLine("${q.title} [${q.state}] (${q.workerClass})")
+                    if (q.scheduleSummary.isNotBlank()) appendLine("  Расписание: ${q.scheduleSummary}")
+                    q.nextRunAtMs?.let { appendLine("  Следующий запуск: ${formatEpochMs(it, true)} (${formatRelativeTime(it)})") }
+                    q.lastRunAtMs?.let { appendLine("  Последний запуск: ${formatEpochMs(it, true)}") }
+                    q.workUuid?.let { appendLine("  UUID: $it • попыток: ${q.runAttemptCount}") }
+                    if (q.constraints.isNotEmpty()) appendLine("  Условия: ${q.constraints.joinToString(", ")}")
+                    if (q.monitoredTargets.isNotEmpty()) appendLine("  Цели: ${q.monitoredTargets.joinToString(", ")}")
+                    if (q.stopReasonText != null) appendLine("  StopReason: ${q.stopReasonText}")
+                    if (q.details.isNotBlank()) appendLine("  ${q.details}")
+                }
+                appendLine("\n=== История запусков (${history.size}) ===")
+                history.forEach { r ->
+                    appendLine("[${formatEpochMs(r.startedAtMs, true)}] ${r.status.name} (${r.trigger}) — ${r.summary}")
+                    if (r.details.isNotBlank()) appendLine(r.details)
+                }
+            }
+            shareManager.share(ShareData.Text(text = report, title = "Отчёт фоновых воркеров"))
+        },
+        clearValues = monitor::clearHistory,
+        setIsMonitoringPaused = {},
+        isMonitoringPaused = false,
+        showPauseButton = false,
+        statusText = "Очередей: ${queues.size} • Запусков: ${history.size}",
+        extraAction = {
+            IconButton(
+                onClick = { scope.launch { monitor.refresh() } },
+                modifier = Modifier
+                    .size(48.dp)
+                    .background(colorScheme.primaryContainer, CircleShape)
             ) {
-                Column {
-                    Text(
-                        text = "Фоновые задачи",
-                        style = typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = colorScheme.onSurface
-                    )
-                    Text(
-                        text = "WorkManager и будильники напоминаний",
-                        style = typography.labelSmall,
-                        color = colorScheme.onSurfaceVariant
-                    )
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = { scope.launch { monitor.refresh() } }) {
-                        Icon(
-                            imageVector = Icons.Default.Refresh,
-                            contentDescription = "Обновить",
-                            tint = colorScheme.primary
-                        )
-                    }
-                    if (history.isNotEmpty()) {
-                        IconButton(onClick = { monitor.clearHistory() }) {
-                            Icon(
-                                imageVector = Icons.Default.Delete,
-                                contentDescription = "Очистить историю",
-                                tint = colorScheme.error
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        items(queues, key = { it.id }) { queue ->
-            WorkerQueueCard(
-                queue = queue,
-                onTrigger = {
-                    monitor.triggerNow(queue.id)
-                    scope.launch {
-                        delay(350)
-                        monitor.refresh()
-                    }
-                }
-            )
-        }
-
-        item(key = "history_header") {
-            Column(modifier = Modifier.padding(top = 6.dp)) {
-                Text(
-                    text = "История запусков (${filteredHistory.size})",
-                    style = typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = colorScheme.onSurface
+                Icon(
+                    imageVector = Icons.Default.Refresh,
+                    contentDescription = "Обновить",
+                    tint = colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(18.dp)
                 )
-                Gap(8)
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    HistoryFilter.entries.forEach { item ->
-                        val selected = filter == item
-                        Box(
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(
-                                    if (selected) colorScheme.primaryContainer
-                                    else colorScheme.surfaceContainerHigh
-                                )
-                                .bclick { filter = item }
-                                .padding(horizontal = 12.dp, vertical = 6.dp)
-                        ) {
-                            Text(
-                                text = item.label,
-                                style = typography.labelMedium,
-                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                                color = if (selected) colorScheme.onPrimaryContainer else colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
             }
-        }
-
-        if (filteredHistory.isEmpty()) {
-            item(key = "history_empty") {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(shapes.medium)
-                        .background(colorScheme.surfaceContainerLow)
-                        .padding(20.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "Запусков по выбранному фильтру пока нет",
-                        style = typography.bodySmall,
-                        color = colorScheme.onSurfaceVariant
+        },
+        topListContent = {
+            if (queues.isNotEmpty()) {
+                item(key = "workers_queues_section_header") {
+                    WorkersSectionLabel(
+                        text = "Очереди и будильники (${queues.size})"
+                    )
+                }
+                items(queues, key = { "queue_${it.id}" }) { queue ->
+                    WorkerQueueVerticalCard(
+                        queue = queue,
+                        onTrigger = {
+                            monitor.triggerNow(queue.id)
+                            scope.launch {
+                                delay(350)
+                                monitor.refresh()
+                            }
+                        }
+                    )
+                }
+                item(key = "workers_history_section_header") {
+                    WorkersSectionLabel(
+                        text = "История запусков (${history.size})",
+                        modifier = Modifier.padding(top = 8.dp)
                     )
                 }
             }
-        } else {
-            items(filteredHistory, key = { it.id }) { record ->
-                WorkerRunRecordCard(record = record)
-            }
-        }
-    }
+        },
+        filter = remember { WorkerFilter() },
+        filterHelpItems = listOf(
+            "status:success" to "Фильтр по статусу (running, success, warning, failed, skipped)",
+            "trigger:periodic" to "Фильтр по триггеру (periodic, immediate, alarm)",
+            "замен" to "Поиск текста в описании или деталях прогона"
+        ),
+        quickFilters = listOf(
+            "Ошибки" to "status:failed",
+            "Успех" to "status:success",
+            "Период" to "trigger:periodic",
+            "Вручную" to "trigger:immediate",
+            "Будильник" to "trigger:alarm"
+        ),
+        modifier = modifier
+    )
 }
 
 @Composable
-private fun WorkerQueueCard(
+private fun WorkersSectionLabel(
+    text: String,
+    modifier: Modifier = Modifier
+) {
+    Text(
+        text = text.uppercase(),
+        style = typography.labelSmall,
+        fontFamily = FontFamily.Monospace,
+        fontWeight = FontWeight.Bold,
+        color = colorScheme.primary,
+        modifier = modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun WorkerQueueVerticalCard(
     queue: WorkerQueueStatus,
     onTrigger: () -> Unit
 ) {
-    val statusColor = when (queue.state.uppercase()) {
-        "RUNNING" -> Color(0xFF3B82F6)
-        "ENQUEUED", "SCHEDULED", "PENDING" -> Color(0xFF10B981)
-        "FAILED", "BLOCKED" -> Color(0xFFEF4444)
-        "CANCELLED", "DISABLED", "NOT_SCHEDULED", "NOT_ENQUEUED" -> colorScheme.outline
-        else -> colorScheme.primary
+    var expanded by useState(false)
+    val isDark = colorScheme.background.luminance() < 0.5f
+    val (badgeBg, badgeFg) = when (queue.state.uppercase()) {
+        "RUNNING" -> colorScheme.primaryContainer to colorScheme.onPrimaryContainer
+        "ENQUEUED", "SCHEDULED", "PENDING" -> if (isDark) {
+            Color(0xFF143A26) to Color(0xFF81C784)
+        } else {
+            Color(0xFFE8F5E9) to Color(0xFF2E7D32)
+        }
+        "FAILED", "BLOCKED", "DISABLED" -> colorScheme.errorContainer to colorScheme.onErrorContainer
+        else -> colorScheme.surfaceContainerHigh to colorScheme.onSurfaceVariant
     }
 
     Column(
         modifier = Modifier
+            .animateContentSize()
             .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 3.dp)
             .clip(shapes.medium)
-            .background(colorScheme.surfaceContainer)
+            .background(colorScheme.surfaceContainerLow)
+            .bclick { expanded = !expanded }
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
@@ -243,190 +277,330 @@ private fun WorkerQueueCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(
-                text = queue.title,
-                style = typography.bodyMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = colorScheme.onSurface,
-                modifier = Modifier.weight(1f),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-            Gap(8)
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(statusColor.copy(alpha = 0.16f))
-                    .padding(horizontal = 8.dp, vertical = 3.dp)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.weight(1f)
             ) {
-                Text(
-                    text = queue.state,
-                    style = typography.labelSmall,
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Bold,
-                    color = statusColor
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(badgeBg)
+                        .padding(horizontal = 7.dp, vertical = 2.dp)
+                ) {
+                    Text(
+                        text = queue.state,
+                        style = typography.labelSmall,
+                        fontFamily = FontFamily.Monospace,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 9.sp,
+                        color = badgeFg
+                    )
+                }
+
+                if (queue.scheduleSummary.isNotBlank()) {
+                    Text(
+                        text = queue.scheduleSummary,
+                        style = typography.labelSmall,
+                        fontFamily = FontFamily.Monospace,
+                        color = colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                if (queue.triggerable) {
+                    Row(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(colorScheme.primary.copy(alpha = 0.14f))
+                            .bclick(block = onTrigger)
+                            .padding(horizontal = 9.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.PlayArrow,
+                            contentDescription = "Запустить",
+                            tint = colorScheme.primary,
+                            modifier = Modifier.size(13.dp)
+                        )
+                        Spacer(Modifier.width(2.dp))
+                        Text(
+                            text = "Запуск",
+                            style = typography.labelSmall,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colorScheme.primary
+                        )
+                    }
+                }
+
+                Icon(
+                    imageVector = if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                    contentDescription = null,
+                    tint = colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(16.dp)
                 )
             }
         }
 
-        if (queue.details.isNotBlank()) {
-            Text(
-                text = queue.details,
-                style = typography.bodySmall,
-                color = colorScheme.onSurfaceVariant
-            )
+        Text(
+            text = queue.title,
+            style = typography.titleSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = colorScheme.onSurface
+        )
+
+        val nextText = queue.nextRunAtMs?.let {
+            "Следующий: ${formatEpochMs(it)} (${formatRelativeTime(it)})"
+        } ?: queue.details.ifBlank { "Не запланирован" }
+        Text(
+            text = nextText,
+            style = typography.bodySmall,
+            color = colorScheme.onSurfaceVariant,
+            fontSize = 12.sp
+        )
+
+        if (queue.lastRunAtMs != null || queue.runAttemptCount > 0 || queue.stopReasonText != null) {
+            val secondaryMeta = buildList {
+                queue.lastRunAtMs?.let { add("Посл. запуск: ${formatEpochMs(it, true)}") }
+                if (queue.runAttemptCount > 0) add("Попытка #${queue.runAttemptCount + 1}")
+                queue.stopReasonText?.let { add("Стоп: $it") }
+            }.joinToString(" • ")
+
+            if (secondaryMeta.isNotBlank()) {
+                Text(
+                    text = secondaryMeta,
+                    style = typography.labelSmall,
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 10.sp,
+                    color = colorScheme.primary.copy(alpha = 0.85f)
+                )
+            }
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            val nextLabel = queue.nextRunAtMs?.let { "Следующий: ${formatEpochMs(it)}" }
-                ?: if (queue.runAttemptCount > 0) "Попытка: ${queue.runAttemptCount}" else ""
-
-            Text(
-                text = nextLabel,
-                style = typography.labelSmall,
-                fontFamily = FontFamily.Monospace,
-                color = colorScheme.onSurfaceVariant
-            )
-
-            if (queue.triggerable) {
-                Row(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(colorScheme.primary.copy(alpha = 0.14f))
-                        .bclick { onTrigger() }
-                        .padding(horizontal = 10.dp, vertical = 5.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.PlayArrow,
-                        contentDescription = null,
-                        tint = colorScheme.primary,
-                        modifier = Modifier.size(14.dp)
-                    )
-                    Spacer(Modifier.width(4.dp))
+        if (expanded) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(shapes.small)
+                    .background(colorScheme.surfaceContainerHighest.copy(alpha = 0.55f))
+                    .padding(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                val technicalLine = buildList {
+                    if (queue.workerClass.isNotBlank()) add(queue.workerClass)
+                    queue.workUuid?.let { add("UUID: $it") }
+                }.joinToString(" • ")
+                if (technicalLine.isNotBlank()) {
                     Text(
-                        text = "Запустить",
+                        text = technicalLine,
                         style = typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colorScheme.primary
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 10.sp,
+                        color = colorScheme.onSurface
                     )
+                }
+
+                if (queue.details.isNotBlank()) {
+                    Text(
+                        text = queue.details,
+                        style = typography.bodySmall,
+                        fontSize = 11.sp,
+                        color = colorScheme.onSurfaceVariant
+                    )
+                }
+
+                if (queue.monitoredTargets.isNotEmpty()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = "Отслеживается",
+                            style = typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 10.sp,
+                            color = colorScheme.primary
+                        )
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            queue.monitoredTargets.forEach { target ->
+                                WorkerMetaChip(text = target, highlighted = true)
+                            }
+                        }
+                    }
+                }
+
+                if (queue.constraints.isNotEmpty() || queue.tags.isNotEmpty()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = "Ограничения и теги",
+                            style = typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 10.sp,
+                            color = colorScheme.secondary
+                        )
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            queue.constraints.forEach { c ->
+                                WorkerMetaChip(text = c, highlighted = false)
+                            }
+                            queue.tags.forEach { tag ->
+                                WorkerMetaChip(text = "#$tag", highlighted = false)
+                            }
+                        }
+                    }
                 }
             }
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun WorkerRunRecordCard(
-    record: WorkerRunRecord
+private fun WorkerMetaChip(
+    text: String,
+    highlighted: Boolean
 ) {
-    var expanded by useState(false)
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(6.dp))
+            .background(
+                if (highlighted) colorScheme.primary.copy(alpha = 0.12f)
+                else colorScheme.surfaceContainerHigh
+            )
+            .padding(horizontal = 7.dp, vertical = 3.dp)
+    ) {
+        Text(
+            text = text,
+            style = typography.labelSmall,
+            fontFamily = FontFamily.Monospace,
+            fontSize = 10.sp,
+            color = if (highlighted) colorScheme.primary else colorScheme.onSurfaceVariant
+        )
+    }
+}
 
-    val statusColor = when (record.status) {
-        WorkerRunStatus.RUNNING -> Color(0xFF3B82F6)
-        WorkerRunStatus.SUCCESS -> Color(0xFF10B981)
-        WorkerRunStatus.WARNING -> Color(0xFFF59E0B)
-        WorkerRunStatus.FAILED -> Color(0xFFEF4444)
-        WorkerRunStatus.SKIPPED -> colorScheme.outline
+@Composable
+private fun WorkerRunRecordItem(record: WorkerRunRecord) {
+    var expanded by useState(false)
+    val isDark = colorScheme.background.luminance() < 0.5f
+
+    val isError = record.status == WorkerRunStatus.FAILED
+    val (badgeBg, badgeFg) = when (record.status) {
+        WorkerRunStatus.RUNNING -> colorScheme.primaryContainer to colorScheme.onPrimaryContainer
+        WorkerRunStatus.SUCCESS -> if (isDark) {
+            Color(0xFF143A26) to Color(0xFF81C784)
+        } else {
+            Color(0xFFE8F5E9) to Color(0xFF2E7D32)
+        }
+        WorkerRunStatus.WARNING -> if (isDark) {
+            Color(0xFF422E12) to Color(0xFFFFB74D)
+        } else {
+            Color(0xFFFFF3E0) to Color(0xFFEF6C00)
+        }
+        WorkerRunStatus.FAILED -> colorScheme.errorContainer to colorScheme.onErrorContainer
+        WorkerRunStatus.SKIPPED -> colorScheme.surfaceContainerHigh to colorScheme.onSurfaceVariant
     }
 
     val durationText = record.finishedAtMs?.let { end ->
         val diff = (end - record.startedAtMs).coerceAtLeast(0L)
         if (diff < 1000L) "$diff мс" else "${diff / 1000}.${(diff % 1000) / 100} с"
-    } ?: "в процессе"
+    } ?: "..."
 
     Column(
         modifier = Modifier
-            .fillMaxWidth()
-            .clip(shapes.medium)
-            .background(colorScheme.surfaceContainerLow)
-            .border(1.dp, statusColor.copy(alpha = 0.25f), shapes.medium)
             .animateContentSize()
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 3.dp)
+            .clip(shapes.medium)
             .bclick(record.details.isNotBlank()) { expanded = !expanded }
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+            .background(
+                if (isError) colorScheme.errorContainer.copy(alpha = 0.25f)
+                else colorScheme.surfaceContainerLow
+            )
+            .padding(horizontal = 12.dp, vertical = 9.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = record.title,
-                style = typography.bodyMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = colorScheme.onSurface,
-                modifier = Modifier.weight(1f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Gap(6)
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(statusColor.copy(alpha = 0.16f))
-                    .padding(horizontal = 8.dp, vertical = 2.dp)
+            Row(
+                modifier = Modifier.weight(1f, fill = false),
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(badgeBg)
+                        .padding(horizontal = 7.dp, vertical = 2.dp)
+                ) {
+                    Text(
+                        text = record.status.name,
+                        color = badgeFg,
+                        style = typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 9.sp
+                    )
+                }
+
+                Gap(8)
+
                 Text(
-                    text = record.status.name,
+                    text = record.trigger,
                     style = typography.labelSmall,
                     fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Bold,
-                    color = statusColor
+                    fontWeight = FontWeight.SemiBold,
+                    color = colorScheme.primary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
+
+            Text(
+                text = "${formatEpochMs(record.startedAtMs, withSeconds = true)} • $durationText",
+                color = colorScheme.onSurfaceVariant.copy(alpha = 0.78f),
+                style = typography.labelSmall,
+                fontSize = 10.sp,
+                fontFamily = FontFamily.Monospace,
+                modifier = Modifier.padding(start = 8.dp)
+            )
         }
 
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            Text(
-                text = formatEpochMs(record.startedAtMs, withSeconds = true),
-                style = typography.labelSmall,
-                fontFamily = FontFamily.Monospace,
-                color = colorScheme.onSurfaceVariant
-            )
-            Text(
-                text = "• ${record.trigger}",
-                style = typography.labelSmall,
-                fontFamily = FontFamily.Monospace,
-                color = colorScheme.primary
-            )
-            Text(
-                text = "• $durationText",
-                style = typography.labelSmall,
-                fontFamily = FontFamily.Monospace,
-                color = colorScheme.onSurfaceVariant
-            )
-        }
+        Gap(4)
 
         Text(
             text = record.summary,
             style = typography.bodySmall,
-            color = colorScheme.onSurface
+            color = colorScheme.onSurface,
+            fontSize = 12.sp,
+            lineHeight = 16.sp,
+            maxLines = if (expanded) Int.MAX_VALUE else 2,
+            overflow = TextOverflow.Ellipsis
         )
 
         if (expanded && record.details.isNotBlank()) {
+            Gap(6)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(shapes.small)
-                    .background(colorScheme.surfaceContainerHighest.copy(alpha = 0.6f))
+                    .background(colorScheme.surfaceContainerHighest.copy(alpha = 0.55f))
                     .padding(8.dp)
             ) {
                 Text(
                     text = record.details,
-                    style = typography.bodySmall.copy(
-                        fontFamily = FontFamily.Monospace,
-                        fontSize = 11.sp
-                    ),
-                    color = colorScheme.onSurfaceVariant
+                    color = colorScheme.onSurfaceVariant,
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 10.sp,
+                    lineHeight = 14.sp
                 )
             }
         }
@@ -444,4 +618,18 @@ private fun formatEpochMs(epochMs: Long, withSeconds: Boolean = false): String {
         "${ldt.hour.pad2()}:${ldt.minute.pad2()}"
     }
     return "$date $time"
+}
+
+private fun formatRelativeTime(targetMs: Long): String {
+    val diffSec = (targetMs - currentTimeMillis()) / 1000L
+    if (diffSec <= 0L) return "скоро"
+    val mins = diffSec / 60L
+    val hours = mins / 60L
+    val days = hours / 24L
+    return when {
+        days > 0 -> "через ${days}д ${hours % 24}ч"
+        hours > 0 -> "через ${hours}ч ${mins % 60}м"
+        mins > 0 -> "через ${mins}м"
+        else -> "через ${diffSec}с"
+    }
 }

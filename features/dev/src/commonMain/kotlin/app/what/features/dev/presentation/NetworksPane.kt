@@ -41,7 +41,9 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme.colorScheme
+import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.MaterialTheme.typography
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
@@ -127,6 +129,12 @@ fun NetworksPane(
             "is:error" to "Только ошибки (4xx, 5xx, обрыв сети)",
             "url:google" to "Явный поиск по вхождению в URL",
             "api/v1" to "Быстрый поиск по части URL"
+        ),
+        quickFilters = listOf(
+            "Ошибки" to "is:error",
+            "2xx" to "is:success",
+            "GET" to "method:GET",
+            "POST" to "method:POST"
         )
     )
 }
@@ -233,12 +241,19 @@ fun NetworkRequestItem(request: NetworkRequest, onClick: () -> Unit) {
     val isPending = request.isPending
     val isStalled = isPending && (currentTimeMillis() - request.requestTime > 60_000)
     
+    val isError = isStalled || request.error != null || (request.statusCode != null && request.statusCode!! >= 400)
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 3.dp)
+            .clip(shapes.medium)
+            .background(
+                if (isError) colorScheme.errorContainer.copy(alpha = 0.25f)
+                else colorScheme.surfaceContainerLow
+            )
             .clickable(onClick = onClick)
-            .background(colorScheme.surface)
-            .padding(horizontal = 16.dp, vertical = 12.dp), // Чуть больше воздуха
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         // 1. Метод (Badge)
@@ -322,25 +337,26 @@ fun NetworkRequestItem(request: NetworkRequest, onClick: () -> Unit) {
 
 @Composable
 fun MethodBadge(method: String) {
-    // Пастельные цвета: Мягкий фон, контрастный текст
+    val isDark = colorScheme.background.luminance() < 0.5f
     val (bgColor, textColor) = when (method.uppercase()) {
-        "GET" -> Color(0xFFD9F9FF) to Color(0xFF1565C0)     // Soft Blue
-        "POST" -> Color(0xFFF3E5F5) to Color(0xFF7B1FA2)    // Soft Purple
-        "PUT" -> Color(0xFFFFF3E0) to Color(0xFFEF6C00)     // Soft Orange
-        "DELETE" -> Color(0xFFFFEBEE) to Color(0xFFC62828)  // Soft Red
-        "PATCH" -> Color(0xFFE0F2F1) to Color(0xFF00695C)   // Soft Teal
-        else -> Color(0xFFF5F5F5) to Color(0xFF616161)      // Grey
+        "GET" -> if (isDark) Color(0xFF15324A) to Color(0xFF64B5F6) else Color(0xFFE3F2FD) to Color(0xFF1565C0)
+        "POST" -> if (isDark) Color(0xFF341E47) to Color(0xFFCE93D8) else Color(0xFFF3E5F5) to Color(0xFF7B1FA2)
+        "PUT" -> if (isDark) Color(0xFF422814) to Color(0xFFFFB74D) else Color(0xFFFFF3E0) to Color(0xFFEF6C00)
+        "DELETE" -> if (isDark) Color(0xFF441A1E) to Color(0xFFEF9A9A) else Color(0xFFFFEBEE) to Color(0xFFC62828)
+        "PATCH" -> if (isDark) Color(0xFF123633) to Color(0xFF80CBC4) else Color(0xFFE0F2F1) to Color(0xFF00695C)
+        else -> colorScheme.surfaceContainerHighest to colorScheme.onSurfaceVariant
     }
-    
+
     Box(
         modifier = Modifier
             .width(48.dp)
-            .background(bgColor, RoundedCornerShape(8.dp))
+            .clip(shapes.small)
+            .background(bgColor)
             .padding(vertical = 4.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = method.take(4), // Обрезаем длинные методы если что
+            text = method.take(4),
             style = typography.labelSmall,
             fontWeight = FontWeight.Bold,
             fontSize = 10.sp,
@@ -349,12 +365,14 @@ fun MethodBadge(method: String) {
     }
 }
 
+@Composable
 fun getStatusTextColor(category: StatusCategory): Color {
+    val isDark = colorScheme.background.luminance() < 0.5f
     return when (category) {
-        StatusCategory.Success -> Color(0xFF2E7D32) // Green
-        StatusCategory.Redirect -> Color(0xFFF57C00) // Orange/Dark Yellow
-        StatusCategory.Error -> Color(0xFFC62828) // Red
-        else -> Color.Gray
+        StatusCategory.Success -> if (isDark) Color(0xFF66BB6A) else Color(0xFF2E7D32)
+        StatusCategory.Redirect -> if (isDark) Color(0xFFFFB74D) else Color(0xFFF57C00)
+        StatusCategory.Error -> colorScheme.error
+        else -> colorScheme.onSurfaceVariant
     }
 }
 

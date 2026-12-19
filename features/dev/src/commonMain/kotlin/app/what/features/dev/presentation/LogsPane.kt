@@ -200,6 +200,12 @@ fun LogsPane(
             "time:hour" to "Логи за последний час",
             "time:today" to "Логи с начала дня",
             "login failed" to "Простой поиск текста в сообщении"
+        ),
+        quickFilters = listOf(
+            "Ошибки" to "is:error",
+            "Warn" to "level:warning",
+            "Info" to "level:info",
+            "5 мин" to "time:5min"
         )
     )
 }
@@ -222,21 +228,15 @@ fun LogItem(logEntry: LogEntry) {
         modifier = Modifier
             .animateContentSize()
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 2.dp)
-            .clip(shapes.small)
+            .padding(horizontal = 12.dp, vertical = 3.dp)
+            .clip(shapes.medium)
             .bclick { setExpanded(!expanded) }
             .background(
-                if (isError) colorScheme.errorContainer.copy(alpha = 0.22f)
+                if (isError) colorScheme.errorContainer.copy(alpha = 0.25f)
                 else colorScheme.surfaceContainerLow,
-                shapes.small
+                shapes.medium
             )
-            .border(
-                1.dp,
-                if (isError) colorScheme.error.copy(alpha = 0.35f)
-                else colorScheme.outlineVariant.copy(alpha = 0.35f),
-                shapes.small
-            )
-            .padding(horizontal = 10.dp, vertical = 6.dp)
+            .padding(horizontal = 12.dp, vertical = 9.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),

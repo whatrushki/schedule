@@ -58,6 +58,7 @@ import io.ktor.http.Url
 import io.ktor.http.takeFrom
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.browser.window
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -74,17 +75,12 @@ class WebInstitutionFactory(
 
     override fun create(): Institution {
         val baseInst = base.create()
-        val customUrls = try {
-            val origin = window.location.origin
-            val path = window.location.pathname.trimEnd('/')
-            listOf("$origin$path/schedule/${metadata.id}")
-        } catch (_: Exception) {
-            emptyList()
-        }
+        // GitHub Pages serves only the Wasm app artifact (actions/deploy-pages@v4), while synced
+        // schedule JSON files live in the gh-pages branch (raw.githubusercontent.com + jsDelivr).
         val cloudClient = CloudScheduleClient(
             institutionId = metadata.id,
             httpClient = httpClient,
-            customBaseUrls = customUrls
+            customBaseUrls = emptyList()
         )
         val liveClient = (baseInst.scheduleService as? AdaptedScheduleService)?.client
         return object : Institution by baseInst {
@@ -104,7 +100,15 @@ class WebInstitutionFactory(
 }
 
 val dataModule = module {
-    single<CoroutineScope> { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
+    single<CoroutineScope> {
+        val exceptionHandler = CoroutineExceptionHandler { _, throwable ->
+            Auditor.warn(
+                buildTag(LogScope.CORE, LogCat.NET),
+                "[WebScope] Uncaught coroutine error: ${throwable::class.simpleName}: ${throwable.message}"
+            )
+        }
+        CoroutineScope(SupervisorJob() + Dispatchers.Default + exceptionHandler)
+    }
 
     single<KeyValueStorage> { WasmKeyValueStorage() }
     single { AppValues(get<KeyValueStorage>()) } bind PreferenceStorage::class
@@ -152,7 +156,7 @@ val dataModule = module {
             override fun isConnected(): Boolean {
                 return try {
                     window.navigator.onLine
-                } catch (_: Exception) {
+                } catch (_: Throwable) {
                     true
                 }
             }
@@ -214,6 +218,13 @@ val dataModule = module {
                 }
 
                 val currentUrl = context.url.buildString()
+                if (currentUrl.contains("raw.githubusercontent.com", ignoreCase = true)) {
+                    // Strip headers that force a CORS OPTIONS preflight (GitHub raw replies 403).
+                    context.headers.remove("If-None-Match")
+                    context.headers.remove("If-Modified-Since")
+                    context.headers.remove("Cache-Control")
+                    context.headers.remove("Pragma")
+                }
                 if (shouldBypassProxy(currentUrl)) {
                     return@intercept
                 }
@@ -244,12 +255,12 @@ val dataModule = module {
 private fun shouldBypassProxy(url: String): Boolean {
     val host = try {
         Url(url).host.lowercase()
-    } catch (_: Exception) {
+    } catch (_: Throwable) {
         return false
     }
     val originHost = try {
         window.location.hostname.lowercase()
-    } catch (_: Exception) {
+    } catch (_: Throwable) {
         ""
     }
     return (originHost.isNotEmpty() && host == originHost) ||
