@@ -765,7 +765,7 @@
                 "subject": "пр Метрология и основы взаимозаменяемости",
                 "otUnits": [
                     {
-                        "teacher": "Кошлякова И. Г.",
+                        "teacher": "Мирный В. И.",
                         "group": "УП21",
                         "room": "465а",
                         "additional": "1",
@@ -773,7 +773,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Мирный В. И.",
+                        "teacher": "Кошлякова И. Г.",
                         "group": "УП21",
                         "room": "465а",
                         "additional": "1",
@@ -782,7 +782,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -813,7 +813,7 @@
                 "subject": "лек Метрология и основы взаимозаменяемости",
                 "otUnits": [
                     {
-                        "teacher": "Кошлякова И. Г.",
+                        "teacher": "Степанов М. С.",
                         "group": "УП21",
                         "room": "432",
                         "additional": "8",
@@ -821,7 +821,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Степанов М. С.",
+                        "teacher": "Кошлякова И. Г.",
                         "group": "УП21",
                         "room": "432",
                         "additional": "8",
@@ -830,7 +830,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": [
                     "УМТ21"
                 ]
@@ -1608,26 +1608,26 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лек Физика",
+                "subject": "лек Физика, п/г 1",
                 "otUnits": [
                     {
+                        "teacher": "Бажин И. В.",
+                        "group": "УП21",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Бажин И. В.",
+                        "group": "УП21",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
                         "teacher": "Благин А. В.",
-                        "group": "УП21",
-                        "room": "421",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Бажин И. В.",
-                        "group": "УП21",
-                        "room": "421",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Бажин И. В.",
                         "group": "УП21",
                         "room": "421",
                         "additional": "1",
@@ -1636,7 +1636,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": [
                     "УМТ21",
                     "УНИ21",
@@ -2755,7 +2755,7 @@
                 "subject": "лаб Электротехника, п/г 2",
                 "otUnits": [
                     {
-                        "teacher": "Обоймова С. П.",
+                        "teacher": "Гудскова С. М.",
                         "group": "УП21",
                         "room": "289",
                         "additional": "1",
@@ -2764,7 +2764,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -3114,6 +3114,56 @@
         "lessons": [
             {
                 "date": "2026-10-26",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Прикладная механика",
+                "otUnits": [
+                    {
+                        "teacher": "Лесняк О. Н.",
+                        "group": "УП21",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-10-26",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Прикладная механика, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Лесняк О. Н.",
+                        "group": "УП21",
+                        "room": "105",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Савченко К. В.",
+                        "group": "УП21",
+                        "room": "470",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-26",
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
@@ -3142,6 +3192,455 @@
                     "УНЭ21",
                     "УТС21",
                     "УЭМ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-10-27",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-27",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Права человека",
+                "otUnits": [
+                    {
+                        "teacher": "Шумилина А. Б.",
+                        "group": "УП21",
+                        "room": "238",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УТС21"
+                ]
+            },
+            {
+                "date": "2026-10-27",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Прикладная механика",
+                "otUnits": [
+                    {
+                        "teacher": "Лесняк О. Н.",
+                        "group": "УП21",
+                        "room": "215",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-27",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "333",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-28",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-28",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "427а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-28",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Экология",
+                "otUnits": [
+                    {
+                        "teacher": "Лазуренко Р. Р.",
+                        "group": "УП21",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-28",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Благин А. В.",
+                        "group": "УП21",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УНИ21",
+                    "УНЭ21"
+                ]
+            },
+            {
+                "date": "2026-10-28",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Фисунова Е. И.",
+                        "group": "УП21",
+                        "room": "261",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-29",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-29",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Экология",
+                "otUnits": [
+                    {
+                        "teacher": "Лазуренко Р. Р.",
+                        "group": "УП21",
+                        "room": "226",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-10-29",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Вишневецкий В. Б.",
+                        "group": "УП21",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-10-29",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Благин А. В.",
+                        "group": "УП21",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УНИ21",
+                    "УНЭ21"
+                ]
+            },
+            {
+                "date": "2026-10-29",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "402",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УМФ21"
+                ]
+            },
+            {
+                "date": "2026-10-29",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Фисунова Е. И.",
+                        "group": "УП21",
+                        "room": "213",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Хомич И. М.",
+                        "group": "УП21",
+                        "room": "140",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АБ11"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-10-30",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-30",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Хомич И. М.",
+                        "group": "УП21",
+                        "room": "333",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Фисунова Е. И.",
+                        "group": "УП21",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-10-30",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Вишневецкий В. Б.",
+                        "group": "УП21",
+                        "room": "257",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "375",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УМФ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-10-31",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-31",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "367",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-31",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Технологическое предпринимательство",
+                "otUnits": [
+                    {
+                        "teacher": "Киященко Т. А.",
+                        "group": "УП21",
+                        "room": "510",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УА21",
+                    "УА22",
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-10-31",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Метрология и основы взаимозаменяемости",
+                "otUnits": [
+                    {
+                        "teacher": "Кошлякова И. Г.",
+                        "group": "УП21",
+                        "room": "606",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
                 ]
             }
         ]
@@ -3181,6 +3680,292 @@
                     "УТС21",
                     "УЭМ21"
                 ]
+            },
+            {
+                "date": "2026-11-02",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Права человека",
+                "otUnits": [
+                    {
+                        "teacher": "Шумилина А. Б.",
+                        "group": "УП21",
+                        "room": "238",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УТС21"
+                ]
+            },
+            {
+                "date": "2026-11-02",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Фисунова Е. И.",
+                        "group": "УП21",
+                        "room": "320",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-03",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-03",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "432",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-03",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Метрология и основы взаимозаменяемости",
+                "otUnits": [
+                    {
+                        "teacher": "Кошлякова И. Г.",
+                        "group": "УП21",
+                        "room": "224",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-11-03",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "427а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-05",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-05",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Физика, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Россинская С. А.",
+                        "group": "УП21",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Метрология и основы взаимозаменяемости",
+                "otUnits": [
+                    {
+                        "teacher": "Кошлякова И. Г.",
+                        "group": "УП21",
+                        "room": "432",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-05",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Технологическое предпринимательство",
+                "otUnits": [
+                    {
+                        "teacher": "Киященко Т. А.",
+                        "group": "УП21",
+                        "room": "208",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УА21",
+                    "УА22",
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-11-05",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Персональный имидж и карьерный менеджмент",
+                "otUnits": [
+                    {
+                        "teacher": "Хан Р. С.",
+                        "group": "УП21",
+                        "room": "283",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УМФ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-06",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-06",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Права человека",
+                "otUnits": [
+                    {
+                        "teacher": "Шумилина А. Б.",
+                        "group": "УП21",
+                        "room": "171",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-06",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Фисунова Е. И.",
+                        "group": "УП21",
+                        "room": "220в",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Хомич И. М.",
+                        "group": "УП21",
+                        "room": "021",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-06",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Вишневецкий В. Б.",
+                        "group": "УП21",
+                        "room": "289",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -3210,6 +3995,14 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Лесняк О. Н.",
+                        "group": "УП21",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -3230,6 +4023,22 @@
                         "group": "УП21",
                         "room": "536",
                         "additional": "",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Савченко К. В.",
+                        "group": "УП21",
+                        "room": "535",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лесняк О. Н.",
+                        "group": "УП21",
+                        "room": "528",
+                        "additional": "8",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -3277,6 +4086,51 @@
                     "УТС21",
                     "УЭМ21"
                 ]
+            },
+            {
+                "date": "2026-11-09",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Экология",
+                "otUnits": [
+                    {
+                        "teacher": "Лазуренко Р. Р.",
+                        "group": "УП21",
+                        "room": "224",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-11-09",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Права человека",
+                "otUnits": [
+                    {
+                        "teacher": "Шумилина А. Б.",
+                        "group": "УП21",
+                        "room": "302",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УТС21"
+                ]
             }
         ]
     },
@@ -3284,6 +4138,54 @@
         "date": "2026-11-10",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-10",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физика, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "436",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Россинская С. А.",
+                        "group": "УП21",
+                        "room": "436",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-10",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "333",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-11-10",
                 "number": 4,
@@ -3306,11 +4208,349 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Лесняк О. Н.",
+                        "group": "УП21",
+                        "room": "367",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
                 "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-11",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-11",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "427а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-11",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Экология",
+                "otUnits": [
+                    {
+                        "teacher": "Лазуренко Р. Р.",
+                        "group": "УП21",
+                        "room": "226",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-11",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Благин А. В.",
+                        "group": "УП21",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УНИ21",
+                    "УНЭ21"
+                ]
+            },
+            {
+                "date": "2026-11-11",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Фисунова Е. И.",
+                        "group": "УП21",
+                        "room": "261",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-12",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Вишневецкий В. Б.",
+                        "group": "УП21",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-11-12",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Благин А. В.",
+                        "group": "УП21",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УНИ21",
+                    "УНЭ21"
+                ]
+            },
+            {
+                "date": "2026-11-12",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "402",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УМФ21"
+                ]
+            },
+            {
+                "date": "2026-11-12",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Хомич И. М.",
+                        "group": "УП21",
+                        "room": "140",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-13",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-13",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Фисунова Е. И.",
+                        "group": "УП21",
+                        "room": "333",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Фисунова Е. И.",
+                        "group": "УП21",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-11-13",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Вишневецкий В. Б.",
+                        "group": "УП21",
+                        "room": "257",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Кузнецова М. В.",
+                        "group": "УП21",
+                        "room": "322",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УЛ21",
+                    "УМТ21",
+                    "УНЭ21",
+                    "УЭМ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-14",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-14",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Технологическое предпринимательство",
+                "otUnits": [
+                    {
+                        "teacher": "Киященко Т. А.",
+                        "group": "УП21",
+                        "room": "810",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УА21",
+                    "УА22",
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-11-14",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Метрология и основы взаимозаменяемости",
+                "otUnits": [
+                    {
+                        "teacher": "Кошлякова И. Г.",
+                        "group": "УП21",
+                        "room": "606",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
             }
         ]
     },
@@ -3349,6 +4589,31 @@
                     "УТС21",
                     "УЭМ21"
                 ]
+            },
+            {
+                "date": "2026-11-16",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Кузнецова М. В.",
+                        "group": "УП21",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УЛ21",
+                    "УМТ21",
+                    "УНЭ21",
+                    "УЭМ21"
+                ]
             }
         ]
     },
@@ -3356,6 +4621,26 @@
         "date": "2026-11-17",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-17",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "502",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-11-17",
                 "number": 3,
@@ -3396,6 +4681,54 @@
         "lessons": [
             {
                 "date": "2026-11-18",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-18",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физика, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Россинская С. А.",
+                        "group": "УП21",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-18",
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
@@ -3416,6 +4749,14 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Благин А. В.",
+                        "group": "УП21",
+                        "room": "384",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -3424,6 +4765,152 @@
                     "УМТ21",
                     "УНИ21",
                     "УНЭ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-19",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Права человека",
+                "otUnits": [
+                    {
+                        "teacher": "Шумилина А. Б.",
+                        "group": "УП21",
+                        "room": "290",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-19",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Метрология и основы взаимозаменяемости",
+                "otUnits": [
+                    {
+                        "teacher": "Кошлякова И. Г.",
+                        "group": "УП21",
+                        "room": "431",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-19",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "410",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-19",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "302",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УМФ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-20",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-20",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Вишневецкий В. Б.",
+                        "group": "УП21",
+                        "room": "289",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-21",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-21",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Кузнецова М. В.",
+                        "group": "УП21",
+                        "room": "426",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УЛ21",
+                    "УМТ21",
+                    "УНЭ21",
+                    "УЭМ21"
                 ]
             }
         ]
@@ -3454,6 +4941,14 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Лесняк О. Н.",
+                        "group": "УП21",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -3471,6 +4966,22 @@
                 "otUnits": [
                     {
                         "teacher": "Камышанов А. И.",
+                        "group": "УП21",
+                        "room": "143",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Савченко К. В.",
+                        "group": "УП21",
+                        "room": "528",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лесняк О. Н.",
                         "group": "УП21",
                         "room": "143",
                         "additional": "1",
@@ -3530,6 +5041,29 @@
         "lessons": [
             {
                 "date": "2026-11-24",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Права человека",
+                "otUnits": [
+                    {
+                        "teacher": "Шумилина А. Б.",
+                        "group": "УП21",
+                        "room": "238",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УТС21"
+                ]
+            },
+            {
+                "date": "2026-11-24",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
@@ -3550,10 +5084,66 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Лесняк О. Н.",
+                        "group": "УП21",
+                        "room": "215",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-24",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "546",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-24",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Физика, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Россинская С. А.",
+                        "group": "УП21",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -3562,6 +5152,46 @@
         "date": "2026-11-25",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-25",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "427а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-25",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Экология",
+                "otUnits": [
+                    {
+                        "teacher": "Лазуренко Р. Р.",
+                        "group": "УП21",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-11-25",
                 "number": 3,
@@ -3579,6 +5209,14 @@
                     },
                     {
                         "teacher": "Дымов-Иванов В. В.",
+                        "group": "УП21",
+                        "room": "410",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Благин А. В.",
                         "group": "УП21",
                         "room": "410",
                         "additional": "1",
@@ -3602,6 +5240,50 @@
         "lessons": [
             {
                 "date": "2026-11-26",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Экология",
+                "otUnits": [
+                    {
+                        "teacher": "Лазуренко Р. Р.",
+                        "group": "УП21",
+                        "room": "226",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-11-26",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Вишневецкий В. Б.",
+                        "group": "УП21",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-11-26",
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
@@ -3622,6 +5304,14 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Благин А. В.",
+                        "group": "УП21",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -3631,6 +5321,148 @@
                     "УНИ21",
                     "УНЭ21"
                 ]
+            },
+            {
+                "date": "2026-11-26",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "402",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УМФ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-27",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-27",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Хомич И. М.",
+                        "group": "УП21",
+                        "room": "333",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-27",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Фисунова Е. И.",
+                        "group": "УП21",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-11-27",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Вишневецкий В. Б.",
+                        "group": "УП21",
+                        "room": "257",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-27",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Метрология и основы взаимозаменяемости",
+                "otUnits": [
+                    {
+                        "teacher": "Кошлякова И. Г.",
+                        "group": "УП21",
+                        "room": "460",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-28",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-28",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Персональный имидж и карьерный менеджмент",
+                "otUnits": [
+                    {
+                        "teacher": "Хан Р. С.",
+                        "group": "УП21",
+                        "room": "507",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УМФ21"
+                ]
             }
         ]
     },
@@ -3638,6 +5470,46 @@
         "date": "2026-11-30",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-30",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Метрология и основы взаимозаменяемости",
+                "otUnits": [
+                    {
+                        "teacher": "Кошлякова И. Г.",
+                        "group": "УП21",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-30",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Права человека",
+                "otUnits": [
+                    {
+                        "teacher": "Шумилина А. Б.",
+                        "group": "УП21",
+                        "room": "465а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-11-30",
                 "number": 3,
@@ -3677,6 +5549,274 @@
                     "УТС21",
                     "УЭМ21"
                 ]
+            },
+            {
+                "date": "2026-11-30",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "427а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-30",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Кузнецова М. В.",
+                        "group": "УП21",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УЛ21",
+                    "УМТ21",
+                    "УНЭ21",
+                    "УЭМ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-01",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-01",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Прикладная механика",
+                "otUnits": [
+                    {
+                        "teacher": "Лесняк О. Н.",
+                        "group": "УП21",
+                        "room": "367",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-01",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-02",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-02",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Метрология и основы взаимозаменяемости",
+                "otUnits": [
+                    {
+                        "teacher": "Кошлякова И. Г.",
+                        "group": "УП21",
+                        "room": "420",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-03",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-03",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Права человека",
+                "otUnits": [
+                    {
+                        "teacher": "Шумилина А. Б.",
+                        "group": "УП21",
+                        "room": "367",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-03",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Метрология и основы взаимозаменяемости",
+                "otUnits": [
+                    {
+                        "teacher": "Кошлякова И. Г.",
+                        "group": "УП21",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-03",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Благин А. В.",
+                        "group": "УП21",
+                        "room": "283",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УНИ21",
+                    "УНЭ21"
+                ]
+            },
+            {
+                "date": "2026-12-03",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Физика, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "438",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Россинская С. А.",
+                        "group": "УП21",
+                        "room": "438",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-03",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Кузнецова М. В.",
+                        "group": "УП21",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УЛ21",
+                    "УМТ21",
+                    "УНЭ21",
+                    "УЭМ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-04",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-04",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Вишневецкий В. Б.",
+                        "group": "УП21",
+                        "room": "289",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -3684,6 +5824,56 @@
         "date": "2026-12-07",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-07",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Прикладная механика",
+                "otUnits": [
+                    {
+                        "teacher": "Лесняк О. Н.",
+                        "group": "УП21",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-12-07",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Прикладная механика, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Лесняк О. Н.",
+                        "group": "УП21",
+                        "room": "498",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Савченко К. В.",
+                        "group": "УП21",
+                        "room": "338",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-07",
                 "number": 3,
@@ -3723,6 +5913,367 @@
                     "УТС21",
                     "УЭМ21"
                 ]
+            },
+            {
+                "date": "2026-12-07",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Экология",
+                "otUnits": [
+                    {
+                        "teacher": "Лазуренко Р. Р.",
+                        "group": "УП21",
+                        "room": "224",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-12-07",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Права человека",
+                "otUnits": [
+                    {
+                        "teacher": "Шумилина А. Б.",
+                        "group": "УП21",
+                        "room": "302",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УТС21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-08",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "171",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-08",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физика, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Россинская С. А.",
+                        "group": "УП21",
+                        "room": "436",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "436",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-08",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "546",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-08",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Прикладная механика",
+                "otUnits": [
+                    {
+                        "teacher": "Лесняк О. Н.",
+                        "group": "УП21",
+                        "room": "427а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-09",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-09",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Экология",
+                "otUnits": [
+                    {
+                        "teacher": "Лазуренко Р. Р.",
+                        "group": "УП21",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-09",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Благин А. В.",
+                        "group": "УП21",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УНИ21",
+                    "УНЭ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-10",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-10",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Благин А. В.",
+                        "group": "УП21",
+                        "room": "460",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УНИ21",
+                    "УНЭ21"
+                ]
+            },
+            {
+                "date": "2026-12-10",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "402",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УМФ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-11",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Хомич И. М.",
+                        "group": "УП21",
+                        "room": "333",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Фисунова Е. И.",
+                        "group": "УП21",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-12-11",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Вишневецкий В. Б.",
+                        "group": "УП21",
+                        "room": "257",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Кузнецова М. В.",
+                        "group": "УП21",
+                        "room": "322",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УЛ21",
+                    "УМТ21",
+                    "УНЭ21",
+                    "УЭМ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-12",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Права человека",
+                "otUnits": [
+                    {
+                        "teacher": "Шумилина А. Б.",
+                        "group": "УП21",
+                        "room": "367",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -3769,6 +6320,370 @@
                     "УТС21",
                     "УЭМ21"
                 ]
+            },
+            {
+                "date": "2026-12-14",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "402",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-14",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Кузнецова М. В.",
+                        "group": "УП21",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УЛ21",
+                    "УМТ21",
+                    "УНЭ21",
+                    "УЭМ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-16",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-16",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Метрология и основы взаимозаменяемости",
+                "otUnits": [
+                    {
+                        "teacher": "Кошлякова И. Г.",
+                        "group": "УП21",
+                        "room": "412",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Метрология и основы взаимозаменяемости",
+                "otUnits": [
+                    {
+                        "teacher": "Кошлякова И. Г.",
+                        "group": "УП21",
+                        "room": "019",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-17",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-17",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Права человека",
+                "otUnits": [
+                    {
+                        "teacher": "Шумилина А. Б.",
+                        "group": "УП21",
+                        "room": "319а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Метрология и основы взаимозаменяемости",
+                "otUnits": [
+                    {
+                        "teacher": "Кошлякова И. Г.",
+                        "group": "УП21",
+                        "room": "105",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Вишневецкий В. Б.",
+                        "group": "УП21",
+                        "room": "289",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Физика, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Россинская С. А.",
+                        "group": "УП21",
+                        "room": "438",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Гордикова П. В.",
+                        "group": "УП21",
+                        "room": "438",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Фисунова Е. И.",
+                        "group": "УП21",
+                        "room": "336",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-18",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-18",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Персональный имидж и карьерный менеджмент",
+                "otUnits": [
+                    {
+                        "teacher": "Хан Р. С.",
+                        "group": "УП21",
+                        "room": "507",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21",
+                    "УМФ21"
+                ]
+            },
+            {
+                "date": "2026-12-18",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "193б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Электротехника",
+                "otUnits": [
+                    {
+                        "teacher": "Вишневецкий В. Б.",
+                        "group": "УП21",
+                        "room": "289",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-19",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Экология",
+                "otUnits": [
+                    {
+                        "teacher": "Лазуренко Р. Р.",
+                        "group": "УП21",
+                        "room": "507",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УМТ21"
+                ]
+            },
+            {
+                "date": "2026-12-19",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Лысак И. В.",
+                        "group": "УП21",
+                        "room": "402",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Персональный имидж и карьерный менеджмент",
+                "otUnits": [
+                    {
+                        "teacher": "Хан Р. С.",
+                        "group": "УП21",
+                        "room": "227",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Метрология и основы взаимозаменяемости",
+                "otUnits": [
+                    {
+                        "teacher": "Кошлякова И. Г.",
+                        "group": "УП21",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },

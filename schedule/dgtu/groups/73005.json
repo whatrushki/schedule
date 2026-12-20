@@ -1220,10 +1220,10 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "лек Электроника и схемотехника",
+                "subject": "лек Электроника и схемотехника, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Приходько Г. И.",
+                        "teacher": "Ибадов Р. Р.",
                         "group": "ВКБ24",
                         "room": "470",
                         "additional": "1",
@@ -1231,7 +1231,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Ибадов Р. Р.",
+                        "teacher": "Приходько Г. И.",
                         "group": "ВКБ24",
                         "room": "470",
                         "additional": "1",
@@ -1240,7 +1240,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -2165,7 +2165,7 @@
                 "subject": "лаб Безопасность жизнедеятельности, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Хлебунов С. А.",
+                        "teacher": "Упырь А. В.",
                         "group": "ВКБ24",
                         "room": "211",
                         "additional": "1",
@@ -2182,7 +2182,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             }
         ]
@@ -2354,26 +2354,26 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Безопасность жизнедеятельности",
+                "subject": "пр Безопасность жизнедеятельности, п/г 1",
                 "otUnits": [
                     {
+                        "teacher": "Черемисин А. И.",
+                        "group": "ВКБ24",
+                        "room": "015",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Черемисин А. И.",
+                        "group": "ВКБ24",
+                        "room": "015",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
                         "teacher": "Хлебунов С. А.",
-                        "group": "ВКБ24",
-                        "room": "015",
-                        "additional": "8",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Черемисин А. И.",
-                        "group": "ВКБ24",
-                        "room": "015",
-                        "additional": "8",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Черемисин А. И.",
                         "group": "ВКБ24",
                         "room": "015",
                         "additional": "8",
@@ -2382,7 +2382,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -2960,16 +2960,192 @@
         ]
     },
     {
+        "date": "2026-10-26",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-26",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "292",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-10-26",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "218а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-26",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "322",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-10-27",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-27",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "353",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-10-27",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "436",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-10-27",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "лаб Основы информационной безопасности",
+                "otUnits": [
+                    {
+                        "teacher": "Молодцова А. И.",
+                        "group": "ВКБ24",
+                        "room": "424",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-10-28",
         "scheduleType": "COMMON",
         "lessons": [
             {
                 "date": "2026-10-28",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "292",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-10-28",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Общая физическая подготовка",
+                "subject": "пр Безопасность жизнедеятельности",
                 "otUnits": [
+                    {
+                        "teacher": "Хлебунов С. А.",
+                        "group": "ВКБ24",
+                        "room": "407",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Корбан А. Н.",
                         "group": "ВКБ24",
@@ -3006,6 +3182,356 @@
                     "ВПР23",
                     "ВПР24"
                 ]
+            },
+            {
+                "date": "2026-10-28",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-28",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "313",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-29",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-29",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-29",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "363",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-29",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лек Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Хлебунов С. А.",
+                        "group": "ВКБ24",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-10-30",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-30",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Электроника и схемотехника, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Девяткин А. К.",
+                        "group": "ВКБ24",
+                        "room": "605",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "448",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-31",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-31",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Основы информационной безопасности",
+                "otUnits": [
+                    {
+                        "teacher": "Трубников А. Н.",
+                        "group": "ВКБ24",
+                        "room": "384",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-10-31",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Богданец Д. А.",
+                        "group": "ВКБ24",
+                        "room": "317",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-02",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-02",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "292",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-02",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-02",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "282",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-02",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Электроника и схемотехника, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Девяткин А. К.",
+                        "group": "ВКБ24",
+                        "room": "305",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "305",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-03",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-03",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "105",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-03",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Богданец Д. А.",
+                        "group": "ВКБ24",
+                        "room": "478",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -3035,11 +3561,363 @@
                         "additional": "8",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Хлебунов С. А.",
+                        "group": "ВКБ24",
+                        "room": "217",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-11-05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "374",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-05",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Основы информационной безопасности",
+                "otUnits": [
+                    {
+                        "teacher": "Молодцова А. И.",
+                        "group": "ВКБ24",
+                        "room": "333",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-05",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "208",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-06",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-06",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "289",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-06",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-06",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Богданец Д. А.",
+                        "group": "ВКБ24",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-07",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-07",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "292",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-07",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Позднышева Е. Е.",
+                        "group": "ВКБ24",
+                        "room": "384",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-07",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "105",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-09",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-09",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "218а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-09",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "105",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-09",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "322",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-10",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-10",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "330",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-10",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "353",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-10",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "436",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
             }
         ]
     },
@@ -3047,6 +3925,28 @@
         "date": "2026-11-11",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-11",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "292",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
             {
                 "date": "2026-11-11",
                 "number": 2,
@@ -3098,6 +3998,368 @@
                     "ВПР23",
                     "ВПР24"
                 ]
+            },
+            {
+                "date": "2026-11-11",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-11",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "292",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-12",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Хлебунов С. А.",
+                        "group": "ВКБ24",
+                        "room": "322",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-12",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Основы информационной безопасности",
+                "otUnits": [
+                    {
+                        "teacher": "Молодцова А. И.",
+                        "group": "ВКБ24",
+                        "room": "424",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-12",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-12",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "363",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-12",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Хлебунов С. А.",
+                        "group": "ВКБ24",
+                        "room": "224",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-13",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-13",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "351",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "416",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "325",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-14",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-14",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Основы информационной безопасности",
+                "otUnits": [
+                    {
+                        "teacher": "Трубников А. Н.",
+                        "group": "ВКБ24",
+                        "room": "384",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-16",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-16",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "123",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-16",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-16",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "319",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-17",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-17",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-17",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Богданец Д. А.",
+                        "group": "ВКБ24",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -3160,16 +4422,396 @@
         ]
     },
     {
+        "date": "2026-11-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-19",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Хлебунов С. А.",
+                        "group": "ВКБ24",
+                        "room": "217",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-19",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "016",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-19",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "402",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-20",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-20",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "398",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-20",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-20",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Богданец Д. А.",
+                        "group": "ВКБ24",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-21",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-21",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Позднышева Е. Е.",
+                        "group": "ВКБ24",
+                        "room": "105",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-21",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "224",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-21",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лаб Основы информационной безопасности",
+                "otUnits": [
+                    {
+                        "teacher": "Молодцова А. И.",
+                        "group": "ВКБ24",
+                        "room": "109",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-23",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-23",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "292",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-23",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-23",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "322",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-24",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-24",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "353",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-24",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "436",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-24",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "лаб Основы информационной безопасности",
+                "otUnits": [
+                    {
+                        "teacher": "Молодцова А. И.",
+                        "group": "ВКБ24",
+                        "room": "218а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-11-25",
         "scheduleType": "COMMON",
         "lessons": [
             {
                 "date": "2026-11-25",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "292",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-25",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Общая физическая подготовка",
+                "subject": "пр Безопасность жизнедеятельности",
                 "otUnits": [
+                    {
+                        "teacher": "Хлебунов С. А.",
+                        "group": "ВКБ24",
+                        "room": "226",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Корбан А. Н.",
                         "group": "ВКБ24",
@@ -3214,6 +4856,366 @@
                     "ВПР23",
                     "ВПР24"
                 ]
+            },
+            {
+                "date": "2026-11-25",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-25",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "313",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-26",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-26",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Позднышева Е. Е.",
+                        "group": "ВКБ24",
+                        "room": "492",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-26",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "130",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-26",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-26",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "343",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-27",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-27",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Электроника и схемотехника, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Девяткин А. К.",
+                        "group": "ВКБ24",
+                        "room": "605",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-27",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "261",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-28",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-28",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Основы информационной безопасности",
+                "otUnits": [
+                    {
+                        "teacher": "Трубников А. Н.",
+                        "group": "ВКБ24",
+                        "room": "384",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-28",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Хлебунов С. А.",
+                        "group": "ВКБ24",
+                        "room": "302",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-30",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "123",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-30",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-30",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "123",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-11-30",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Холодова О. М.",
+                        "group": "ВКБ24",
+                        "room": "218а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-01",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-01",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "378",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-01",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Богданец Д. А.",
+                        "group": "ВКБ24",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -3287,6 +5289,14 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "358",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -3302,6 +5312,14 @@
                 "otUnits": [
                     {
                         "teacher": "Матвеева О. А.",
+                        "group": "ВКБ24",
+                        "room": "398",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Круглянина А. Р.",
                         "group": "ВКБ24",
                         "room": "398",
                         "additional": "1",
@@ -3327,6 +5345,14 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "362",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -3336,9 +5362,191 @@
         ]
     },
     {
+        "date": "2026-12-03",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-03",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Основы информационной безопасности",
+                "otUnits": [
+                    {
+                        "teacher": "Молодцова А. И.",
+                        "group": "ВКБ24",
+                        "room": "362",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-03",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "362",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-03",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "219",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-04",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-04",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "333",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-04",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "458",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-12-04",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Богданец Д. А.",
+                        "group": "ВКБ24",
+                        "room": "319",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-12-05",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-05",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Основы информационной безопасности",
+                "otUnits": [
+                    {
+                        "teacher": "Трубников А. Н.",
+                        "group": "ВКБ24",
+                        "room": "384",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-12-05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Позднышева Е. Е.",
+                        "group": "ВКБ24",
+                        "room": "123",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
             {
                 "date": "2026-12-05",
                 "number": 4,
@@ -3353,11 +5561,181 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "383б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-12-05",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "224",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-07",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-07",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-07",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "105",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-12-07",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "322",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-08",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "218а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-08",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "330",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-08",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "353",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
             }
         ]
     },
@@ -3365,6 +5743,28 @@
         "date": "2026-12-09",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-09",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "292",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
             {
                 "date": "2026-12-09",
                 "number": 2,
@@ -3416,6 +5816,462 @@
                     "ВПР23",
                     "ВПР24"
                 ]
+            },
+            {
+                "date": "2026-12-09",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "238",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-09",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "402",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-10",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-10",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Хлебунов С. А.",
+                        "group": "ВКБ24",
+                        "room": "224",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-12-10",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Хлебунов С. А.",
+                        "group": "ВКБ24",
+                        "room": "231",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "424",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-11",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-12-11",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "257",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "498",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "470",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-12",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Основы информационной безопасности",
+                "otUnits": [
+                    {
+                        "teacher": "Трубников А. Н.",
+                        "group": "ВКБ24",
+                        "room": "384",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ21",
+                    "ВКБ22",
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-12-12",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Основы информационной безопасности",
+                "otUnits": [
+                    {
+                        "teacher": "Молодцова А. И.",
+                        "group": "ВКБ24",
+                        "room": "424",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "424",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Позднышева Е. Е.",
+                        "group": "ВКБ24",
+                        "room": "292",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-14",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-14",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "123",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-12-14",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Хлебунов С. А.",
+                        "group": "ВКБ24",
+                        "room": "402",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Павликов А. В.",
+                        "group": "ВКБ24",
+                        "room": "226",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-14",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Рябых Г. Ю.",
+                        "group": "ВКБ24",
+                        "room": "123",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-12-14",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "362",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-15",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-15",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "130",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Богданец Д. А.",
+                        "group": "ВКБ24",
+                        "room": "130",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "438",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -3474,6 +6330,330 @@
                     "ВПР23",
                     "ВПР24"
                 ]
+            },
+            {
+                "date": "2026-12-16",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "388",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "388",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Физика",
+                "otUnits": [
+                    {
+                        "teacher": "Ершов И. В.",
+                        "group": "ВКБ24",
+                        "room": "413",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-17",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-17",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Позднышева Е. Е.",
+                        "group": "ВКБ24",
+                        "room": "292",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-12-17",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "130",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Тазаян А. Б.",
+                        "group": "ВКБ24",
+                        "room": "231",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "330",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "416",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-18",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-18",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "333",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Математический анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ермилова О. В.",
+                        "group": "ВКБ24",
+                        "room": "219",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ИПБП11"
+                ]
+            },
+            {
+                "date": "2026-12-18",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Теория вероятностей и математическая статистика",
+                "otUnits": [
+                    {
+                        "teacher": "Богданец Д. А.",
+                        "group": "ВКБ24",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-19",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Позднышева Е. Е.",
+                        "group": "ВКБ24",
+                        "room": "123",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ23"
+                ]
+            },
+            {
+                "date": "2026-12-19",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "402",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Языки программирования",
+                "otUnits": [
+                    {
+                        "teacher": "Круглянина А. Р.",
+                        "group": "ВКБ24",
+                        "room": "358",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Электроника и схемотехника",
+                "otUnits": [
+                    {
+                        "teacher": "Приходько Г. И.",
+                        "group": "ВКБ24",
+                        "room": "303",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },

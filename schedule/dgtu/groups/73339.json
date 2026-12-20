@@ -157,26 +157,26 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "пр Иностранный язык (английский)",
+                "subject": "пр Иностранный язык (английский), п/г 1",
                 "otUnits": [
                     {
+                        "teacher": "Рец Д. С.",
+                        "group": "ВКБ12",
+                        "room": "424",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Рец Д. С.",
+                        "group": "ВКБ12",
+                        "room": "424",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
                         "teacher": "Тимашова М. В.",
-                        "group": "ВКБ12",
-                        "room": "424",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Рец Д. С.",
-                        "group": "ВКБ12",
-                        "room": "424",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Рец Д. С.",
                         "group": "ВКБ12",
                         "room": "424",
                         "additional": "1",
@@ -185,7 +185,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -586,6 +586,14 @@
                         "subject": null
                     },
                     {
+                        "teacher": "Полковник4",
+                        "group": "ВКБ12",
+                        "room": "204",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
                         "teacher": "Полковник2",
                         "group": "ВКБ12",
                         "room": "201/1",
@@ -597,14 +605,6 @@
                         "teacher": "Полковник3",
                         "group": "ВКБ12",
                         "room": "214",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Полковник4",
-                        "group": "ВКБ12",
-                        "room": "204",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -626,20 +626,20 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 2",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник2",
                         "group": "ВКБ12",
-                        "room": "201г",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник2",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "201/1",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -677,8 +677,16 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 3",
                 "otUnits": [
+                    {
+                        "teacher": "Полковник3",
+                        "group": "ВКБ12",
+                        "room": "214",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Полковник1",
                         "group": "ВКБ12",
@@ -691,14 +699,6 @@
                         "teacher": "Полковник2",
                         "group": "ВКБ12",
                         "room": "201/1",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Полковник3",
-                        "group": "ВКБ12",
-                        "room": "214",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -1344,24 +1344,8 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 3",
                 "otUnits": [
-                    {
-                        "teacher": "Полковник1",
-                        "group": "ВКБ12",
-                        "room": "201г",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Полковник2",
-                        "group": "ВКБ12",
-                        "room": "201/1",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Полковник3",
                         "group": "ВКБ12",
@@ -1374,6 +1358,22 @@
                         "teacher": "Полковник4",
                         "group": "ВКБ12",
                         "room": "204",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Полковник1",
+                        "group": "ВКБ12",
+                        "room": "201г",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Полковник2",
+                        "group": "ВКБ12",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -1410,20 +1410,20 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 2",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник2",
                         "group": "ВКБ12",
-                        "room": "201г",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник2",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "201/1",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -1461,20 +1461,20 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 2",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник2",
                         "group": "ВКБ12",
-                        "room": "201г",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник2",
+                        "teacher": "Полковник4",
                         "group": "ВКБ12",
-                        "room": "201/1",
+                        "room": "204",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -1488,9 +1488,9 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник4",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "204",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -1523,14 +1523,6 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник2",
-                        "group": "ВКБ12",
-                        "room": "201/1",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
                         "teacher": "Полковник3",
                         "group": "ВКБ12",
                         "room": "214",
@@ -1542,6 +1534,14 @@
                         "teacher": "Полковник4",
                         "group": "ВКБ12",
                         "room": "204",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Полковник2",
+                        "group": "ВКБ12",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -2116,7 +2116,7 @@
                 "subject": "пр Математическая логика и теория алгоритмов",
                 "otUnits": [
                     {
-                        "teacher": "Рытикова М. А.",
+                        "teacher": "Волокитин Г. И.",
                         "group": "ВКБ12",
                         "room": "467",
                         "additional": "1",
@@ -2124,7 +2124,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Волокитин Г. И.",
+                        "teacher": "Рытикова М. А.",
                         "group": "ВКБ12",
                         "room": "467",
                         "additional": "1",
@@ -2133,7 +2133,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -2255,8 +2255,16 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 3",
                 "otUnits": [
+                    {
+                        "teacher": "Полковник3",
+                        "group": "ВКБ12",
+                        "room": "214",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Полковник1",
                         "group": "ВКБ12",
@@ -2269,14 +2277,6 @@
                         "teacher": "Полковник2",
                         "group": "ВКБ12",
                         "room": "201/1",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Полковник3",
-                        "group": "ВКБ12",
-                        "room": "214",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -2325,17 +2325,17 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник3",
+                        "teacher": "Полковник4",
                         "group": "ВКБ12",
-                        "room": "214",
+                        "room": "204",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник4",
+                        "teacher": "Полковник3",
                         "group": "ВКБ12",
-                        "room": "204",
+                        "room": "214",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -2357,8 +2357,16 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 4",
                 "otUnits": [
+                    {
+                        "teacher": "Полковник4",
+                        "group": "ВКБ12",
+                        "room": "204",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Полковник1",
                         "group": "ВКБ12",
@@ -2379,14 +2387,6 @@
                         "teacher": "Полковник3",
                         "group": "ВКБ12",
                         "room": "214",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Полковник4",
-                        "group": "ВКБ12",
-                        "room": "204",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -2408,16 +2408,8 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 2",
                 "otUnits": [
-                    {
-                        "teacher": "Полковник1",
-                        "group": "ВКБ12",
-                        "room": "201г",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Полковник2",
                         "group": "ВКБ12",
@@ -2438,6 +2430,14 @@
                         "teacher": "Полковник4",
                         "group": "ВКБ12",
                         "room": "204",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Полковник1",
+                        "group": "ВКБ12",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -2784,7 +2784,7 @@
                 "subject": "пр Деловая коммуникация",
                 "otUnits": [
                     {
-                        "teacher": "Горбач С. Р.",
+                        "teacher": "Метейко В. В.",
                         "group": "ВКБ12",
                         "room": "024",
                         "additional": "8",
@@ -2792,7 +2792,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Метейко В. В.",
+                        "teacher": "Горбач С. Р.",
                         "group": "ВКБ12",
                         "room": "024",
                         "additional": "8",
@@ -2801,7 +2801,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -2861,7 +2861,7 @@
                 "subject": "пр Математическая логика и теория алгоритмов",
                 "otUnits": [
                     {
-                        "teacher": "Рытикова М. А.",
+                        "teacher": "Волокитин Г. И.",
                         "group": "ВКБ12",
                         "room": "130",
                         "additional": "1",
@@ -2869,7 +2869,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Волокитин Г. И.",
+                        "teacher": "Рытикова М. А.",
                         "group": "ВКБ12",
                         "room": "130",
                         "additional": "1",
@@ -2878,7 +2878,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -2961,7 +2961,7 @@
                 "subject": "пр Математическая логика и теория алгоритмов",
                 "otUnits": [
                     {
-                        "teacher": "Рытикова М. А.",
+                        "teacher": "Дорофеев А. А.",
                         "group": "ВКБ12",
                         "room": "130",
                         "additional": "1",
@@ -2969,7 +2969,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Дорофеев А. А.",
+                        "teacher": "Рытикова М. А.",
                         "group": "ВКБ12",
                         "room": "130",
                         "additional": "1",
@@ -2978,7 +2978,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -3032,6 +3032,30 @@
         "lessons": [
             {
                 "date": "2026-10-26",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Бурякова О. С.",
+                        "group": "ВКБ12",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11",
+                    "ВКБ13",
+                    "ВКБ14"
+                ]
+            },
+            {
+                "date": "2026-10-26",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
@@ -3064,6 +3088,26 @@
             },
             {
                 "date": "2026-10-26",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-26",
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
@@ -3071,6 +3115,14 @@
                 "otUnits": [
                     {
                         "teacher": "Волокитин Г. И.",
+                        "group": "ВКБ12",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Рытикова М. А.",
                         "group": "ВКБ12",
                         "room": "394",
                         "additional": "1",
@@ -3096,10 +3148,94 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Шабельник А. Е.",
+                        "group": "ВКБ12",
+                        "room": "218а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-27",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-27",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "445",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Тимашова М. В.",
+                        "group": "ВКБ12",
+                        "room": "408",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-27",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Математическая логика и теория алгоритмов",
+                "otUnits": [
+                    {
+                        "teacher": "Дорофеев А. А.",
+                        "group": "ВКБ12",
+                        "room": "367а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            },
+            {
+                "date": "2026-10-27",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр История России",
+                "otUnits": [
+                    {
+                        "teacher": "Воскобойников С. Г.",
+                        "group": "ВКБ12",
+                        "room": "402",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -3113,20 +3249,12 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "лек ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 4",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник4",
                         "group": "ВКБ12",
-                        "room": "201г",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Полковник2",
-                        "group": "ВКБ12",
-                        "room": "201/1",
+                        "room": "204",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3140,9 +3268,17 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник4",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "204",
+                        "room": "201г",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Полковник2",
+                        "group": "ВКБ12",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3164,20 +3300,20 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 2",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник2",
                         "group": "ВКБ12",
-                        "room": "201г",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник2",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "201/1",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3215,20 +3351,20 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 4",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник4",
                         "group": "ВКБ12",
-                        "room": "201г",
+                        "room": "204",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник2",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "201/1",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3242,9 +3378,9 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник4",
+                        "teacher": "Полковник2",
                         "group": "ВКБ12",
-                        "room": "204",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3266,16 +3402,8 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 2",
                 "otUnits": [
-                    {
-                        "teacher": "Полковник1",
-                        "group": "ВКБ12",
-                        "room": "201г",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Полковник2",
                         "group": "ВКБ12",
@@ -3299,6 +3427,14 @@
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Полковник1",
+                        "group": "ВКБ12",
+                        "room": "201г",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -3311,6 +3447,72 @@
                     "ВКБ13",
                     "ВКБ14"
                 ]
+            }
+        ]
+    },
+    {
+        "date": "2026-10-29",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-29",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Деловая коммуникация",
+                "otUnits": [
+                    {
+                        "teacher": "Горбач С. Р.",
+                        "group": "ВКБ12",
+                        "room": "336",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-29",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "319",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-29",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "343",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -3332,10 +3534,96 @@
                         "additional": "2",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Шабельник А. Е.",
+                        "group": "ВКБ12",
+                        "room": "801",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "445",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Бурякова О. С.",
+                        "group": "ВКБ12",
+                        "room": "384",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11",
+                    "ВКБ13",
+                    "ВКБ14"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-10-31",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-31",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Тимашова М. В.",
+                        "group": "ВКБ12",
+                        "room": "392",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -3375,6 +3663,147 @@
                     "ВМО12",
                     "ВМО13"
                 ]
+            },
+            {
+                "date": "2026-11-02",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "330",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-02",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            },
+            {
+                "date": "2026-11-02",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-03",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-03",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Математическая логика и теория алгоритмов",
+                "otUnits": [
+                    {
+                        "teacher": "Дорофеев А. А.",
+                        "group": "ВКБ12",
+                        "room": "338",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            },
+            {
+                "date": "2026-11-03",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек История России",
+                "otUnits": [
+                    {
+                        "teacher": "Воскобойников С. Г.",
+                        "group": "ВКБ12",
+                        "room": "353",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11",
+                    "ВКБ13"
+                ]
+            },
+            {
+                "date": "2026-11-03",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр История России",
+                "otUnits": [
+                    {
+                        "teacher": "Воскобойников С. Г.",
+                        "group": "ВКБ12",
+                        "room": "Кафедра",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -3391,6 +3820,14 @@
                 "otUnits": [
                     {
                         "teacher": "Волокитин Г. И.",
+                        "group": "ВКБ12",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Рытикова М. А.",
                         "group": "ВКБ12",
                         "room": "394",
                         "additional": "1",
@@ -3416,11 +3853,65 @@
                         "additional": "",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Шабельник А. Е.",
+                        "group": "ВКБ12",
+                        "room": "317",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-11-05",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Бурякова О. С.",
+                        "group": "ВКБ12",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11",
+                    "ВКБ13",
+                    "ВКБ14"
+                ]
+            },
+            {
+                "date": "2026-11-05",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Артамонова Е. А.",
+                        "group": "ВКБ12",
+                        "room": "460",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
             }
         ]
     },
@@ -3442,6 +3933,14 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Рощина Е. В.",
+                        "group": "ВКБ12",
+                        "room": "317",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -3456,11 +3955,43 @@
         "lessons": [
             {
                 "date": "2026-11-09",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Бурякова О. С.",
+                        "group": "ВКБ12",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11",
+                    "ВКБ13",
+                    "ВКБ14"
+                ]
+            },
+            {
+                "date": "2026-11-09",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Физическая культура и спорт (ОФП1)",
+                "subject": "пр Физическая культура и спорт",
                 "otUnits": [
+                    {
+                        "teacher": "Токарев Г. Н.",
+                        "group": "ВКБ12",
+                        "room": "манеж",
+                        "additional": "Главный",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Токарев Г. Н.",
                         "group": "ВКБ12",
@@ -3488,6 +4019,26 @@
             },
             {
                 "date": "2026-11-09",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-09",
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
@@ -3495,6 +4046,14 @@
                 "otUnits": [
                     {
                         "teacher": "Ермилова О. В.",
+                        "group": "ВКБ12",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Рытикова М. А.",
                         "group": "ВКБ12",
                         "room": "394",
                         "additional": "1",
@@ -3509,6 +4068,80 @@
         ]
     },
     {
+        "date": "2026-11-10",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-10",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (английский), п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Тимашова М. В.",
+                        "group": "ВКБ12",
+                        "room": "363",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "445",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-10",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Шабельник А. Е.",
+                        "group": "ВКБ12",
+                        "room": "143",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-10",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр История России",
+                "otUnits": [
+                    {
+                        "teacher": "Воскобойников С. Г.",
+                        "group": "ВКБ12",
+                        "room": "402",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-11-11",
         "scheduleType": "COMMON",
         "lessons": [
@@ -3517,12 +4150,12 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 3",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник3",
                         "group": "ВКБ12",
-                        "room": "201г",
+                        "room": "214",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3536,17 +4169,17 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник3",
+                        "teacher": "Полковник4",
                         "group": "ВКБ12",
-                        "room": "214",
+                        "room": "204",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник4",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "204",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3568,20 +4201,20 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 2",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник2",
                         "group": "ВКБ12",
-                        "room": "201г",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник2",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "201/1",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3619,20 +4252,20 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 4",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник4",
                         "group": "ВКБ12",
-                        "room": "201г",
+                        "room": "204",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник2",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "201/1",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3646,9 +4279,9 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник4",
+                        "teacher": "Полковник2",
                         "group": "ВКБ12",
-                        "room": "204",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3681,17 +4314,17 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник2",
+                        "teacher": "Полковник3",
                         "group": "ВКБ12",
-                        "room": "201/1",
+                        "room": "214",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник3",
+                        "teacher": "Полковник2",
                         "group": "ВКБ12",
-                        "room": "214",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3714,6 +4347,117 @@
                     "ВКБ11",
                     "ВКБ13",
                     "ВКБ14"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-12",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Шабельник А. Е.",
+                        "group": "ВКБ12",
+                        "room": "458",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-12",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "438",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-12",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "319",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-12",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "355",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-12",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "422",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
                 ]
             }
         ]
@@ -3761,6 +4505,234 @@
                     "ВМО12",
                     "ВМО13"
                 ]
+            },
+            {
+                "date": "2026-11-16",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "458",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-17",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-17",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Математическая логика и теория алгоритмов",
+                "otUnits": [
+                    {
+                        "teacher": "Дорофеев А. А.",
+                        "group": "ВКБ12",
+                        "room": "130",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            },
+            {
+                "date": "2026-11-17",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр История России",
+                "otUnits": [
+                    {
+                        "teacher": "Воскобойников С. Г.",
+                        "group": "ВКБ12",
+                        "room": "402",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-18",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-18",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-19",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Математическая логика и теория алгоритмов",
+                "otUnits": [
+                    {
+                        "teacher": "Рытикова М. А.",
+                        "group": "ВКБ12",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-19",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Бурякова О. С.",
+                        "group": "ВКБ12",
+                        "room": "322",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11",
+                    "ВКБ13",
+                    "ВКБ14"
+                ]
+            },
+            {
+                "date": "2026-11-19",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Артамонова Е. А.",
+                        "group": "ВКБ12",
+                        "room": "460",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-20",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-20",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Реализация проекта в области информационной безопасности с использованием технологии компьютерного зрения",
+                "otUnits": [
+                    {
+                        "teacher": "Рощина Е. В.",
+                        "group": "ВКБ12",
+                        "room": "358",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-21",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-21",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "232",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
             }
         ]
     },
@@ -3768,6 +4740,30 @@
         "date": "2026-11-23",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-23",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Бурякова О. С.",
+                        "group": "ВКБ12",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11",
+                    "ВКБ13",
+                    "ВКБ14"
+                ]
+            },
             {
                 "date": "2026-11-23",
                 "number": 2,
@@ -3807,6 +4803,66 @@
                     "ВМО12",
                     "ВМО13"
                 ]
+            },
+            {
+                "date": "2026-11-23",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-23",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Математическая логика и теория алгоритмов",
+                "otUnits": [
+                    {
+                        "teacher": "Рытикова М. А.",
+                        "group": "ВКБ12",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-23",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Шабельник А. Е.",
+                        "group": "ВКБ12",
+                        "room": "218а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -3828,10 +4884,68 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Тимашова М. В.",
+                        "group": "ВКБ12",
+                        "room": "408",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "445",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-24",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Математическая логика и теория алгоритмов",
+                "otUnits": [
+                    {
+                        "teacher": "Дорофеев А. А.",
+                        "group": "ВКБ12",
+                        "room": "367а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            },
+            {
+                "date": "2026-11-24",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр История России",
+                "otUnits": [
+                    {
+                        "teacher": "Воскобойников С. Г.",
+                        "group": "ВКБ12",
+                        "room": "402",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -3845,20 +4959,20 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 2",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник2",
                         "group": "ВКБ12",
-                        "room": "201г",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник2",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "201/1",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3896,16 +5010,8 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 2",
                 "otUnits": [
-                    {
-                        "teacher": "Полковник1",
-                        "group": "ВКБ12",
-                        "room": "201г",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Полковник2",
                         "group": "ВКБ12",
@@ -3918,6 +5024,14 @@
                         "teacher": "Полковник3",
                         "group": "ВКБ12",
                         "room": "214",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Полковник1",
+                        "group": "ВКБ12",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3947,12 +5061,12 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 3",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник3",
                         "group": "ВКБ12",
-                        "room": "201г",
+                        "room": "214",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3966,17 +5080,17 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник3",
+                        "teacher": "Полковник4",
                         "group": "ВКБ12",
-                        "room": "214",
+                        "room": "204",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник4",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "204",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -3998,20 +5112,20 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 2",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник2",
                         "group": "ВКБ12",
-                        "room": "201г",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник2",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "201/1",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -4052,6 +5166,26 @@
         "lessons": [
             {
                 "date": "2026-11-26",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "319",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-26",
                 "number": 5,
                 "startTime": "16:00",
                 "endTime": "17:35",
@@ -4072,11 +5206,95 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "167",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-11-26",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-27",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-27",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Шабельник А. Е.",
+                        "group": "ВКБ12",
+                        "room": "801",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-27",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "322",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
             }
         ]
     },
@@ -4084,6 +5302,31 @@
         "date": "2026-11-30",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-30",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "322",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            },
             {
                 "date": "2026-11-30",
                 "number": 2,
@@ -4123,6 +5366,497 @@
                     "ВМО12",
                     "ВМО13"
                 ]
+            },
+            {
+                "date": "2026-11-30",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "323",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-01",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-01",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Математическая логика и теория алгоритмов",
+                "otUnits": [
+                    {
+                        "teacher": "Дорофеев А. А.",
+                        "group": "ВКБ12",
+                        "room": "282",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            },
+            {
+                "date": "2026-12-01",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Артамонова Е. А.",
+                        "group": "ВКБ12",
+                        "room": "238",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            },
+            {
+                "date": "2026-12-01",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр История России",
+                "otUnits": [
+                    {
+                        "teacher": "Воскобойников С. Г.",
+                        "group": "ВКБ12",
+                        "room": "402",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-01",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Математическая логика и теория алгоритмов",
+                "otUnits": [
+                    {
+                        "teacher": "Рытикова М. А.",
+                        "group": "ВКБ12",
+                        "room": "458",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-01",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Реализация проекта в области информационной безопасности с использованием технологии компьютерного зрения",
+                "otUnits": [
+                    {
+                        "teacher": "Рощина Е. В.",
+                        "group": "ВКБ12",
+                        "room": "436",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-02",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-02",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Деловая коммуникация",
+                "otUnits": [
+                    {
+                        "teacher": "Шалков Д. Ю.",
+                        "group": "ВКБ12",
+                        "room": "208",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ13",
+                    "ВКБ14"
+                ]
+            },
+            {
+                "date": "2026-12-02",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Реализация проекта в области информационной безопасности с использованием технологии компьютерного зрения",
+                "otUnits": [
+                    {
+                        "teacher": "Рощина Е. В.",
+                        "group": "ВКБ12",
+                        "room": "427",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-02",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Деловая коммуникация",
+                "otUnits": [
+                    {
+                        "teacher": "Горбач С. Р.",
+                        "group": "ВКБ12",
+                        "room": "231",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-02",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Артамонова Е. А.",
+                        "group": "ВКБ12",
+                        "room": "460",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-03",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-03",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Бурякова О. С.",
+                        "group": "ВКБ12",
+                        "room": "460",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11",
+                    "ВКБ13",
+                    "ВКБ14"
+                ]
+            },
+            {
+                "date": "2026-12-03",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Артамонова Е. А.",
+                        "group": "ВКБ12",
+                        "room": "460",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            },
+            {
+                "date": "2026-12-03",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "465б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Тимашова М. В.",
+                        "group": "ВКБ12",
+                        "room": "402",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-04",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-04",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Артамонова Е. А.",
+                        "group": "ВКБ12",
+                        "room": "282",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            },
+            {
+                "date": "2026-12-04",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Реализация проекта в области информационной безопасности с использованием технологии компьютерного зрения",
+                "otUnits": [
+                    {
+                        "teacher": "Рощина Е. В.",
+                        "group": "ВКБ12",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-04",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Реализация проекта в области информационной безопасности с использованием технологии компьютерного зрения",
+                "otUnits": [
+                    {
+                        "teacher": "Рощина Е. В.",
+                        "group": "ВКБ12",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-04",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Шабельник А. Е.",
+                        "group": "ВКБ12",
+                        "room": "105",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-05",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-05",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            },
+            {
+                "date": "2026-12-05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек История России",
+                "otUnits": [
+                    {
+                        "teacher": "Воскобойников С. Г.",
+                        "group": "ВКБ12",
+                        "room": "226",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11",
+                    "ВКБ13"
+                ]
+            },
+            {
+                "date": "2026-12-05",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "446",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Тимашова М. В.",
+                        "group": "ВКБ12",
+                        "room": "445",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-05",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Реализация проекта в области информационной безопасности с использованием технологии компьютерного зрения",
+                "otUnits": [
+                    {
+                        "teacher": "Рощина Е. В.",
+                        "group": "ВКБ12",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -4130,6 +5864,31 @@
         "date": "2026-12-07",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-07",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            },
             {
                 "date": "2026-12-07",
                 "number": 2,
@@ -4161,6 +5920,125 @@
                     "ВМО12",
                     "ВМО13"
                 ]
+            },
+            {
+                "date": "2026-12-07",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "323",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-07",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Математическая логика и теория алгоритмов",
+                "otUnits": [
+                    {
+                        "teacher": "Рытикова М. А.",
+                        "group": "ВКБ12",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-08",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "445",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Тимашова М. В.",
+                        "group": "ВКБ12",
+                        "room": "167",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-08",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Шабельник А. Е.",
+                        "group": "ВКБ12",
+                        "room": "143",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-08",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "501",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
             }
         ]
     },
@@ -4173,8 +6051,16 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 3",
                 "otUnits": [
+                    {
+                        "teacher": "Полковник3",
+                        "group": "ВКБ12",
+                        "room": "214",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Полковник1",
                         "group": "ВКБ12",
@@ -4187,14 +6073,6 @@
                         "teacher": "Полковник2",
                         "group": "ВКБ12",
                         "room": "201/1",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Полковник3",
-                        "group": "ВКБ12",
-                        "room": "214",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -4235,14 +6113,6 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник2",
-                        "group": "ВКБ12",
-                        "room": "201/1",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
                         "teacher": "Полковник3",
                         "group": "ВКБ12",
                         "room": "214",
@@ -4254,6 +6124,14 @@
                         "teacher": "Полковник4",
                         "group": "ВКБ12",
                         "room": "204",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Полковник2",
+                        "group": "ВКБ12",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -4275,24 +6153,8 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 3",
                 "otUnits": [
-                    {
-                        "teacher": "Полковник1",
-                        "group": "ВКБ12",
-                        "room": "201г",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Полковник2",
-                        "group": "ВКБ12",
-                        "room": "201/1",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Полковник3",
                         "group": "ВКБ12",
@@ -4305,6 +6167,22 @@
                         "teacher": "Полковник4",
                         "group": "ВКБ12",
                         "room": "204",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Полковник1",
+                        "group": "ВКБ12",
+                        "room": "201г",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Полковник2",
+                        "group": "ВКБ12",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -4326,16 +6204,8 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 2",
                 "otUnits": [
-                    {
-                        "teacher": "Полковник1",
-                        "group": "ВКБ12",
-                        "room": "201г",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Полковник2",
                         "group": "ВКБ12",
@@ -4345,17 +6215,25 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник3",
+                        "teacher": "Полковник4",
                         "group": "ВКБ12",
-                        "room": "214",
+                        "room": "204",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник4",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "204",
+                        "room": "201г",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Полковник3",
+                        "group": "ВКБ12",
+                        "room": "214",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -4370,6 +6248,284 @@
                     "ВКБ11",
                     "ВКБ13",
                     "ВКБ14"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-10",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-10",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "343",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "167",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            },
+            {
+                "date": "2026-12-10",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-11",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Реализация проекта в области информационной безопасности с использованием технологии компьютерного зрения",
+                "otUnits": [
+                    {
+                        "teacher": "Рощина Е. В.",
+                        "group": "ВКБ12",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Артамонова Е. А.",
+                        "group": "ВКБ12",
+                        "room": "374",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            },
+            {
+                "date": "2026-12-11",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "193а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Тимашова М. В.",
+                        "group": "ВКБ12",
+                        "room": "465а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "327",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            },
+            {
+                "date": "2026-12-11",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "327",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-12",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            },
+            {
+                "date": "2026-12-12",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
                 ]
             }
         ]
@@ -4417,6 +6573,443 @@
                     "ВМО12",
                     "ВМО13"
                 ]
+            },
+            {
+                "date": "2026-12-14",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВКБ12",
+                        "room": "323",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-15",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-15",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Математическая логика и теория алгоритмов",
+                "otUnits": [
+                    {
+                        "teacher": "Дорофеев А. А.",
+                        "group": "ВКБ12",
+                        "room": "282",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            },
+            {
+                "date": "2026-12-15",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Деловая коммуникация",
+                "otUnits": [
+                    {
+                        "teacher": "Горбач С. Р.",
+                        "group": "ВКБ12",
+                        "room": "402",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр История России",
+                "otUnits": [
+                    {
+                        "teacher": "Воскобойников С. Г.",
+                        "group": "ВКБ12",
+                        "room": "402",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Деловая коммуникация",
+                "otUnits": [
+                    {
+                        "teacher": "Шалков Д. Ю.",
+                        "group": "ВКБ12",
+                        "room": "423",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ13",
+                    "ВКБ14"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-16",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-16",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "322",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            },
+            {
+                "date": "2026-12-16",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Тимашова М. В.",
+                        "group": "ВКБ12",
+                        "room": "623б",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Математическая логика и теория алгоритмов",
+                "otUnits": [
+                    {
+                        "teacher": "Дорофеев А. А.",
+                        "group": "ВКБ12",
+                        "room": "283",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            },
+            {
+                "date": "2026-12-16",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Шабельник А. Е.",
+                        "group": "ВКБ12",
+                        "room": "330",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-17",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-17",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Информатика",
+                "otUnits": [
+                    {
+                        "teacher": "Бурякова О. С.",
+                        "group": "ВКБ12",
+                        "room": "460а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11",
+                    "ВКБ13",
+                    "ВКБ14"
+                ]
+            },
+            {
+                "date": "2026-12-17",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Высшая математика",
+                "otUnits": [
+                    {
+                        "teacher": "Артамонова Е. А.",
+                        "group": "ВКБ12",
+                        "room": "282",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВКБ11"
+                ]
+            },
+            {
+                "date": "2026-12-17",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Математическая логика и теория алгоритмов",
+                "otUnits": [
+                    {
+                        "teacher": "Рытикова М. А.",
+                        "group": "ВКБ12",
+                        "room": "492",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр История России",
+                "otUnits": [
+                    {
+                        "teacher": "Воскобойников С. Г.",
+                        "group": "ВКБ12",
+                        "room": "402",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-18",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-18",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Реализация проекта в области информационной безопасности с использованием технологии компьютерного зрения",
+                "otUnits": [
+                    {
+                        "teacher": "Рощина Е. В.",
+                        "group": "ВКБ12",
+                        "room": "330",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-19",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Тимашова М. В.",
+                        "group": "ВКБ12",
+                        "room": "193а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминова И. А.",
+                        "group": "ВКБ12",
+                        "room": "444",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Тимашова М. В.",
+                        "group": "ВКБ12",
+                        "room": "383б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ВКБ12",
+                        "room": "322",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ13",
+                    "ЕБ11",
+                    "ЕВ11",
+                    "ЕВ13"
+                ]
+            },
+            {
+                "date": "2026-12-19",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Деловая коммуникация",
+                "otUnits": [
+                    {
+                        "teacher": "Горбач С. Р.",
+                        "group": "ВКБ12",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -4513,20 +7106,12 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 4",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник4",
                         "group": "ВКБ12",
-                        "room": "201г",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Полковник2",
-                        "group": "ВКБ12",
-                        "room": "201/1",
+                        "room": "304",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -4540,9 +7125,17 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник4",
+                        "teacher": "Полковник2",
                         "group": "ВКБ12",
-                        "room": "304",
+                        "room": "201/1",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Полковник1",
+                        "group": "ВКБ12",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -4564,12 +7157,12 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 1",
+                "subject": "пр ОСНОВЫ ВОЕННОЙ ПОДГОТОВКИ (Верхняя ср), п/г 3",
                 "otUnits": [
                     {
-                        "teacher": "Полковник1",
+                        "teacher": "Полковник3",
                         "group": "ВКБ12",
-                        "room": "201г",
+                        "room": "214",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -4583,17 +7176,17 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник3",
+                        "teacher": "Полковник4",
                         "group": "ВКБ12",
-                        "room": "214",
+                        "room": "304",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Полковник4",
+                        "teacher": "Полковник1",
                         "group": "ВКБ12",
-                        "room": "304",
+                        "room": "201г",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -4615,24 +7208,8 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр ОВП ЗАЧЁТ (Верхняя ср), п/г 1",
+                "subject": "пр ОВП ЗАЧЁТ (Верхняя ср), п/г 3",
                 "otUnits": [
-                    {
-                        "teacher": "Полковник1",
-                        "group": "ВКБ12",
-                        "room": "201г",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Полковник2",
-                        "group": "ВКБ12",
-                        "room": "201/1",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Полковник3",
                         "group": "ВКБ12",
@@ -4645,6 +7222,22 @@
                         "teacher": "Полковник4",
                         "group": "ВКБ12",
                         "room": "304",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Полковник1",
+                        "group": "ВКБ12",
+                        "room": "201г",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Полковник2",
+                        "group": "ВКБ12",
+                        "room": "201/1",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null
@@ -4666,8 +7259,16 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "пр ОВП ЗАЧЁТ (Верхняя ср), п/г 1",
+                "subject": "пр ОВП ЗАЧЁТ (Верхняя ср), п/г 3",
                 "otUnits": [
+                    {
+                        "teacher": "Полковник3",
+                        "group": "ВКБ12",
+                        "room": "214",
+                        "additional": "11",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Полковник1",
                         "group": "ВКБ12",
@@ -4680,14 +7281,6 @@
                         "teacher": "Полковник2",
                         "group": "ВКБ12",
                         "room": "201/1",
-                        "additional": "11",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Полковник3",
-                        "group": "ВКБ12",
-                        "room": "214",
                         "additional": "11",
                         "onlineUrl": null,
                         "subject": null

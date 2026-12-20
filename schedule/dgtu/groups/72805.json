@@ -1517,10 +1517,10 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "пр Практический курс английского языка",
+                "subject": "пр Практический курс английского языка, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Галстян А. Х.",
+                        "teacher": "Чухно А. А.",
                         "group": "ЛЛ32",
                         "room": "519",
                         "additional": "8",
@@ -1528,7 +1528,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Чухно А. А.",
+                        "teacher": "Галстян А. Х.",
                         "group": "ЛЛ32",
                         "room": "519",
                         "additional": "8",
@@ -1537,7 +1537,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -4305,8 +4305,16 @@
                 "number": 5,
                 "startTime": "16:00",
                 "endTime": "17:35",
-                "subject": "пр Теория языка, п/г 1",
+                "subject": "пр Теория языка, п/г 2",
                 "otUnits": [
+                    {
+                        "teacher": "Руденко Е. С.",
+                        "group": "ЛЛ32",
+                        "room": "515",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Саркисьянц В. Р.",
                         "group": "ЛЛ32",
@@ -4325,7 +4333,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -5752,6 +5760,52 @@
         ]
     },
     {
+        "date": "2026-10-27",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-27",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс второго иностранного языка, немецкий",
+                "otUnits": [
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "448",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-27",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "423",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-10-28",
         "scheduleType": "COMMON",
         "lessons": [
@@ -5789,6 +5843,267 @@
                     "ЛПП33",
                     "ЛПП34"
                 ]
+            },
+            {
+                "date": "2026-10-28",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Руденко Е. С.",
+                        "group": "ЛЛ32",
+                        "room": "262",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-28",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Солдатов Б. Г.",
+                        "group": "ЛЛ32",
+                        "room": "424",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛЛ31",
+                    "ЛЛ36"
+                ]
+            },
+            {
+                "date": "2026-10-28",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Теория языка",
+                "otUnits": [
+                    {
+                        "teacher": "Саркисьянц В. Р.",
+                        "group": "ЛЛ32",
+                        "room": "515",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-29",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-29",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "327",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-29",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Практический курс второго иностранного языка, немецкий",
+                "otUnits": [
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "525",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-29",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Практический курс английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Галстян А. Х.",
+                        "group": "ЛЛ32",
+                        "room": "327",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-30",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-30",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Практика письменной речи английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практика письменной речи английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс второго иностранного языка, немецкий",
+                "otUnits": [
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Иванова Ю. И.",
+                        "group": "ЛЛ32",
+                        "room": "515",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-31",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-31",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ходыка А. И.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-31",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Современные образовательные технологии профессиональной деятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Аласаад Д.  .",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -6117,6 +6432,293 @@
         ]
     },
     {
+        "date": "2026-11-03",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-03",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практический курс второго иностранного языка, немецкий",
+                "otUnits": [
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-03",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ходыка А. И.",
+                        "group": "ЛЛ32",
+                        "room": "223",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-03",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практика письменной речи английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "605",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-03",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Практический курс английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "422",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-05",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-05",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Солдатов Б. Г.",
+                        "group": "ЛЛ32",
+                        "room": "020",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практический курс английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Галстян А. Х.",
+                        "group": "ЛЛ32",
+                        "room": "231",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-06",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-06",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "402",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-06",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "478",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-06",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Евтушенко С. В.",
+                        "group": "ЛЛ32",
+                        "room": "398",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-06",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Современные образовательные технологии профессиональной деятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Зелинская М. Г.",
+                        "group": "ЛЛ32",
+                        "room": "403",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛЛ31",
+                    "ЛЛ36"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-07",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-07",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практический курс второго иностранного языка, немецкий",
+                "otUnits": [
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "374",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-07",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Галстян А. Х.",
+                        "group": "ЛЛ32",
+                        "room": "502",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-07",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ходыка А. И.",
+                        "group": "ЛЛ32",
+                        "room": "208",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-11-09",
         "scheduleType": "COMMON",
         "lessons": [
@@ -6441,6 +7043,72 @@
         ]
     },
     {
+        "date": "2026-11-10",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-10",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практический курс английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-10",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс второго иностранного языка, немецкий",
+                "otUnits": [
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "448",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-10",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "423",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-11-11",
         "scheduleType": "COMMON",
         "lessons": [
@@ -6485,6 +7153,295 @@
                     "ЛПП33",
                     "ЛПП34"
                 ]
+            },
+            {
+                "date": "2026-11-11",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Руденко Е. С.",
+                        "group": "ЛЛ32",
+                        "room": "262",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-11",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Солдатов Б. Г.",
+                        "group": "ЛЛ32",
+                        "room": "424",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛЛ31",
+                    "ЛЛ36"
+                ]
+            },
+            {
+                "date": "2026-11-11",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практический курс английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "430а",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-11",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Теория языка, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Саркисьянц В. Р.",
+                        "group": "ЛЛ32",
+                        "room": "167",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Острикова Г. Н.",
+                        "group": "ЛЛ32",
+                        "room": "438",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-12",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "327",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-12",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Практический курс второго иностранного языка, немецкий",
+                "otUnits": [
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "525",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-12",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Практический курс английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Галстян А. Х.",
+                        "group": "ЛЛ32",
+                        "room": "327",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-13",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-13",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Практика письменной речи английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практика письменной речи английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс второго иностранного языка, немецкий",
+                "otUnits": [
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Иванова Ю. И.",
+                        "group": "ЛЛ32",
+                        "room": "515",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Практический курс английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "430а",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-14",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-14",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ходыка А. И.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -6813,6 +7770,92 @@
         ]
     },
     {
+        "date": "2026-11-17",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-17",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практический курс второго иностранного языка, немецкий",
+                "otUnits": [
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-17",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Иванова Ю. И.",
+                        "group": "ЛЛ32",
+                        "room": "506",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-17",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практика письменной речи английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "605",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-17",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Практический курс английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-11-18",
         "scheduleType": "COMMON",
         "lessons": [
@@ -6867,6 +7910,26 @@
         "lessons": [
             {
                 "date": "2026-11-19",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Солдатов Б. Г.",
+                        "group": "ЛЛ32",
+                        "room": "219",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-19",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
@@ -6879,10 +7942,233 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Саркисьянц В. Р.",
+                        "group": "ЛЛ32",
+                        "room": "702",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-19",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Солдатов Б. Г.",
+                        "group": "ЛЛ32",
+                        "room": "527",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-19",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Руденко Е. С.",
+                        "group": "ЛЛ32",
+                        "room": "226",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛЛ31",
+                    "ЛЛ36"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-20",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-20",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Евтушенко С. В.",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-20",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-20",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-20",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Иванова Ю. И.",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-20",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Практический курс второго иностранного языка, немецкий",
+                "otUnits": [
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "318",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-21",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-21",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практический курс второго иностранного языка, немецкий",
+                "otUnits": [
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "546",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-21",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Галстян А. Х.",
+                        "group": "ЛЛ32",
+                        "room": "546",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-21",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ходыка А. И.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -7212,6 +8498,80 @@
         ]
     },
     {
+        "date": "2026-11-24",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-24",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс второго иностранного языка, немецкий",
+                "otUnits": [
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-24",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "431",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-24",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Практический курс английского языка, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "519",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Галстян А. Х.",
+                        "group": "ЛЛ32",
+                        "room": "535",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-11-25",
         "scheduleType": "COMMON",
         "lessons": [
@@ -7254,6 +8614,208 @@
                     "ЛПП33",
                     "ЛПП34"
                 ]
+            },
+            {
+                "date": "2026-11-25",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Руденко Е. С.",
+                        "group": "ЛЛ32",
+                        "room": "422",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-25",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "327",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-25",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практический курс английского языка, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Галстян А. Х.",
+                        "group": "ЛЛ32",
+                        "room": "418",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "530",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-25",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Практический курс английского языка, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Галстян А. Х.",
+                        "group": "ЛЛ32",
+                        "room": "528",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "535",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-26",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-26",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-26",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-26",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс второго иностранного языка, немецкий",
+                "otUnits": [
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-26",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-26",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Современные образовательные технологии профессиональной деятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Аласаад Д.  .",
+                        "group": "ЛЛ32",
+                        "room": "418",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -7261,6 +8823,26 @@
         "date": "2026-11-27",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-27",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Практика письменной речи английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-11-27",
                 "number": 2,
@@ -7275,10 +8857,175 @@
                         "additional": "8",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Саркисьянц В. Р.",
+                        "group": "ЛЛ32",
+                        "room": "303",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-27",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "318",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-27",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "318",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-27",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Практический курс английского языка, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "418",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Галстян А. Х.",
+                        "group": "ЛЛ32",
+                        "room": "458",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-28",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-28",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "412",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-28",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "430",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-28",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Современные образовательные технологии профессиональной деятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Зелинская М. Г.",
+                        "group": "ЛЛ32",
+                        "room": "302",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛЛ31",
+                    "ЛЛ36"
+                ]
+            },
+            {
+                "date": "2026-11-28",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ходыка А. И.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -7608,6 +9355,144 @@
         ]
     },
     {
+        "date": "2026-12-01",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-01",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Практика письменной речи английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "304",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-01",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Теория языка",
+                "otUnits": [
+                    {
+                        "teacher": "Саркисьянц В. Р.",
+                        "group": "ЛЛ32",
+                        "room": "432",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-01",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Евтушенко С. В.",
+                        "group": "ЛЛ32",
+                        "room": "510",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-01",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "303",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "610",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "305",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-01",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Практический курс второго иностранного языка, китайский, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "517",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "610",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "537",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-12-02",
         "scheduleType": "COMMON",
         "lessons": [
@@ -7650,6 +9535,124 @@
                     "ЛПП33",
                     "ЛПП34"
                 ]
+            },
+            {
+                "date": "2026-12-02",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "303",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "610",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "231",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-02",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс второго иностранного языка, китайский, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "610",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "303",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "231",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-02",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Современные образовательные технологии профессиональной деятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Зелинская М. Г.",
+                        "group": "ЛЛ32",
+                        "room": "327",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛЛ31",
+                    "ЛЛ36"
+                ]
+            },
+            {
+                "date": "2026-12-02",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Солдатов Б. Г.",
+                        "group": "ЛЛ32",
+                        "room": "331",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛЛ31",
+                    "ЛЛ36"
+                ]
             }
         ]
     },
@@ -7657,6 +9660,26 @@
         "date": "2026-12-03",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-03",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Солдатов Б. Г.",
+                        "group": "ЛЛ32",
+                        "room": "318",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-03",
                 "number": 2,
@@ -7671,11 +9694,86 @@
                         "additional": "8",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Саркисьянц В. Р.",
+                        "group": "ЛЛ32",
+                        "room": "606",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Острикова Г. Н.",
+                        "group": "ЛЛ32",
+                        "room": "231",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-12-03",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс второго иностранного языка, китайский, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "363",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "524",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "320",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-03",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Руденко Е. С.",
+                        "group": "ЛЛ32",
+                        "room": "407",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛЛ31",
+                    "ЛЛ36"
+                ]
             }
         ]
     },
@@ -7683,6 +9781,26 @@
         "date": "2026-12-04",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-04",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Евтушенко С. В.",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-04",
                 "number": 2,
@@ -7697,11 +9815,247 @@
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Саркисьянц В. Р.",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-12-04",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Практический курс второго иностранного языка, китайский, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "1",
+                        "additional": "",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-04",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "525",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "610",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-04",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Меликян А. А.",
+                        "group": "ЛЛ32",
+                        "room": "302а",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛЛ31",
+                    "ЛЛ36"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-05",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-05",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Практический курс второго иностранного языка, китайский, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "023",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "542",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "535",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "610",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "367а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "430а",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-05",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Евтушенко С. В.",
+                        "group": "ЛЛ32",
+                        "room": "412",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-05",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ходыка А. И.",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-05",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Меликян А. А.",
+                        "group": "ЛЛ32",
+                        "room": "412",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛЛ31",
+                    "ЛЛ36"
+                ]
             }
         ]
     },
@@ -8030,6 +10384,80 @@
         ]
     },
     {
+        "date": "2026-12-08",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-08",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Практический курс английского языка, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "426",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Галстян А. Х.",
+                        "group": "ЛЛ32",
+                        "room": "303",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-08",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практический курс английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-08",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Якушина Ю. А.",
+                        "group": "ЛЛ32",
+                        "room": "193",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-12-09",
         "scheduleType": "COMMON",
         "lessons": [
@@ -8075,6 +10503,69 @@
             },
             {
                 "date": "2026-12-09",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Руденко Е. С.",
+                        "group": "ЛЛ32",
+                        "room": "610",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-09",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Солдатов Б. Г.",
+                        "group": "ЛЛ32",
+                        "room": "331",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛЛ31",
+                    "ЛЛ36"
+                ]
+            },
+            {
+                "date": "2026-12-09",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практический курс английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "430а",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-09",
                 "number": 5,
                 "startTime": "16:00",
                 "endTime": "17:35",
@@ -8087,10 +10578,376 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Острикова Г. Н.",
+                        "group": "ЛЛ32",
+                        "room": "438",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-10",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-10",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Якушина Ю. А.",
+                        "group": "ЛЛ32",
+                        "room": "460а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Якушина Ю. А.",
+                        "group": "ЛЛ32",
+                        "room": "202",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практический курс второго иностранного языка, китайский",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "303",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "525",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Практический курс второго иностранного языка, китайский, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "303",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "538",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "525",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Практический курс английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Галстян А. Х.",
+                        "group": "ЛЛ32",
+                        "room": "302",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-11",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Практика письменной речи английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практика письменной речи английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Якушина Ю. А.",
+                        "group": "ЛЛ32",
+                        "room": "319",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Иванова Ю. И.",
+                        "group": "ЛЛ32",
+                        "room": "430а",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Практический курс второго иностранного языка, китайский, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Рекун К. П.",
+                        "group": "ЛЛ32",
+                        "room": "303",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Ли Ч. ",
+                        "group": "ЛЛ32",
+                        "room": "537",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Баскакова В. А.",
+                        "group": "ЛЛ32",
+                        "room": "517",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-12",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Теория языка",
+                "otUnits": [
+                    {
+                        "teacher": "Саркисьянц В. Р.",
+                        "group": "ЛЛ32",
+                        "room": "319а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Якушина Ю. А.",
+                        "group": "ЛЛ32",
+                        "room": "412",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ходыка А. И.",
+                        "group": "ЛЛ32",
+                        "room": "327",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Солдатов Б. Г.",
+                        "group": "ЛЛ32",
+                        "room": "431",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Евтушенко С. В.",
+                        "group": "ЛЛ32",
+                        "room": "430а",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -8420,6 +11277,92 @@
         ]
     },
     {
+        "date": "2026-12-15",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-15",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Современные образовательные технологии профессиональной деятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Аласаад Д.  .",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Евтушенко С. В.",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ходыка А. И.",
+                        "group": "ЛЛ32",
+                        "room": "423",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Практика письменной речи английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "219",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-12-16",
         "scheduleType": "COMMON",
         "lessons": [
@@ -8461,6 +11404,312 @@
                     "ЛПП32",
                     "ЛПП33",
                     "ЛПП34"
+                ]
+            },
+            {
+                "date": "2026-12-16",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Якушина Ю. А.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Якушина Ю. А.",
+                        "group": "ЛЛ32",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Современные образовательные технологии профессиональной деятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Аласаад Д.  .",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Современные образовательные технологии профессиональной деятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Аласаад Д.  .",
+                        "group": "ЛЛ32",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-17",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-17",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Солдатов Б. Г.",
+                        "group": "ЛЛ32",
+                        "room": "217",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Руденко Е. С.",
+                        "group": "ЛЛ32",
+                        "room": "331",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛЛ31",
+                    "ЛЛ36"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-18",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-18",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Евтушенко С. В.",
+                        "group": "ЛЛ32",
+                        "room": "305",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Якушина Ю. А.",
+                        "group": "ЛЛ32",
+                        "room": "431",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Лингвострановедение",
+                "otUnits": [
+                    {
+                        "teacher": "Якушина Ю. А.",
+                        "group": "ЛЛ32",
+                        "room": "431",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр История языка",
+                "otUnits": [
+                    {
+                        "teacher": "Иванова Ю. И.",
+                        "group": "ЛЛ32",
+                        "room": "327",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-19",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Практика письменной речи английского языка",
+                "otUnits": [
+                    {
+                        "teacher": "Постевая Е. В.",
+                        "group": "ЛЛ32",
+                        "room": "510",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ходыка А. И.",
+                        "group": "ЛЛ32",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Теория аудиовизуального перевода и анализ",
+                "otUnits": [
+                    {
+                        "teacher": "Ходыка А. И.",
+                        "group": "ЛЛ32",
+                        "room": "420",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛПП22"
+                ]
+            },
+            {
+                "date": "2026-12-19",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Современные образовательные технологии профессиональной деятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Зелинская М. Г.",
+                        "group": "ЛЛ32",
+                        "room": "302",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЛЛ31",
+                    "ЛЛ36"
                 ]
             }
         ]
@@ -8803,8 +12052,8 @@
                     {
                         "teacher": "Солдатов Б. Г.",
                         "group": "ЛЛ32",
-                        "room": "546",
-                        "additional": "8",
+                        "room": "384",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -8823,8 +12072,8 @@
                     {
                         "teacher": "Постевая Е. В.",
                         "group": "ЛЛ32",
-                        "room": "546",
-                        "additional": "8",
+                        "room": "384",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -8895,8 +12144,8 @@
                     {
                         "teacher": "Меликян А. А.",
                         "group": "ЛЛ32",
-                        "room": "546",
-                        "additional": "8",
+                        "room": "375",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -8915,8 +12164,8 @@
                     {
                         "teacher": "Постевая Е. В.",
                         "group": "ЛЛ32",
-                        "room": "546",
-                        "additional": "8",
+                        "room": "367а",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }

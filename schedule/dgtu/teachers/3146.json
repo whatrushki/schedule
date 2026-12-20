@@ -148,16 +148,8 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Иностранный язык (английский), п/г 1",
+                "subject": "пр Иностранный язык (английский)",
                 "otUnits": [
-                    {
-                        "teacher": "Потанина О. Ю.",
-                        "group": "УТС11",
-                        "room": "261",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Потанина О. Ю.",
                         "group": "ВИ11",
@@ -165,10 +157,18 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "261",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -510,17 +510,17 @@
                 "otUnits": [
                     {
                         "teacher": "Потанина О. Ю.",
-                        "group": "УТС11",
-                        "room": "261",
-                        "additional": "1",
+                        "group": "КИЭ11",
+                        "room": "511",
+                        "additional": "25",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
                         "teacher": "Потанина О. Ю.",
-                        "group": "КИЭ11",
-                        "room": "511",
-                        "additional": "25",
+                        "group": "УТС11",
+                        "room": "261",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -1342,16 +1342,8 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "пр Иностранный язык (английский), п/г 1",
+                "subject": "пр Иностранный язык (английский), п/г 2",
                 "otUnits": [
-                    {
-                        "teacher": "Потанина О. Ю.",
-                        "group": "ВИ12",
-                        "room": "448",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Потанина О. Ю.",
                         "group": "ВИ12",
@@ -1359,10 +1351,18 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВИ12",
+                        "room": "448",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -2514,6 +2514,72 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-10-26",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО13",
+                        "room": "317",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-27",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-27",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВИ12",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-27",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -2521,6 +2587,26 @@
         "date": "2026-10-28",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-10-28",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО13",
+                        "room": "477",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-10-28",
                 "number": 2,
@@ -2560,6 +2646,264 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-10-28",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "206",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-28",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "257а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-28",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВОЗПИ11",
+                        "room": "219а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-29",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-29",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "446",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-30",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-30",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "213",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "505",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "262",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-31",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-31",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "220в",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-31",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "476а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-31",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "140",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-31",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО13",
+                        "room": "330",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -2567,6 +2911,26 @@
         "date": "2026-11-02",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-02",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "424",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-11-02",
                 "number": 3,
@@ -2592,16 +2956,8 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "пр Иностранный язык (английский)",
+                "subject": "пр Иностранный язык (английский), п/г 1",
                 "otUnits": [
-                    {
-                        "teacher": "Потанина О. Ю.",
-                        "group": "МКОЗД11",
-                        "room": "508а",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Потанина О. Ю.",
                         "group": "КСМ11",
@@ -2609,10 +2965,18 @@
                         "additional": "25",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "МКОЗД11",
+                        "room": "508а",
+                        "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             },
             {
@@ -2634,6 +2998,204 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-11-02",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВОЗПИ11",
+                        "room": "355",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-03",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-03",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "211",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-05",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-05",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВИ12",
+                        "room": "257а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-05",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "167",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-05",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "220в",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-06",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-06",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "340",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-06",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "340",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-06",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "467а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-06",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "444",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -2646,8 +3208,16 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Иностранный язык (английский), п/г 2",
+                "subject": "пр Иностранный язык",
                 "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО13",
+                        "room": "320",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Потанина О. Ю.",
                         "group": "ВИИМ11",
@@ -2658,7 +3228,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -2699,6 +3269,52 @@
                         "group": "КСМ11",
                         "room": "512",
                         "additional": "25",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-09",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО13",
+                        "room": "323",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-10",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-10",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "392",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -2752,6 +3368,284 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-11-11",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "540",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-11",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "257а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-11",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВОЗПИ11",
+                        "room": "219а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-12",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "465б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-12",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВИ12",
+                        "room": "408",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-12",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "257а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-12",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "465б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-13",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-13",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО13",
+                        "room": "319",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "262",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВИ12",
+                        "room": "290",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-14",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-14",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "220в",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-14",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "476а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -2759,6 +3653,26 @@
         "date": "2026-11-16",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-16",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "424",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-11-16",
                 "number": 4,
@@ -2791,6 +3705,92 @@
                         "group": "КСМ11",
                         "room": "512",
                         "additional": "25",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-16",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВОЗПИ11",
+                        "room": "424",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-17",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-17",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "261",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-17",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "213",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-17",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО13",
+                        "room": "362",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -2848,6 +3848,144 @@
         ]
     },
     {
+        "date": "2026-11-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-19",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "167",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-19",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "167",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-20",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-20",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "257а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-20",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "340",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-21",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-21",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО13",
+                        "room": "282",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-21",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "340",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-11-23",
         "scheduleType": "COMMON",
         "lessons": [
@@ -2890,6 +4028,26 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-11-23",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО13",
+                        "room": "317",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -2902,8 +4060,16 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Иностранный язык (английский)",
+                "subject": "пр Иностранный язык (английский), п/г 1",
                 "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВИ12",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Потанина О. Ю.",
                         "group": "ИПБТ12",
@@ -2914,7 +4080,27 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-24",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -2962,6 +4148,198 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-11-25",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО13",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-25",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "257а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-25",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВОЗПИ11",
+                        "room": "219а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-26",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-26",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "340",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-26",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "177",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-26",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО13",
+                        "room": "394",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-26",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "446",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-27",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-27",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "262",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-27",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "213",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -2974,8 +4352,16 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "пр Иностранный язык (английский)",
+                "subject": "пр Иностранный язык, п/г 1",
                 "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "261",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Потанина О. Ю.",
                         "group": "ВИС13",
@@ -2986,7 +4372,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             },
             {
@@ -3003,10 +4389,38 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "476а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-28",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "444",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -3015,6 +4429,46 @@
         "date": "2026-11-30",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-30",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО13",
+                        "room": "317",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-30",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "424",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-11-30",
                 "number": 4,
@@ -3047,6 +4501,52 @@
                         "group": "КСМ11",
                         "room": "512",
                         "additional": "25",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-01",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-01",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "340",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-01",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "498",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -3093,6 +4593,244 @@
                         "group": "КИЭ11",
                         "room": "511",
                         "additional": "25",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-02",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "327",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-02",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "327",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-03",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-03",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "319",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-03",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "211",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-03",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "262",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-03",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО13",
+                        "room": "402",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-04",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-04",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "445",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-04",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "340",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-04",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "340",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-05",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-05",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-05",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "449",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -3150,6 +4888,52 @@
         ]
     },
     {
+        "date": "2026-12-08",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-08",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "392",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-08",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "445",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-12-09",
         "scheduleType": "COMMON",
         "lessons": [
@@ -3192,6 +4976,244 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-12-09",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-09",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "257а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-10",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-10",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "465б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВИ12",
+                        "room": "340",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "257а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "165",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-11",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "317",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВИ12",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВОЗПИ11",
+                        "room": "218а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-12",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "220в",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "476а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -3199,6 +5221,26 @@
         "date": "2026-12-14",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-14",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВПИ11",
+                        "room": "202",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-14",
                 "number": 4,
@@ -3242,9 +5284,95 @@
         ]
     },
     {
+        "date": "2026-12-15",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-15",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "261",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВИ12",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-12-16",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-16",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "261",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "КИЭ11",
+                        "room": "261",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-16",
                 "number": 3,
@@ -3277,6 +5405,224 @@
                         "group": "КИЭ11",
                         "room": "511",
                         "additional": "25",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВИ12",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-17",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-17",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "КИЭ11",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УЛ11",
+                        "room": "165",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "448",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УМТ11",
+                        "room": "448",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-18",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-18",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "КИЭ11",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Иностранный язык (английский), п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "УТС11",
+                        "room": "262",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-19",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВМО12",
+                        "room": "446",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Иностранный язык (английский)",
+                "otUnits": [
+                    {
+                        "teacher": "Потанина О. Ю.",
+                        "group": "ВОЗПИ11",
+                        "room": "219а",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }

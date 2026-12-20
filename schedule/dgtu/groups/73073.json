@@ -2308,7 +2308,7 @@
                 "subject": "пр Психология командной работы и лидерства",
                 "otUnits": [
                     {
-                        "teacher": "Друковская М. В.",
+                        "teacher": "Козедуб А. П.",
                         "group": "ЕФ21",
                         "room": "505",
                         "additional": "6",
@@ -2316,7 +2316,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Козедуб А. П.",
+                        "teacher": "Друковская М. В.",
                         "group": "ЕФ21",
                         "room": "505",
                         "additional": "6",
@@ -2325,7 +2325,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -3479,7 +3479,7 @@
                     {
                         "teacher": "Раскита Е. П.",
                         "group": "ЕФ21",
-                        "room": "манеж",
+                        "room": "манеж1",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -3487,7 +3487,7 @@
                     {
                         "teacher": "Раскита Е. П.",
                         "group": "ЕФ21",
-                        "room": "манеж1",
+                        "room": "манеж",
                         "additional": "Главный",
                         "onlineUrl": null,
                         "subject": null
@@ -3829,9 +3829,215 @@
         ]
     },
     {
+        "date": "2026-10-26",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-26",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "019",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-26",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Друковская М. В.",
+                        "group": "ЕФ21",
+                        "room": "403",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-26",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "430а",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-26",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лек Иностранный язык в профессиональной сфере (фармации), русский как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "502",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-27",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-27",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Друковская М. В.",
+                        "group": "ЕФ21",
+                        "room": "502",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-27",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "403",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-27",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "444",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АВБ21",
+                    "АП21",
+                    "АП23",
+                    "АПМ21",
+                    "ЕВ23"
+                ]
+            }
+        ]
+    },
+    {
         "date": "2026-10-28",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-10-28",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Аналитическая химия, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-28",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-10-28",
                 "number": 3,
@@ -3857,6 +4063,328 @@
                     "ЕВ23",
                     "ЕИ21",
                     "ЕК21"
+                ]
+            },
+            {
+                "date": "2026-10-28",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Аналитическая химия, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-28",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Попова О. В.",
+                        "group": "ЕФ21",
+                        "room": "226",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-29",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-29",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Аналитическая химия, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-29",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЕБ21"
+                ]
+            },
+            {
+                "date": "2026-10-29",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык в профессиональной сфере (фармации), английский",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина О. А.",
+                        "group": "ЕФ21",
+                        "room": "257",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-30",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-30",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Аналитическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "205",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-30",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лек Физическая и коллоидная химия",
+                "otUnits": [
+                    {
+                        "teacher": "Агафонов А. М.",
+                        "group": "ЕФ21",
+                        "room": "478",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-10-31",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-10-31",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-31",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Соловьева Е. В.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-31",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-31",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Соловьева Е. В.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-10-31",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "444",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АВБ21",
+                    "АП21",
+                    "АП23",
+                    "АПМ21",
+                    "ЕВ23"
                 ]
             }
         ]
@@ -3904,6 +4432,612 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-11-02",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Бондарчук В. В.",
+                        "group": "ЕФ21",
+                        "room": "226",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-02",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Друковская М. В.",
+                        "group": "ЕФ21",
+                        "room": "403",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-02",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Аналитическая химия, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-02",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лаб Аналитическая химия, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-03",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-03",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Соловьева Е. В.",
+                        "group": "ЕФ21",
+                        "room": "489",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-03",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Соловьева Е. В.",
+                        "group": "ЕФ21",
+                        "room": "489",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-03",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "507",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-03",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-03",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "143",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-05",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-05",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Аналитическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "427а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-05",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "432",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЕБ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-06",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-06",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Иностранный язык в профессиональной сфере (фармации), русский как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "531",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-06",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык в профессиональной сфере (фармации), русский как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "476а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-06",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "302а",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-06",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Физическая и коллоидная химия",
+                "otUnits": [
+                    {
+                        "teacher": "Агафонов А. М.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-06",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АВБ21",
+                    "АП21",
+                    "АП23",
+                    "АПМ21",
+                    "ЕВ23"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-07",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-07",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Соловьева Е. В.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-07",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-07",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "460",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-09",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-09",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "019",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-09",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Друковская М. В.",
+                        "group": "ЕФ21",
+                        "room": "403",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-09",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "430а",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-09",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лек Иностранный язык в профессиональной сфере (фармации), русский как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "502",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-10",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-10",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Друковская М. В.",
+                        "group": "ЕФ21",
+                        "room": "502",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-10",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-10",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "444",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АВБ21",
+                    "АП21",
+                    "АП23",
+                    "АПМ21",
+                    "ЕВ23"
+                ]
             }
         ]
     },
@@ -3911,6 +5045,54 @@
         "date": "2026-11-11",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-11",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Аналитическая химия, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-11",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-11-11",
                 "number": 3,
@@ -3937,6 +5119,496 @@
                     "ЕИ21",
                     "ЕК21"
                 ]
+            },
+            {
+                "date": "2026-11-11",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Аналитическая химия, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-11",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Попова О. В.",
+                        "group": "ЕФ21",
+                        "room": "232",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-12",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Аналитическая химия, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-12",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЕБ21"
+                ]
+            },
+            {
+                "date": "2026-11-12",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык в профессиональной сфере (фармации), английский",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина О. А.",
+                        "group": "ЕФ21",
+                        "room": "257",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-13",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-13",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "501",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Аналитическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "205",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-13",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лек Физическая и коллоидная химия",
+                "otUnits": [
+                    {
+                        "teacher": "Агафонов А. М.",
+                        "group": "ЕФ21",
+                        "room": "478",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-14",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-14",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-14",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-14",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-14",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-14",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "444",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АВБ21",
+                    "АП21",
+                    "АП23",
+                    "АПМ21",
+                    "ЕВ23"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-16",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-16",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Друковская М. В.",
+                        "group": "ЕФ21",
+                        "room": "301",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-16",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Аналитическая химия, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-16",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лаб Аналитическая химия, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-17",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-17",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Соловьева Е. В.",
+                        "group": "ЕФ21",
+                        "room": "476а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-17",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Попова О. В.",
+                        "group": "ЕФ21",
+                        "room": "219",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-17",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "031",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-17",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лаб Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -3944,6 +5616,46 @@
         "date": "2026-11-18",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-18",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-18",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Соловьева Е. В.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-11-18",
                 "number": 3,
@@ -3982,9 +5694,373 @@
         ]
     },
     {
+        "date": "2026-11-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-19",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Аналитическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "465а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-19",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "109",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-19",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "502",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЕБ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-20",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-20",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АВБ21",
+                    "АП21",
+                    "АП23",
+                    "АПМ21",
+                    "ЕВ23"
+                ]
+            },
+            {
+                "date": "2026-11-20",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык в профессиональной сфере (фармации), русский как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "141",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-21",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-21",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "489",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-21",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физическая и коллоидная химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "489",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-23",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-23",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "019",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-23",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Друковская М. В.",
+                        "group": "ЕФ21",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-23",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-23",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лек Иностранный язык в профессиональной сфере (фармации), русский как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "502",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-11-24",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-24",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "483",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-24",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Друковская М. В.",
+                        "group": "ЕФ21",
+                        "room": "502",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-24",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-24",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:05",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "444",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АВБ21",
+                    "АП21",
+                    "АП23",
+                    "АПМ21",
+                    "ЕВ23"
+                ]
+            }
+        ]
+    },
+    {
         "date": "2026-11-25",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-25",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "477",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-11-25",
                 "number": 3,
@@ -4026,6 +6102,14 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -4043,6 +6127,14 @@
                         "teacher": "Корж Е. Г.",
                         "group": "ЕФ21",
                         "room": "470",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "484",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -4072,10 +6164,68 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-26",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЕБ21"
+                ]
+            },
+            {
+                "date": "2026-11-26",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык в профессиональной сфере (фармации), английский",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина О. А.",
+                        "group": "ЕФ21",
+                        "room": "257",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -4084,6 +6234,46 @@
         "date": "2026-11-27",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-11-27",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-27",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-11-27",
                 "number": 5,
@@ -4106,6 +6296,14 @@
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "205",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
@@ -4115,9 +6313,267 @@
         ]
     },
     {
+        "date": "2026-11-28",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-28",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-28",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Соловьева Е. В.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-28",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Соловьева Е. В.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-28",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-28",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "444",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АВБ21",
+                    "АП21",
+                    "АП23",
+                    "АПМ21",
+                    "ЕВ23"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-11-30",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "208",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АВБ21",
+                    "АП21",
+                    "АП23",
+                    "АПМ21",
+                    "ЕВ23"
+                ]
+            },
+            {
+                "date": "2026-11-30",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Аналитическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "031",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-30",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Друковская М. В.",
+                        "group": "ЕФ21",
+                        "room": "402",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-11-30",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Аналитическая химия, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
         "date": "2026-12-01",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-01",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АВБ21",
+                    "АП21",
+                    "АП23",
+                    "АПМ21",
+                    "ЕВ23"
+                ]
+            },
+            {
+                "date": "2026-12-01",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык в профессиональной сфере (фармации), русский как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "430а",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-01",
                 "number": 4,
@@ -4132,10 +6588,38 @@
                         "additional": "6",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
                 "state": "CHANGED",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-01",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "206",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -4146,11 +6630,59 @@
         "lessons": [
             {
                 "date": "2026-12-02",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Соловьева Е. В.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-02",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-02",
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр Общая физическая подготовка",
+                "subject": "лаб Органическая химия",
                 "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Раскита Е. П.",
                         "group": "ЕФ21",
@@ -4170,6 +6702,320 @@
                     "ЕИ21",
                     "ЕК21"
                 ]
+            },
+            {
+                "date": "2026-12-02",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Аналитическая химия, п/г 1",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-03",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-03",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Попова О. В.",
+                        "group": "ЕФ21",
+                        "room": "226",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-03",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Попова О. В.",
+                        "group": "ЕФ21",
+                        "room": "208",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-03",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Попова О. В.",
+                        "group": "ЕФ21",
+                        "room": "226",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-05",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-05",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физическая и коллоидная химия",
+                "otUnits": [
+                    {
+                        "teacher": "Агафонов А. М.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-05",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "015",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЕБ21"
+                ]
+            },
+            {
+                "date": "2026-12-05",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-07",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-07",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Иностранный язык в профессиональной сфере (фармации), русский как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "218",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-07",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-08",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Бондарчук В. В.",
+                        "group": "ЕФ21",
+                        "room": "406",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-08",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Соловьева Е. В.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-08",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "605",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-08",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Физическая и коллоидная химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -4177,6 +7023,54 @@
         "date": "2026-12-09",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-09",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Аналитическая химия, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-09",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физиология и экспериментальная медицина",
+                "otUnits": [
+                    {
+                        "teacher": "Харатян Т. Э.",
+                        "group": "ЕФ21",
+                        "room": "143",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-09",
                 "number": 3,
@@ -4203,6 +7097,498 @@
                     "ЕИ21",
                     "ЕК21"
                 ]
+            },
+            {
+                "date": "2026-12-09",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Аналитическая химия, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-09",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Попова О. В.",
+                        "group": "ЕФ21",
+                        "room": "232",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-10",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-10",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Аналитическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-10",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "302б",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЕБ21"
+                ]
+            },
+            {
+                "date": "2026-12-10",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык в профессиональной сфере (фармации), английский",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина О. А.",
+                        "group": "ЕФ21",
+                        "room": "257",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-11",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Иностранный язык в профессиональной сфере (фармации), английский",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина О. А.",
+                        "group": "ЕФ21",
+                        "room": "427а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физическая и коллоидная химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "384",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "305",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-11",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лек Аналитическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "355",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-12",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Бондарчук В. В.",
+                        "group": "ЕФ21",
+                        "room": "407",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "480б",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-12",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "485",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-14",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-14",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-14",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Соловьева Е. В.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-14",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "403",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЕБ21"
+                ]
+            },
+            {
+                "date": "2026-12-14",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Аналитическая химия, п/г 2",
+                "otUnits": [
+                    {
+                        "teacher": "Лапшина Л. С.",
+                        "group": "ЕФ21",
+                        "room": "424",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "УА11"
+                ]
+            },
+            {
+                "date": "2026-12-14",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "лаб Аналитическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-15",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-15",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лаб Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "302б",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Попова О. В.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Соловьева Е. В.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "302б",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-15",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "484",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -4212,11 +7598,39 @@
         "lessons": [
             {
                 "date": "2026-12-16",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лек Аналитическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "490",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-16",
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр Общая физическая подготовка",
+                "subject": "лаб Микробиология",
                 "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "206",
+                        "additional": "6",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Раскита Е. П.",
                         "group": "ЕФ21",
@@ -4236,6 +7650,292 @@
                     "ЕИ21",
                     "ЕК21"
                 ]
+            },
+            {
+                "date": "2026-12-16",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Микробиология",
+                "otUnits": [
+                    {
+                        "teacher": "Седова Д. А.",
+                        "group": "ЕФ21",
+                        "room": "019",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-17",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-17",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "лек Аналитическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Задошенко Е. Г.",
+                        "group": "ЕФ21",
+                        "room": "290",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "лаб Физическая и коллоидная химия",
+                "otUnits": [
+                    {
+                        "teacher": "Агафонов А. М.",
+                        "group": "ЕФ21",
+                        "room": "447",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-17",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лек Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "015",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЕБ21"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-18",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-18",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Философия",
+                "otUnits": [
+                    {
+                        "teacher": "Фомина М. Р.",
+                        "group": "ЕФ21",
+                        "room": "020",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "пр Иностранный язык в профессиональной сфере (фармации), русский как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "449",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лек Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Бондарчук В. В.",
+                        "group": "ЕФ21",
+                        "room": "015",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "пр Безопасность жизнедеятельности",
+                "otUnits": [
+                    {
+                        "teacher": "Попова О. В.",
+                        "group": "ЕФ21",
+                        "room": "226",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-18",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "пр Русский язык как иностранный",
+                "otUnits": [
+                    {
+                        "teacher": "Сомоева С. Р.",
+                        "group": "ЕФ21",
+                        "room": "321",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АВБ21",
+                    "АП21",
+                    "АП23",
+                    "АПМ21",
+                    "ЕВ23"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-19",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "пр Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Друковская М. В.",
+                        "group": "ЕФ21",
+                        "room": "142",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "пр Психология командной работы и лидерства",
+                "otUnits": [
+                    {
+                        "teacher": "Друковская М. В.",
+                        "group": "ЕФ21",
+                        "room": "489",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "421",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-19",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "лаб Органическая химия",
+                "otUnits": [
+                    {
+                        "teacher": "Малай В. И.",
+                        "group": "ЕФ21",
+                        "room": "283",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
