@@ -4068,7 +4068,7 @@
                 "number": 5,
                 "startTime": "16:00",
                 "endTime": "17:35",
-                "subject": "пр Иностранный язык (английский), п/г 2",
+                "subject": "пр Иностранный язык (английский), п/г 1",
                 "otUnits": [
                     {
                         "teacher": "Мельник А. Д.",
@@ -4260,14 +4260,6 @@
                     },
                     {
                         "teacher": "Метелькова Н. В.",
-                        "group": "БТТ12",
-                        "room": "333",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Курочкина В. А.",
                         "group": "БТТ12",
                         "room": "333",
                         "additional": "1",
@@ -5178,7 +5170,7 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "пр Иностранный язык (английский), п/г 1",
+                "subject": "пр Иностранный язык (английский), п/г 2",
                 "otUnits": [
                     {
                         "teacher": "Мельник А. Д.",
@@ -5544,10 +5536,10 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лаб Химия, п/г 1",
+                "subject": "лаб Химия, п/г 2",
                 "otUnits": [
                     {
-                        "teacher": "Перетятько В. Ю.",
+                        "teacher": "Жилина А. А.",
                         "group": "БТТ12",
                         "room": "480б",
                         "additional": "1",
@@ -5555,7 +5547,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Жилина А. А.",
+                        "teacher": "Перетятько В. Ю.",
                         "group": "БТТ12",
                         "room": "480б",
                         "additional": "1",
@@ -5820,20 +5812,20 @@
                 "number": 5,
                 "startTime": "16:00",
                 "endTime": "17:35",
-                "subject": "лаб Химия, п/г 2",
+                "subject": "лаб Химия, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Жилина А. А.",
+                        "teacher": "Перетятько В. Ю.",
                         "group": "БТТ12",
-                        "room": "490",
+                        "room": "483",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     },
                     {
-                        "teacher": "Перетятько В. Ю.",
+                        "teacher": "Жилина А. А.",
                         "group": "БТТ12",
-                        "room": "483",
+                        "room": "490",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -6078,7 +6070,7 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Иностранный язык (английский), п/г 1",
+                "subject": "пр Иностранный язык (английский), п/г 2",
                 "otUnits": [
                     {
                         "teacher": "Мельник А. Д.",
@@ -6265,7 +6257,7 @@
                     {
                         "teacher": "Андрющенко С. А.",
                         "group": "БТТ12",
-                        "room": "478",
+                        "room": "388",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -6285,7 +6277,7 @@
                     {
                         "teacher": "Андрющенко С. А.",
                         "group": "БТТ12",
-                        "room": "213",
+                        "room": "388",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -6347,6 +6339,26 @@
         "date": "2026-12-24",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-24",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зач Основы российской государственности",
+                "otUnits": [
+                    {
+                        "teacher": "Сорокин Г. В.",
+                        "group": "БТТ12",
+                        "room": "422",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-24",
                 "number": 4,
@@ -6604,6 +6616,32 @@
                     "КИЭ11",
                     "КСС11"
                 ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-26",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-26",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "зач Инженерная и компьютерная графика",
+                "otUnits": [
+                    {
+                        "teacher": "Метелькова Н. В.",
+                        "group": "БТТ12",
+                        "room": "333",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
