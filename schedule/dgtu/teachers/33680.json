@@ -586,21 +586,21 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "пр Иностранный язык (английский), п/г 2",
+                "subject": "пр Иностранный язык (английский)",
                 "otUnits": [
-                    {
-                        "teacher": "Бедная Е. С.",
-                        "group": "МКШ11",
-                        "room": "448",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Бедная Е. С.",
                         "group": "ВПИЭ12",
                         "room": "803",
                         "additional": "2",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Бедная Е. С.",
+                        "group": "МКШ11",
+                        "room": "448",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -2070,8 +2070,16 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "пр Иностранный язык (английский), п/г 2",
+                "subject": "пр Иностранный язык (английский)",
                 "otUnits": [
+                    {
+                        "teacher": "Бедная Е. С.",
+                        "group": "МКД11",
+                        "room": "408",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
                     {
                         "teacher": "Бедная Е. С.",
                         "group": "КСС11",
@@ -2079,18 +2087,10 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
-                    },
-                    {
-                        "teacher": "Бедная Е. С.",
-                        "group": "МКД11",
-                        "room": "408",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -2098,16 +2098,8 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "пр Иностранный язык (английский), п/г 2",
+                "subject": "пр Иностранный язык (английский)",
                 "otUnits": [
-                    {
-                        "teacher": "Бедная Е. С.",
-                        "group": "ВПР12",
-                        "room": "289",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Бедная Е. С.",
                         "group": "МКД11",
@@ -2115,10 +2107,18 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Бедная Е. С.",
+                        "group": "ВПР12",
+                        "room": "289",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -3086,16 +3086,8 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Иностранный язык (английский), п/г 2",
+                "subject": "пр Иностранный язык (английский)",
                 "otUnits": [
-                    {
-                        "teacher": "Бедная Е. С.",
-                        "group": "ВПР12",
-                        "room": "220в",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Бедная Е. С.",
                         "group": "ИПБТ12",
@@ -3103,10 +3095,18 @@
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
+                    },
+                    {
+                        "teacher": "Бедная Е. С.",
+                        "group": "ВПР12",
+                        "room": "220в",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
