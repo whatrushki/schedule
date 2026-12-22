@@ -30,10 +30,10 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лаб Физика, п/г 2",
+                "subject": "лаб Физика, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Ларина Т. Н.",
+                        "teacher": "Брылева М. А.",
                         "group": "ЭХ21",
                         "room": "418",
                         "additional": "10",
@@ -41,7 +41,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Брылева М. А.",
+                        "teacher": "Ларина Т. Н.",
                         "group": "ЭХ21",
                         "room": "418",
                         "additional": "10",
@@ -78,16 +78,8 @@
                 "number": 5,
                 "startTime": "16:00",
                 "endTime": "17:35",
-                "subject": "лек Химическая технология первичной переработки нефти",
+                "subject": "пр Философия",
                 "otUnits": [
-                    {
-                        "teacher": "Кашпаров И. И.",
-                        "group": "ЭХ21",
-                        "room": "519",
-                        "additional": "10",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Агейкина С. В.",
                         "group": "ЭХ21",
@@ -98,10 +90,8 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": [
-                    "ЭХ22"
-                ]
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -207,39 +197,11 @@
         "lessons": [
             {
                 "date": "2026-09-03",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "пр Химия нефти и газа",
-                "otUnits": [
-                    {
-                        "teacher": "Флик Е. А.",
-                        "group": "ЭХ21",
-                        "room": "519",
-                        "additional": "10",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-09-03",
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лек Химия нефти и газа",
+                "subject": "лек Электротехника и промышленная электроника",
                 "otUnits": [
-                    {
-                        "teacher": "Кашпаров И. И.",
-                        "group": "ЭХ21",
-                        "room": "519",
-                        "additional": "10",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Бондарь И. М.",
                         "group": "ЭХ21",
@@ -250,7 +212,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": [
                     "ЭХ22"
                 ]
@@ -511,16 +473,8 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лаб Физическая химия, п/г 2",
+                "subject": "лаб Физическая химия, п/г 1",
                 "otUnits": [
-                    {
-                        "teacher": "Кашпаров И. И.",
-                        "group": "ЭХ21",
-                        "room": "322а.",
-                        "additional": "10",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Дегтярь Л. А.",
                         "group": "ЭХ21",
@@ -530,9 +484,9 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Флик Е. А.",
+                        "teacher": "Кашпаров И. И.",
                         "group": "ЭХ21",
-                        "room": "519",
+                        "room": "322а.",
                         "additional": "10",
                         "onlineUrl": null,
                         "subject": null
@@ -540,9 +494,7 @@
                 ],
                 "type": "COMMON",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "ЭХ22"
-                ]
+                "combinedGroups": []
             }
         ]
     },
@@ -597,28 +549,6 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
-            },
-            {
-                "date": "2026-09-08",
-                "number": 4,
-                "startTime": "14:15",
-                "endTime": "15:50",
-                "subject": "лек Химическая технология первичной переработки нефти",
-                "otUnits": [
-                    {
-                        "teacher": "Флик Е. А.",
-                        "group": "ЭХ21",
-                        "room": "519",
-                        "additional": "10",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": [
-                    "ЭХ22"
-                ]
             }
         ]
     },
@@ -713,32 +643,6 @@
         ]
     },
     {
-        "date": "2026-09-10",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-09-10",
-                "number": 4,
-                "startTime": "14:15",
-                "endTime": "15:50",
-                "subject": "пр Химия нефти и газа",
-                "otUnits": [
-                    {
-                        "teacher": "Дегтярь Л. А.",
-                        "group": "ЭХ21",
-                        "room": "519",
-                        "additional": "10",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
         "date": "2026-09-11",
         "scheduleType": "COMMON",
         "lessons": [
@@ -771,10 +675,10 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лаб Аналитическая химия и физико-химические методы анализа, п/г 2",
+                "subject": "лаб Аналитическая химия и физико-химические методы анализа, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Шубина Е. Н.",
+                        "teacher": "Малагина Н. В.",
                         "group": "ЭХ21",
                         "room": "520а",
                         "additional": "10",
@@ -782,7 +686,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Малагина Н. В.",
+                        "teacher": "Шубина Е. Н.",
                         "group": "ЭХ21",
                         "room": "520а",
                         "additional": "10",
@@ -918,10 +822,10 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лаб Физическая химия, п/г 2",
+                "subject": "лаб Физическая химия, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Кашпаров И. И.",
+                        "teacher": "Дегтярь Л. А.",
                         "group": "ЭХ21",
                         "room": "322а.",
                         "additional": "10",
@@ -929,7 +833,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Дегтярь Л. А.",
+                        "teacher": "Кашпаров И. И.",
                         "group": "ЭХ21",
                         "room": "322а.",
                         "additional": "10",
@@ -1417,10 +1321,10 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лаб Физическая химия, п/г 2",
+                "subject": "лаб Физическая химия, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Кашпаров И. И.",
+                        "teacher": "Дегтярь Л. А.",
                         "group": "ЭХ21",
                         "room": "322а.",
                         "additional": "10",
@@ -1428,7 +1332,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Дегтярь Л. А.",
+                        "teacher": "Кашпаров И. И.",
                         "group": "ЭХ21",
                         "room": "322а.",
                         "additional": "10",
@@ -1451,10 +1355,10 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "лаб Физика, п/г 2",
+                "subject": "лаб Физика, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Ларина Т. Н.",
+                        "teacher": "Брылева М. А.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -1462,7 +1366,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Брылева М. А.",
+                        "teacher": "Ларина Т. Н.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -1822,10 +1726,10 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лаб Физика, п/г 2",
+                "subject": "лаб Физика, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Ларина Т. Н.",
+                        "teacher": "Брылева М. А.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -1833,7 +1737,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Брылева М. А.",
+                        "teacher": "Ларина Т. Н.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -2268,7 +2172,7 @@
                 "subject": "лаб Физическая химия, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Флик Е. А.",
+                        "teacher": "Дегтярь Л. А.",
                         "group": "ЭХ21",
                         "room": "322а.",
                         "additional": "10",
@@ -2282,18 +2186,10 @@
                         "additional": "10",
                         "onlineUrl": null,
                         "subject": null
-                    },
-                    {
-                        "teacher": "Дегтярь Л. А.",
-                        "group": "ЭХ21",
-                        "room": "322а.",
-                        "additional": "10",
-                        "onlineUrl": null,
-                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -2307,10 +2203,10 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "лаб Физика, п/г 2",
+                "subject": "лаб Физика, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Ларина Т. Н.",
+                        "teacher": "Брылева М. А.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -2318,7 +2214,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Брылева М. А.",
+                        "teacher": "Ларина Т. Н.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -2692,10 +2588,10 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лаб Физика, п/г 2",
+                "subject": "лаб Физика, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Ларина Т. Н.",
+                        "teacher": "Брылева М. А.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -2703,7 +2599,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Брылева М. А.",
+                        "teacher": "Ларина Т. Н.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -2828,10 +2724,10 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лаб Аналитическая химия и физико-химические методы анализа, п/г 2",
+                "subject": "лаб Аналитическая химия и физико-химические методы анализа, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Шубина Е. Н.",
+                        "teacher": "Малагина Н. В.",
                         "group": "ЭХ21",
                         "room": "520",
                         "additional": "10",
@@ -2839,7 +2735,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Малагина Н. В.",
+                        "teacher": "Шубина Е. Н.",
                         "group": "ЭХ21",
                         "room": "520",
                         "additional": "10",
@@ -3115,10 +3011,10 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лаб Физическая химия, п/г 2",
+                "subject": "лаб Физическая химия, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Кашпаров И. И.",
+                        "teacher": "Дегтярь Л. А.",
                         "group": "ЭХ21",
                         "room": "322а.",
                         "additional": "10",
@@ -3126,7 +3022,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Дегтярь Л. А.",
+                        "teacher": "Кашпаров И. И.",
                         "group": "ЭХ21",
                         "room": "322а.",
                         "additional": "10",
@@ -3357,10 +3253,10 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лаб Аналитическая химия и физико-химические методы анализа, п/г 2",
+                "subject": "лаб Аналитическая химия и физико-химические методы анализа, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Шубина Е. Н.",
+                        "teacher": "Малагина Н. В.",
                         "group": "ЭХ21",
                         "room": "520а",
                         "additional": "10",
@@ -3368,7 +3264,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Малагина Н. В.",
+                        "teacher": "Шубина Е. Н.",
                         "group": "ЭХ21",
                         "room": "520а",
                         "additional": "10",
@@ -3560,10 +3456,10 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лаб Физика, п/г 2",
+                "subject": "лаб Физика, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Ларина Т. Н.",
+                        "teacher": "Брылева М. А.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -3571,7 +3467,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Брылева М. А.",
+                        "teacher": "Ларина Т. Н.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -4017,10 +3913,10 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "лаб Физика, п/г 2",
+                "subject": "лаб Физика, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Ларина Т. Н.",
+                        "teacher": "Брылева М. А.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -4028,7 +3924,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Брылева М. А.",
+                        "teacher": "Ларина Т. Н.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -5206,10 +5102,10 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лаб Физика, п/г 2",
+                "subject": "лаб Физика, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Ларина Т. Н.",
+                        "teacher": "Брылева М. А.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -5217,7 +5113,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Брылева М. А.",
+                        "teacher": "Ларина Т. Н.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -5629,10 +5525,10 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лаб Физическая химия, п/г 2",
+                "subject": "лаб Физическая химия, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Кашпаров И. И.",
+                        "teacher": "Дегтярь Л. А.",
                         "group": "ЭХ21",
                         "room": "322а.",
                         "additional": "10",
@@ -5640,7 +5536,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Дегтярь Л. А.",
+                        "teacher": "Кашпаров И. И.",
                         "group": "ЭХ21",
                         "room": "322а.",
                         "additional": "10",
@@ -5976,24 +5872,8 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лек Физическая химия, п/г 1",
+                "subject": "лек Физическая химия",
                 "otUnits": [
-                    {
-                        "teacher": "Флик Е. А.",
-                        "group": "ЭХ21",
-                        "room": "515",
-                        "additional": "10",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Флик Е. А.",
-                        "group": "ЭХ21",
-                        "room": "515",
-                        "additional": "10",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Дегтярь Л. А.",
                         "group": "ЭХ21",
@@ -6004,7 +5884,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": [
                     "ЭХ22"
                 ]
@@ -6017,7 +5897,7 @@
                 "subject": "лаб Физическая химия, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Шубина Е. Н.",
+                        "teacher": "Дегтярь Л. А.",
                         "group": "ЭХ21",
                         "room": "322а.",
                         "additional": "10",
@@ -6031,18 +5911,10 @@
                         "additional": "10",
                         "onlineUrl": null,
                         "subject": null
-                    },
-                    {
-                        "teacher": "Дегтярь Л. А.",
-                        "group": "ЭХ21",
-                        "room": "322а.",
-                        "additional": "10",
-                        "onlineUrl": null,
-                        "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -6078,10 +5950,10 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лаб Физика, п/г 2",
+                "subject": "лаб Физика, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Ларина Т. Н.",
+                        "teacher": "Брылева М. А.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -6089,7 +5961,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Брылева М. А.",
+                        "teacher": "Ларина Т. Н.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -6214,10 +6086,10 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лаб Аналитическая химия и физико-химические методы анализа, п/г 2",
+                "subject": "лаб Аналитическая химия и физико-химические методы анализа, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Шубина Е. Н.",
+                        "teacher": "Малагина Н. В.",
                         "group": "ЭХ21",
                         "room": "520",
                         "additional": "10",
@@ -6225,7 +6097,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Малагина Н. В.",
+                        "teacher": "Шубина Е. Н.",
                         "group": "ЭХ21",
                         "room": "520",
                         "additional": "10",
@@ -6340,24 +6212,8 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "пр Физическая химия, п/г 1",
+                "subject": "пр Физическая химия",
                 "otUnits": [
-                    {
-                        "teacher": "Кашпаров И. И.",
-                        "group": "ЭХ21",
-                        "room": "317",
-                        "additional": "10",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Кашпаров И. И.",
-                        "group": "ЭХ21",
-                        "room": "317",
-                        "additional": "10",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Дегтярь Л. А.",
                         "group": "ЭХ21",
@@ -6368,7 +6224,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             },
             {
@@ -6520,7 +6376,7 @@
                 "subject": "лаб Физическая химия, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Флик Е. А.",
+                        "teacher": "Дегтярь Л. А.",
                         "group": "ЭХ21",
                         "room": "322а.",
                         "additional": "10",
@@ -6537,7 +6393,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -6551,10 +6407,10 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "лаб Физика, п/г 2",
+                "subject": "лаб Физика, п/г 1",
                 "otUnits": [
                     {
-                        "teacher": "Ларина Т. Н.",
+                        "teacher": "Брылева М. А.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",
@@ -6562,7 +6418,7 @@
                         "subject": null
                     },
                     {
-                        "teacher": "Брылева М. А.",
+                        "teacher": "Ларина Т. Н.",
                         "group": "ЭХ21",
                         "room": "411",
                         "additional": "10",

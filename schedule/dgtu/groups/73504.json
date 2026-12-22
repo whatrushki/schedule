@@ -1152,24 +1152,8 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "лаб Химия, п/г 1",
+                "subject": "лаб Химия",
                 "otUnits": [
-                    {
-                        "teacher": "Новикова А. А.",
-                        "group": "УМР11",
-                        "room": "483",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Новикова А. А.",
-                        "group": "УМР11",
-                        "room": "483",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Жилина А. А.",
                         "group": "УМР11",
@@ -1180,7 +1164,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             },
             {
@@ -1515,24 +1499,8 @@
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
-                "subject": "лаб Химия, п/г 1",
+                "subject": "лаб Химия",
                 "otUnits": [
-                    {
-                        "teacher": "Новикова А. А.",
-                        "group": "УМР11",
-                        "room": "480б",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
-                        "teacher": "Новикова А. А.",
-                        "group": "УМР11",
-                        "room": "480б",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Жилина А. А.",
                         "group": "УМР11",
@@ -1543,7 +1511,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             },
             {
@@ -4881,14 +4849,6 @@
                 "subject": "пр Разработка мобильной транспортной платформы",
                 "otUnits": [
                     {
-                        "teacher": "Антонов Д. Д.",
-                        "group": "УМР11",
-                        "room": "304",
-                        "additional": "8",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
                         "teacher": "Лаврентьев Е. Б.",
                         "group": "УМР11",
                         "room": "304",
@@ -4898,7 +4858,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             },
             {
@@ -5381,26 +5341,6 @@
         "lessons": [
             {
                 "date": "2026-12-09",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "пр Разработка мобильной транспортной платформы",
-                "otUnits": [
-                    {
-                        "teacher": "Гельдыш А. С.",
-                        "group": "УМР11",
-                        "room": "526",
-                        "additional": "",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-09",
                 "number": 3,
                 "startTime": "12:00",
                 "endTime": "13:35",
@@ -5569,14 +5509,6 @@
                 "subject": "пр История России",
                 "otUnits": [
                     {
-                        "teacher": "Овчаренко Д. Л.",
-                        "group": "УМР11",
-                        "room": "701",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
                         "teacher": "Кальниченко В. Н.",
                         "group": "УМР11",
                         "room": "701",
@@ -5586,7 +5518,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             }
         ]
@@ -6503,6 +6435,29 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
+            },
+            {
+                "date": "2026-12-25",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "зач Деловая коммуникация",
+                "otUnits": [
+                    {
+                        "teacher": "Сагирьянц Е. С.",
+                        "group": "УМР11",
+                        "room": "410",
+                        "additional": "25",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АП11",
+                    "УМР12"
+                ]
             }
         ]
     },
@@ -6549,35 +6504,6 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-30",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-30",
-                "number": 4,
-                "startTime": "14:15",
-                "endTime": "15:50",
-                "subject": "зач Деловая коммуникация",
-                "otUnits": [
-                    {
-                        "teacher": "Сагирьянц Е. С.",
-                        "group": "УМР11",
-                        "room": "141",
-                        "additional": "8",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "АП11",
-                    "УМР12"
-                ]
             }
         ]
     },

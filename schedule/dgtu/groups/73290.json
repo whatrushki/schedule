@@ -1431,14 +1431,6 @@
                 "subject": "лек Высшая математика",
                 "otUnits": [
                     {
-                        "teacher": "Поркшеян В. М.",
-                        "group": "ТМ12",
-                        "room": "421",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
                         "teacher": "Смирнова И. Ю.",
                         "group": "ТМ12",
                         "room": "421",
@@ -1448,7 +1440,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": [
                     "ТКТ11",
                     "ТМ11"
@@ -1516,14 +1508,6 @@
                 "subject": "лек Высшая математика",
                 "otUnits": [
                     {
-                        "teacher": "Волокитин Г. И.",
-                        "group": "ТМ12",
-                        "room": "421",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
                         "teacher": "Смирнова И. Ю.",
                         "group": "ТМ12",
                         "room": "421",
@@ -1533,7 +1517,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": [
                     "ТКТ11",
                     "ТМ11"
@@ -4224,16 +4208,8 @@
                 "number": 4,
                 "startTime": "14:15",
                 "endTime": "15:50",
-                "subject": "пр Инженерная и компьютерная графика, п/г 2",
+                "subject": "пр Инженерная и компьютерная графика, п/г 1",
                 "otUnits": [
-                    {
-                        "teacher": "Метелькова Н. В.",
-                        "group": "ТМ12",
-                        "room": "343",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
                     {
                         "teacher": "Прокопец А. А.",
                         "group": "ТМ12",
@@ -4252,7 +4228,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": [
                     "БПБ12"
                 ]
@@ -5082,14 +5058,6 @@
                 "subject": "пр История России",
                 "otUnits": [
                     {
-                        "teacher": "Юшина С. В.",
-                        "group": "ТМ12",
-                        "room": "460",
-                        "additional": "1",
-                        "onlineUrl": null,
-                        "subject": null
-                    },
-                    {
                         "teacher": "Кальниченко В. Н.",
                         "group": "ТМ12",
                         "room": "460",
@@ -5099,7 +5067,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "CHANGED",
+                "state": "COMMON",
                 "combinedGroups": []
             },
             {
@@ -6127,8 +6095,8 @@
                     {
                         "teacher": "Адамян В. Л.",
                         "group": "ТМ12",
-                        "room": "319",
-                        "additional": "8",
+                        "room": "105",
+                        "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
@@ -6156,6 +6124,58 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-26",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-26",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "зач Деловая коммуникация",
+                "otUnits": [
+                    {
+                        "teacher": "Сагирьянц Е. С.",
+                        "group": "ТМ12",
+                        "room": "410",
+                        "additional": "25",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АП12",
+                    "УТС11"
+                ]
+            },
+            {
+                "date": "2026-12-26",
+                "number": 5,
+                "startTime": "16:00",
+                "endTime": "17:35",
+                "subject": "зач Деловая коммуникация",
+                "otUnits": [
+                    {
+                        "teacher": "Сагирьянц Е. С.",
+                        "group": "ТМ12",
+                        "room": "410",
+                        "additional": "25",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "АП12",
+                    "УТС11"
+                ]
             }
         ]
     },
