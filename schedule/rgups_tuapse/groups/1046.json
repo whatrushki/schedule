@@ -187,26 +187,6 @@
         "lessons": [
             {
                 "date": "2026-12-24",
-                "number": 1,
-                "startTime": "08:20",
-                "endTime": "09:50",
-                "subject": "Транспортная безопасность",
-                "otUnits": [
-                    {
-                        "teacher": "Аксеневич Н.Н.",
-                        "group": "ПМ-4-019",
-                        "room": "-",
-                        "additional": "",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-24",
                 "number": 2,
                 "startTime": "10:05",
                 "endTime": "11:35",
@@ -243,7 +223,7 @@
                         "subject": null
                     }
                 ],
-                "type": "LABORATORY",
+                "type": "CREDIT",
                 "state": "COMMON",
                 "combinedGroups": []
             }
@@ -328,10 +308,10 @@
                 "number": 1,
                 "startTime": "08:20",
                 "endTime": "09:50",
-                "subject": "Диагностическое и технологическое оборудование по техническому обслуживанию и ремонту подъемно транспортных, строительных, дорожных машин и оборудования",
+                "subject": "Организация технического обслуживания и ремонта подъемно-транспортных, строительных, дорожных машин и оборудования в различных условиях эксплуатации",
                 "otUnits": [
                     {
-                        "teacher": "Крайнов Е.В.",
+                        "teacher": "Горбунев В.М.",
                         "group": "ПМ-4-019",
                         "room": "-",
                         "additional": "",
@@ -350,10 +330,10 @@
                 "number": 2,
                 "startTime": "10:05",
                 "endTime": "11:35",
-                "subject": "Организация технического обслуживания и ремонта подъемно-транспортных, строительных, дорожных машин и оборудования в различных условиях эксплуатации",
+                "subject": "Диагностическое и технологическое оборудование по техническому обслуживанию и ремонту подъемно транспортных, строительных, дорожных машин и оборудования",
                 "otUnits": [
                     {
-                        "teacher": "Горбунев В.М.",
+                        "teacher": "Крайнов Е.В.",
                         "group": "ПМ-4-019",
                         "room": "-",
                         "additional": "",
@@ -361,11 +341,37 @@
                         "subject": null
                     }
                 ],
-                "type": "LECTURE",
+                "type": "CREDIT",
                 "state": "COMMON",
                 "combinedGroups": [
                     "ПМ-4-020"
                 ]
+            }
+        ]
+    },
+    {
+        "date": "2026-12-28",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-28",
+                "number": 1,
+                "startTime": "08:20",
+                "endTime": "09:50",
+                "subject": "Транспортная безопасность",
+                "otUnits": [
+                    {
+                        "teacher": "Аксеневич Н.Н.",
+                        "group": "ПМ-4-019",
+                        "room": "-",
+                        "additional": "",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "CREDIT",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     }
