@@ -8,20 +8,22 @@
                 "number": 3,
                 "startTime": "11:30",
                 "endTime": "13:00",
-                "subject": "Основы алгоритмизации и программирования",
+                "subject": "Администрирование сетевых операционных систем",
                 "otUnits": [
                     {
-                        "teacher": "Арутюнян М.М.",
+                        "teacher": "Комов Е.Ю.",
                         "group": "СА-33",
-                        "room": "217",
+                        "room": "110а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
-                "combinedGroups": []
+                "state": "CHANGED",
+                "combinedGroups": [
+                    "ИКС-32"
+                ]
             },
             {
                 "date": "2026-12-23",
@@ -33,14 +35,14 @@
                     {
                         "teacher": "Арутюнян М.М.",
                         "group": "СА-33",
-                        "room": "217",
+                        "room": "110а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -69,6 +71,26 @@
         "date": "2026-12-24",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-24",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Администрирование сетевых операционных систем",
+                "otUnits": [
+                    {
+                        "teacher": "Комов Е.Ю.",
+                        "group": "СА-33",
+                        "room": "110а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-24",
                 "number": 2,
@@ -154,7 +176,7 @@
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "REMOVED",
                 "combinedGroups": []
             }
         ]

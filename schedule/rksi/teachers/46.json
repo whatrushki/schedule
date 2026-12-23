@@ -13,7 +13,7 @@
                     {
                         "teacher": "Комов Е.Ю.",
                         "group": "ИКС-32",
-                        "room": "110",
+                        "room": "110а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -31,16 +31,16 @@
                 "subject": "Монтаж и эксплуатация компьютерных сетей",
                 "otUnits": [
                     {
-                        "teacher": "Комов Евгений Юрьевич",
+                        "teacher": "Комов Е.Ю.",
                         "group": "ИКС-32",
-                        "room": "110",
+                        "room": "110а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -51,16 +51,24 @@
                 "subject": "Монтаж и эксплуатация компьютерных сетей",
                 "otUnits": [
                     {
-                        "teacher": "Комов Евгений Юрьевич",
+                        "teacher": "Комов Е.Ю.",
                         "group": "ИКС-32",
-                        "room": "110",
+                        "room": "110а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Комов Е.Ю.",
+                        "group": "СА-33",
+                        "room": "110а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
                     }
                 ],
                 "type": "COMMON",
-                "state": "COMMON",
+                "state": "CHANGED",
                 "combinedGroups": []
             },
             {
@@ -109,6 +117,26 @@
         "date": "2026-12-24",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2026-12-24",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "Администрирование сетевых операционных систем",
+                "otUnits": [
+                    {
+                        "teacher": "Комов Е.Ю.",
+                        "group": "СА-33",
+                        "room": "110а",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "OTHER",
+                "state": "ADDED",
+                "combinedGroups": []
+            },
             {
                 "date": "2026-12-24",
                 "number": 2,
