@@ -6515,12 +6515,20 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "экз Иностранный язык (английский)",
+                "subject": "экз Иностранный язык (английский), п/г 1",
                 "otUnits": [
                     {
                         "teacher": "Потанина О. Ю.",
                         "group": "ВИ12",
-                        "room": "218а",
+                        "room": "220в",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Рец Д. С.",
+                        "group": "ВИ12",
+                        "room": "257а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -6535,12 +6543,20 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "экз Иностранный язык (английский)",
+                "subject": "экз Иностранный язык (английский), п/г 1",
                 "otUnits": [
                     {
                         "teacher": "Потанина О. Ю.",
                         "group": "ВИ12",
-                        "room": "218а",
+                        "room": "220в",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    },
+                    {
+                        "teacher": "Рец Д. С.",
+                        "group": "ВИ12",
+                        "room": "257а",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -6549,6 +6565,54 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
+            },
+            {
+                "date": "2027-01-15",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "экз Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузнецова М. В.",
+                        "group": "ВИ12",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ14",
+                    "ВКБ14",
+                    "ВПМ11"
+                ]
+            },
+            {
+                "date": "2027-01-15",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "экз Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузнецова М. В.",
+                        "group": "ВИ12",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ14",
+                    "ВКБ14",
+                    "ВПМ11"
+                ]
             }
         ]
     }

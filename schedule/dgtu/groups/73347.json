@@ -6676,20 +6676,20 @@
         ]
     },
     {
-        "date": "2027-01-15",
+        "date": "2027-01-13",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2027-01-15",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "экз Иностранный язык (английский)",
+                "date": "2027-01-13",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "экз Линейная алгебра и аналитическая геометрия",
                 "otUnits": [
                     {
-                        "teacher": "Сиволобова А. А.",
+                        "teacher": "Коленникова Н. В.",
                         "group": "ВПМ11",
-                        "room": "424",
+                        "room": "319",
                         "additional": "1",
                         "onlineUrl": null,
                         "subject": null
@@ -6699,6 +6699,32 @@
                 "state": "COMMON",
                 "combinedGroups": []
             },
+            {
+                "date": "2027-01-13",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "экз Линейная алгебра и аналитическая геометрия",
+                "otUnits": [
+                    {
+                        "teacher": "Коленникова Н. В.",
+                        "group": "ВПМ11",
+                        "room": "319",
+                        "additional": "1",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-15",
+        "scheduleType": "COMMON",
+        "lessons": [
             {
                 "date": "2027-01-15",
                 "number": 2,
@@ -6718,6 +6744,54 @@
                 "type": "COMMON",
                 "state": "COMMON",
                 "combinedGroups": []
+            },
+            {
+                "date": "2027-01-15",
+                "number": 3,
+                "startTime": "12:00",
+                "endTime": "13:35",
+                "subject": "экз Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузнецова М. В.",
+                        "group": "ВПМ11",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ12",
+                    "ВИ14",
+                    "ВКБ14"
+                ]
+            },
+            {
+                "date": "2027-01-15",
+                "number": 4,
+                "startTime": "14:15",
+                "endTime": "15:50",
+                "subject": "экз Иностранный язык (русский язык как иностранный)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузнецова М. В.",
+                        "group": "ВПМ11",
+                        "room": "410",
+                        "additional": "8",
+                        "onlineUrl": null,
+                        "subject": null
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ВИ12",
+                    "ВИ14",
+                    "ВКБ14"
+                ]
             }
         ]
     }
