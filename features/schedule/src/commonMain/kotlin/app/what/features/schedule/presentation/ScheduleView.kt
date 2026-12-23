@@ -1050,7 +1050,7 @@ fun ScheduleCalendar(
 
         ) {
 
-            thisWeek.value.forEach { day ->
+            thisWeek.value.forEachIndexed { weekIndex, day ->
 
                 val realIndex = schedules.indexOfFirst { it.date == day.date }
 
@@ -1072,9 +1072,9 @@ fun ScheduleCalendar(
 
                     selected = selected,
 
-                    index = realIndex,
+                    index = weekIndex,
 
-                    count = schedules.size,
+                    count = thisWeek.value.size,
 
                     icon = null,
 
