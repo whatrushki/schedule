@@ -538,4 +538,63 @@ class RKSIScheduleClientTest {
         assertEquals(1, is32.size)
         assertEquals("ИС-32", is32.first().otUnits.first().group)
     }
+
+    @Test
+    fun `replacements parser parses exam consultation headers, times, and skips label row`() {
+        val date = LocalDate(2026, 12, 25)
+        val sheets = mapOf(
+            "Пара 1" to listOf(
+                listOf("46381.0", "Экзамены/консультации   •  08:00–09:30", ""),
+                listOf("Ауд.", "Группа", "Преподаватель"),
+                listOf("21.0", "ИБА-41", "Асташевская А.В. + Мельникова С.М")
+            ),
+            "Пара 2" to listOf(
+                listOf("46381.0", "Экзамены/консультации  •  10:00", ""),
+                listOf("Ауд.", "Группа", "Преподаватель"),
+                listOf("41.0", "ТД-31", "Таппасханова П.П. + Доценко Л.А.")
+            ),
+            "Пара 3" to listOf(
+                listOf("46382", "Экзамены/консультации •  11:00", ""),
+                listOf("Ауд.", "Группа", "Преподаватель"),
+                listOf("36", "ТД-11+ИБТ-12", "Лашкова Г.И.")
+            )
+        )
+
+        val iba41 = RKSIReplacementsParser.parse(sheets, columns = 1, date = date) { _, group -> group == "ИБА-41" }
+        val mergedIba = RKSIReplacementsParser.applyReplacements(emptyList(), iba41, RKSILessonsSchedule.COMMON)
+        assertEquals(1, mergedIba.size)
+        assertEquals(LessonTypeDto.EXAM, mergedIba[0].type)
+        assertEquals("Экзамен / консультация", mergedIba[0].subject)
+        assertEquals(LocalTime(8, 0), mergedIba[0].startTime)
+        assertEquals(LocalTime(9, 30), mergedIba[0].endTime)
+        assertEquals("21", mergedIba[0].otUnits[0].room)
+
+        val td31 = RKSIReplacementsParser.parse(sheets, columns = 1, date = date) { _, group -> group == "ТД-31" }
+        val mergedTd31 = RKSIReplacementsParser.applyReplacements(emptyList(), td31, RKSILessonsSchedule.COMMON)
+        assertEquals(1, mergedTd31.size)
+        assertEquals(LessonTypeDto.EXAM, mergedTd31[0].type)
+        assertEquals(LocalTime(10, 0), mergedTd31[0].startTime)
+        assertEquals(LocalTime(11, 30), mergedTd31[0].endTime)
+
+        val td11 = RKSIReplacementsParser.parse(sheets, columns = 1, date = date) { _, group -> group == "ТД-11" }
+        val mergedTd11 = RKSIReplacementsParser.applyReplacements(emptyList(), td11, RKSILessonsSchedule.COMMON)
+        assertEquals(1, mergedTd11.size)
+        assertEquals(LocalTime(11, 0), mergedTd11[0].startTime)
+        assertEquals(LocalTime(12, 30), mergedTd11[0].endTime)
+
+        val (groups, teachers) = RKSIReplacementsParser.extractEntities(sheets, columns = 1)
+        assertTrue(groups.containsAll(listOf("ИБА-41", "ТД-31", "ТД-11", "ИБТ-12")))
+        assertFalse(groups.any { it.equals("Группа", ignoreCase = true) })
+        assertTrue(teachers.contains("Лашкова Г.И."))
+    }
+
+    @Test
+    fun `parseSheetDate handles explicit years and Dec-Jan rollover`() {
+        val dec25 = LocalDate(2026, 12, 25)
+        assertEquals(LocalDate(2026, 12, 25), RKSIScheduleClient.parseSheetDate("25.12.2026.xlsx", dec25))
+        assertEquals(LocalDate(2026, 12, 26), RKSIScheduleClient.parseSheetDate("26.12.26.xlsx", dec25))
+        assertEquals(LocalDate(2027, 1, 12), RKSIScheduleClient.parseSheetDate("12.01.xlsx", dec25))
+        assertEquals(LocalDate(2027, 1, 12), RKSIScheduleClient.parseSheetDate("12.01.2027.xlsx", dec25))
+        assertEquals(LocalDate(2026, 12, 30), RKSIScheduleClient.parseSheetDate("30.12.xlsx", LocalDate(2027, 1, 2)))
+    }
 }

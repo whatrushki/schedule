@@ -89,6 +89,23 @@ class RKSIScheduleClient(
     }
 
     companion object {
+        internal fun parseSheetDate(fileName: String, today: LocalDate): LocalDate? {
+            val clean = fileName.substringBeforeLast(".xlsx", missingDelimiterValue = fileName).trim()
+            val parts = clean.split(".").mapNotNull { it.trim().toIntOrNull() }
+            if (parts.size < 2) return null
+            val day = parts[0]
+            val month = parts[1]
+            if (month !in 1..12 || day !in 1..31) return null
+            val year = when {
+                parts.size >= 3 && parts[2] >= 100 -> parts[2]
+                parts.size >= 3 && parts[2] in 0..99 -> 2000 + parts[2]
+                today.monthNumber == 12 && month == 1 -> today.year + 1
+                today.monthNumber == 1 && month == 12 -> today.year - 1
+                else -> today.year
+            }
+            return runCatching { LocalDate(year, month, day) }.getOrNull()
+        }
+
         internal fun normalizeName(name: String): String = name
             .replace('\u00A0', ' ')  // non-breaking space
             .replace(" ", "")
@@ -257,7 +274,20 @@ class RKSIScheduleClient(
             emptyList()
         }
 
-        val result = matchActiveTeachers(mobileTeachers, activeNames)
+        val sheetTeachers = try {
+            getReplacementSheets().flatMap { sheet ->
+                RKSIReplacementsParser.extractEntities(sheet.sheets, sheet.columns).second
+            }
+        } catch (_: Exception) {
+            emptyList()
+        }
+
+        val combinedActive = (activeNames + sheetTeachers)
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .distinctBy { normalizeName(it) }
+
+        val result = matchActiveTeachers(mobileTeachers, combinedActive)
 
         if (result.isNotEmpty()) {
             cachedTeachers = result
@@ -287,16 +317,34 @@ class RKSIScheduleClient(
             emptyList()
         }
 
-        val result = if (activeNames.isNotEmpty()) {
-            val activeNormMap = activeNames.associateBy { normalizeName(it) }
-            val filtered = mobileGroups.mapNotNull { group ->
-                val canonical = activeNormMap[normalizeName(group.name)]
-                if (canonical != null) {
-                    group.copy(name = canonical)
-                } else null
+        val sheetGroups = try {
+            getReplacementSheets().flatMap { sheet ->
+                RKSIReplacementsParser.extractEntities(sheet.sheets, sheet.columns).first
             }
-            if (filtered.isNotEmpty()) {
-                filtered.distinctBy { normalizeName(it.name) }.sortedBy { it.name }
+        } catch (_: Exception) {
+            emptyList()
+        }
+
+        val combinedActiveNames = (activeNames + sheetGroups)
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .distinctBy { normalizeName(it) }
+
+        val result = if (combinedActiveNames.isNotEmpty()) {
+            val mobileByNorm = mobileGroups.groupBy { normalizeName(it.name) }
+            val mapped = combinedActiveNames.mapNotNull { canonical ->
+                val norm = normalizeName(canonical)
+                val matches = mobileByNorm[norm]
+                if (!matches.isNullOrEmpty()) {
+                    // Prefer the newest numeric id if mobileschedule has duplicates
+                    val best = matches.maxByOrNull { it.id.toIntOrNull() ?: -1 } ?: matches.first()
+                    best.copy(name = canonical)
+                } else {
+                    GroupDto(id = canonical, name = canonical)
+                }
+            }
+            if (mapped.isNotEmpty()) {
+                mapped.distinctBy { normalizeName(it.name) }.sortedBy { it.name }
             } else {
                 mobileGroups.distinctBy { it.name.trim() }.sortedBy { it.name }
             }
@@ -340,7 +388,13 @@ class RKSIScheduleClient(
         }
 
         val url = "$baseUrl/mobileschedule/" + (if (isGroup) "groups/" else "teachers/") + targetId
-        val response = fetchTextWithRetry(url)
+        val response = try {
+            fetchTextWithRetry(url)
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            log?.invoke("Ошибка загрузки базового расписания ($url): ${e.message}")
+            ""
+        }
         val document = Ksoup.parse(response)
         val targetName = document.selectFirst("h3")?.text()?.trim()?.ifEmpty { null } ?: target
         val dayElements = document.getElementsByClass("schedule_item")
@@ -453,17 +507,17 @@ class RKSIScheduleClient(
             )
         }
 
-        // Если замены подгрузились, накладываем их
+        // Если замены/экзамены из планшетки подгрузились, накладываем их (включая даты, которых нет в mobileschedule)
         val replacements = replacementsDeferred?.await() ?: emptyList()
         val processedDaySchedules = if (replacements.isNotEmpty()) {
             daySchedules.forEach { daySchedule ->
                 RKSITeacherSubjectCache.recordLessons(daySchedule.lessons)
             }
-            daySchedules.map { daySchedule ->
+            val mergedExisting = daySchedules.map { daySchedule ->
                 val dayReplacements = replacements.filter { it.date == daySchedule.date }
                 if (dayReplacements.isNotEmpty()) {
                     val hasClassHourInReplacements = dayReplacements.any {
-                        it.number == 0 || it.type == LessonTypeDto.CLASS_HOUR || it.subject.contains("Классный", ignoreCase = true)
+                        it.type != LessonTypeDto.EXAM && (it.number == 0 || it.type == LessonTypeDto.CLASS_HOUR || it.subject.contains("Классный", ignoreCase = true))
                     }
                     val effectiveScheduleType = if (hasClassHourInReplacements) {
                         LessonsScheduleTypeDto.WITH_CLASS_HOUR
@@ -500,6 +554,40 @@ class RKSIScheduleClient(
                     )
                 }
             }
+
+            val existingDates = daySchedules.map { it.date }.toSet()
+            val extraDays = replacements
+                .filter { it.date !in existingDates }
+                .groupBy { it.date }
+                .map { (date, dayReplacements) ->
+                    val hasClassHourInReplacements = dayReplacements.any {
+                        it.type != LessonTypeDto.EXAM && (it.number == 0 || it.type == LessonTypeDto.CLASS_HOUR || it.subject.contains("Классный", ignoreCase = true))
+                    }
+                    val scheduleType = if (hasClassHourInReplacements) {
+                        LessonsScheduleTypeDto.WITH_CLASS_HOUR
+                    } else {
+                        LessonsScheduleTypeDto.COMMON
+                    }
+                    val timeSchedule = when (scheduleType) {
+                        LessonsScheduleTypeDto.WITH_CLASS_HOUR -> RKSILessonsSchedule.WITH_CLASS_HOUR
+                        else -> RKSILessonsSchedule.COMMON
+                    }
+                    val merged = RKSIReplacementsParser.applyReplacements(
+                        baseLessons = emptyList(),
+                        replacements = dayReplacements,
+                        timeSchedule = timeSchedule,
+                        subjectResolver = { teacher, group ->
+                            RKSITeacherSubjectCache.resolve(teacher, group)
+                        }
+                    )
+                    DayScheduleDto(
+                        date = date,
+                        scheduleType = scheduleType,
+                        lessons = merged.sortedWith(compareBy({ it.startTime }, { it.number }))
+                    )
+                }
+
+            (mergedExisting + extraDays).sortedBy { it.date }
         } else {
             daySchedules.map { daySchedule ->
                 daySchedule.copy(
@@ -541,9 +629,8 @@ class RKSIScheduleClient(
 
             val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
             val relevantFiles = allFiles.filter { file ->
-                val parts = file.name.split(".").take(2).mapNotNull { it.toIntOrNull() }
-                if (parts.size == 2) {
-                    val fileDate = LocalDate(today.year, parts[1], parts[0])
+                val fileDate = parseSheetDate(file.name, today)
+                if (fileDate != null) {
                     file.additionalData["date"] = fileDate
                     fileDate >= today.minus(1, DateTimeUnit.DAY)
                 } else false

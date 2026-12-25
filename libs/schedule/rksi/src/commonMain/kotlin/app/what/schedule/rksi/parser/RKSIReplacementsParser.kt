@@ -8,7 +8,109 @@ import app.what.schedule.core.models.OneTimeUnitDto
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 
+private val TIME_RANGE_REGEX = Regex("""(\d{1,2})[:.](\d{2})\s*[-–—]\s*(\d{1,2})[:.](\d{2})""")
+private val SINGLE_TIME_REGEX = Regex("""(\d{1,2})[:.](\d{2})""")
+
 object RKSIReplacementsParser {
+
+    private data class SheetMeta(
+        val isClassHourSheet: Boolean,
+        val isExamSheet: Boolean,
+        val lessonNumber: Int,
+        val headerStartTime: LocalTime?,
+        val headerEndTime: LocalTime?
+    )
+
+    private fun parseSheetMeta(sheetName: String, firstRow: List<String>?): SheetMeta {
+        val headerText = firstRow?.joinToString(" ").orEmpty()
+        val isExamSheet = sheetName.contains("экзам", ignoreCase = true) ||
+            sheetName.contains("консульт", ignoreCase = true) ||
+            headerText.contains("экзам", ignoreCase = true) ||
+            headerText.contains("консульт", ignoreCase = true)
+        val isClassHourSheet = !isExamSheet && (
+            sheetName.contains("кл", ignoreCase = true) ||
+                sheetName.contains("классн", ignoreCase = true)
+            )
+        val lessonNumber = when {
+            isClassHourSheet -> 0
+            "Пара" !in sheetName -> 0
+            else -> sheetName.split(" ").last().toIntOrNull() ?: 0
+        }
+
+        var startTime: LocalTime? = null
+        var endTime: LocalTime? = null
+        if (headerText.isNotBlank()) {
+            val rangeMatch = TIME_RANGE_REGEX.find(headerText)
+            if (rangeMatch != null) {
+                startTime = safeLocalTime(rangeMatch.groupValues[1], rangeMatch.groupValues[2])
+                endTime = safeLocalTime(rangeMatch.groupValues[3], rangeMatch.groupValues[4])
+            } else if (isExamSheet) {
+                val singleMatch = SINGLE_TIME_REGEX.find(headerText)
+                if (singleMatch != null) {
+                    val s = safeLocalTime(singleMatch.groupValues[1], singleMatch.groupValues[2])
+                    if (s != null) {
+                        startTime = s
+                        val endTotalMin = (s.hour * 60 + s.minute + 90).coerceAtMost(23 * 60 + 59)
+                        endTime = LocalTime(endTotalMin / 60, endTotalMin % 60)
+                    }
+                }
+            }
+        }
+
+        return SheetMeta(
+            isClassHourSheet = isClassHourSheet,
+            isExamSheet = isExamSheet,
+            lessonNumber = lessonNumber,
+            headerStartTime = startTime,
+            headerEndTime = endTime
+        )
+    }
+
+    private fun safeLocalTime(h: String, m: String): LocalTime? = runCatching {
+        LocalTime(h.toInt(), m.toInt())
+    }.getOrNull()
+
+    private fun isHeaderLabelRow(auditory: String, rawGroups: String): Boolean {
+        val cleanAud = auditory.trim().lowercase()
+        val cleanGrp = rawGroups.trim().lowercase()
+        return cleanAud == "ауд." || cleanAud == "ауд" || cleanAud == "аудитория" ||
+            cleanGrp == "группа" || cleanGrp == "группы"
+    }
+
+    fun extractEntities(
+        sheets: Map<String, List<List<String>>>,
+        columns: Int
+    ): Pair<Set<String>, Set<String>> {
+        val groups = linkedSetOf<String>()
+        val teachers = linkedSetOf<String>()
+        sheets.values.forEach { rows ->
+            var emptyRows = 0
+            rows.forEachIndexed { rowIndex, row ->
+                if (rowIndex == 0 || emptyRows > 5) return@forEachIndexed
+                if (row.isEmpty() || row.all { it.isBlank() }) {
+                    emptyRows++
+                    return@forEachIndexed
+                }
+                for (i in 0 until columns) {
+                    val firstCellIndex = i * 3
+                    val auditory = row.getOrNull(firstCellIndex)?.trim().orEmpty()
+                    val rawGroups = row.getOrNull(firstCellIndex + 1)?.trim().orEmpty()
+                    val rawTeacher = row.getOrNull(firstCellIndex + 2)?.trim().orEmpty()
+                    if (auditory.isEmpty() || rawGroups.isEmpty() || rawTeacher.isEmpty()) continue
+                    if (isHeaderLabelRow(auditory, rawGroups)) continue
+                    rawGroups.split(',', '+', '/')
+                        .map { it.trim() }
+                        .filter { it.isNotEmpty() && it.any { ch -> ch.isLetter() } }
+                        .forEach { groups.add(it) }
+                    rawTeacher.split(',', '+', ';', '/')
+                        .map { it.replace("__", "_").trim() }
+                        .filter { it.isNotEmpty() && it.any { ch -> ch.isLetter() } }
+                        .forEach { teachers.add(it) }
+                }
+            }
+        }
+        return groups to teachers
+    }
 
     fun parse(
         sheets: Map<String, List<List<String>>>,
@@ -23,13 +125,7 @@ object RKSIReplacementsParser {
             var rowIndex = -1
             val otUnits = mutableListOf<OneTimeUnitDto>()
 
-            val isClassHourSheet = sheetName.contains("кл", ignoreCase = true) ||
-                sheetName.contains("классн", ignoreCase = true)
-            val lessonNumber = when {
-                isClassHourSheet -> 0
-                "Пара" !in sheetName -> 0
-                else -> sheetName.split(" ").last().toIntOrNull() ?: 0
-            }
+            val meta = parseSheetMeta(sheetName, rows.firstOrNull())
 
             for (row in rows) {
                 rowIndex++
@@ -44,6 +140,7 @@ object RKSIReplacementsParser {
                         val auditory = row.getOrNull(firstCellIndex)?.trim()?.ifEmpty { null } ?: return@mapNotNull null
                         val teacher = row.getOrNull(firstCellIndex + 2)?.trim()?.ifEmpty { null } ?: return@mapNotNull null
                         val rawGroups = row.getOrNull(firstCellIndex + 1)?.trim()?.ifEmpty { null } ?: return@mapNotNull null
+                        if (isHeaderLabelRow(auditory, rawGroups)) return@mapNotNull null
                         val groups = rawGroups
                             .split(',', '+', '/')
                             .map { it.trim() }
@@ -61,18 +158,30 @@ object RKSIReplacementsParser {
                     }.let { otUnits.addAll(it.flatten()) }
 
                     if (otUnits.isNotEmpty()) {
-                        val isClassHour = lessonNumber == 0 || isClassHourSheet
-                        val defaultStartTime = if (isClassHour) LocalTime(13, 5) else LocalTime(0, 0)
-                        val defaultEndTime = if (isClassHour) LocalTime(14, 5) else LocalTime(0, 0)
+                        val isClassHour = !meta.isExamSheet && (meta.lessonNumber == 0 || meta.isClassHourSheet)
+                        val defaultStartTime = meta.headerStartTime
+                            ?: if (isClassHour) LocalTime(13, 5) else LocalTime(0, 0)
+                        val defaultEndTime = meta.headerEndTime
+                            ?: if (isClassHour) LocalTime(14, 5) else LocalTime(0, 0)
+                        val subject = when {
+                            meta.isExamSheet -> "Экзамен / консультация"
+                            isClassHour -> "Классный час"
+                            else -> ""
+                        }
+                        val type = when {
+                            meta.isExamSheet -> LessonTypeDto.EXAM
+                            isClassHour -> LessonTypeDto.CLASS_HOUR
+                            else -> LessonTypeDto.OTHER
+                        }
                         lessons.add(
                             LessonDto(
                                 date = date,
-                                number = if (isClassHour) 0 else lessonNumber,
+                                number = if (isClassHour) 0 else meta.lessonNumber,
                                 startTime = defaultStartTime,
                                 endTime = defaultEndTime,
                                 otUnits = otUnits.toList(),
-                                subject = if (isClassHour) "Классный час" else "",
-                                type = if (isClassHour) LessonTypeDto.CLASS_HOUR else LessonTypeDto.OTHER
+                                subject = subject,
+                                type = type
                             )
                         )
                         otUnits.clear()
@@ -81,7 +190,7 @@ object RKSIReplacementsParser {
             }
         }
 
-        val mergedLessons = lessons.groupBy { it.date to it.number }
+        val mergedLessons = lessons.groupBy { Triple(it.date, it.number, it.startTime) }
             .map { (_, groupLessons) ->
                 groupLessons.first().copy(
                     otUnits = groupLessons.flatMap { it.otUnits }.distinct()
@@ -179,9 +288,14 @@ object RKSIReplacementsParser {
                 val repGroup = replacement.otUnits.firstOrNull()?.group.orEmpty().trim()
                 val resolvedSubject = if (repTeacher.isNotEmpty()) subjectResolver?.invoke(repTeacher, repGroup) else null
 
-                val isClassHour = replacement.number == 0 ||
-                    replacement.subject.contains("Классный", ignoreCase = true) ||
-                    replacement.type == LessonTypeDto.CLASS_HOUR
+                val isExam = replacement.type == LessonTypeDto.EXAM ||
+                    replacement.subject.contains("экзам", ignoreCase = true) ||
+                    replacement.subject.contains("консульт", ignoreCase = true)
+                val isClassHour = !isExam && (
+                    replacement.number == 0 ||
+                        replacement.subject.contains("Классный", ignoreCase = true) ||
+                        replacement.type == LessonTypeDto.CLASS_HOUR
+                    )
 
                 val subject = when {
                     isClassHour -> "Классный час"
@@ -192,18 +306,30 @@ object RKSIReplacementsParser {
 
                 val classHourStart = LocalTime(13, 5)
                 val classHourEnd = LocalTime(14, 5)
-                val start = lessonTime?.start
-                    ?: if (isClassHour) classHourStart else replacement.startTime.takeIf { it != minTime } ?: minTime
-                val end = lessonTime?.end
-                    ?: if (isClassHour) classHourEnd else replacement.endTime.takeIf { it != minTime } ?: minTime
+                val start = if (isExam && replacement.startTime != minTime) {
+                    replacement.startTime
+                } else {
+                    lessonTime?.start
+                        ?: if (isClassHour) classHourStart else replacement.startTime.takeIf { it != minTime } ?: minTime
+                }
+                val end = if (isExam && replacement.endTime != minTime) {
+                    replacement.endTime
+                } else {
+                    lessonTime?.end
+                        ?: if (isClassHour) classHourEnd else replacement.endTime.takeIf { it != minTime } ?: minTime
+                }
 
                 replacement.copy(
                     number = if (isClassHour) 0 else replacement.number,
-                    state = LessonStateDto.ADDED,
+                    state = if (isExam) LessonStateDto.COMMON else LessonStateDto.ADDED,
                     startTime = start,
                     endTime = end,
                     subject = subject,
-                    type = if (isClassHour) LessonTypeDto.CLASS_HOUR else replacement.type
+                    type = when {
+                        isExam -> LessonTypeDto.EXAM
+                        isClassHour -> LessonTypeDto.CLASS_HOUR
+                        else -> replacement.type
+                    }
                 )
             } else if (replacement != null && lesson != null) {
                 val isClassHour = replacement.number == 0 ||
