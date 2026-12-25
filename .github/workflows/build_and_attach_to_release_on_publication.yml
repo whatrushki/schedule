@@ -456,7 +456,9 @@ jobs:
 
   build_macos_and_ios:
     name: Build macOS (DMG) & iOS Targets
-    runs-on: macos-latest
+    # Use macos-15-intel (4 vCPU, 14 GB RAM) because macos-latest arm64 runners
+    # timed out waiting for capacity at 15m in v1.6.0-v1.6.2.
+    runs-on: macos-15-intel
     if: (github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (github.event.inputs.target == null || github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'desktop' || github.event.inputs.target == 'macos_ios')
     permissions:
       contents: write
