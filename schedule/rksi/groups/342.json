@@ -1,55 +1,17 @@
 [
     {
-        "date": "2026-12-07",
-        "scheduleType": "WITH_CLASS_HOUR",
+        "date": "2026-12-25",
+        "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-07",
-                "number": 1,
-                "startTime": "08:00",
-                "endTime": "09:30",
-                "subject": "УП",
-                "otUnits": [
-                    {
-                        "teacher": "Таппасханова П.П.",
-                        "group": "ТД-31",
-                        "room": "41",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-12-07",
+                "date": "2026-12-25",
                 "number": 2,
-                "startTime": "09:40",
-                "endTime": "11:10",
-                "subject": "УП",
+                "startTime": "10:00",
+                "endTime": "11:30",
+                "subject": "Экзамен / консультация",
                 "otUnits": [
                     {
-                        "teacher": "Таппасханова П.П.",
-                        "group": "ТД-31",
-                        "room": "42",
-                        "additional": "2",
-                        "onlineUrl": null,
-                        "subject": null
-                    }
-                ],
-                "type": "COMMON",
-                "state": "REMOVED"
-            },
-            {
-                "date": "2026-12-07",
-                "number": 3,
-                "startTime": "11:30",
-                "endTime": "13:00",
-                "subject": "УП",
-                "otUnits": [
-                    {
-                        "teacher": "Таппасханова П.П.",
+                        "teacher": "Таппасханова П.П. + Доценко Л.А.",
                         "group": "ТД-31",
                         "room": "41",
                         "additional": "2",
@@ -57,18 +19,9 @@
                         "subject": null
                     }
                 ],
-                "type": "COMMON",
-                "state": "CHANGED"
-            },
-            {
-                "date": "2026-12-07",
-                "number": 0,
-                "startTime": "13:05",
-                "endTime": "14:05",
-                "subject": "Классный час",
-                "otUnits": [],
-                "type": "CLASS_HOUR",
-                "state": "REMOVED"
+                "type": "EXAM",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     }
