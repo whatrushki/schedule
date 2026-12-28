@@ -1,19 +1,59 @@
 [
     {
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-21",
+                "date": "2026-12-28",
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
+                "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-30",
+                        "room": "207",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Лекция)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-28",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-30",
+                        "room": "207",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-28",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
                 "subject": "Аналитическая геометрия (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
                         "group": "М-12",
-                        "room": "312",
+                        "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая геометрия (Практика)"
@@ -24,86 +64,56 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-21",
+                "date": "2026-12-28",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "Прикладные задачи теории вероятностей (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "Дистант",
+                        "additional": "",
+                        "onlineUrl": "https://math.tversu.ru/pages/13",
+                        "subject": "Прикладные задачи теории вероятностей (Лекция)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-28",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:00",
+                "subject": "Прикладные задачи теории вероятностей (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "Дистант",
+                        "additional": "",
+                        "onlineUrl": "https://math.tversu.ru/pages/13",
+                        "subject": "Прикладные задачи теории вероятностей (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-29",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-29",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Дифференциальные уравнения (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-30",
-                        "room": "312",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Дифференциальные уравнения (Лекция)"
-                    },
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-33",
-                        "room": "312",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Дифференциальные уравнения (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-21",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Дифференциальные уравнения (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-22",
-                        "room": "208",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Дифференциальные уравнения (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-21",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "Дифференциальные уравнения (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-30",
-                        "room": "208",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Дифференциальные уравнения (Практика)"
-                    },
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-33",
-                        "room": "208",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Дифференциальные уравнения (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-21",
-                "number": 5,
-                "startTime": "15:55",
-                "endTime": "17:30",
                 "subject": "Прикладные задачи теории вероятностей (Практика)",
                 "otUnits": [
                     {
@@ -120,190 +130,16 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-21",
-                "number": 6,
-                "startTime": "17:45",
-                "endTime": "19:20",
-                "subject": "Нестандартные задачи в школьном курсе математики (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-40",
-                        "room": "208",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Нестандартные задачи в школьном курсе математики (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-23",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-23",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "Аналитическая геометрия (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-15",
-                        "room": "213",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-24",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-24",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "Алгебра (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-24",
-                        "room": "203",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Алгебра (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-24",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Аналитическая геометрия (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-14",
-                        "room": "314",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Лекция)"
-                    },
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-15",
-                        "room": "314",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-24",
+                "date": "2026-12-29",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Аналитическая геометрия (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-15",
-                        "room": "203",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-24",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "Аналитическая геометрия (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-14",
-                        "room": "203",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-28",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-28",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "Аналитическая геометрия (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-12",
-                        "room": "312",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-28",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
                 "subject": "Дифференциальные уравнения (Лекция)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-30",
-                        "room": "312",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Дифференциальные уравнения (Лекция)"
-                    },
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-33",
-                        "room": "312",
+                        "group": "М-20",
+                        "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Дифференциальные уравнения (Лекция)"
@@ -314,7 +150,33 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-28",
+                "date": "2026-12-29",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Дифференциальные уравнения (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-20",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дифференциальные уравнения (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-30",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-30",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
@@ -334,30 +196,22 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-28",
+                "date": "2026-12-30",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Дифференциальные уравнения (Практика)",
+                "subject": "Компьютерная геометрия и геометрическое моделирование (Лаб. работа)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-30",
+                        "group": "М-22",
                         "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Дифференциальные уравнения (Практика)"
-                    },
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-33",
-                        "room": "208",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Дифференциальные уравнения (Практика)"
+                        "subject": "Компьютерная геометрия и геометрическое моделирование (Лаб. работа)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LABORATORY",
                 "state": "COMMON",
                 "combinedGroups": []
             }
@@ -369,49 +223,21 @@
         "lessons": [
             {
                 "date": "2026-12-31",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "Алгебра (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-24",
-                        "room": "203",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Алгебра (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-31",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Аналитическая геометрия (Лекция)",
+                "subject": "Оптимальное управление (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-14",
-                        "room": "314",
+                        "group": "М-40",
+                        "room": "203а",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Лекция)"
-                    },
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-15",
-                        "room": "314",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Лекция)"
+                        "subject": "Оптимальное управление (Практика)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "PRACTICE",
                 "state": "COMMON",
                 "combinedGroups": []
             },
@@ -420,35 +246,15 @@
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Аналитическая геометрия (Практика)",
+                "subject": "Дифференциальные уравнения (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-15",
-                        "room": "203",
+                        "group": "М-22",
+                        "room": "207",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-31",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "Аналитическая геометрия (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-14",
-                        "room": "203",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
+                        "subject": "Дифференциальные уравнения (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -466,15 +272,15 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "Аналитическая геометрия (Практика)",
+                "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Лекция)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-12",
-                        "room": "312",
+                        "group": "М-30",
+                        "room": "207",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
+                        "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Лекция)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -486,20 +292,118 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Дифференциальные уравнения (Лекция)",
+                "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
                         "group": "М-30",
-                        "room": "312",
+                        "room": "207",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Дифференциальные уравнения (Лекция)"
-                    },
+                        "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-04",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Аналитическая геометрия (Практика)",
+                "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-33",
-                        "room": "312",
+                        "group": "М-12",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая геометрия (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-04",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "Прикладные задачи теории вероятностей (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "Дистант",
+                        "additional": "",
+                        "onlineUrl": "https://math.tversu.ru/pages/13",
+                        "subject": "Прикладные задачи теории вероятностей (Лекция)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-04",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:00",
+                "subject": "Прикладные задачи теории вероятностей (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "Дистант",
+                        "additional": "",
+                        "onlineUrl": "https://math.tversu.ru/pages/13",
+                        "subject": "Прикладные задачи теории вероятностей (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-05",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Прикладные задачи теории вероятностей (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Прикладные задачи теории вероятностей (Лекция)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-05",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Дифференциальные уравнения (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-20",
+                        "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Дифференциальные уравнения (Лекция)"
@@ -510,7 +414,33 @@
                 "combinedGroups": []
             },
             {
-                "date": "2027-01-04",
+                "date": "2027-01-05",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Дифференциальные уравнения (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-20",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дифференциальные уравнения (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-06",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-06",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
@@ -530,96 +460,22 @@
                 "combinedGroups": []
             },
             {
-                "date": "2027-01-04",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "Дифференциальные уравнения (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-30",
-                        "room": "208",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Дифференциальные уравнения (Практика)"
-                    },
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-33",
-                        "room": "208",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Дифференциальные уравнения (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2027-01-04",
-                "number": 5,
-                "startTime": "15:55",
-                "endTime": "17:30",
-                "subject": "Прикладные задачи теории вероятностей (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-40",
-                        "room": "208",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Прикладные задачи теории вероятностей (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2027-01-04",
-                "number": 6,
-                "startTime": "17:45",
-                "endTime": "19:20",
-                "subject": "Нестандартные задачи в школьном курсе математики (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-40",
-                        "room": "208",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Нестандартные задачи в школьном курсе математики (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2027-01-06",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
                 "date": "2027-01-06",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Аналитическая геометрия (Практика)",
+                "subject": "Компьютерная геометрия и геометрическое моделирование (Лаб. работа)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-15",
-                        "room": "213",
+                        "group": "М-22",
+                        "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
+                        "subject": "Компьютерная геометрия и геометрическое моделирование (Лаб. работа)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LABORATORY",
                 "state": "COMMON",
                 "combinedGroups": []
             }
@@ -634,15 +490,15 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "Алгебра (Практика)",
+                "subject": "Оптимальное управление (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-24",
-                        "room": "203",
+                        "group": "М-40",
+                        "room": "203а",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Алгебра (Практика)"
+                        "subject": "Оптимальное управление (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -654,63 +510,15 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Аналитическая геометрия (Лекция)",
+                "subject": "Оптимальное управление (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-14",
-                        "room": "314",
+                        "group": "М-40",
+                        "room": "203а",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Лекция)"
-                    },
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-15",
-                        "room": "314",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2027-01-07",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Аналитическая геометрия (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-15",
-                        "room": "203",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2027-01-07",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "Аналитическая геометрия (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-14",
-                        "room": "203",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
+                        "subject": "Оптимальное управление (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -728,15 +536,15 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "Аналитическая геометрия (Практика)",
+                "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Лекция)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-12",
-                        "room": "312",
+                        "group": "М-30",
+                        "room": "207",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
+                        "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Лекция)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -748,20 +556,118 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Дифференциальные уравнения (Лекция)",
+                "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
                         "group": "М-30",
-                        "room": "312",
+                        "room": "207",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Дифференциальные уравнения (Лекция)"
-                    },
+                        "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-11",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Аналитическая геометрия (Практика)",
+                "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-33",
-                        "room": "312",
+                        "group": "М-12",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая геометрия (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-11",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "Прикладные задачи теории вероятностей (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "Дистант",
+                        "additional": "",
+                        "onlineUrl": "https://math.tversu.ru/pages/13",
+                        "subject": "Прикладные задачи теории вероятностей (Лекция)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-11",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:00",
+                "subject": "Прикладные задачи теории вероятностей (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "Дистант",
+                        "additional": "",
+                        "onlineUrl": "https://math.tversu.ru/pages/13",
+                        "subject": "Прикладные задачи теории вероятностей (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-12",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-12",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Прикладные задачи теории вероятностей (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Прикладные задачи теории вероятностей (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-12",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Дифференциальные уравнения (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-20",
+                        "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Дифференциальные уравнения (Лекция)"
@@ -772,7 +678,33 @@
                 "combinedGroups": []
             },
             {
-                "date": "2027-01-11",
+                "date": "2027-01-12",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Дифференциальные уравнения (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-20",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дифференциальные уравнения (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-13",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-13",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
@@ -792,7 +724,225 @@
                 "combinedGroups": []
             },
             {
-                "date": "2027-01-11",
+                "date": "2027-01-13",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Компьютерная геометрия и геометрическое моделирование (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-22",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Компьютерная геометрия и геометрическое моделирование (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-14",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-14",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Оптимальное управление (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "203а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Оптимальное управление (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-14",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Дифференциальные уравнения (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-22",
+                        "room": "207",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дифференциальные уравнения (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-18",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-18",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-30",
+                        "room": "207",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Лекция)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-18",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-30",
+                        "room": "207",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Приемы и методы решения стереометрических задач в школьном курсе математики (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-18",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Аналитическая геометрия (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-12",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая геометрия (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-18",
+                "number": 6,
+                "startTime": "17:45",
+                "endTime": "19:20",
+                "subject": "Прикладные задачи теории вероятностей (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "Дистант",
+                        "additional": "",
+                        "onlineUrl": "https://math.tversu.ru/pages/13",
+                        "subject": "Прикладные задачи теории вероятностей (Лекция)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-18",
+                "number": 7,
+                "startTime": "19:30",
+                "endTime": "21:00",
+                "subject": "Прикладные задачи теории вероятностей (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "Дистант",
+                        "additional": "",
+                        "onlineUrl": "https://math.tversu.ru/pages/13",
+                        "subject": "Прикладные задачи теории вероятностей (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-19",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Прикладные задачи теории вероятностей (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Прикладные задачи теории вероятностей (Лекция)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-19",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Дифференциальные уравнения (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-20",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дифференциальные уравнения (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-19",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
@@ -800,15 +950,7 @@
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-30",
-                        "room": "208",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Дифференциальные уравнения (Практика)"
-                    },
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-33",
+                        "group": "М-20",
                         "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
@@ -822,71 +964,23 @@
         ]
     },
     {
-        "date": "2027-01-14",
+        "date": "2027-01-20",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2027-01-14",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "Алгебра (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-24",
-                        "room": "203",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Алгебра (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2027-01-14",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Аналитическая геометрия (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-14",
-                        "room": "314",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Лекция)"
-                    },
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-15",
-                        "room": "314",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2027-01-14",
+                "date": "2027-01-20",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Аналитическая геометрия (Практика)",
+                "subject": "Дифференциальные уравнения (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-15",
-                        "room": "203",
+                        "group": "М-22",
+                        "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
+                        "subject": "Дифференциальные уравнения (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -894,19 +988,65 @@
                 "combinedGroups": []
             },
             {
-                "date": "2027-01-14",
+                "date": "2027-01-20",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Аналитическая геометрия (Практика)",
+                "subject": "Компьютерная геометрия и геометрическое моделирование (Лаб. работа)",
                 "otUnits": [
                     {
                         "teacher": "Миловидов А.Е.",
-                        "group": "М-14",
-                        "room": "203",
+                        "group": "М-22",
+                        "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
+                        "subject": "Компьютерная геометрия и геометрическое моделирование (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-21",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-21",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Оптимальное управление (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "203а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Оптимальное управление (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-21",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Оптимальное управление (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-40",
+                        "room": "203а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Оптимальное управление (Практика)"
                     }
                 ],
                 "type": "PRACTICE",

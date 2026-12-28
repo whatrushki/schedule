@@ -1,55 +1,50 @@
 [
     {
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-21",
+                "date": "2026-12-28",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Теория вероятностей и математическая статистика (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Захарова И.В.",
+                        "group": "ПМиК-27",
+                        "room": "304",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Теория вероятностей и математическая статистика (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-21",
+                    "ПМиК-22"
+                ]
+            },
+            {
+                "date": "2026-12-28",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Практикум на ЭВМ (Лаб. работа)",
-                "otUnits": [
-                    {
-                        "teacher": "Худнев А.С. (старший преподаватель",
-                        "group": "ПМиК-27",
-                        "room": "249",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
-                    },
-                    {
-                        "teacher": "ООО «БАЛАНС ПЛАТФОРМА», разработчик Ruby/Python)",
-                        "group": "ПМиК-27",
-                        "room": "249",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-21",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
                 "subject": "Практикум на ЭВМ (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Худнев А.С. (старший преподаватель",
                         "group": "ПМиК-27",
-                        "room": "308",
+                        "room": "3л",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Практикум на ЭВМ (Практика)"
                     },
                     {
-                        "teacher": "ООО «БАЛАНС ПЛАТФОРМА», разработчик Ruby/Python)",
+                        "teacher": "ООО \"БАЛАНС ПЛАТФОРМА\", разработчик)",
                         "group": "ПМиК-27",
-                        "room": "308",
+                        "room": "3л",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Практикум на ЭВМ (Практика)"
@@ -60,53 +55,89 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-21",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "Общая алгебра (Лекция)",
+                "date": "2026-12-28",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Практикум на ЭВМ (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Дудаков С.М.",
+                        "teacher": "Худнев А.С. (старший преподаватель",
                         "group": "ПМиК-27",
-                        "room": "308",
+                        "room": "4в",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Общая алгебра (Лекция)"
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "ООО \"БАЛАНС ПЛАТФОРМА\", разработчик)",
+                        "group": "ПМиК-27",
+                        "room": "4в",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "PRACTICE",
                 "state": "COMMON",
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-21",
-                "number": 5,
-                "startTime": "15:55",
-                "endTime": "17:30",
-                "subject": "Общая алгебра (Лекция)",
+                "date": "2026-12-28",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Практикум на ЭВМ (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Дудаков С.М.",
+                        "teacher": "Худнев А.С. (старший преподаватель",
                         "group": "ПМиК-27",
-                        "room": "308",
+                        "room": "4в",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Общая алгебра (Лекция)"
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "ООО \"БАЛАНС ПЛАТФОРМА\", разработчик)",
+                        "group": "ПМиК-27",
+                        "room": "4в",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "PRACTICE",
                 "state": "COMMON",
                 "combinedGroups": []
             }
         ]
     },
     {
-        "date": "2026-12-22",
+        "date": "2026-12-29",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-22",
+                "date": "2026-12-29",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Математический анализ (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Спирицева П.И.",
+                        "group": "ПМиК-27",
+                        "room": "20",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математический анализ (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-29",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
@@ -129,16 +160,65 @@
                 ]
             },
             {
-                "date": "2026-12-22",
+                "date": "2026-12-29",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
+                "subject": "Теория вероятностей и математическая статистика (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Захарова И.В.",
+                        "group": "ПМиК-27",
+                        "room": "310",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Теория вероятностей и математическая статистика (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-30",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-30",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Функциональный анализ (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Бобышев В.Н.",
+                        "group": "ПМиК-27",
+                        "room": "308",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Функциональный анализ (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-24",
+                    "ПМиК-25"
+                ]
+            },
+            {
+                "date": "2026-12-30",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "Математический анализ (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Спирицева П.И.",
                         "group": "ПМиК-27",
-                        "room": "205",
+                        "room": "20",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Математический анализ (Практика)"
@@ -149,10 +229,108 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-22",
+                "date": "2026-12-30",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Дифференциальные уравнения (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Васильев А.А.",
+                        "group": "ПМиК-27",
+                        "room": "304",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дифференциальные уравнения (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-21",
+                    "ПМиК-22",
+                    "ПМиК-25"
+                ]
+            },
+            {
+                "date": "2026-12-30",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
+                "subject": "Дифференциальные уравнения (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Васильев А.А.",
+                        "group": "ПМиК-27",
+                        "room": "7",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дифференциальные уравнения (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-31",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-31",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Математическая логика и теория алгоритмов (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Дудаков С.М.",
+                        "group": "ПМиК-27",
+                        "room": "308",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математическая логика и теория алгоритмов (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-25"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2027-01-01",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-01",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Функциональный анализ (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Бобышев В.Н.",
+                        "group": "ПМиК-27",
+                        "room": "308",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Функциональный анализ (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-01",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "Языки программирования и методы трансляции (Практика)",
                 "otUnits": [
                     {
@@ -167,15 +345,9 @@
                 "type": "PRACTICE",
                 "state": "COMMON",
                 "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-23",
-        "scheduleType": "COMMON",
-        "lessons": [
+            },
             {
-                "date": "2026-12-23",
+                "date": "2027-01-01",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
@@ -184,7 +356,7 @@
                     {
                         "teacher": "Константинова Е.А. (АО «НИИ «ЦПС»",
                         "group": "ПМиК-27",
-                        "room": "318",
+                        "room": "310",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Математическая логика и теория алгоритмов (Практика)"
@@ -192,7 +364,7 @@
                     {
                         "teacher": "Инженер-программист)",
                         "group": "ПМиК-27",
-                        "room": "318",
+                        "room": "310",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Математическая логика и теория алгоритмов (Практика)"
@@ -203,137 +375,10 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-23",
+                "date": "2027-01-01",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Практикум на ЭВМ (Лаб. работа)",
-                "otUnits": [
-                    {
-                        "teacher": "Худнев А.С. (ст. преподаватель",
-                        "group": "ПМиК-27",
-                        "room": "4в",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
-                    },
-                    {
-                        "teacher": "ООО «БАЛАНС ПЛАТФОРМА», разработчик Ruby/Python)",
-                        "group": "ПМиК-27",
-                        "room": "4в",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-24",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-24",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Иностранный язык (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Гудкова О.Ю.",
-                        "group": "ПМиК-27",
-                        "room": "3л",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Иностранный язык (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-24",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Экономика (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Смородова А.А.",
-                        "group": "ПМиК-27",
-                        "room": "304",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Экономика (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "ПМиК-24",
-                    "ПМиК-25"
-                ]
-            }
-        ]
-    },
-    {
-        "date": "2026-12-25",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-25",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Математическая логика и теория алгоритмов (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Дудаков С.М.",
-                        "group": "ПМиК-27",
-                        "room": "304",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Математическая логика и теория алгоритмов (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "ПМиК-25"
-                ]
-            },
-            {
-                "date": "2026-12-25",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "Математическая логика и теория алгоритмов (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Дудаков С.М.",
-                        "group": "ПМиК-27",
-                        "room": "304",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Математическая логика и теория алгоритмов (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "ПМиК-25"
-                ]
-            },
-            {
-                "date": "2026-12-25",
-                "number": 5,
-                "startTime": "15:55",
-                "endTime": "17:30",
                 "subject": "Языки программирования и методы трансляции (Лекция)",
                 "otUnits": [
                     {
@@ -355,327 +400,6 @@
         ]
     },
     {
-        "date": "2026-12-26",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-26",
-                "number": 5,
-                "startTime": "15:55",
-                "endTime": "17:30",
-                "subject": "Адаптивная физическая культура (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Левичева Л.С.",
-                        "group": "ПМиК-27",
-                        "room": "323",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Адаптивная физическая культура (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "ПМиК-21",
-                    "ПМиК-22",
-                    "ПМиК-24",
-                    "ПМиК-25"
-                ]
-            }
-        ]
-    },
-    {
-        "date": "2026-12-28",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-28",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Практикум на ЭВМ (Лаб. работа)",
-                "otUnits": [
-                    {
-                        "teacher": "Худнев А.С. (старший преподаватель",
-                        "group": "ПМиК-27",
-                        "room": "249",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
-                    },
-                    {
-                        "teacher": "ООО «БАЛАНС ПЛАТФОРМА», разработчик Ruby/Python)",
-                        "group": "ПМиК-27",
-                        "room": "249",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-28",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Практикум на ЭВМ (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Худнев А.С. (старший преподаватель",
-                        "group": "ПМиК-27",
-                        "room": "308",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Практика)"
-                    },
-                    {
-                        "teacher": "ООО «БАЛАНС ПЛАТФОРМА», разработчик Ruby/Python)",
-                        "group": "ПМиК-27",
-                        "room": "308",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-28",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "Общая алгебра (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Дудаков С.М.",
-                        "group": "ПМиК-27",
-                        "room": "308",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Общая алгебра (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-28",
-                "number": 5,
-                "startTime": "15:55",
-                "endTime": "17:30",
-                "subject": "Общая алгебра (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Дудаков С.М.",
-                        "group": "ПМиК-27",
-                        "room": "308",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Общая алгебра (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-29",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-29",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Математический анализ (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Михно Г.А.",
-                        "group": "ПМиК-27",
-                        "room": "304",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Математический анализ (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "ПМиК-24",
-                    "ПМиК-25"
-                ]
-            },
-            {
-                "date": "2026-12-29",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Математический анализ (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Спирицева П.И.",
-                        "group": "ПМиК-27",
-                        "room": "205",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Математический анализ (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-30",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-30",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Математическая логика и теория алгоритмов (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Константинова Е.А. (АО «НИИ «ЦПС»",
-                        "group": "ПМиК-27",
-                        "room": "318",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Математическая логика и теория алгоритмов (Практика)"
-                    },
-                    {
-                        "teacher": "Инженер-программист)",
-                        "group": "ПМиК-27",
-                        "room": "318",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Математическая логика и теория алгоритмов (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-30",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "Практикум на ЭВМ (Лаб. работа)",
-                "otUnits": [
-                    {
-                        "teacher": "Худнев А.С. (ст. преподаватель",
-                        "group": "ПМиК-27",
-                        "room": "4в",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
-                    },
-                    {
-                        "teacher": "ООО «БАЛАНС ПЛАТФОРМА», разработчик Ruby/Python)",
-                        "group": "ПМиК-27",
-                        "room": "4в",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-31",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-31",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Иностранный язык (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Гудкова О.Ю.",
-                        "group": "ПМиК-27",
-                        "room": "3л",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Иностранный язык (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-31",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Экономика (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Смородова А.А.",
-                        "group": "ПМиК-27",
-                        "room": "304",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Экономика (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "ПМиК-24",
-                    "ПМиК-25"
-                ]
-            }
-        ]
-    },
-    {
-        "date": "2027-01-01",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2027-01-01",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Математическая логика и теория алгоритмов (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Дудаков С.М.",
-                        "group": "ПМиК-27",
-                        "room": "304",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Математическая логика и теория алгоритмов (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "ПМиК-25"
-                ]
-            }
-        ]
-    },
-    {
         "date": "2027-01-02",
         "scheduleType": "COMMON",
         "lessons": [
@@ -687,9 +411,9 @@
                 "subject": "Адаптивная физическая культура (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Левичева Л.С.",
+                        "teacher": "Мамедов Н.В.",
                         "group": "ПМиК-27",
-                        "room": "323",
+                        "room": "320",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Адаптивная физическая культура (Практика)"
@@ -712,26 +436,49 @@
         "lessons": [
             {
                 "date": "2027-01-04",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Теория вероятностей и математическая статистика (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Захарова И.В.",
+                        "group": "ПМиК-27",
+                        "room": "304",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Теория вероятностей и математическая статистика (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-21",
+                    "ПМиК-22"
+                ]
+            },
+            {
+                "date": "2027-01-04",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Практикум на ЭВМ (Лаб. работа)",
+                "subject": "Практикум на ЭВМ (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Худнев А.С. (старший преподаватель",
                         "group": "ПМиК-27",
-                        "room": "249",
+                        "room": "3л",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                        "subject": "Практикум на ЭВМ (Практика)"
                     },
                     {
-                        "teacher": "ООО «БАЛАНС ПЛАТФОРМА», разработчик Ruby/Python)",
+                        "teacher": "ООО \"БАЛАНС ПЛАТФОРМА\", разработчик)",
                         "group": "ПМиК-27",
-                        "room": "249",
+                        "room": "3л",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                        "subject": "Практикум на ЭВМ (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -743,23 +490,23 @@
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Практикум на ЭВМ (Практика)",
+                "subject": "Практикум на ЭВМ (Лаб. работа)",
                 "otUnits": [
                     {
                         "teacher": "Худнев А.С. (старший преподаватель",
                         "group": "ПМиК-27",
-                        "room": "308",
+                        "room": "4в",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Практика)"
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
                     },
                     {
-                        "teacher": "ООО «БАЛАНС ПЛАТФОРМА», разработчик Ruby/Python)",
+                        "teacher": "ООО \"БАЛАНС ПЛАТФОРМА\", разработчик)",
                         "group": "ПМиК-27",
-                        "room": "308",
+                        "room": "4в",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Практика)"
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -771,38 +518,26 @@
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Общая алгебра (Лекция)",
+                "subject": "Практикум на ЭВМ (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Дудаков С.М.",
+                        "teacher": "Худнев А.С. (старший преподаватель",
                         "group": "ПМиК-27",
-                        "room": "308",
+                        "room": "4в",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Общая алгебра (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2027-01-04",
-                "number": 5,
-                "startTime": "15:55",
-                "endTime": "17:30",
-                "subject": "Общая алгебра (Лекция)",
-                "otUnits": [
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                    },
                     {
-                        "teacher": "Дудаков С.М.",
+                        "teacher": "ООО \"БАЛАНС ПЛАТФОРМА\", разработчик)",
                         "group": "ПМиК-27",
-                        "room": "308",
+                        "room": "4в",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Общая алгебра (Лекция)"
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "PRACTICE",
                 "state": "COMMON",
                 "combinedGroups": []
             }
@@ -812,6 +547,29 @@
         "date": "2027-01-05",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2027-01-05",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Математический анализ (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Михно Г.А.",
+                        "group": "ПМиК-27",
+                        "room": "304",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математический анализ (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-24",
+                    "ПМиК-25"
+                ]
+            },
             {
                 "date": "2027-01-05",
                 "number": 2,
@@ -840,15 +598,15 @@
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Математический анализ (Практика)",
+                "subject": "Теория вероятностей и математическая статистика (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Спирицева П.И.",
+                        "teacher": "Захарова И.В.",
                         "group": "ПМиК-27",
-                        "room": "205",
+                        "room": "310",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Математический анализ (Практика)"
+                        "subject": "Теория вероятностей и математическая статистика (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -860,15 +618,15 @@
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Языки программирования и методы трансляции (Практика)",
+                "subject": "Иностранный язык (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Карлов Б.Н.",
+                        "teacher": "Замятина Е.Ю.",
                         "group": "ПМиК-27",
-                        "room": "206",
+                        "room": "308а",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Языки программирования и методы трансляции (Практика)"
+                        "subject": "Иностранный язык (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -883,26 +641,41 @@
         "lessons": [
             {
                 "date": "2027-01-06",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Математическая логика и теория алгоритмов (Практика)",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Функциональный анализ (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Константинова Е.А. (АО «НИИ «ЦПС»",
+                        "teacher": "Бобышев В.Н.",
                         "group": "ПМиК-27",
-                        "room": "318",
+                        "room": "308",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Математическая логика и теория алгоритмов (Практика)"
-                    },
+                        "subject": "Функциональный анализ (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-24",
+                    "ПМиК-25"
+                ]
+            },
+            {
+                "date": "2027-01-06",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Математический анализ (Практика)",
+                "otUnits": [
                     {
-                        "teacher": "Инженер-программист)",
+                        "teacher": "Спирицева П.И.",
                         "group": "ПМиК-27",
-                        "room": "318",
+                        "room": "20",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Математическая логика и теория алгоритмов (Практика)"
+                        "subject": "Математический анализ (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -911,29 +684,45 @@
             },
             {
                 "date": "2027-01-06",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Дифференциальные уравнения (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Васильев А.А.",
+                        "group": "ПМиК-27",
+                        "room": "304",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дифференциальные уравнения (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-21",
+                    "ПМиК-22",
+                    "ПМиК-25"
+                ]
+            },
+            {
+                "date": "2027-01-06",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Практикум на ЭВМ (Лаб. работа)",
+                "subject": "Дифференциальные уравнения (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Худнев А.С. (ст. преподаватель",
+                        "teacher": "Васильев А.А.",
                         "group": "ПМиК-27",
-                        "room": "4в",
+                        "room": "7",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
-                    },
-                    {
-                        "teacher": "ООО «БАЛАНС ПЛАТФОРМА», разработчик Ruby/Python)",
-                        "group": "ПМиК-27",
-                        "room": "4в",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                        "subject": "Дифференциальные уравнения (Лекция)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LECTURE",
                 "state": "COMMON",
                 "combinedGroups": []
             }
@@ -948,6 +737,28 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
+                "subject": "Математическая логика и теория алгоритмов (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Дудаков С.М.",
+                        "group": "ПМиК-27",
+                        "room": "308",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математическая логика и теория алгоритмов (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-25"
+                ]
+            },
+            {
+                "date": "2027-01-07",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
                 "subject": "Иностранный язык (Практика)",
                 "otUnits": [
                     {
@@ -962,29 +773,6 @@
                 "type": "PRACTICE",
                 "state": "COMMON",
                 "combinedGroups": []
-            },
-            {
-                "date": "2027-01-07",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Экономика (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Смородова А.А.",
-                        "group": "ПМиК-27",
-                        "room": "304",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Экономика (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "ПМиК-24",
-                    "ПМиК-25"
-                ]
             }
         ]
     },
@@ -994,53 +782,85 @@
         "lessons": [
             {
                 "date": "2027-01-08",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Функциональный анализ (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Бобышев В.Н.",
+                        "group": "ПМиК-27",
+                        "room": "308",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Функциональный анализ (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-08",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Математическая логика и теория алгоритмов (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Константинова Е.А. (АО «НИИ «ЦПС»",
+                        "group": "ПМиК-27",
+                        "room": "310",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математическая логика и теория алгоритмов (Практика)"
+                    },
+                    {
+                        "teacher": "Инженер-программист)",
+                        "group": "ПМиК-27",
+                        "room": "310",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математическая логика и теория алгоритмов (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-08",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Математическая логика и теория алгоритмов (Лекция)",
+                "subject": "Математическая логика и теория алгоритмов (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Дудаков С.М.",
+                        "teacher": "Константинова Е.А. (АО «НИИ «ЦПС»",
                         "group": "ПМиК-27",
-                        "room": "304",
+                        "room": "310",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Математическая логика и теория алгоритмов (Лекция)"
+                        "subject": "Математическая логика и теория алгоритмов (Практика)"
+                    },
+                    {
+                        "teacher": "Инженер-программист)",
+                        "group": "ПМиК-27",
+                        "room": "310",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математическая логика и теория алгоритмов (Практика)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "PRACTICE",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "ПМиК-25"
-                ]
+                "combinedGroups": []
             },
             {
                 "date": "2027-01-08",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Математическая логика и теория алгоритмов (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Дудаков С.М.",
-                        "group": "ПМиК-27",
-                        "room": "304",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Математическая логика и теория алгоритмов (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "ПМиК-25"
-                ]
-            },
-            {
-                "date": "2027-01-08",
-                "number": 5,
-                "startTime": "15:55",
-                "endTime": "17:30",
                 "subject": "Языки программирования и методы трансляции (Лекция)",
                 "otUnits": [
                     {
@@ -1073,9 +893,9 @@
                 "subject": "Адаптивная физическая культура (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Левичева Л.С.",
+                        "teacher": "Мамедов Н.В.",
                         "group": "ПМиК-27",
-                        "room": "323",
+                        "room": "320",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Адаптивная физическая культура (Практика)"
@@ -1098,26 +918,49 @@
         "lessons": [
             {
                 "date": "2027-01-11",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Теория вероятностей и математическая статистика (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Захарова И.В.",
+                        "group": "ПМиК-27",
+                        "room": "304",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Теория вероятностей и математическая статистика (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-21",
+                    "ПМиК-22"
+                ]
+            },
+            {
+                "date": "2027-01-11",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Практикум на ЭВМ (Лаб. работа)",
+                "subject": "Практикум на ЭВМ (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Худнев А.С. (старший преподаватель",
                         "group": "ПМиК-27",
-                        "room": "249",
+                        "room": "3л",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                        "subject": "Практикум на ЭВМ (Практика)"
                     },
                     {
-                        "teacher": "ООО «БАЛАНС ПЛАТФОРМА», разработчик Ruby/Python)",
+                        "teacher": "ООО \"БАЛАНС ПЛАТФОРМА\", разработчик)",
                         "group": "ПМиК-27",
-                        "room": "249",
+                        "room": "3л",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                        "subject": "Практикум на ЭВМ (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -1129,23 +972,23 @@
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Практикум на ЭВМ (Практика)",
+                "subject": "Практикум на ЭВМ (Лаб. работа)",
                 "otUnits": [
                     {
                         "teacher": "Худнев А.С. (старший преподаватель",
                         "group": "ПМиК-27",
-                        "room": "308",
+                        "room": "4в",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Практика)"
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
                     },
                     {
-                        "teacher": "ООО «БАЛАНС ПЛАТФОРМА», разработчик Ruby/Python)",
+                        "teacher": "ООО \"БАЛАНС ПЛАТФОРМА\", разработчик)",
                         "group": "ПМиК-27",
-                        "room": "308",
+                        "room": "4в",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Практика)"
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -1157,38 +1000,26 @@
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Общая алгебра (Лекция)",
+                "subject": "Практикум на ЭВМ (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Дудаков С.М.",
+                        "teacher": "Худнев А.С. (старший преподаватель",
                         "group": "ПМиК-27",
-                        "room": "308",
+                        "room": "4в",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Общая алгебра (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2027-01-11",
-                "number": 5,
-                "startTime": "15:55",
-                "endTime": "17:30",
-                "subject": "Общая алгебра (Лекция)",
-                "otUnits": [
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                    },
                     {
-                        "teacher": "Дудаков С.М.",
+                        "teacher": "ООО \"БАЛАНС ПЛАТФОРМА\", разработчик)",
                         "group": "ПМиК-27",
-                        "room": "308",
+                        "room": "4в",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Общая алгебра (Лекция)"
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "PRACTICE",
                 "state": "COMMON",
                 "combinedGroups": []
             }
@@ -1198,6 +1029,26 @@
         "date": "2027-01-12",
         "scheduleType": "COMMON",
         "lessons": [
+            {
+                "date": "2027-01-12",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Математический анализ (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Спирицева П.И.",
+                        "group": "ПМиК-27",
+                        "room": "20",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математический анализ (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
             {
                 "date": "2027-01-12",
                 "number": 2,
@@ -1226,15 +1077,15 @@
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Математический анализ (Практика)",
+                "subject": "Теория вероятностей и математическая статистика (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Спирицева П.И.",
+                        "teacher": "Захарова И.В.",
                         "group": "ПМиК-27",
-                        "room": "205",
+                        "room": "310",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Математический анализ (Практика)"
+                        "subject": "Теория вероятностей и математическая статистика (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -1249,26 +1100,41 @@
         "lessons": [
             {
                 "date": "2027-01-13",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Математическая логика и теория алгоритмов (Практика)",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Функциональный анализ (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Константинова Е.А. (АО «НИИ «ЦПС»",
+                        "teacher": "Бобышев В.Н.",
                         "group": "ПМиК-27",
-                        "room": "318",
+                        "room": "308",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Математическая логика и теория алгоритмов (Практика)"
-                    },
+                        "subject": "Функциональный анализ (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-24",
+                    "ПМиК-25"
+                ]
+            },
+            {
+                "date": "2027-01-13",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Математический анализ (Практика)",
+                "otUnits": [
                     {
-                        "teacher": "Инженер-программист)",
+                        "teacher": "Спирицева П.И.",
                         "group": "ПМиК-27",
-                        "room": "318",
+                        "room": "20",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Математическая логика и теория алгоритмов (Практика)"
+                        "subject": "Математический анализ (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -1277,29 +1143,45 @@
             },
             {
                 "date": "2027-01-13",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Дифференциальные уравнения (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Васильев А.А.",
+                        "group": "ПМиК-27",
+                        "room": "304",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дифференциальные уравнения (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-21",
+                    "ПМиК-22",
+                    "ПМиК-25"
+                ]
+            },
+            {
+                "date": "2027-01-13",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Практикум на ЭВМ (Лаб. работа)",
+                "subject": "Дифференциальные уравнения (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Худнев А.С. (ст. преподаватель",
+                        "teacher": "Васильев А.А.",
                         "group": "ПМиК-27",
-                        "room": "4в",
+                        "room": "7",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
-                    },
-                    {
-                        "teacher": "ООО «БАЛАНС ПЛАТФОРМА», разработчик Ruby/Python)",
-                        "group": "ПМиК-27",
-                        "room": "4в",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                        "subject": "Дифференциальные уравнения (Лекция)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LECTURE",
                 "state": "COMMON",
                 "combinedGroups": []
             }
@@ -1314,41 +1196,20 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Иностранный язык (Практика)",
+                "subject": "Математическая логика и теория алгоритмов (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Гудкова О.Ю.",
+                        "teacher": "Дудаков С.М.",
                         "group": "ПМиК-27",
-                        "room": "3л",
+                        "room": "308",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Иностранный язык (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2027-01-14",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Экономика (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Смородова А.А.",
-                        "group": "ПМиК-27",
-                        "room": "304",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Экономика (Лекция)"
+                        "subject": "Математическая логика и теория алгоритмов (Лекция)"
                     }
                 ],
                 "type": "LECTURE",
                 "state": "COMMON",
                 "combinedGroups": [
-                    "ПМиК-24",
                     "ПМиК-25"
                 ]
             }
@@ -1360,23 +1221,92 @@
         "lessons": [
             {
                 "date": "2027-01-15",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Функциональный анализ (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Бобышев В.Н.",
+                        "group": "ПМиК-27",
+                        "room": "308",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Функциональный анализ (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-15",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Языки программирования и методы трансляции (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Карлов Б.Н.",
+                        "group": "ПМиК-27",
+                        "room": "206",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Языки программирования и методы трансляции (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-15",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Математическая логика и теория алгоритмов (Лекция)",
+                "subject": "Математическая логика и теория алгоритмов (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Дудаков С.М.",
+                        "teacher": "Константинова Е.А. (АО «НИИ «ЦПС»",
+                        "group": "ПМиК-27",
+                        "room": "310",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математическая логика и теория алгоритмов (Практика)"
+                    },
+                    {
+                        "teacher": "Инженер-программист)",
+                        "group": "ПМиК-27",
+                        "room": "310",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математическая логика и теория алгоритмов (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-15",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Языки программирования и методы трансляции (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Карлов Б.Н.",
                         "group": "ПМиК-27",
                         "room": "304",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Математическая логика и теория алгоритмов (Лекция)"
+                        "subject": "Языки программирования и методы трансляции (Лекция)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "PRACTICE",
                 "state": "COMMON",
                 "combinedGroups": [
+                    "ПМиК-24",
                     "ПМиК-25"
                 ]
             }
@@ -1394,9 +1324,491 @@
                 "subject": "Адаптивная физическая культура (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Левичева Л.С.",
+                        "teacher": "Мамедов Н.В.",
                         "group": "ПМиК-27",
-                        "room": "323",
+                        "room": "320",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Адаптивная физическая культура (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-21",
+                    "ПМиК-22",
+                    "ПМиК-24",
+                    "ПМиК-25"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2027-01-18",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-18",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Теория вероятностей и математическая статистика (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Захарова И.В.",
+                        "group": "ПМиК-27",
+                        "room": "304",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Теория вероятностей и математическая статистика (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-21",
+                    "ПМиК-22"
+                ]
+            },
+            {
+                "date": "2027-01-18",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Практикум на ЭВМ (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Худнев А.С. (старший преподаватель",
+                        "group": "ПМиК-27",
+                        "room": "3л",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Практикум на ЭВМ (Практика)"
+                    },
+                    {
+                        "teacher": "ООО \"БАЛАНС ПЛАТФОРМА\", разработчик)",
+                        "group": "ПМиК-27",
+                        "room": "3л",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Практикум на ЭВМ (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-18",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Практикум на ЭВМ (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Худнев А.С. (старший преподаватель",
+                        "group": "ПМиК-27",
+                        "room": "4в",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "ООО \"БАЛАНС ПЛАТФОРМА\", разработчик)",
+                        "group": "ПМиК-27",
+                        "room": "4в",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-18",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Практикум на ЭВМ (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Худнев А.С. (старший преподаватель",
+                        "group": "ПМиК-27",
+                        "room": "4в",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "ООО \"БАЛАНС ПЛАТФОРМА\", разработчик)",
+                        "group": "ПМиК-27",
+                        "room": "4в",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Практикум на ЭВМ (Лаб. работа)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-19",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Математический анализ (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Михно Г.А.",
+                        "group": "ПМиК-27",
+                        "room": "304",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математический анализ (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-24",
+                    "ПМиК-25"
+                ]
+            },
+            {
+                "date": "2027-01-19",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Математический анализ (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Михно Г.А.",
+                        "group": "ПМиК-27",
+                        "room": "304",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математический анализ (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-24",
+                    "ПМиК-25"
+                ]
+            },
+            {
+                "date": "2027-01-19",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Теория вероятностей и математическая статистика (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Захарова И.В.",
+                        "group": "ПМиК-27",
+                        "room": "310",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Теория вероятностей и математическая статистика (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-19",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Иностранный язык (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Замятина Е.Ю.",
+                        "group": "ПМиК-27",
+                        "room": "308а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Иностранный язык (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-20",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-20",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Функциональный анализ (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Бобышев В.Н.",
+                        "group": "ПМиК-27",
+                        "room": "308",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Функциональный анализ (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-24",
+                    "ПМиК-25"
+                ]
+            },
+            {
+                "date": "2027-01-20",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Математический анализ (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Спирицева П.И.",
+                        "group": "ПМиК-27",
+                        "room": "20",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математический анализ (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-20",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Дифференциальные уравнения (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Васильев А.А.",
+                        "group": "ПМиК-27",
+                        "room": "304",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дифференциальные уравнения (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-21",
+                    "ПМиК-22",
+                    "ПМиК-25"
+                ]
+            },
+            {
+                "date": "2027-01-20",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Дифференциальные уравнения (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Васильев А.А.",
+                        "group": "ПМиК-27",
+                        "room": "7",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дифференциальные уравнения (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-21",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-21",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Математическая логика и теория алгоритмов (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Дудаков С.М.",
+                        "group": "ПМиК-27",
+                        "room": "308",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математическая логика и теория алгоритмов (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-25"
+                ]
+            },
+            {
+                "date": "2027-01-21",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Иностранный язык (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Гудкова О.Ю.",
+                        "group": "ПМиК-27",
+                        "room": "3л",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Иностранный язык (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-22",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-22",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Функциональный анализ (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Бобышев В.Н.",
+                        "group": "ПМиК-27",
+                        "room": "308",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Функциональный анализ (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-22",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Математическая логика и теория алгоритмов (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Константинова Е.А. (АО «НИИ «ЦПС»",
+                        "group": "ПМиК-27",
+                        "room": "310",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математическая логика и теория алгоритмов (Практика)"
+                    },
+                    {
+                        "teacher": "Инженер-программист)",
+                        "group": "ПМиК-27",
+                        "room": "310",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математическая логика и теория алгоритмов (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-22",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Математическая логика и теория алгоритмов (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Константинова Е.А. (АО «НИИ «ЦПС»",
+                        "group": "ПМиК-27",
+                        "room": "310",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математическая логика и теория алгоритмов (Практика)"
+                    },
+                    {
+                        "teacher": "Инженер-программист)",
+                        "group": "ПМиК-27",
+                        "room": "310",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математическая логика и теория алгоритмов (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-22",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Языки программирования и методы трансляции (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Карлов Б.Н.",
+                        "group": "ПМиК-27",
+                        "room": "304",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Языки программирования и методы трансляции (Лекция)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ПМиК-24",
+                    "ПМиК-25"
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2027-01-23",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-23",
+                "number": 5,
+                "startTime": "15:55",
+                "endTime": "17:30",
+                "subject": "Адаптивная физическая культура (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Мамедов Н.В.",
+                        "group": "ПМиК-27",
+                        "room": "320",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Адаптивная физическая культура (Практика)"

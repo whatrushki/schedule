@@ -1,30 +1,30 @@
 [
     {
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-21",
+                "date": "2026-12-28",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Компьютерные сети (Практика)",
+                "subject": "Операционные системы (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Кузьминых И.М. (старший преподаватель",
-                        "group": "ПМиК-41",
-                        "room": "4б",
+                        "group": "ПМиК-34",
+                        "room": "249",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Компьютерные сети (Практика)"
+                        "subject": "Операционные системы (Практика)"
                     },
                     {
                         "teacher": "Кузьминых И.М. (старший преподаватель",
-                        "group": "ПМиК-42",
-                        "room": "4б",
+                        "group": "ПМиК-35",
+                        "room": "249",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Компьютерные сети (Практика)"
+                        "subject": "Операционные системы (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -32,30 +32,56 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-21",
+                "date": "2026-12-28",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Компьютерные сети (Практика)",
+                "subject": "Операционные системы (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Кузьминых И.М. (старший преподаватель",
-                        "group": "ПМиК-47",
-                        "room": "4б",
+                        "group": "ПМиК-31",
+                        "room": "249",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Компьютерные сети (Практика)"
+                        "subject": "Операционные системы (Практика)"
                     },
                     {
                         "teacher": "Кузьминых И.М. (старший преподаватель",
-                        "group": "ПМиК-45",
-                        "room": "4б",
+                        "group": "ПМиК-32",
+                        "room": "249",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Компьютерные сети (Практика)"
+                        "subject": "Операционные системы (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-30",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-30",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Системы реального времени (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминых И.М. (старший преподаватель",
+                        "group": "ПМиК-42",
+                        "room": "249",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Системы реального времени (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
                 "state": "COMMON",
                 "combinedGroups": []
             }
@@ -70,23 +96,95 @@
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Компьютерные сети (Практика)",
+                "subject": "Операционные системы (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Кузьминых И.М. (старший преподаватель",
-                        "group": "ПМиК-41",
-                        "room": "4б",
+                        "group": "ПМиК-37",
+                        "room": "249",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Компьютерные сети (Практика)"
-                    },
+                        "subject": "Операционные системы (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-06",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-06",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Системы реального времени (Лекция)",
+                "otUnits": [
                     {
                         "teacher": "Кузьминых И.М. (старший преподаватель",
                         "group": "ПМиК-42",
-                        "room": "4б",
+                        "room": "249",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Компьютерные сети (Практика)"
+                        "subject": "Системы реального времени (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-06",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Системы реального времени (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминых И.М. (старший преподаватель",
+                        "group": "ПМиК-42",
+                        "room": "249",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Системы реального времени (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-11",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-11",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Операционные системы (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминых И.М. (старший преподаватель",
+                        "group": "ПМиК-34",
+                        "room": "249",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Операционные системы (Практика)"
+                    },
+                    {
+                        "teacher": "Кузьминых И.М. (старший преподаватель",
+                        "group": "ПМиК-35",
+                        "room": "249",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Операционные системы (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -94,27 +192,125 @@
                 "combinedGroups": []
             },
             {
-                "date": "2027-01-04",
+                "date": "2027-01-11",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Компьютерные сети (Практика)",
+                "subject": "Операционные системы (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Кузьминых И.М. (старший преподаватель",
-                        "group": "ПМиК-47",
-                        "room": "4б",
+                        "group": "ПМиК-31",
+                        "room": "249",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Компьютерные сети (Практика)"
+                        "subject": "Операционные системы (Практика)"
                     },
                     {
                         "teacher": "Кузьминых И.М. (старший преподаватель",
-                        "group": "ПМиК-45",
-                        "room": "4б",
+                        "group": "ПМиК-32",
+                        "room": "249",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Компьютерные сети (Практика)"
+                        "subject": "Операционные системы (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-13",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-13",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Системы реального времени (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминых И.М. (старший преподаватель",
+                        "group": "ПМиК-42",
+                        "room": "249",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Системы реального времени (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-18",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-18",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Операционные системы (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминых И.М. (старший преподаватель",
+                        "group": "ПМиК-37",
+                        "room": "249",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Операционные системы (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-20",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-20",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Системы реального времени (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминых И.М. (старший преподаватель",
+                        "group": "ПМиК-42",
+                        "room": "249",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Системы реального времени (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-20",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Системы реального времени (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Кузьминых И.М. (старший преподаватель",
+                        "group": "ПМиК-42",
+                        "room": "249",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Системы реального времени (Практика)"
                     }
                 ],
                 "type": "PRACTICE",

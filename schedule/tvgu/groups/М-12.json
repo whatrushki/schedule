@@ -1,30 +1,32 @@
 [
     {
-        "date": "2026-12-21",
+        "date": "2026-12-28",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-21",
+                "date": "2026-12-28",
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "Аналитическая геометрия (Практика)",
+                "subject": "Аналитическая геометрия (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Миловидов А.Е.",
+                        "teacher": "Ершова Е.М.",
                         "group": "М-12",
-                        "room": "312",
+                        "room": "224",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
+                        "subject": "Аналитическая геометрия (Лекция)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LECTURE",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "М-10"
+                ]
             },
             {
-                "date": "2026-12-21",
+                "date": "2026-12-28",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
@@ -47,66 +49,64 @@
                 ]
             },
             {
-                "date": "2026-12-21",
+                "date": "2026-12-28",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Аналитическая геометрия (Лекция)",
+                "subject": "Аналитическая геометрия (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Ершова Е.М.",
+                        "teacher": "Миловидов А.Е.",
                         "group": "М-12",
-                        "room": "213",
+                        "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "М-10"
-                ]
-            }
-        ]
-    },
-    {
-        "date": "2026-12-22",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-22",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Физическая культура и спорт (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Мамедов Н.В.",
-                        "group": "М-12",
-                        "room": "320",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Физическая культура и спорт (Практика)"
+                        "subject": "Аналитическая геометрия (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "М-10",
-                    "М-14",
-                    "М-15",
-                    "М-20",
-                    "М-21",
-                    "М-22",
-                    "М-23"
-                ]
+                "combinedGroups": []
             },
             {
-                "date": "2026-12-22",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
+                "date": "2026-12-28",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Безопасность жизнедеятельности (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Константинова Н.М.",
+                        "group": "М-12",
+                        "room": "203",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Безопасность жизнедеятельности (Практика)"
+                    },
+                    {
+                        "teacher": "Шверина В.М.",
+                        "group": "М-12",
+                        "room": "203",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Безопасность жизнедеятельности (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-29",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-29",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "Адаптивная физическая культура (Практика)",
                 "otUnits": [
                     {
@@ -116,27 +116,104 @@
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Адаптивная физическая культура (Практика)"
+                    },
+                    {
+                        "teacher": "Фирсов В.А.",
+                        "group": "М-12",
+                        "room": "320",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Адаптивная физическая культура (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
                 "state": "COMMON",
                 "combinedGroups": [
+                    "М-20"
+                ]
+            },
+            {
+                "date": "2026-12-29",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Информатика и программирование (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Тишина Е.В.",
+                        "group": "М-12",
+                        "room": "16",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Информатика и программирование (Лаб. работа)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2026-12-30",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2026-12-30",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Безопасность жизнедеятельности (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Шверина О.В.",
+                        "group": "М-12",
+                        "room": "314",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Безопасность жизнедеятельности (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
                     "М-10",
+                    "М-11",
                     "М-14",
                     "М-15"
                 ]
             },
             {
-                "date": "2026-12-22",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
+                "date": "2026-12-30",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Алгебра и теория чисел (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Ершова Е.М.",
+                        "group": "М-12",
+                        "room": "203",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Алгебра и теория чисел (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-30",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
                 "subject": "Дискретная математика и математическая логика (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Горбунов И.А.",
                         "group": "М-12",
-                        "room": "207",
+                        "room": "312",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Дискретная математика и математическая логика (Практика)"
@@ -149,11 +226,79 @@
         ]
     },
     {
-        "date": "2026-12-23",
+        "date": "2026-12-31",
         "scheduleType": "COMMON",
         "lessons": [
             {
-                "date": "2026-12-23",
+                "date": "2026-12-31",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Математический анализ (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Никитин И.А.",
+                        "group": "М-12",
+                        "room": "207",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математический анализ (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-31",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Алгебра и теория чисел (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Шестакова М.А.",
+                        "group": "М-12",
+                        "room": "224",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Алгебра и теория чисел (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "М-10"
+                ]
+            },
+            {
+                "date": "2026-12-31",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Иностранный язык (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Иванова Е.А.",
+                        "group": "М-12",
+                        "room": "7",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Иностранный язык (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-01",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-01",
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
@@ -173,52 +318,10 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-23",
+                "date": "2027-01-01",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Информатика и программирование (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Тишина Е.В.",
-                        "group": "М-12",
-                        "room": "207",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Информатика и программирование (Лекция)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-23",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Алгебра и теория чисел (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Шестакова М.А.",
-                        "group": "М-12",
-                        "room": "213",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Алгебра и теория чисел (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "М-10"
-                ]
-            },
-            {
-                "date": "2026-12-23",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
                 "subject": "История России (Практика)",
                 "otUnits": [
                     {
@@ -233,107 +336,12 @@
                 "type": "PRACTICE",
                 "state": "COMMON",
                 "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-24",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-24",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "Математический анализ (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Голубев А.А.",
-                        "group": "М-12",
-                        "room": "314",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Математический анализ (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "М-14",
-                    "М-15"
-                ]
             },
             {
-                "date": "2026-12-24",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Основы российской государственности (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Бельчевичен С.П.",
-                        "group": "М-12",
-                        "room": "312",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Основы российской государственности (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-24",
+                "date": "2027-01-01",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Иностранный язык (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Иванова Е.А.",
-                        "group": "М-12",
-                        "room": "325",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Иностранный язык (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-24",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "Математический анализ (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Никитин И.А.",
-                        "group": "М-12",
-                        "room": "207",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Математический анализ (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-25",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-25",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
                 "subject": "История России (Лекция)",
                 "otUnits": [
                     {
@@ -349,247 +357,13 @@
                 "state": "COMMON",
                 "combinedGroups": [
                     "М-10",
+                    "М-11",
                     "М-14",
                     "М-15"
                 ]
             },
             {
-                "date": "2026-12-25",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Алгебра и теория чисел (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Ершова Е.М.",
-                        "group": "М-12",
-                        "room": "203",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Алгебра и теория чисел (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-28",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-28",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "Аналитическая геометрия (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Миловидов А.Е.",
-                        "group": "М-12",
-                        "room": "312",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-28",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Математический анализ (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Голубев А.А.",
-                        "group": "М-12",
-                        "room": "314",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Математический анализ (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "М-14",
-                    "М-15"
-                ]
-            },
-            {
-                "date": "2026-12-28",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Аналитическая геометрия (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Ершова Е.М.",
-                        "group": "М-12",
-                        "room": "213",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "М-10"
-                ]
-            }
-        ]
-    },
-    {
-        "date": "2026-12-29",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-29",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Адаптивная физическая культура (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Мамедов Н.В.",
-                        "group": "М-12",
-                        "room": "321",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Адаптивная физическая культура (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "М-10",
-                    "М-14",
-                    "М-15"
-                ]
-            },
-            {
-                "date": "2026-12-29",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "Дискретная математика и математическая логика (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Горбунов И.А.",
-                        "group": "М-12",
-                        "room": "207",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Дискретная математика и математическая логика (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-30",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-30",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Алгебра и теория чисел (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Шестакова М.А.",
-                        "group": "М-12",
-                        "room": "213",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Алгебра и теория чисел (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "М-10"
-                ]
-            },
-            {
-                "date": "2026-12-30",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "История России (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Антонцева В.А.",
-                        "group": "М-12",
-                        "room": "207",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "История России (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2026-12-31",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2026-12-31",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Основы российской государственности (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Бельчевичен С.П.",
-                        "group": "М-12",
-                        "room": "312",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Основы российской государственности (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-31",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Иностранный язык (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Иванова Е.А.",
-                        "group": "М-12",
-                        "room": "325",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Иностранный язык (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-31",
+                "date": "2027-01-01",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
@@ -598,60 +372,10 @@
                     {
                         "teacher": "Никитин И.А.",
                         "group": "М-12",
-                        "room": "207",
+                        "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Математический анализ (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            }
-        ]
-    },
-    {
-        "date": "2027-01-01",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2027-01-01",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "История России (Лекция)",
-                "otUnits": [
-                    {
-                        "teacher": "Антонцева В.А.",
-                        "group": "М-12",
-                        "room": "314",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "История России (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "М-10",
-                    "М-14",
-                    "М-15"
-                ]
-            },
-            {
-                "date": "2027-01-01",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Алгебра и теория чисел (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Ершова Е.М.",
-                        "group": "М-12",
-                        "room": "203",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Алгебра и теория чисел (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -669,20 +393,22 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "Аналитическая геометрия (Практика)",
+                "subject": "Аналитическая геометрия (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Миловидов А.Е.",
+                        "teacher": "Ершова Е.М.",
                         "group": "М-12",
-                        "room": "312",
+                        "room": "224",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
+                        "subject": "Аналитическая геометрия (Лекция)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LECTURE",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "М-10"
+                ]
             },
             {
                 "date": "2027-01-04",
@@ -712,22 +438,40 @@
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Аналитическая геометрия (Лекция)",
+                "subject": "Аналитическая геометрия (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Ершова Е.М.",
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-12",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая геометрия (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-04",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Информатика и программирование (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Тишина Е.В.",
                         "group": "М-12",
                         "room": "213",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Лекция)"
+                        "subject": "Информатика и программирование (Лекция)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "PRACTICE",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "М-10"
-                ]
+                "combinedGroups": []
             }
         ]
     },
@@ -740,34 +484,6 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Физическая культура и спорт (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Мамедов Н.В.",
-                        "group": "М-12",
-                        "room": "320",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Физическая культура и спорт (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "М-10",
-                    "М-14",
-                    "М-15",
-                    "М-20",
-                    "М-21",
-                    "М-22",
-                    "М-23"
-                ]
-            },
-            {
-                "date": "2027-01-05",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
                 "subject": "Адаптивная физическая культура (Практика)",
                 "otUnits": [
                     {
@@ -777,14 +493,20 @@
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Адаптивная физическая культура (Практика)"
+                    },
+                    {
+                        "teacher": "Фирсов В.А.",
+                        "group": "М-12",
+                        "room": "320",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Адаптивная физическая культура (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
                 "state": "COMMON",
                 "combinedGroups": [
-                    "М-10",
-                    "М-14",
-                    "М-15"
+                    "М-20"
                 ]
             },
             {
@@ -792,15 +514,15 @@
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Дискретная математика и математическая логика (Практика)",
+                "subject": "Информатика и программирование (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Горбунов И.А.",
+                        "teacher": "Тишина Е.В.",
                         "group": "М-12",
-                        "room": "207",
+                        "room": "16",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Дискретная математика и математическая логика (Практика)"
+                        "subject": "Информатика и программирование (Лаб. работа)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -818,35 +540,40 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "Информатика и программирование (Лаб. работа)",
+                "subject": "Безопасность жизнедеятельности (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Тишина Е.В.",
+                        "teacher": "Шверина О.В.",
                         "group": "М-12",
-                        "room": "16",
+                        "room": "314",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Информатика и программирование (Лаб. работа)"
+                        "subject": "Безопасность жизнедеятельности (Лекция)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LECTURE",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "М-10",
+                    "М-11",
+                    "М-14",
+                    "М-15"
+                ]
             },
             {
                 "date": "2027-01-06",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Информатика и программирование (Лекция)",
+                "subject": "Алгебра и теория чисел (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Тишина Е.В.",
+                        "teacher": "Ершова Е.М.",
                         "group": "М-12",
-                        "room": "207",
+                        "room": "203",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Информатика и программирование (Лекция)"
+                        "subject": "Алгебра и теория чисел (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -858,37 +585,15 @@
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Алгебра и теория чисел (Лекция)",
+                "subject": "Дискретная математика и математическая логика (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Шестакова М.А.",
+                        "teacher": "Горбунов И.А.",
                         "group": "М-12",
-                        "room": "213",
+                        "room": "312",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Алгебра и теория чисел (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "М-10"
-                ]
-            },
-            {
-                "date": "2027-01-06",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "История России (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Антонцева В.А.",
-                        "group": "М-12",
-                        "room": "207",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "История России (Практика)"
+                        "subject": "Дискретная математика и математическая логика (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -929,20 +634,22 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Основы российской государственности (Практика)",
+                "subject": "Алгебра и теория чисел (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Бельчевичен С.П.",
+                        "teacher": "Шестакова М.А.",
                         "group": "М-12",
-                        "room": "312",
+                        "room": "224",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Основы российской государственности (Практика)"
+                        "subject": "Алгебра и теория чисел (Лекция)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LECTURE",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "М-10"
+                ]
             },
             {
                 "date": "2027-01-07",
@@ -954,7 +661,7 @@
                     {
                         "teacher": "Иванова Е.А.",
                         "group": "М-12",
-                        "room": "325",
+                        "room": "7",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Иностранный язык (Практика)"
@@ -969,18 +676,18 @@
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Математический анализ (Практика)",
+                "subject": "Дискретная математика и математическая логика (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Никитин И.А.",
+                        "teacher": "Горбунов И.А.",
                         "group": "М-12",
-                        "room": "207",
+                        "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Математический анализ (Практика)"
+                        "subject": "Дискретная математика и математическая логика (Лекция)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LECTURE",
                 "state": "COMMON",
                 "combinedGroups": []
             }
@@ -992,9 +699,49 @@
         "lessons": [
             {
                 "date": "2027-01-08",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Информатика и программирование (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Тишина Е.В.",
+                        "group": "М-12",
+                        "room": "16",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Информатика и программирование (Лаб. работа)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-08",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
+                "subject": "Информатика и программирование (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Тишина Е.В.",
+                        "group": "М-12",
+                        "room": "207",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Информатика и программирование (Лекция)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-08",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
                 "subject": "История России (Лекция)",
                 "otUnits": [
                     {
@@ -1010,24 +757,25 @@
                 "state": "COMMON",
                 "combinedGroups": [
                     "М-10",
+                    "М-11",
                     "М-14",
                     "М-15"
                 ]
             },
             {
                 "date": "2027-01-08",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Алгебра и теория чисел (Практика)",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Математический анализ (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Ершова Е.М.",
+                        "teacher": "Никитин И.А.",
                         "group": "М-12",
-                        "room": "203",
+                        "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Алгебра и теория чисел (Практика)"
+                        "subject": "Математический анализ (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -1045,20 +793,22 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "Аналитическая геометрия (Практика)",
+                "subject": "Аналитическая геометрия (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Миловидов А.Е.",
+                        "teacher": "Ершова Е.М.",
                         "group": "М-12",
-                        "room": "312",
+                        "room": "224",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Практика)"
+                        "subject": "Аналитическая геометрия (Лекция)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LECTURE",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "М-10"
+                ]
             },
             {
                 "date": "2027-01-11",
@@ -1088,22 +838,48 @@
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Аналитическая геометрия (Лекция)",
+                "subject": "Аналитическая геометрия (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Ершова Е.М.",
+                        "teacher": "Миловидов А.Е.",
                         "group": "М-12",
-                        "room": "213",
+                        "room": "208",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Аналитическая геометрия (Лекция)"
+                        "subject": "Аналитическая геометрия (Практика)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "PRACTICE",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "М-10"
-                ]
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-11",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Безопасность жизнедеятельности (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Константинова Н.М.",
+                        "group": "М-12",
+                        "room": "203",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Безопасность жизнедеятельности (Практика)"
+                    },
+                    {
+                        "teacher": "Шверина В.М.",
+                        "group": "М-12",
+                        "room": "203",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Безопасность жизнедеятельности (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -1113,9 +889,9 @@
         "lessons": [
             {
                 "date": "2027-01-12",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "Адаптивная физическая культура (Практика)",
                 "otUnits": [
                     {
@@ -1125,14 +901,20 @@
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Адаптивная физическая культура (Практика)"
+                    },
+                    {
+                        "teacher": "Фирсов В.А.",
+                        "group": "М-12",
+                        "room": "320",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Адаптивная физическая культура (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
                 "state": "COMMON",
                 "combinedGroups": [
-                    "М-10",
-                    "М-14",
-                    "М-15"
+                    "М-20"
                 ]
             },
             {
@@ -1140,15 +922,15 @@
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Дискретная математика и математическая логика (Практика)",
+                "subject": "Информатика и программирование (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Горбунов И.А.",
+                        "teacher": "Тишина Е.В.",
                         "group": "М-12",
-                        "room": "207",
+                        "room": "16",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Дискретная математика и математическая логика (Практика)"
+                        "subject": "Информатика и программирование (Лаб. работа)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -1163,40 +945,63 @@
         "lessons": [
             {
                 "date": "2027-01-13",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Алгебра и теория чисел (Лекция)",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Безопасность жизнедеятельности (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Шестакова М.А.",
+                        "teacher": "Шверина О.В.",
                         "group": "М-12",
-                        "room": "213",
+                        "room": "314",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Алгебра и теория чисел (Лекция)"
+                        "subject": "Безопасность жизнедеятельности (Лекция)"
                     }
                 ],
                 "type": "LECTURE",
                 "state": "COMMON",
                 "combinedGroups": [
-                    "М-10"
+                    "М-10",
+                    "М-11",
+                    "М-14",
+                    "М-15"
                 ]
             },
             {
                 "date": "2027-01-13",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
-                "subject": "История России (Практика)",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Алгебра и теория чисел (Практика)",
                 "otUnits": [
                     {
-                        "teacher": "Антонцева В.А.",
+                        "teacher": "Ершова Е.М.",
                         "group": "М-12",
-                        "room": "207",
+                        "room": "203",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "История России (Практика)"
+                        "subject": "Алгебра и теория чисел (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-13",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Дискретная математика и математическая логика (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Горбунов И.А.",
+                        "group": "М-12",
+                        "room": "312",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дискретная математика и математическая логика (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
@@ -1211,49 +1016,9 @@
         "lessons": [
             {
                 "date": "2027-01-14",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Основы российской государственности (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Бельчевичен С.П.",
-                        "group": "М-12",
-                        "room": "312",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Основы российской государственности (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2027-01-14",
-                "number": 3,
-                "startTime": "12:10",
-                "endTime": "13:45",
-                "subject": "Иностранный язык (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Иванова Е.А.",
-                        "group": "М-12",
-                        "room": "325",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Иностранный язык (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2027-01-14",
-                "number": 4,
-                "startTime": "14:00",
-                "endTime": "15:35",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
                 "subject": "Математический анализ (Практика)",
                 "otUnits": [
                     {
@@ -1268,6 +1033,48 @@
                 "type": "PRACTICE",
                 "state": "COMMON",
                 "combinedGroups": []
+            },
+            {
+                "date": "2027-01-14",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Алгебра и теория чисел (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Шестакова М.А.",
+                        "group": "М-12",
+                        "room": "224",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Алгебра и теория чисел (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "М-10"
+                ]
+            },
+            {
+                "date": "2027-01-14",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Иностранный язык (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Иванова Е.А.",
+                        "group": "М-12",
+                        "room": "7",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Иностранный язык (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -1277,9 +1084,49 @@
         "lessons": [
             {
                 "date": "2027-01-15",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Информатика и программирование (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Тишина Е.В.",
+                        "group": "М-12",
+                        "room": "16",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Информатика и программирование (Лаб. работа)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-15",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
+                "subject": "История России (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Антонцева В.А.",
+                        "group": "М-12",
+                        "room": "207",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "История России (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-15",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
                 "subject": "История России (Лекция)",
                 "otUnits": [
                     {
@@ -1295,15 +1142,214 @@
                 "state": "COMMON",
                 "combinedGroups": [
                     "М-10",
+                    "М-11",
                     "М-14",
                     "М-15"
                 ]
             },
             {
                 "date": "2027-01-15",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Математический анализ (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Никитин И.А.",
+                        "group": "М-12",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математический анализ (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-18",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-18",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Аналитическая геометрия (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Ершова Е.М.",
+                        "group": "М-12",
+                        "room": "224",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая геометрия (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "М-10"
+                ]
+            },
+            {
+                "date": "2027-01-18",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Математический анализ (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Голубев А.А.",
+                        "group": "М-12",
+                        "room": "314",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математический анализ (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "М-14",
+                    "М-15"
+                ]
+            },
+            {
+                "date": "2027-01-18",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
+                "subject": "Аналитическая геометрия (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Миловидов А.Е.",
+                        "group": "М-12",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая геометрия (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-18",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Информатика и программирование (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Тишина Е.В.",
+                        "group": "М-12",
+                        "room": "213",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Информатика и программирование (Лекция)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-19",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-19",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Адаптивная физическая культура (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Мамедов Н.В.",
+                        "group": "М-12",
+                        "room": "321",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Адаптивная физическая культура (Практика)"
+                    },
+                    {
+                        "teacher": "Фирсов В.А.",
+                        "group": "М-12",
+                        "room": "320",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Адаптивная физическая культура (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "М-20"
+                ]
+            },
+            {
+                "date": "2027-01-19",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Информатика и программирование (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Тишина Е.В.",
+                        "group": "М-12",
+                        "room": "16",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Информатика и программирование (Лаб. работа)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-20",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-20",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Безопасность жизнедеятельности (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Шверина О.В.",
+                        "group": "М-12",
+                        "room": "314",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Безопасность жизнедеятельности (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "М-10",
+                    "М-11",
+                    "М-14",
+                    "М-15"
+                ]
+            },
+            {
+                "date": "2027-01-20",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "Алгебра и теория чисел (Практика)",
                 "otUnits": [
                     {
@@ -1313,6 +1359,208 @@
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Алгебра и теория чисел (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-20",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Дискретная математика и математическая логика (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Горбунов И.А.",
+                        "group": "М-12",
+                        "room": "312",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дискретная математика и математическая логика (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-21",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-21",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Математический анализ (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Голубев А.А.",
+                        "group": "М-12",
+                        "room": "314",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математический анализ (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "М-14",
+                    "М-15"
+                ]
+            },
+            {
+                "date": "2027-01-21",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Алгебра и теория чисел (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Шестакова М.А.",
+                        "group": "М-12",
+                        "room": "224",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Алгебра и теория чисел (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "М-10"
+                ]
+            },
+            {
+                "date": "2027-01-21",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Иностранный язык (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Иванова Е.А.",
+                        "group": "М-12",
+                        "room": "7",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Иностранный язык (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-21",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Дискретная математика и математическая логика (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Горбунов И.А.",
+                        "group": "М-12",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Дискретная математика и математическая логика (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-22",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-22",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Информатика и программирование (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Тишина Е.В.",
+                        "group": "М-12",
+                        "room": "16",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Информатика и программирование (Лаб. работа)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-22",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Информатика и программирование (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Тишина Е.В.",
+                        "group": "М-12",
+                        "room": "207",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Информатика и программирование (Лекция)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-22",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "История России (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Антонцева В.А.",
+                        "group": "М-12",
+                        "room": "314",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "История России (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "М-10",
+                    "М-11",
+                    "М-14",
+                    "М-15"
+                ]
+            },
+            {
+                "date": "2027-01-22",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Математический анализ (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Никитин И.А.",
+                        "group": "М-12",
+                        "room": "208",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Математический анализ (Практика)"
                     }
                 ],
                 "type": "PRACTICE",
