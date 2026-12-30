@@ -276,38 +276,64 @@ class AppValues(
         String.serializer(),
     )
 
-    // SFEDU Grade ---------------
-    val sfeduGradeToken = createValue(
-        "sfedu_grade_token",
-        null,
-        String.serializer(),
-        isEncrypted = true,
+    // SFEDU Grade (per-institution isolation) ---------------
+    class SfeduAccountPrefs(
+        val gradeToken: PreferenceStorage.Value<String>,
+        val studentName: PreferenceStorage.Value<String>,
+        val studentGroup: PreferenceStorage.Value<String>,
+        val studentDirection: PreferenceStorage.Value<String>,
+        val studentEmail: PreferenceStorage.Value<String>,
+        val lastKnownGrades: PreferenceStorage.Value<String>
     )
-    val sfeduStudentName = createValue(
-        "sfedu_student_name",
-        null,
-        String.serializer(),
-    )
-    val sfeduStudentGroup = createValue(
-        "sfedu_student_group",
-        null,
-        String.serializer(),
-    )
-    val sfeduStudentDirection = createValue(
-        "sfedu_student_direction",
-        null,
-        String.serializer(),
-    )
-    val sfeduStudentEmail = createValue(
-        "sfedu_student_email",
-        null,
-        String.serializer(),
-    )
-    val sfeduLastKnownGrades = createValue(
-        "sfedu_last_known_grades",
-        "",
-        String.serializer(),
-    )
+
+    private val sfeduAccountPrefsCache = mutableMapOf<String, SfeduAccountPrefs>()
+
+    fun sfeduAccountPrefs(institutionId: String): SfeduAccountPrefs {
+        val normalized = institutionId.lowercase().ifBlank { "sfedu" }
+        val prefix = if (normalized == "sfedu") "sfedu" else normalized
+        return sfeduAccountPrefsCache.getOrPut(prefix) {
+            SfeduAccountPrefs(
+                gradeToken = createValue(
+                    "${prefix}_grade_token",
+                    null,
+                    String.serializer(),
+                    isEncrypted = true,
+                ),
+                studentName = createValue(
+                    "${prefix}_student_name",
+                    null,
+                    String.serializer(),
+                ),
+                studentGroup = createValue(
+                    "${prefix}_student_group",
+                    null,
+                    String.serializer(),
+                ),
+                studentDirection = createValue(
+                    "${prefix}_student_direction",
+                    null,
+                    String.serializer(),
+                ),
+                studentEmail = createValue(
+                    "${prefix}_student_email",
+                    null,
+                    String.serializer(),
+                ),
+                lastKnownGrades = createValue(
+                    "${prefix}_last_known_grades",
+                    "",
+                    String.serializer(),
+                )
+            )
+        }
+    }
+
+    val sfeduGradeToken get() = sfeduAccountPrefs("sfedu").gradeToken
+    val sfeduStudentName get() = sfeduAccountPrefs("sfedu").studentName
+    val sfeduStudentGroup get() = sfeduAccountPrefs("sfedu").studentGroup
+    val sfeduStudentDirection get() = sfeduAccountPrefs("sfedu").studentDirection
+    val sfeduStudentEmail get() = sfeduAccountPrefs("sfedu").studentEmail
+    val sfeduLastKnownGrades get() = sfeduAccountPrefs("sfedu").lastKnownGrades
 
     val lastSeenVersion = createValue(
         "last_seen_version",

@@ -89,6 +89,7 @@ import app.what.foundation.ui.controllers.rememberDialogController
 import app.what.foundation.ui.keyboardAsState
 import app.what.foundation.utils.Analytics
 import app.what.foundation.utils.AppUtils
+import app.what.domain.services.BatteryOptimizationController
 import app.what.schedule.data.local.settings.AppValues
 import app.what.data.ads.YandexAdsConfig
 import app.what.data.ads.YandexBannerAd
@@ -114,6 +115,7 @@ import app.what.foundation.ui.icons.filled.Clear
 import app.what.foundation.ui.icons.filled.Code
 import app.what.foundation.ui.icons.filled.ImageRoller
 import kotlinx.coroutines.launch
+import org.koin.compose.getKoin
 import org.koin.compose.koinInject
 import androidx.compose.runtime.collectAsState
 import app.what.foundation.auth.model.WhatAccount
@@ -463,6 +465,8 @@ fun getSettingsList(
 ): List<UIComponent> {
     val dialog = rememberDialogController()
     val themeManager: SeasonalThemeManager = koinInject()
+    val koin = getKoin()
+    val batteryController = remember(koin) { koin.getOrNull<BatteryOptimizationController>() }
     val isDevUnlocked by app.devSettingsUnlocked.collect()
     
     return listOf(
@@ -530,26 +534,39 @@ fun getSettingsList(
         
         category(
             "Уведомления", "замены и изменения", Icons.Default.Notifications,
-            content = listOf(
-                app.enableReplacementNotifications.asSwitch {
-                    Analytics.logSettingChanged(app.enableReplacementNotifications.key, it.toString())
-                },
-                app.notifyFavoritesReplacements.asSwitch {
-                    Analytics.logSettingChanged(app.notifyFavoritesReplacements.key, it.toString())
-                }.dependsOn(app.enableReplacementNotifications) { it == true },
-                app.replacementNotificationsPeriod.asSingleChoice(
-                    enumValues<NotificationPeriod>(),
-                    { it.displayName }
-                ) {
-                    Analytics.logSettingChanged(app.replacementNotificationsPeriod.key, it.toString())
-                },
-                app.enableUniversityNotifications.asSwitch {
-                    Analytics.logSettingChanged(app.enableUniversityNotifications.key, it.toString())
-                },
-                app.enableFirstLessonNotification.asSwitch {
-                    Analytics.logSettingChanged(app.enableFirstLessonNotification.key, it.toString())
+            content = buildList {
+                add(
+                    app.enableReplacementNotifications.asSwitch {
+                        Analytics.logSettingChanged(app.enableReplacementNotifications.key, it.toString())
+                    }
+                )
+                add(
+                    app.notifyFavoritesReplacements.asSwitch {
+                        Analytics.logSettingChanged(app.notifyFavoritesReplacements.key, it.toString())
+                    }.dependsOn(app.enableReplacementNotifications) { it == true }
+                )
+                add(
+                    app.replacementNotificationsPeriod.asSingleChoice(
+                        enumValues<NotificationPeriod>(),
+                        { it.displayName }
+                    ) {
+                        Analytics.logSettingChanged(app.replacementNotificationsPeriod.key, it.toString())
+                    }
+                )
+                add(
+                    app.enableUniversityNotifications.asSwitch {
+                        Analytics.logSettingChanged(app.enableUniversityNotifications.key, it.toString())
+                    }
+                )
+                add(
+                    app.enableFirstLessonNotification.asSwitch {
+                        Analytics.logSettingChanged(app.enableFirstLessonNotification.key, it.toString())
+                    }
+                )
+                if (batteryController != null && batteryController.isSupported) {
+                    add(batteryOptimizationSetting(batteryController))
                 }
-            )
+            }
         ),
         
         category(
@@ -704,6 +721,71 @@ fun actionCategory(
     @Composable
     override fun content(modifier: Modifier) {
         CategoryItem(icon, title, description, onClick = onClick)
+    }
+}
+
+fun batteryOptimizationSetting(
+    controller: BatteryOptimizationController
+) = object : UIComponent {
+    @Composable
+    override fun content(modifier: Modifier) {
+        val isIgnoring by controller.isIgnoringOptimizations.collectAsState()
+
+        LaunchedEffect(controller) {
+            controller.refresh()
+        }
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = modifier
+                .fillMaxWidth()
+                .clip(shapes.medium)
+                .bclick(block = controller::requestDisableOptimization)
+                .padding(horizontal = 28.dp, vertical = 14.dp)
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = "Работа без экономии заряда",
+                    style = typography.titleMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = colorScheme.onBackground
+                )
+                Gap(2)
+                Text(
+                    text = if (isIgnoring) {
+                        "Ограничения батареи сняты — фон работает стабильно"
+                    } else {
+                        "Нажмите, чтобы отключить экономию заряда для проверок в фоне"
+                    },
+                    style = typography.bodyMedium,
+                    fontFamily = FontFamily.Monospace,
+                    color = colorScheme.secondary
+                )
+            }
+
+            Gap(12)
+
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = if (isIgnoring) {
+                    colorScheme.primaryContainer
+                } else {
+                    colorScheme.errorContainer
+                }
+            ) {
+                Text(
+                    text = if (isIgnoring) "Вкл" else "Выкл",
+                    style = typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (isIgnoring) {
+                        colorScheme.onPrimaryContainer
+                    } else {
+                        colorScheme.onErrorContainer
+                    },
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                )
+            }
+        }
     }
 }
 

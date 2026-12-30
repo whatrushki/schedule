@@ -21,6 +21,7 @@ import app.what.data.generated.resources.ic_inst_iubip
 import app.what.data.generated.resources.ic_inst_rgups
 import app.what.data.generated.resources.ic_inst_rgups_tuapse
 import app.what.data.generated.resources.ic_inst_rinh
+import app.what.data.generated.resources.ic_inst_rkk
 import app.what.data.generated.resources.ic_inst_rksi
 import app.what.data.generated.resources.ic_inst_sfedu
 import app.what.data.generated.resources.ic_inst_tvgu
@@ -31,8 +32,9 @@ private fun institutionIconResource(institutionId: String): DrawableResource? = 
     "rksi" -> Res.drawable.ic_inst_rksi
     "dgtu" -> Res.drawable.ic_inst_dgtu
     "rinh" -> Res.drawable.ic_inst_rinh
+    "rkk" -> Res.drawable.ic_inst_rkk
     "iubip" -> Res.drawable.ic_inst_iubip
-    "sfedu" -> Res.drawable.ic_inst_sfedu
+    "sfedu", "sfedu_ifispn" -> Res.drawable.ic_inst_sfedu
     "rgups" -> Res.drawable.ic_inst_rgups
     "rgups_tuapse" -> Res.drawable.ic_inst_rgups_tuapse
     "tvgu" -> Res.drawable.ic_inst_tvgu

@@ -521,7 +521,7 @@ fun ScheduleView(
 
                     state.value.selectedSearch,
 
-                    scheduleType,
+                    if (curState.hasMultipleBellSchedules) scheduleType else null,
 
                     Modifier
 
@@ -1050,7 +1050,7 @@ fun ScheduleCalendar(
 
         ) {
 
-            thisWeek.value.forEachIndexed { weekIndex, day ->
+            thisWeek.value.forEach { day ->
 
                 val realIndex = schedules.indexOfFirst { it.date == day.date }
 
@@ -1072,9 +1072,9 @@ fun ScheduleCalendar(
 
                     selected = selected,
 
-                    index = weekIndex,
+                    index = realIndex,
 
-                    count = thisWeek.value.size,
+                    count = schedules.size,
 
                     icon = null,
 

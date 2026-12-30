@@ -94,7 +94,27 @@ fun NewDetailDto.toDomain(): NewItem {
         ?.takeIf { it.isNotBlank() }
 
     val domainContent: NewContent = if (contentBlocks.isNotEmpty()) {
-        val domainBlocks = contentBlocks.map { block ->
+        val groupedBlocks = buildList {
+            val imageBuffer = mutableListOf<String>()
+            fun flushImages() {
+                when (imageBuffer.size) {
+                    0 -> Unit
+                    1 -> add(NewContentBlockDto.Image(imageBuffer.first()))
+                    else -> add(NewContentBlockDto.ImageCarousel(imageBuffer.toList()))
+                }
+                imageBuffer.clear()
+            }
+            for (block in contentBlocks) {
+                if (block is NewContentBlockDto.Image) {
+                    imageBuffer.add(block.url)
+                } else {
+                    flushImages()
+                    add(block)
+                }
+            }
+            flushImages()
+        }
+        val domainBlocks = groupedBlocks.map { block ->
             when (block) {
                 is NewContentBlockDto.Text -> NewContent.Item.Text(AnnotatedString.Companion.fromHtml(block.html))
                 is NewContentBlockDto.Subtitle -> NewContent.Item.Subtitle(block.text)

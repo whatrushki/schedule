@@ -131,7 +131,8 @@ class ScheduleController(
                 schedules = emptyList(),
                 scheduleSearches = emptyList(),
                 scheduleSearchesState = RemoteState.Loading,
-                isRefreshing = false
+                isRefreshing = false,
+                hasMultipleBellSchedules = apiRepository.hasMultipleBellSchedules(newInstitution)
             )
         }
         updateSearches(showLoading = true, forceReload = true)
@@ -151,9 +152,18 @@ class ScheduleController(
 
         val pendingDate = ScheduleLaunchTarget.pendingDayDate?.also { ScheduleLaunchTarget.pendingDayDate = null }
 
+        val hasMultipleBells = apiRepository.hasMultipleBellSchedules(currentInst)
         updateState {
-            if (lastSearch == null) copy(scheduleState = RemoteState.Idle, targetDayDate = pendingDate)
-            else copy(selectedSearch = lastSearch, targetDayDate = pendingDate)
+            if (lastSearch == null) copy(
+                scheduleState = RemoteState.Idle,
+                targetDayDate = pendingDate,
+                hasMultipleBellSchedules = hasMultipleBells
+            )
+            else copy(
+                selectedSearch = lastSearch,
+                targetDayDate = pendingDate,
+                hasMultipleBellSchedules = hasMultipleBells
+            )
         }
 
         updateSearches()
@@ -164,6 +174,11 @@ class ScheduleController(
         val currentInst = settings.institution.get()
         if (currentLoadedInstitution != currentInst) {
             handleInstitutionChange(currentInst)
+        } else {
+            val hasMultipleBells = apiRepository.hasMultipleBellSchedules(currentInst)
+            if (viewState.hasMultipleBellSchedules != hasMultipleBells) {
+                updateState { copy(hasMultipleBellSchedules = hasMultipleBells) }
+            }
         }
 
         val pendingDate = ScheduleLaunchTarget.pendingDayDate?.also { ScheduleLaunchTarget.pendingDayDate = null }

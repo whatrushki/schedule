@@ -7,6 +7,7 @@ import app.what.schedule.features.insts.rksi.RksiFeature
 import app.what.schedule.features.insts.rksi.domain.RksiController
 import app.what.schedule.features.insts.sfedu.SfeduFeature
 import app.what.schedule.features.insts.sfedu.domain.SfeduController
+import app.what.schedule.features.insts.sfedu.sfeduControllerQualifier
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -18,6 +19,25 @@ val accountFeatureModule = module {
     singleOf(::RksiController)
     single<Feature<*, *>>(named("rksiAccount")) { RksiFeature() }
 
-    singleOf(::SfeduController)
-    single<Feature<*, *>>(named("sfeduAccount")) { SfeduFeature() }
+    single(sfeduControllerQualifier("sfedu")) {
+        SfeduController(
+            institutionManager = get(),
+            gradeClient = get(),
+            appValues = get(),
+            institutionId = "sfedu",
+            institutionShortName = "ЮФУ (Мехмат)"
+        )
+    }
+    single<Feature<*, *>>(named("sfeduAccount")) { SfeduFeature("sfedu") }
+
+    single(sfeduControllerQualifier("sfedu_ifispn")) {
+        SfeduController(
+            institutionManager = get(),
+            gradeClient = get(),
+            appValues = get(),
+            institutionId = "sfedu_ifispn",
+            institutionShortName = "ЮФУ (ИФиСПН)"
+        )
+    }
+    single<Feature<*, *>>(named("sfeduIfispnAccount")) { SfeduFeature("sfedu_ifispn") }
 }

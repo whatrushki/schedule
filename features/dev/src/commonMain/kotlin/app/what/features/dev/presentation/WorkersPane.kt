@@ -507,6 +507,7 @@ private fun WorkerRunRecordItem(record: WorkerRunRecord) {
         }
         WorkerRunStatus.FAILED -> colorScheme.errorContainer to colorScheme.onErrorContainer
         WorkerRunStatus.SKIPPED -> colorScheme.surfaceContainerHigh to colorScheme.onSurfaceVariant
+        WorkerRunStatus.CANCELLED -> colorScheme.secondaryContainer to colorScheme.onSecondaryContainer
     }
 
     val durationText = record.finishedAtMs?.let { end ->

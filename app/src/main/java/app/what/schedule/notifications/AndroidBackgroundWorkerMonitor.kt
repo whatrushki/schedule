@@ -11,6 +11,7 @@ import androidx.work.WorkManager
 import app.what.data.managers.WorkerHistoryStore
 import app.what.domain.repositories.ScheduleRepository
 import app.what.domain.services.BackgroundWorkerMonitor
+import app.what.domain.services.BatteryOptimizationController
 import app.what.domain.services.WorkerQueueStatus
 import app.what.domain.services.WorkerRunRecord
 import app.what.schedule.data.local.settings.AppValues
@@ -24,6 +25,7 @@ class AndroidBackgroundWorkerMonitor(
     private val context: Context,
     private val historyStore: WorkerHistoryStore,
     private val appValues: AppValues,
+    private val batteryOptimizationController: BatteryOptimizationController,
     private val scheduleRepository: ScheduleRepository? = null
 ) : BackgroundWorkerMonitor {
 
@@ -142,6 +144,28 @@ class AndroidBackgroundWorkerMonitor(
                         triggerable = alarmEnabled
                     )
                 )
+
+                batteryOptimizationController.refresh()
+                val ignoringBattery = batteryOptimizationController.isIgnoringOptimizations.value
+                add(
+                    WorkerQueueStatus(
+                        id = QUEUE_BATTERY_OPTIMIZATION,
+                        title = "Экономия заряда",
+                        workerClass = "PowerManager • Background Policy",
+                        state = if (ignoringBattery) "SCHEDULED" else "PENDING",
+                        scheduleSummary = if (ignoringBattery) "Без ограничений (фон разрешён)" else "Ограничено системой (Doze/OEM)",
+                        constraints = listOf(
+                            if (ignoringBattery) "Система не замораживает воркеры и будильники" else "Система может откладывать или замораживать проверки"
+                        ),
+                        monitoredTargets = listOf("Пакет: ${context.packageName}"),
+                        details = if (ignoringBattery) {
+                            "Оптимизация батареи отключена для приложения"
+                        } else {
+                            "Нажмите запуск, чтобы отключить экономию заряда для стабильной работы в фоне"
+                        },
+                        triggerable = true
+                    )
+                )
             }
         }
         _queues.value = list
@@ -184,6 +208,9 @@ class AndroidBackgroundWorkerMonitor(
             }
             QUEUE_FIRST_LESSON_ALARM -> {
                 FirstLessonScheduler.scheduleNext(context)
+            }
+            QUEUE_BATTERY_OPTIMIZATION -> {
+                batteryOptimizationController.requestDisableOptimization()
             }
         }
     }
@@ -298,5 +325,6 @@ class AndroidBackgroundWorkerMonitor(
 
     companion object {
         const val QUEUE_FIRST_LESSON_ALARM = "first_lesson_alarm"
+        const val QUEUE_BATTERY_OPTIMIZATION = "battery_optimization"
     }
 }

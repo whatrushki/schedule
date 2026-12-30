@@ -37,6 +37,7 @@ import app.what.schedule.launcher.AppIconManager
 import app.what.schedule.utils.buildTag
 import android.content.Intent
 import app.what.domain.models.ScheduleSearch
+import app.what.domain.services.BatteryOptimizationController
 import app.what.features.account.AccountLaunchTarget
 import app.what.schedule.notifications.NotificationHelper
 import app.what.schedule.features.main.domain.MainController
@@ -61,6 +62,7 @@ open class MainActivity : ComponentActivity() {
     private val crashlytics = FirebaseCrashlytics.getInstance()
     private val appValues: AppValues by inject()
     private val whatAuthManager: WhatAuthManager by inject()
+    private val batteryOptimizationController: BatteryOptimizationController by inject()
     
     private val notificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -181,6 +183,7 @@ open class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         AppIconManager.updateIcon(this, appValues)
+        batteryOptimizationController.refresh()
     }
 
     override fun onNewIntent(intent: Intent) {

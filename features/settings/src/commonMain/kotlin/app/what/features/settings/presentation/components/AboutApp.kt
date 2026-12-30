@@ -94,19 +94,26 @@ import app.what.foundation.ui.icons.filled.Code
 import app.what.foundation.ui.icons.filled.Telegram
 import app.what.foundation.ui.useState
 import app.what.foundation.utils.Analytics
+import app.what.schedule.core.cache.FileCache
 import app.what.schedule.data.local.settings.AppValues
 import app.what.schedule.features.settings.generated.GeneratedLibraryEntry
 import app.what.schedule.features.settings.generated.GeneratedTechStack
 import app.what.schedule.features.settings.presentation.utils.rememberGithubStars
 import app.what.schedule.ui.components.AsyncImageWithFallback
+import coil3.compose.AsyncImage
+import coil3.compose.LocalPlatformContext
+import coil3.request.ImageRequest
+import coil3.request.crossfade
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
+import io.ktor.client.statement.readRawBytes
 import io.ktor.http.isSuccess
 import kotlinx.coroutines.launch
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.koin.compose.getKoin
 import org.koin.compose.koinInject
 import kotlin.math.cos
 import kotlin.math.sin
@@ -154,8 +161,7 @@ private data class ResolvedTechLibrary(
     val version: String,
     val group: String,
     val role: String,
-    val url: String,
-    val moduleCount: Int = 1
+    val url: String
 )
 
 // Справочник только для человекочитаемых описаний/ссылок.
@@ -199,15 +205,13 @@ private fun buildResolvedTechStack(entries: List<GeneratedLibraryEntry>): List<R
     return groupedByRule.entries.map { (key, list) ->
         val sample = list.first().first
         val meta = list.first().second
-        val distinctModules = list.map { it.first.coordinate }.distinct().size
         ResolvedTechLibrary(
             id = key,
             name = meta?.displayName ?: sample.coordinate.substringAfter(':'),
             version = sample.version,
             group = meta?.group ?: "Другие зависимости",
             role = meta?.role ?: sample.coordinate,
-            url = meta?.url ?: "https://search.maven.org/artifact/${sample.coordinate.substringBefore(':')}/${sample.coordinate.substringAfter(':')}/${sample.version}/jar",
-            moduleCount = distinctModules
+            url = meta?.url ?: "https://search.maven.org/artifact/${sample.coordinate.substringBefore(':')}/${sample.coordinate.substringAfter(':')}/${sample.version}/jar"
         )
     }.sortedWith(compareBy({ groupOrder.indexOf(it.group).let { i -> if (i < 0) 99 else i } }, { it.name.lowercase() }))
 }
@@ -263,16 +267,22 @@ fun AboutAppContent(
             val dtos = parser.decodeFromString<List<GitHubReleaseDto>>(response.bodyAsText())
             dtos.filter { !it.draft }.map { dto ->
                 val cleanVer = dto.tagName.trim().removePrefix("v")
-                val titleText = dto.name
+                val blocks = parseReleaseMarkdown(dto.body.orEmpty(), cleanVer)
+                val rawTitle = dto.name
                     .removePrefix("v$cleanVer")
                     .removePrefix(cleanVer)
                     .trim(' ', '—', '–', '-', ':')
+                val bodyHeading = blocks.firstOrNull { it is ChangelogBlock.Heading }
+                    ?.let { (it as ChangelogBlock.Heading).text }
+                    ?.takeIf { it.length in 4..72 }
+                val titleText = rawTitle
+                    .ifBlank { bodyHeading.orEmpty() }
                     .ifBlank { "Релиз v$cleanVer" }
                 TimelineReleaseEntry(
                     version = cleanVer,
                     date = dto.publishedAt?.substringBefore('T').orEmpty(),
                     title = titleText,
-                    blocks = parseReleaseMarkdown(dto.body.orEmpty(), cleanVer),
+                    blocks = blocks,
                     isCurrent = cleanVer == AppConstants.VERSION_NAME
                 )
             }
@@ -283,7 +293,7 @@ fun AboutAppContent(
             localEntries.forEach { byVer[it.version] = it }
             fetched.forEach { remote ->
                 val existing = byVer[remote.version]
-                if (existing == null || remote.blocks.size >= existing.blocks.size) {
+                if (existing == null || (!existing.isCurrent && remote.blocks.size >= existing.blocks.size)) {
                     byVer[remote.version] = remote
                 }
             }
@@ -309,7 +319,7 @@ fun AboutAppContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = 14.dp, bottom = 12.dp),
+                .padding(top = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             AboutSectionSwitcher(
@@ -633,7 +643,7 @@ private fun AboutProfileScene(
                 .fillMaxWidth()
                 .heightIn(min = maxHeight)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 18.dp, vertical = 12.dp),
+                .padding(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
         ) {
@@ -928,19 +938,9 @@ private fun AboutStackScene(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 8.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        item(key = "stack_source_hint") {
-            Text(
-                text = "Сгенерировано из gradle/libs.versions.toml",
-                style = typography.labelSmall,
-                fontFamily = FontFamily.Monospace,
-                fontSize = 10.sp,
-                color = colorScheme.onSurfaceVariant.copy(alpha = 0.72f),
-                modifier = Modifier.padding(bottom = 2.dp)
-            )
-        }
         grouped.forEach { (groupTitle, libs) ->
             item(key = "header_$groupTitle") {
                 Text(
@@ -997,15 +997,6 @@ private fun AboutStackScene(
                                         color = colorScheme.primary
                                     )
                                 }
-                                if (lib.moduleCount > 1) {
-                                    Text(
-                                        text = "×${lib.moduleCount}",
-                                        style = typography.labelSmall,
-                                        fontFamily = FontFamily.Monospace,
-                                        fontSize = 10.sp,
-                                        color = colorScheme.onSurfaceVariant
-                                    )
-                                }
                             }
 
                             Icon(
@@ -1029,8 +1020,38 @@ private fun AboutStackScene(
     }
 }
 
+private const val OWNER_AVATAR_CACHE_TTL_MS = 21L * 24 * 60 * 60 * 1000L // 3 недели
+
 @Composable
 private fun DevProfile(avatarUrl: String, name: String, role: String) {
+    val koin = getKoin()
+    val fileCache = remember { koin.getOrNull<FileCache>() }
+    val httpClient = remember { koin.getOrNull<HttpClient>() }
+    val context = LocalPlatformContext.current
+    val cacheKey = remember(avatarUrl) { "about_owner_avatar_${avatarUrl.hashCode()}.bin" }
+    var avatarBytes by remember(avatarUrl) { mutableStateOf<ByteArray?>(null) }
+    var cacheChecked by remember(avatarUrl) { mutableStateOf(fileCache == null) }
+
+    LaunchedEffect(avatarUrl, fileCache) {
+        val cache = fileCache ?: return@LaunchedEffect
+        val cached = runCatching { cache.get(cacheKey) }.getOrNull()
+        if (cached != null && cached.isNotEmpty()) {
+            avatarBytes = cached
+            cacheChecked = true
+            return@LaunchedEffect
+        }
+        cacheChecked = true
+        val client = httpClient ?: return@LaunchedEffect
+        val downloaded = runCatching {
+            val response = client.get(avatarUrl)
+            if (response.status.isSuccess()) response.readRawBytes() else null
+        }.getOrNull()
+        if (downloaded != null && downloaded.isNotEmpty()) {
+            runCatching { cache.put(cacheKey, downloaded, OWNER_AVATAR_CACHE_TTL_MS) }
+            avatarBytes = downloaded
+        }
+    }
+
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             modifier = Modifier
@@ -1042,11 +1063,27 @@ private fun DevProfile(avatarUrl: String, name: String, role: String) {
                 )
                 .padding(4.dp)
                 .clip(CircleShape)
+                .background(colorScheme.surfaceContainerHigh)
         ) {
-            AsyncImageWithFallback(
-                avatarUrl,
-                modifier = Modifier.fillMaxSize()
-            )
+            when {
+                avatarBytes != null -> {
+                    AsyncImage(
+                        model = ImageRequest.Builder(context)
+                            .data(avatarBytes)
+                            .crossfade(true)
+                            .build(),
+                        contentDescription = name,
+                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+                cacheChecked -> {
+                    AsyncImageWithFallback(
+                        avatarUrl,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+            }
         }
 
         Gap(10)

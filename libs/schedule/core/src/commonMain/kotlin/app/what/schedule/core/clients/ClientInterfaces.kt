@@ -8,6 +8,11 @@ import app.what.schedule.core.models.NewListItemDto
 import app.what.schedule.core.models.TeacherDto
 
 interface ScheduleClient {
+    /**
+     * True if the institution supports multiple bell schedules (e.g. common, shortened, class hour).
+     */
+    val hasMultipleBellSchedules: Boolean get() = false
+
     suspend fun getGroupSchedule(group: String, showReplacements: Boolean = true): List<DayScheduleDto>
     suspend fun getTeacherSchedule(teacher: String, showReplacements: Boolean = true): List<DayScheduleDto>
     suspend fun getGroups(): List<GroupDto>

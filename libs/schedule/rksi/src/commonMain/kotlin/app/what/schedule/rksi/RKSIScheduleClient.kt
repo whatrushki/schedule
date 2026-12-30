@@ -76,6 +76,8 @@ class RKSIScheduleClient(
     private val log: ((String) -> Unit)? = null
 ) : ScheduleClient {
 
+    override val hasMultipleBellSchedules: Boolean = true
+
     private val months = listOf(
         "января", "февраля", "марта", "апреля", "мая", "июня",
         "июля", "августа", "сентября", "октября", "ноября", "декабря"

@@ -9,8 +9,10 @@ import app.what.schedule.data.remote.providers.iubip.IUBIP
 import app.what.schedule.data.remote.providers.rgups.RGUPS
 import app.what.schedule.data.remote.providers.rgups_tuapse.RGUPSTuapse
 import app.what.schedule.data.remote.providers.rinh.RINH
+import app.what.schedule.data.remote.providers.rkk.RKK
 import app.what.schedule.data.remote.providers.rksi.RKSI
 import app.what.schedule.data.remote.providers.sfedu.SFEDU
+import app.what.schedule.data.remote.providers.sfedu.SFEDUIfispn
 import app.what.schedule.data.remote.providers.tvgu.TvGU
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -39,6 +41,8 @@ interface Institution {
 }
 
 interface ScheduleService {
+    val hasMultipleBellSchedules: Boolean get() = false
+
     suspend fun getGroupSchedule(
         group: String,
         showReplacements: Boolean = true,
@@ -73,8 +77,10 @@ val insts: List<Institution.Factory> by lazy {
         RKSI.Factory,
         DGTU.Factory,
         RINH.Factory,
+        RKK.Factory,
         IUBIP.Factory,
         SFEDU.Factory,
+        SFEDUIfispn.Factory,
         RGUPS.Factory,
         RGUPSTuapse.Factory,
         TvGU.Factory

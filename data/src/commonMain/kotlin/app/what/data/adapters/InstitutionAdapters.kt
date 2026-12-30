@@ -31,6 +31,9 @@ class AdaptedScheduleService(
 
     private val tag = buildTag(LogScope.NETWORK, LogCat.NET)
 
+    override val hasMultipleBellSchedules: Boolean
+        get() = client.hasMultipleBellSchedules
+
     override suspend fun getGroupSchedule(
         group: String,
         showReplacements: Boolean,

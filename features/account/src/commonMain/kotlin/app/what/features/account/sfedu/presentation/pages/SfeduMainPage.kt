@@ -90,7 +90,9 @@ import app.what.features.account.components.rememberStackSheetController
 @Composable
 internal fun SfeduMainScreen(
     state: State<SfeduState>,
-    listener: Listener<SfeduEvent>
+    listener: Listener<SfeduEvent>,
+    controller: SfeduController,
+    institutionId: String = "sfedu"
 ) {
     val dialog = rememberStackDialogController()
     val sheet = rememberStackSheetController()
@@ -100,7 +102,7 @@ internal fun SfeduMainScreen(
     val openDisciplineDetail: (Int) -> Unit = { disciplineId ->
         listener(SfeduEvent.DisciplineClicked(disciplineId))
         dialog.open(full = true, inStack = true) {
-            val liveState = koinInject<SfeduController>().collectStates()
+            val liveState = controller.collectStates()
             SfeduDisciplineDetailPage(
                 state = liveState,
                 onBack = {
@@ -116,7 +118,7 @@ internal fun SfeduMainScreen(
 
     val openBrsDialog: () -> Unit = {
         dialog.open(true) {
-            val liveState = koinInject<SfeduController>().collectStates()
+            val liveState = controller.collectStates()
             SfeduBrsDialog(
                 state = liveState,
                 listener = listener,
@@ -135,7 +137,7 @@ internal fun SfeduMainScreen(
     val pendingSection by AccountLaunchTarget.pendingSection.collectAsState()
     LaunchedEffect(pendingSection?.requestId) {
         val target = pendingSection ?: return@LaunchedEffect
-        if (target.institutionId != null && target.institutionId != "sfedu") return@LaunchedEffect
+        if (target.institutionId != null && target.institutionId != institutionId.lowercase()) return@LaunchedEffect
         when (target.section) {
             "grades", "brs" -> {
                 AccountLaunchTarget.consumeSection(target.requestId)
@@ -620,21 +622,6 @@ private fun SfeduBrsDialog(
                         color = colorScheme.onSurface,
                         modifier = Modifier.weight(1f)
                     )
-
-                    Box(
-                        modifier = Modifier
-                            .padding(end = 10.dp)
-                            .clip(CircleShape)
-                            .background(colorScheme.primary.copy(alpha = 0.14f))
-                            .padding(horizontal = 10.dp, vertical = 4.dp)
-                    ) {
-                        Text(
-                            text = "${state.value.currentSemesterDisciplines.size} предм.",
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colorScheme.primary
-                        )
-                    }
                 }
 
                 Gap(6)

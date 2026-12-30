@@ -9,6 +9,8 @@ import com.fleeksoft.ksoup.nodes.Element
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.datetime.Clock
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -16,7 +18,7 @@ import kotlinx.datetime.toLocalDateTime
 
 class SFEDUNewsClient(
     private val client: HttpClient,
-    private val baseUrl: String = "https://mmcs.sfedu.ru",
+    private val baseUrl: String = "https://sfedu.ru",
     private val log: ((String) -> Unit)? = null
 ) : NewsClient {
 
@@ -48,12 +50,37 @@ class SFEDUNewsClient(
         }
     }
 
+    private val isMainSfeduPortal: Boolean
+        get() = baseUrl.contains("sfedu.ru", ignoreCase = true) && !baseUrl.contains("mmcs.", ignoreCase = true)
+
+    private suspend fun fetchTextWithRetry(url: String, attempts: Int = 3): String {
+        var lastError: Throwable? = null
+        for (attempt in 1..attempts) {
+            try {
+                return client.get(url).bodyAsText()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                lastError = t
+                if (attempt < attempts) delay(400L * attempt)
+            }
+        }
+        throw lastError ?: IllegalStateException("Failed to fetch $url")
+    }
+
     override suspend fun getNews(page: Int): List<NewListItemDto> {
         return try {
-            val start = (page.coerceAtLeast(1) - 1) * 9
-            val url = if (start == 0) baseUrl else "$baseUrl/?start=$start"
-            val response = client.get(url).bodyAsText()
-            parseNewsDocument(response, page)
+            val safePage = page.coerceAtLeast(1)
+            val url = if (isMainSfeduPortal) {
+                "$baseUrl/press-center/newspage/$safePage"
+            } else {
+                val start = (safePage - 1) * 9
+                if (start == 0) baseUrl else "$baseUrl/?start=$start"
+            }
+            val response = fetchTextWithRetry(url)
+            parseNewsDocument(response, safePage)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             log?.invoke("Error fetching SFEDU news: ${e.message}")
             emptyList()
@@ -62,6 +89,14 @@ class SFEDUNewsClient(
 
     internal fun parseNewsDocument(html: String, page: Int = 1): List<NewListItemDto> {
         val document = Ksoup.parse(html)
+
+        // Основной портал ЮФУ (https://sfedu.ru/press-center/newspage/<page>)
+        val portalItems = document.select("div.act").filter { it.selectFirst(".acttitle a") != null }
+        if (portalItems.isNotEmpty()) {
+            return portalItems.mapNotNull { element ->
+                parsePortalCard(element)
+            }
+        }
 
         // Новая вёрстка mmcs.sfedu.ru (статический блок .news-cards / article.news-item без пагинации)
         val modernItems = document.select(".news-cards article.news-item, article.news-item")
@@ -144,6 +179,54 @@ class SFEDUNewsClient(
             } catch (_: Exception) {
                 null
             }
+        }
+    }
+
+    private fun parsePortalCard(element: Element): NewListItemDto? {
+        return try {
+            val titleLink = element.selectFirst(".acttitle a") ?: return null
+            val title = titleLink.text().trim()
+            if (title.isBlank()) return null
+
+            val href = titleLink.attr("href").trim()
+            val detailUrl = formatUrl(href)
+            val id = href.removePrefix("/").ifBlank { detailUrl }
+
+            val dateText = element.selectFirst(".actdate")?.text()?.trim()
+            val date = parseDate(dateText)
+
+            val imgSrc = element.selectFirst(".actfoto img, img")
+                ?.attr("src")
+                ?.trim()
+                ?.takeIf { it.isNotBlank() }
+                ?.replace("/imagecache/news/", "/imagecache/newsBig/")
+            val bannerUrl = imgSrc?.let { formatUrl(it) }
+
+            val descText = element.selectFirst(".acttext")?.text()?.trim().orEmpty()
+            val cached = CachedNewsItem(
+                id = id,
+                title = title,
+                description = descText,
+                date = date,
+                bannerUrl = bannerUrl,
+                sourceUrl = detailUrl,
+                hasDetailPage = true,
+                detailUrl = detailUrl,
+                contentBlocks = if (descText.isNotBlank()) listOf(NewContentBlockDto.Text(descText)) else emptyList(),
+                descriptionHtml = element.selectFirst(".acttext")?.html()?.trim()
+            )
+            itemsCache[id] = cached
+
+            NewListItemDto(
+                id = id,
+                title = title,
+                description = descText,
+                date = date,
+                imageUrl = bannerUrl,
+                sourceUrl = detailUrl
+            )
+        } catch (_: Exception) {
+            null
         }
     }
 
@@ -274,8 +357,50 @@ class SFEDUNewsClient(
 
         val targetUrl = cached?.detailUrl ?: formatUrl(id)
         return try {
-            val response = client.get(targetUrl).bodyAsText()
+            val response = fetchTextWithRetry(targetUrl)
             val document = Ksoup.parse(response)
+
+            // Детальная страница портала sfedu.ru/press-center/news/<id>
+            val portalContent = document.selectFirst("div.wrapper div.content, div.content")
+            val portalTitle = document.selectFirst("h3#tit1")?.text()?.trim()
+            if (portalContent != null && !portalTitle.isNullOrBlank()) {
+                val mainImgSrc = portalContent.selectFirst("img.main_image")
+                    ?.attr("src")
+                    ?.trim()
+                    ?.takeIf { it.isNotBlank() }
+                val bannerUrl = mainImgSrc?.let { formatUrl(it) } ?: cached?.bannerUrl
+                val contentImgs = portalContent.select("img")
+                    .mapNotNull { it.attr("src").trim().takeIf { src -> src.isNotBlank() }?.let { src -> formatUrl(src) } }
+                val allImages = (listOfNotNull(bannerUrl) + contentImgs).distinct()
+
+                val shortDesc = portalContent.selectFirst("span.short_description")?.text()?.trim().orEmpty()
+                val bodyBlocks = buildList {
+                    if (shortDesc.isNotBlank()) {
+                        add(NewContentBlockDto.Text(shortDesc))
+                    }
+                    addAll(parseElementBlocks(portalContent))
+                }
+                val finalBlocks = if (bannerUrl != null) {
+                    removeBannerImageFromBlocks(bodyBlocks, bannerUrl)
+                } else bodyBlocks
+
+                val dateText = portalContent.select("div").firstOrNull { d ->
+                    d.childrenSize() == 0 && Regex("""\d{1,2}\s+[а-яё]+\s+\d{4}""", RegexOption.IGNORE_CASE).containsMatchIn(d.text())
+                }?.text()?.trim()
+                val date = if (!dateText.isNullOrBlank()) parseDate(dateText) else cached?.date ?: today
+
+                return NewDetailDto(
+                    id = id,
+                    title = portalTitle,
+                    fullText = portalContent.text().trim(),
+                    descriptionHtml = null,
+                    date = date,
+                    bannerUrl = bannerUrl,
+                    images = allImages,
+                    sourceUrl = targetUrl,
+                    contentBlocks = finalBlocks.ifEmpty { cached?.contentBlocks ?: emptyList() }
+                )
+            }
 
             val container = document.select(".news_item_a, .item-page, article, #mainbody").firstOrNull()
                 ?: document.body()
@@ -312,6 +437,8 @@ class SFEDUNewsClient(
                 sourceUrl = targetUrl,
                 contentBlocks = if (finalBlocks.isNotEmpty()) finalBlocks else cached?.contentBlocks ?: emptyList()
             )
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             log?.invoke("Error fetching SFEDU news detail for $id: ${e.message}")
             if (cached != null) {

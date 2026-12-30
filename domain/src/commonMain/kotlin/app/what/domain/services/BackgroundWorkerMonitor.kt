@@ -9,7 +9,8 @@ enum class WorkerRunStatus {
     SUCCESS,
     WARNING,
     FAILED,
-    SKIPPED
+    SKIPPED,
+    CANCELLED
 }
 
 @Serializable

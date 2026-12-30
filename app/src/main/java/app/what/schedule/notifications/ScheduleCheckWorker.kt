@@ -27,6 +27,7 @@ import app.what.schedule.data.local.settings.AppValues
 import app.what.schedule.data.remote.api.InstitutionManager
 import app.what.schedule.data.remote.utils.formatTime
 import app.what.schedule.features.widget.ScheduleWidget
+import kotlinx.coroutines.CancellationException
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.plus
 import org.koin.core.component.KoinComponent
@@ -47,8 +48,9 @@ class ScheduleCheckWorker(
 
         val historyStore: WorkerHistoryStore? = getKoin().getOrNull()
         val runId = "schedule_check_${id}_${System.currentTimeMillis()}"
+        val isImmediate = tags.contains(ScheduleWorkManager.TAG_IMMEDIATE)
         val triggerLabel = buildString {
-            append(if (tags.contains(ScheduleWorkManager.TAG_IMMEDIATE)) "immediate" else "periodic")
+            append(if (isImmediate) "immediate" else "periodic")
             if (runAttemptCount > 0) append(" (попытка #${runAttemptCount + 1})")
         }
         historyStore?.recordStart(
@@ -58,78 +60,81 @@ class ScheduleCheckWorker(
             trigger = triggerLabel
         )
 
-        val pushSentCount = checkDeliveryPushNotifications(tag)
         val detailsLog = mutableListOf<String>()
         detailsLog += "Триггер: $triggerLabel"
-        detailsLog += "Delivery push отправлено: $pushSentCount"
-
-        val replEnabled = appValues.enableReplacementNotifications.get() == true
-        val univEnabled = appValues.enableUniversityNotifications.get() == true
-
-        if (!replEnabled && !univEnabled) {
-            Auditor.debug(tag, "ScheduleCheckWorker: все уведомления отключены в настройках")
-            historyStore?.recordFinish(
-                id = runId,
-                status = if (pushSentCount > 0) WorkerRunStatus.SUCCESS else WorkerRunStatus.SKIPPED,
-                summary = if (pushSentCount > 0) {
-                    "Push: $pushSentCount • замены и ЛК отключены"
-                } else {
-                    "Уведомления о заменах и ЛК отключены"
-                },
-                details = detailsLog.joinToString("\n")
-            )
-            return Result.success()
-        }
-
-        if (univEnabled) {
-            checkUniversityNotifications(tag)
-            detailsLog += "ЛК вуза: проверено"
-        }
-
-        if (!replEnabled) {
-            Auditor.debug(tag, "ScheduleCheckWorker: уведомления о заменах отключены в настройках")
-            historyStore?.recordFinish(
-                id = runId,
-                status = WorkerRunStatus.SUCCESS,
-                summary = "ЛК проверен • Push: $pushSentCount (замены выкл.)",
-                details = detailsLog.joinToString("\n")
-            )
-            return Result.success()
-        }
-
-        val searchesToCheck = LinkedHashSet<ScheduleSearch>()
-        appValues.lastSearch.get()?.let { last ->
-            val enriched = if (last.institutionId == null) {
-                val currentInstId = institutionManager.getSavedInstitution()?.metadata?.id
-                last.copy(institutionId = currentInstId)
-            } else last
-            searchesToCheck.add(enriched)
-        }
-
-        if (appValues.notifyFavoritesReplacements.get() == true) {
-            try {
-                val favGroups = scheduleRepository.getAllFavoriteGroups().map { it.toScheduleSearch() }
-                val favTeachers = scheduleRepository.getAllFavoriteTeachers().map { it.toScheduleSearch() }
-                searchesToCheck.addAll(favGroups)
-                searchesToCheck.addAll(favTeachers)
-            } catch (e: Exception) {
-                Auditor.debug(tag, "ScheduleCheckWorker: ошибка получения избранного: ${e.message}")
-                detailsLog += "Ошибка чтения избранного: ${e.message}"
-            }
-        }
-
-        if (searchesToCheck.isEmpty()) {
-            Auditor.debug(tag, "ScheduleCheckWorker: нет групп для проверки")
-            historyStore?.recordFinish(
-                id = runId,
-                status = WorkerRunStatus.SKIPPED,
-                summary = "Нет выбранной или избранных групп",
-                details = detailsLog.joinToString("\n")
-            )
-            return Result.success()
-        }
 
         return try {
+            val pushSentCount = checkDeliveryPushNotifications(tag)
+            detailsLog += "Delivery push отправлено: $pushSentCount"
+
+            val replEnabled = appValues.enableReplacementNotifications.get() == true
+            val univEnabled = appValues.enableUniversityNotifications.get() == true
+
+            if (!replEnabled && !univEnabled) {
+                Auditor.debug(tag, "ScheduleCheckWorker: все уведомления отключены в настройках")
+                historyStore?.recordFinish(
+                    id = runId,
+                    status = if (pushSentCount > 0) WorkerRunStatus.SUCCESS else WorkerRunStatus.SKIPPED,
+                    summary = if (pushSentCount > 0) {
+                        "Push: $pushSentCount • замены и ЛК отключены"
+                    } else {
+                        "Уведомления о заменах и ЛК отключены"
+                    },
+                    details = detailsLog.joinToString("\n")
+                )
+                return Result.success()
+            }
+
+            if (univEnabled) {
+                checkUniversityNotifications(tag)
+                detailsLog += "ЛК вуза: проверено"
+            }
+
+            if (!replEnabled) {
+                Auditor.debug(tag, "ScheduleCheckWorker: уведомления о заменах отключены в настройках")
+                historyStore?.recordFinish(
+                    id = runId,
+                    status = WorkerRunStatus.SUCCESS,
+                    summary = "ЛК проверен • Push: $pushSentCount (замены выкл.)",
+                    details = detailsLog.joinToString("\n")
+                )
+                return Result.success()
+            }
+
+            val searchesToCheck = LinkedHashSet<ScheduleSearch>()
+            appValues.lastSearch.get()?.let { last ->
+                val enriched = if (last.institutionId == null) {
+                    val currentInstId = institutionManager.getSavedInstitution()?.metadata?.id
+                    last.copy(institutionId = currentInstId)
+                } else last
+                searchesToCheck.add(enriched)
+            }
+
+            if (appValues.notifyFavoritesReplacements.get() == true) {
+                try {
+                    val favGroups = scheduleRepository.getAllFavoriteGroups().map { it.toScheduleSearch() }
+                    val favTeachers = scheduleRepository.getAllFavoriteTeachers().map { it.toScheduleSearch() }
+                    searchesToCheck.addAll(favGroups)
+                    searchesToCheck.addAll(favTeachers)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Auditor.debug(tag, "ScheduleCheckWorker: ошибка получения избранного: ${e.message}")
+                    detailsLog += "Ошибка чтения избранного: ${e.message}"
+                }
+            }
+
+            if (searchesToCheck.isEmpty()) {
+                Auditor.debug(tag, "ScheduleCheckWorker: нет групп для проверки")
+                historyStore?.recordFinish(
+                    id = runId,
+                    status = WorkerRunStatus.SKIPPED,
+                    summary = "Нет выбранной или избранных групп",
+                    details = detailsLog.joinToString("\n")
+                )
+                return Result.success()
+            }
+
             val today = currentLocalDate()
             val rawKnownSignatures = appValues.lastNotifiedReplacementsHash.get()
             var currentSignatures = ReplacementDetector.deserializeSignatures(rawKnownSignatures)
@@ -194,6 +199,8 @@ class ScheduleCheckWorker(
 
                     detailsLog += "${search.name}: найдено ${detection.newReplacements.size} замен(ы), уведомление отправлено"
                     Auditor.info(tag, "ScheduleCheckWorker: успешно отправлено уведомление для ${search.name} (${search.institutionId}) о ${detection.newReplacements.size} новых заменах")
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     failedGroupsCount++
                     detailsLog += "${search.name}: ошибка (${e.message})"
@@ -208,12 +215,16 @@ class ScheduleCheckWorker(
             // Автоматически обновляем виджеты свежими данными
             try {
                 ScheduleWidget.instance.updateAll(applicationContext)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
             }
 
             // Актуализируем напоминание о первой паре
             try {
                 FirstLessonScheduler.scheduleNext(applicationContext)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
             }
 
@@ -232,6 +243,16 @@ class ScheduleCheckWorker(
                     details = detailsLog.joinToString("\n")
                 )
                 Result.success()
+            } else if (!isImmediate && runAttemptCount >= MAX_PERIODIC_RETRIES) {
+                // Останавливаем бесконечный retry: сбрасываем счётчик попыток, чтобы ЛК, push
+                // и следующие плановые проверки не откладывались системой на несколько часов
+                historyStore?.recordFinish(
+                    id = runId,
+                    status = WorkerRunStatus.WARNING,
+                    summary = "Сбой расписания ($failedGroupsCount/${searchesToCheck.size}) — повтор по обычному расписанию",
+                    details = detailsLog.joinToString("\n")
+                )
+                Result.success()
             } else {
                 historyStore?.recordFinish(
                     id = runId,
@@ -241,22 +262,46 @@ class ScheduleCheckWorker(
                 )
                 Result.retry()
             }
-        } catch (e: Exception) {
-            Auditor.debug(tag, "ScheduleCheckWorker глобальная ошибка проверки: ${e.message}")
+        } catch (e: CancellationException) {
             historyStore?.recordFinish(
                 id = runId,
-                status = WorkerRunStatus.FAILED,
-                summary = "Исключение: ${e.message ?: e::class.simpleName}",
-                details = (detailsLog + (e.stackTraceToString().take(800))).joinToString("\n")
+                status = WorkerRunStatus.CANCELLED,
+                summary = "Отменено системой или планировщиком",
+                details = detailsLog.joinToString("\n")
             )
-            Result.retry()
+            throw e
+        } catch (e: Exception) {
+            Auditor.debug(tag, "ScheduleCheckWorker глобальная ошибка проверки: ${e.message}")
+            if (!isImmediate && runAttemptCount >= MAX_PERIODIC_RETRIES) {
+                historyStore?.recordFinish(
+                    id = runId,
+                    status = WorkerRunStatus.WARNING,
+                    summary = "Исключение (${e.message ?: e::class.simpleName}) — повтор по расписанию",
+                    details = (detailsLog + (e.stackTraceToString().take(800))).joinToString("\n")
+                )
+                Result.success()
+            } else {
+                historyStore?.recordFinish(
+                    id = runId,
+                    status = WorkerRunStatus.FAILED,
+                    summary = "Исключение: ${e.message ?: e::class.simpleName}",
+                    details = (detailsLog + (e.stackTraceToString().take(800))).joinToString("\n")
+                )
+                Result.retry()
+            }
         }
+    }
+
+    private companion object {
+        const val MAX_PERIODIC_RETRIES = 2
     }
 
     private suspend fun checkUniversityNotifications(tag: String) {
         try {
             val universityNotificationManager: UniversityNotificationManager? = getKoin().getOrNull()
             universityNotificationManager?.checkAll(applicationContext, tag)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Auditor.debug(tag, "ScheduleCheckWorker: ошибка проверки уведомлений университета: ${e.message}")
         }
@@ -282,6 +327,8 @@ class ScheduleCheckWorker(
                 Auditor.info(tag, "ScheduleCheckWorker: отправлен экосистемный push для ${notif.id}")
             }
             sent
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Auditor.debug(tag, "ScheduleCheckWorker: ошибка проверки delivery push: ${e.message}")
             0

@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import app.what.data.managers.WorkerHistoryStore
 import app.what.domain.models.LessonState
 import app.what.domain.models.ScheduleResponse
@@ -28,7 +29,7 @@ import org.koin.core.component.inject
 object FirstLessonScheduler : KoinComponent {
     const val REQUEST_CODE = 4040
 
-    fun scheduleNext(context: Context) {
+    fun scheduleNext(context: Context, onComplete: (() -> Unit)? = null) {
         val appValues: AppValues by inject()
         val scheduleRepository: ScheduleRepository by inject()
 
@@ -50,6 +51,7 @@ object FirstLessonScheduler : KoinComponent {
                 Auditor.debug(tag, "FirstLessonScheduler: уведомления выключены, будильник снят")
             }
             getKoin().getOrNull<WorkerHistoryStore>()?.updateNextAlarm(null, "Выключено в настройках")
+            onComplete?.invoke()
             return
         }
 
@@ -108,11 +110,23 @@ object FirstLessonScheduler : KoinComponent {
                             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                         )
 
-                        alarmManager?.setAndAllowWhileIdle(
-                            AlarmManager.RTC_WAKEUP,
-                            triggerMillis,
-                            pendingIntent
-                        )
+                        val canExact = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                            alarmManager?.canScheduleExactAlarms() == true
+                        } else true
+
+                        if (canExact) {
+                            alarmManager?.setExactAndAllowWhileIdle(
+                                AlarmManager.RTC_WAKEUP,
+                                triggerMillis,
+                                pendingIntent
+                            )
+                        } else {
+                            alarmManager?.setAndAllowWhileIdle(
+                                AlarmManager.RTC_WAKEUP,
+                                triggerMillis,
+                                pendingIntent
+                            )
+                        }
 
                         val diffMinutes = (triggerMillis - nowMillis) / 60000
                         getKoin().getOrNull<WorkerHistoryStore>()?.updateNextAlarm(
@@ -127,6 +141,8 @@ object FirstLessonScheduler : KoinComponent {
                 Auditor.debug(tag, "FirstLessonScheduler: нет предстоящих первых пар")
             } catch (e: Exception) {
                 Auditor.err(tag, "FirstLessonScheduler: ошибка планирования", e)
+            } finally {
+                onComplete?.invoke()
             }
         }
     }

@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: 'Target institution (all, rksi, dgtu, iubip, rinh, sfedu, rgups, rgups_tuapse, tvgu, others)'
+        description: 'Target institution (all, rksi, dgtu, iubip, rinh, rkk, sfedu, sfedu_ifispn, rgups, rgups_tuapse, tvgu, others)'
         required: true
         default: 'all'
         type: choice
@@ -26,7 +26,9 @@ on:
           - dgtu
           - iubip
           - rinh
+          - rkk
           - sfedu
+          - sfedu_ifispn
           - rgups
           - rgups_tuapse
           - tvgu
@@ -50,7 +52,7 @@ jobs:
       - name: Determine Sync Plan
         id: set_plan
         run: |
-          ALL_OTHERS='["dgtu","iubip","rinh","sfedu","rgups","rgups_tuapse","tvgu"]'
+          ALL_OTHERS='["dgtu","iubip","rinh","rkk","sfedu","sfedu_ifispn","rgups","rgups_tuapse","tvgu"]'
           RUN_RKSI="false"
           RUN_OTHERS="false"
           OTHERS_MATRIX="[]"
@@ -81,12 +83,8 @@ jobs:
             OTHERS_MATRIX="$ALL_OTHERS"
           else
             case "${{ github.event.schedule }}" in
-              "23 4 * * *")
+              "23 4 * * *"|"43 15 * * *")
                 RUN_RKSI="true"
-                RUN_OTHERS="true"
-                OTHERS_MATRIX="$ALL_OTHERS"
-                ;;
-              "43 15 * * *")
                 RUN_OTHERS="true"
                 OTHERS_MATRIX="$ALL_OTHERS"
                 ;;

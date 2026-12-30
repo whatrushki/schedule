@@ -19,12 +19,12 @@ class JvmFileCache(
     }
 
     override suspend fun get(key: String): ByteArray? = withContext(Dispatchers.IO) {
-        val file = File(baseDir, sanitizeKey(key))
+        val safeKey = sanitizeKey(key)
+        val file = File(baseDir, safeKey)
         if (!file.exists()) return@withContext null
 
-        val age = System.currentTimeMillis() - file.lastModified()
-        if (age > defaultMaxAgeMillis) {
-            file.delete()
+        if (isExpired(file, safeKey)) {
+            deleteWithSidecar(file, safeKey)
             return@withContext null
         }
 
@@ -36,30 +36,37 @@ class JvmFileCache(
     }
 
     fun getFile(key: String): File? {
-        val file = File(baseDir, sanitizeKey(key))
+        val safeKey = sanitizeKey(key)
+        val file = File(baseDir, safeKey)
         if (!file.exists()) return null
-        val age = System.currentTimeMillis() - file.lastModified()
-        if (age > defaultMaxAgeMillis) {
-            file.delete()
+        if (isExpired(file, safeKey)) {
+            deleteWithSidecar(file, safeKey)
             return null
         }
         return file
     }
 
     override suspend fun put(key: String, bytes: ByteArray, ttlMillis: Long?) = withContext(Dispatchers.IO) {
-        cleanup(ttlMillis ?: defaultMaxAgeMillis)
-        val file = File(baseDir, sanitizeKey(key))
+        cleanup(defaultMaxAgeMillis)
+        val safeKey = sanitizeKey(key)
+        val file = File(baseDir, safeKey)
+        val ttlFile = ttlSidecarFile(safeKey)
         try {
             FileOutputStream(file).use { it.write(bytes) }
+            if (ttlMillis != null && ttlMillis > 0L) {
+                ttlFile.writeText((System.currentTimeMillis() + ttlMillis).toString())
+            } else if (ttlFile.exists()) {
+                ttlFile.delete()
+            }
         } catch (_: Exception) {}
     }
 
     override suspend fun exists(key: String): Boolean = withContext(Dispatchers.IO) {
-        val file = File(baseDir, sanitizeKey(key))
+        val safeKey = sanitizeKey(key)
+        val file = File(baseDir, safeKey)
         if (!file.exists()) return@withContext false
-        val age = System.currentTimeMillis() - file.lastModified()
-        if (age > defaultMaxAgeMillis) {
-            file.delete()
+        if (isExpired(file, safeKey)) {
+            deleteWithSidecar(file, safeKey)
             false
         } else {
             true
@@ -67,8 +74,9 @@ class JvmFileCache(
     }
 
     override suspend fun delete(key: String): Boolean = withContext(Dispatchers.IO) {
-        val file = File(baseDir, sanitizeKey(key))
-        if (file.exists()) file.delete() else false
+        val safeKey = sanitizeKey(key)
+        val file = File(baseDir, safeKey)
+        deleteWithSidecar(file, safeKey)
     }
 
     fun clear() {
@@ -84,10 +92,14 @@ class JvmFileCache(
             val validFiles = mutableListOf<File>()
 
             for (file in files) {
-                if (now - file.lastModified() > maxAgeMillis) {
-                    file.delete()
+                if (file.name.endsWith(TTL_SUFFIX)) continue
+                val expired = readExpiresAt(file.name)?.let { now > it }
+                    ?: (now - file.lastModified() > maxAgeMillis)
+                if (expired) {
+                    deleteWithSidecar(file, file.name)
                 } else {
                     currentSize += file.length()
+                    validFiles.add(file)
                 }
             }
 
@@ -96,13 +108,37 @@ class JvmFileCache(
                 for (file in validFiles) {
                     if (currentSize <= maxCacheSizeBytes) break
                     currentSize -= file.length()
-                    file.delete()
+                    deleteWithSidecar(file, file.name)
                 }
             }
         } catch (_: Exception) {
         }
     }
 
+    private fun ttlSidecarFile(safeKey: String): File = File(baseDir, "$safeKey$TTL_SUFFIX")
+
+    private fun readExpiresAt(safeKey: String): Long? {
+        val ttlFile = ttlSidecarFile(safeKey)
+        if (!ttlFile.exists()) return null
+        return runCatching { ttlFile.readText().trim().toLong() }.getOrNull()
+    }
+
+    private fun isExpired(file: File, safeKey: String): Boolean {
+        val now = System.currentTimeMillis()
+        val expiresAt = readExpiresAt(safeKey)
+        return if (expiresAt != null) now > expiresAt else (now - file.lastModified() > defaultMaxAgeMillis)
+    }
+
+    private fun deleteWithSidecar(file: File, safeKey: String): Boolean {
+        val ttlFile = ttlSidecarFile(safeKey)
+        if (ttlFile.exists()) ttlFile.delete()
+        return if (file.exists()) file.delete() else false
+    }
+
     private fun sanitizeKey(key: String): String =
         key.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+
+    private companion object {
+        const val TTL_SUFFIX = ".ttl"
+    }
 }

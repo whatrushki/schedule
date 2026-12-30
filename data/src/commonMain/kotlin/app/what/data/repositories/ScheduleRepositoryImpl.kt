@@ -38,6 +38,15 @@ class ScheduleRepositoryImpl(
         get() = institutionManager.getSavedInstitution().orThrow { "No provider selected" }
     
     private fun getFilialId() = api.metadata.id
+
+    override fun hasMultipleBellSchedules(institutionId: String?): Boolean {
+        val targetApi = if (institutionId != null) {
+            institutionManager.getInstitution(institutionId)
+        } else {
+            institutionManager.getSavedInstitution()
+        }
+        return targetApi?.scheduleService?.hasMultipleBellSchedules == true
+    }
     
     companion object {
         private const val CATALOG_TTL_MS = 12L * 60L * 60L * 1000L

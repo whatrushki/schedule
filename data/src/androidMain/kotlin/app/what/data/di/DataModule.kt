@@ -44,6 +44,8 @@ import app.what.schedule.rksi.RKSIAccountClient
 import app.what.schedule.rksi.parser.JvmXlsxReader
 import app.what.schedule.rksi.parser.XlsxReader
 import app.what.schedule.sfedu.grade.SfeduGradeClient
+import app.what.schedule.core.pdf.JvmPdfReader
+import app.what.schedule.core.pdf.PdfReader
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.engine.cio.endpoint
@@ -94,6 +96,7 @@ val dataModule = module {
     single { SfeduGradeClient(get()) }
     single { InstitutionManager(get(), get()) }
     single<XlsxReader> { JvmXlsxReader() }
+    single<PdfReader> { JvmPdfReader() }
     
     single<NetworkConnectivity> {
         object : NetworkConnectivity {

@@ -100,7 +100,8 @@ internal data class AccountWidgetInstitutionMeta(
 
 internal val ACCOUNT_SUPPORTED_INSTITUTIONS = listOf(
     AccountWidgetInstitutionMeta("dgtu", "ДГТУ", "Донской государственный технический университет", "Профиль, средний балл, события"),
-    AccountWidgetInstitutionMeta("sfedu", "ЮФУ", "Южный федеральный университет", "БРС, дисциплины, рейтинг"),
+    AccountWidgetInstitutionMeta("sfedu", "ЮФУ (Мехмат)", "Южный федеральный университет (Мехмат)", "БРС, дисциплины, рейтинг"),
+    AccountWidgetInstitutionMeta("sfedu_ifispn", "ЮФУ (ИФиСПН)", "Южный федеральный университет (ИФиСПН)", "БРС, дисциплины, рейтинг"),
     AccountWidgetInstitutionMeta("rksi", "РКСИ", "Ростовский колледж связи и информатики", "Профиль, пересдачи, справки")
 )
 
@@ -122,7 +123,7 @@ internal object AccountWidgetSnapshotFetcher : KoinComponent {
 
     fun isAuthorized(institutionId: String): Boolean = when (institutionId.lowercase()) {
         "dgtu" -> !appValues.dgtuToken.get().isNullOrBlank()
-        "sfedu" -> !appValues.sfeduGradeToken.get().isNullOrBlank()
+        "sfedu", "sfedu_ifispn" -> !appValues.sfeduAccountPrefs(institutionId).gradeToken.get().isNullOrBlank()
         "rksi" -> !appValues.rksiCookies.get().isNullOrBlank() ||
             (!appValues.rksiLogin.get().isNullOrBlank() && !appValues.rksiPassword.get().isNullOrBlank())
         else -> false
@@ -138,10 +139,13 @@ internal object AccountWidgetSnapshotFetcher : KoinComponent {
             if (parts.isNotEmpty()) return parts.joinToString(" · ")
         }
         return when (institutionId.lowercase()) {
-            "sfedu" -> listOfNotNull(
-                appValues.sfeduStudentName.get()?.takeIf { it.isNotBlank() },
-                appValues.sfeduStudentGroup.get()?.takeIf { it.isNotBlank() }
-            ).joinToString(" · ").takeIf { it.isNotBlank() }
+            "sfedu", "sfedu_ifispn" -> {
+                val prefs = appValues.sfeduAccountPrefs(institutionId)
+                listOfNotNull(
+                    prefs.studentName.get()?.takeIf { it.isNotBlank() },
+                    prefs.studentGroup.get()?.takeIf { it.isNotBlank() }
+                ).joinToString(" · ").takeIf { it.isNotBlank() }
+            }
             else -> null
         }
     }
@@ -149,7 +153,8 @@ internal object AccountWidgetSnapshotFetcher : KoinComponent {
     suspend fun refresh(institutionId: String): AccountWidgetSnapshot? = withContext(IO) {
         when (institutionId.lowercase()) {
             "dgtu" -> refreshDgtu()
-            "sfedu" -> refreshSfedu()
+            "sfedu" -> refreshSfedu("sfedu", "ЮФУ (Мехмат)")
+            "sfedu_ifispn" -> refreshSfedu("sfedu_ifispn", "ЮФУ (ИФиСПН)")
             "rksi" -> refreshRksi()
             else -> null
         }
@@ -233,14 +238,15 @@ internal object AccountWidgetSnapshotFetcher : KoinComponent {
         }
     }
 
-    private suspend fun refreshSfedu(): AccountWidgetSnapshot? {
-        val token = appValues.sfeduGradeToken.get()?.takeIf { it.isNotBlank() } ?: return null
+    private suspend fun refreshSfedu(institutionId: String, institutionName: String): AccountWidgetSnapshot? {
+        val prefs = appValues.sfeduAccountPrefs(institutionId)
+        val token = prefs.gradeToken.get()?.takeIf { it.isNotBlank() } ?: return null
         return try {
             coroutineScope {
                 val dataDeferred = async { sfeduClient.getStudentData(token) }
                 val semestersDeferred = async { runCatching { sfeduClient.getSemesters(token) }.getOrNull().orEmpty() }
                 val profileDeferred = async {
-                    if (appValues.sfeduStudentName.get().isNullOrBlank()) {
+                    if (prefs.studentName.get().isNullOrBlank()) {
                         runCatching { sfeduClient.fetchProfileByToken(token) }.getOrNull()
                     } else null
                 }
@@ -249,8 +255,8 @@ internal object AccountWidgetSnapshotFetcher : KoinComponent {
                 val semesters = semestersDeferred.await()
                 val fetchedProfile = profileDeferred.await()
                 if (fetchedProfile != null) {
-                    fetchedProfile.fullName.takeIf { it.isNotBlank() }?.let { appValues.sfeduStudentName.set(it) }
-                    fetchedProfile.group?.takeIf { it.isNotBlank() }?.let { appValues.sfeduStudentGroup.set(it) }
+                    fetchedProfile.fullName.takeIf { it.isNotBlank() }?.let { prefs.studentName.set(it) }
+                    fetchedProfile.group?.takeIf { it.isNotBlank() }?.let { prefs.studentGroup.set(it) }
                 }
 
                 val visible = data.Disciplines.filter { !it.Hidden && !it.WasRemoved }
@@ -284,24 +290,24 @@ internal object AccountWidgetSnapshotFetcher : KoinComponent {
                             title = d.SubjectName,
                             subtitle = teacher ?: d.Type.takeIf { it.isNotBlank() },
                             value = "${d.Rate}",
-                            deepLink = AccountLaunchTarget.buildUri("sfedu", "discipline", d.ID.toString())
+                            deepLink = AccountLaunchTarget.buildUri(institutionId, "discipline", d.ID.toString())
                         )
                     }
 
                 AccountWidgetSnapshot(
-                    institutionId = "sfedu",
-                    institutionName = "ЮФУ",
-                    studentName = appValues.sfeduStudentName.get()?.takeIf { it.isNotBlank() },
-                    groupName = appValues.sfeduStudentGroup.get()?.takeIf { it.isNotBlank() },
+                    institutionId = institutionId,
+                    institutionName = institutionName,
+                    studentName = prefs.studentName.get()?.takeIf { it.isNotBlank() },
+                    groupName = prefs.studentGroup.get()?.takeIf { it.isNotBlank() },
                     primaryLabel = "Средний балл БРС",
                     primaryValue = avgRate ?: "—",
                     secondaryBadge = semName,
-                    primaryDeepLink = AccountLaunchTarget.buildUri("sfedu", "grades"),
+                    primaryDeepLink = AccountLaunchTarget.buildUri(institutionId, "grades"),
                     items = items
                 ).also { appValues.saveAccountWidgetSnapshot(it) }
             }
         } catch (e: Exception) {
-            Auditor.debug(buildTag(LogScope.WIDGET, LogCat.NET), "Ошибка обновления виджета ЛК ЮФУ: ${e.message}")
+            Auditor.debug(buildTag(LogScope.WIDGET, LogCat.NET), "Ошибка обновления виджета ЛК $institutionName: ${e.message}")
             null
         }
     }

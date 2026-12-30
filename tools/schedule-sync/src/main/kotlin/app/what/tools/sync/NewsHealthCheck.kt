@@ -7,6 +7,7 @@ import app.what.schedule.iubip.IUBIPNewsClient
 import app.what.schedule.rgups.RGUPSNewsClient
 import app.what.schedule.rgups_tuapse.RGUPSTuapseNewsClient
 import app.what.schedule.rinh.RINHNewsClient
+import app.what.schedule.rkk.RKKNewsClient
 import app.what.schedule.rksi.RKSINewsClient
 import app.what.schedule.sfedu.SFEDUNewsClient
 import app.what.schedule.tvgu.TvGUNewsClient
@@ -22,7 +23,9 @@ suspend fun checkNewsHealth(
         "dgtu" to DGTUNewsClient(client),
         "iubip" to IUBIPNewsClient(client),
         "rinh" to RINHNewsClient(client),
+        "rkk" to RKKNewsClient(client),
         "sfedu" to SFEDUNewsClient(client),
+        "sfedu_ifispn" to SFEDUNewsClient(client),
         "rgups" to RGUPSNewsClient(client),
         "rgups_tuapse" to RGUPSTuapseNewsClient(client),
         "tvgu" to TvGUNewsClient(client)

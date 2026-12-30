@@ -13,6 +13,7 @@ data class ScheduleState(
     val lastModified: LocalDateTime? = null,
     val isRefreshing: Boolean = false,
     val targetDayDate: String? = null,
+    val hasMultipleBellSchedules: Boolean = false,
     override val scheduleSearches: List<ScheduleSearch> = emptyList(),
     override val scheduleSearchesState: RemoteState = RemoteState.Idle,
     override val selectedSearch: ScheduleSearch? = null

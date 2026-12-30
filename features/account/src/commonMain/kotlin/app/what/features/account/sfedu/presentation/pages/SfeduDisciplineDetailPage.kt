@@ -271,12 +271,6 @@ private fun SimpleDetailTopBar(onBack: () -> Unit) {
                 tint = colorScheme.onSurface
             )
         }
-        Text(
-            text = "Детали дисциплины",
-            style = typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = colorScheme.onSurface
-        )
     }
 }
 
@@ -300,6 +294,10 @@ private fun DisciplineDetailHeader(
         "state_exam" -> "Госэкзамен"
         else -> detail.Discipline.Type
     }
+    val metaLine = listOf(
+        controlType.trim(),
+        "$seasonName ${detail.Semester.CalendarYear}".trim()
+    ).filter { it.isNotBlank() }.joinToString(" · ")
 
     Box(
         modifier = Modifier
@@ -316,8 +314,8 @@ private fun DisciplineDetailHeader(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(start = 6.dp, end = 16.dp, top = 8.dp),
+                verticalAlignment = Alignment.Top
             ) {
                 IconButton(onClick = onBack) {
                     Icon(
@@ -327,56 +325,39 @@ private fun DisciplineDetailHeader(
                     )
                 }
 
-                Text(
-                    text = "Детали дисциплины",
-                    style = typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f)
-                )
-
-                Box(
+                Column(
                     modifier = Modifier
-                        .padding(end = 10.dp)
-                        .clip(CircleShape)
-                        .background(colorScheme.surfaceContainerHigh)
-                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                        .weight(1f)
+                        .padding(start = 4.dp, top = 8.dp)
                 ) {
                     Text(
-                        text = "$seasonName ${detail.Semester.CalendarYear}".trim(),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = colorScheme.onSurfaceVariant
+                        text = detail.Discipline.SubjectName,
+                        style = typography.titleMedium,
+                        fontSize = 18.sp,
+                        lineHeight = 23.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colorScheme.onSurface,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
                     )
-                }
-            }
 
-            Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                Text(
-                    text = detail.Discipline.SubjectName,
-                    style = typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = colorScheme.onSurface
-                )
-
-                if (controlType.isNotBlank()) {
-                    Gap(6)
-                    Box(
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .background(colorScheme.primary.copy(alpha = 0.14f))
-                            .padding(horizontal = 10.dp, vertical = 4.dp)
-                    ) {
+                    if (metaLine.isNotBlank()) {
+                        Gap(4)
                         Text(
-                            text = controlType,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colorScheme.primary
+                            text = metaLine,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
+            }
 
-                Gap(14)
+            Gap(14)
+
+            Column(modifier = Modifier.padding(horizontal = 16.dp)) {
 
                 val bonusId = (detail.DisciplineMap?.Bonus as? JsonPrimitive)?.content
                     ?.takeIf { it.isNotBlank() && it != "null" }

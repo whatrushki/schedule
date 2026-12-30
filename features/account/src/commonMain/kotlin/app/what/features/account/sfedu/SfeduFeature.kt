@@ -20,22 +20,35 @@ import app.what.schedule.features.insts.sfedu.presentation.pages.SfeduMainScreen
 import app.what.schedule.features.schedule.navigation.ScheduleProvider
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import org.koin.core.qualifier.named
 
 import app.what.foundation.services.AppLogger.Companion.Auditor
 
-class SfeduFeature : Feature<SfeduController, SfeduEvent>(), KoinComponent {
-    override val controller: SfeduController by inject()
+fun sfeduControllerQualifier(institutionId: String) =
+    named("${institutionId.lowercase()}AccountController")
+
+private fun sfeduInstitutionLabel(institutionId: String): String = when (institutionId.lowercase()) {
+    "sfedu_ifispn" -> "ЮФУ (ИФиСПН)"
+    "sfedu" -> "ЮФУ (Мехмат)"
+    else -> "ЮФУ"
+}
+
+class SfeduFeature(
+    val institutionId: String = "sfedu"
+) : Feature<SfeduController, SfeduEvent>(), KoinComponent {
+    override val controller: SfeduController by inject(qualifier = sfeduControllerQualifier(institutionId))
 
     @Composable
     override fun content(modifier: Modifier) {
-        SfeduAccountContent(modifier, controller, listener)
+        SfeduAccountContent(modifier, institutionId, controller, listener)
     }
 }
 
 @Composable
 fun SfeduAccountContent(
     modifier: Modifier = Modifier,
-    controller: SfeduController = org.koin.compose.koinInject(),
+    institutionId: String = "sfedu",
+    controller: SfeduController = org.koin.compose.koinInject(qualifier = sfeduControllerQualifier(institutionId)),
     listener: (SfeduEvent) -> Unit = { controller.obtainEvent(it) }
 ) {
     val action = controller.collectActions()
@@ -44,7 +57,7 @@ fun SfeduAccountContent(
     val midNav = rememberNavigator(1)
     val globalNav = rememberNavigator(2)
 
-    Auditor.debug("SfeduFeature", "SfeduAccountContent composed: isAuthorized=${state.value.isAuthorized}, modifier=$modifier")
+    Auditor.debug("SfeduFeature", "SfeduAccountContent($institutionId) composed: isAuthorized=${state.value.isAuthorized}, modifier=$modifier")
 
     NavigationHost(
         modifier,
@@ -52,11 +65,20 @@ fun SfeduAccountContent(
         navigator = nav,
     ) {
         composable<SFEDUAuthProvider> {
-            SfeduLoginScreen(state, listener)
+            SfeduLoginScreen(
+                state = state,
+                listener = listener,
+                institutionLabel = sfeduInstitutionLabel(institutionId)
+            )
         }
 
         composable<SFEDUMainProvider> {
-            SfeduMainScreen(state, listener)
+            SfeduMainScreen(
+                state = state,
+                listener = listener,
+                controller = controller,
+                institutionId = institutionId
+            )
         }
     }
 

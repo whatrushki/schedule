@@ -24,20 +24,23 @@ import kotlinx.coroutines.coroutineScope
 class SfeduController(
     private val institutionManager: InstitutionManager,
     private val gradeClient: SfeduGradeClient,
-    private val appValues: AppValues
+    private val appValues: AppValues,
+    private val institutionId: String = "sfedu",
+    private val institutionShortName: String = "ЮФУ"
 ) : UIController<SfeduState, SfeduAction, SfeduEvent>(SfeduState()) {
 
+    private val accountPrefs = appValues.sfeduAccountPrefs(institutionId)
     private val debug get() = appValues.debugMode.get() == true
 
     private val newsService
         get() = institutionManager.getSavedInstitution()?.newsService
 
     init {
-        val savedToken = appValues.sfeduGradeToken.get()
-        val savedName = appValues.sfeduStudentName.get()
-        val savedGroup = appValues.sfeduStudentGroup.get()
-        val savedDirection = appValues.sfeduStudentDirection.get()
-        val savedEmail = appValues.sfeduStudentEmail.get()
+        val savedToken = accountPrefs.gradeToken.get()
+        val savedName = accountPrefs.studentName.get()
+        val savedGroup = accountPrefs.studentGroup.get()
+        val savedDirection = accountPrefs.studentDirection.get()
+        val savedEmail = accountPrefs.studentEmail.get()
 
         updateState {
             copy(
@@ -96,10 +99,10 @@ class SfeduController(
     }
 
     private fun persistParsedProfile(parsed: SfeduParsedProfile) {
-        parsed.fullName.takeIf { it.isNotBlank() }?.let { appValues.sfeduStudentName.set(it) }
-        parsed.group?.takeIf { it.isNotBlank() }?.let { appValues.sfeduStudentGroup.set(it) }
-        parsed.direction?.takeIf { it.isNotBlank() }?.let { appValues.sfeduStudentDirection.set(it) }
-        parsed.email?.takeIf { it.isNotBlank() }?.let { appValues.sfeduStudentEmail.set(it) }
+        parsed.fullName.takeIf { it.isNotBlank() }?.let { accountPrefs.studentName.set(it) }
+        parsed.group?.takeIf { it.isNotBlank() }?.let { accountPrefs.studentGroup.set(it) }
+        parsed.direction?.takeIf { it.isNotBlank() }?.let { accountPrefs.studentDirection.set(it) }
+        parsed.email?.takeIf { it.isNotBlank() }?.let { accountPrefs.studentEmail.set(it) }
     }
 
     private suspend fun authorizeWithToken(
@@ -126,11 +129,11 @@ class SfeduController(
             val finalCourse = resolvedCourse ?: fetchedProfile?.course
             val finalDegree = resolvedDegree ?: fetchedProfile?.degree
 
-            appValues.sfeduGradeToken.set(token)
-            finalName?.let { appValues.sfeduStudentName.set(it) }
-            finalGroup?.let { appValues.sfeduStudentGroup.set(it) }
-            finalDirection?.let { appValues.sfeduStudentDirection.set(it) }
-            finalEmail?.let { appValues.sfeduStudentEmail.set(it) }
+            accountPrefs.gradeToken.set(token)
+            finalName?.let { accountPrefs.studentName.set(it) }
+            finalGroup?.let { accountPrefs.studentGroup.set(it) }
+            finalDirection?.let { accountPrefs.studentDirection.set(it) }
+            finalEmail?.let { accountPrefs.studentEmail.set(it) }
 
             val visibleDisciplines = data.Disciplines.filter { !it.Hidden && !it.WasRemoved }
             val defaultSemId = visibleDisciplines.firstOrNull()?.SemesterID
@@ -230,9 +233,9 @@ class SfeduController(
     }
 
     private fun saveProfile(name: String, group: String, direction: String?) {
-        appValues.sfeduStudentName.set(name.ifBlank { null })
-        appValues.sfeduStudentGroup.set(group.ifBlank { null })
-        direction?.let { appValues.sfeduStudentDirection.set(it.ifBlank { null }) }
+        accountPrefs.studentName.set(name.ifBlank { null })
+        accountPrefs.studentGroup.set(group.ifBlank { null })
+        direction?.let { accountPrefs.studentDirection.set(it.ifBlank { null }) }
         updateState {
             copy(
                 studentName = name.ifBlank { null },
@@ -495,21 +498,21 @@ class SfeduController(
     }
 
     private fun logout() {
-        appValues.sfeduGradeToken.set(null)
-        appValues.sfeduStudentName.set(null)
-        appValues.sfeduStudentGroup.set(null)
-        appValues.sfeduStudentDirection.set(null)
-        appValues.sfeduStudentEmail.set(null)
-        appValues.sfeduLastKnownGrades.set("")
-        appValues.clearAccountWidgetSnapshot("sfedu")
+        accountPrefs.gradeToken.set(null)
+        accountPrefs.studentName.set(null)
+        accountPrefs.studentGroup.set(null)
+        accountPrefs.studentDirection.set(null)
+        accountPrefs.studentEmail.set(null)
+        accountPrefs.lastKnownGrades.set("")
+        appValues.clearAccountWidgetSnapshot(institutionId)
         updateState { SfeduState() }
         setAction(SfeduAction.OpenAuth)
     }
 
     private fun handleInvalidToken() {
-        appValues.sfeduGradeToken.set(null)
-        appValues.sfeduLastKnownGrades.set("")
-        appValues.clearAccountWidgetSnapshot("sfedu")
+        accountPrefs.gradeToken.set(null)
+        accountPrefs.lastKnownGrades.set("")
+        appValues.clearAccountWidgetSnapshot(institutionId)
         updateState { SfeduState(tokenError = "Токен больше не действителен. Войдите заново.") }
         setAction(SfeduAction.OpenAuth)
     }
@@ -546,20 +549,20 @@ class SfeduController(
                     title = d.SubjectName,
                     subtitle = teacher ?: d.Type.takeIf { it.isNotBlank() },
                     value = "${d.Rate}",
-                    deepLink = AccountLaunchTarget.buildUri("sfedu", "discipline", d.ID.toString())
+                    deepLink = AccountLaunchTarget.buildUri(institutionId, "discipline", d.ID.toString())
                 )
             }
 
         appValues.saveAccountWidgetSnapshot(
             AccountWidgetSnapshot(
-                institutionId = "sfedu",
-                institutionName = "ЮФУ",
+                institutionId = institutionId,
+                institutionName = institutionShortName,
                 studentName = viewState.studentName?.takeIf { it.isNotBlank() },
                 groupName = viewState.studentGroup?.takeIf { it.isNotBlank() },
                 primaryLabel = if (avgRate != null) "Средний балл БРС" else null,
                 primaryValue = avgRate,
                 secondaryBadge = semName,
-                primaryDeepLink = AccountLaunchTarget.buildUri("sfedu", "grades"),
+                primaryDeepLink = AccountLaunchTarget.buildUri(institutionId, "grades"),
                 items = items
             )
         )

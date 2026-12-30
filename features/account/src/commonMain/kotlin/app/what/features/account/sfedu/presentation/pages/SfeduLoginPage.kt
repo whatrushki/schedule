@@ -49,7 +49,8 @@ import app.what.foundation.ui.icons.filled.Building
 @Composable
 internal fun SfeduLoginScreen(
     state: State<SfeduState>,
-    listener: Listener<SfeduEvent>
+    listener: Listener<SfeduEvent>,
+    institutionLabel: String = "ЮФУ"
 ) {
     val uriHandler = LocalUriHandler.current
 
@@ -85,7 +86,7 @@ internal fun SfeduLoginScreen(
         Gap(28)
 
         Text(
-            text = "Кабинет студента ЮФУ",
+            text = "Кабинет студента $institutionLabel",
             style = typography.headlineSmall,
             fontWeight = FontWeight.Bold,
             color = colorScheme.onSurface,

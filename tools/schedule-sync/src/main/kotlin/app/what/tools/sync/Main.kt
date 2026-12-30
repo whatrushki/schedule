@@ -9,16 +9,20 @@ import app.what.schedule.core.models.TeacherDto
 import app.what.schedule.dgtu.DGTUScheduleClient
 import app.what.schedule.iubip.IUBIPScheduleClient
 import app.what.schedule.rinh.RINHScheduleClient
+import app.what.schedule.rkk.RKKScheduleClient
 import app.what.schedule.rksi.RKSILessonsSchedule
 import app.what.schedule.rksi.RKSIScheduleClient
 import app.what.schedule.rksi.parser.JvmXlsxReader
 import app.what.schedule.rgups.RGUPSScheduleClient
 import app.what.schedule.rgups_tuapse.RGUPSTuapseScheduleClient
 import app.what.schedule.sfedu.SFEDUScheduleClient
+import app.what.schedule.sfedu.ifispn.SFEDUIfispnScheduleClient
+import app.what.schedule.core.pdf.JvmPdfReader
 import app.what.schedule.tvgu.TvGUScheduleClient
 import com.fleeksoft.ksoup.Ksoup
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
+import io.ktor.client.engine.cio.endpoint
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
@@ -179,6 +183,19 @@ fun main(args: Array<String>) = runBlocking(Dispatchers.IO) {
                 coerceInputValues = true
             })
         }
+        engine {
+            endpoint {
+                pipelineMaxSize = 1
+                keepAliveTime = 15_000L
+            }
+            https {
+                trustManager = object : javax.net.ssl.X509TrustManager {
+                    override fun checkClientTrusted(chain: Array<java.security.cert.X509Certificate>, authType: String) {}
+                    override fun checkServerTrusted(chain: Array<java.security.cert.X509Certificate>, authType: String) {}
+                    override fun getAcceptedIssuers(): Array<java.security.cert.X509Certificate> = arrayOf()
+                }
+            }
+        }
     }
 
     try {
@@ -190,7 +207,9 @@ fun main(args: Array<String>) = runBlocking(Dispatchers.IO) {
                 "dgtu" -> syncDgtu(client, outDir, failOnError)
                 "iubip" -> syncIubip(client, outDir, failOnError)
                 "rinh" -> syncRinh(client, outDir, failOnError)
+                "rkk" -> syncRkk(client, outDir, failOnError)
                 "sfedu" -> syncSfedu(client, outDir, failOnError)
+                "sfedu_ifispn" -> syncSfeduIfispn(client, outDir, failOnError)
                 "rgups" -> syncRgups(client, outDir, failOnError)
                 "rgups_tuapse" -> syncRgupsTuapse(client, outDir, failOnError)
                 "tvgu" -> syncTvgu(client, outDir, failOnError, filter)
@@ -200,7 +219,7 @@ fun main(args: Array<String>) = runBlocking(Dispatchers.IO) {
                     syncOthers(client, outDir, failOnError)
                 }
                 else -> {
-                    println("Unknown target: $target. Use 'rksi', 'dgtu', 'iubip', 'rinh', 'sfedu', 'rgups', 'rgups_tuapse', 'tvgu', 'others', or 'all'.")
+                    println("Unknown target: $target. Use 'rksi', 'dgtu', 'iubip', 'rinh', 'rkk', 'sfedu', 'sfedu_ifispn', 'rgups', 'rgups_tuapse', 'tvgu', 'others', or 'all'.")
                 }
             }
         }
@@ -321,7 +340,9 @@ suspend fun syncOthers(client: HttpClient, rootDir: File, failOnError: Boolean =
     syncDgtu(client, rootDir, failOnError)
     syncIubip(client, rootDir, failOnError)
     syncRinh(client, rootDir, failOnError)
+    syncRkk(client, rootDir, failOnError)
     syncSfedu(client, rootDir, failOnError)
+    syncSfeduIfispn(client, rootDir, failOnError)
     syncRgups(client, rootDir, failOnError)
     syncRgupsTuapse(client, rootDir, failOnError)
     syncTvgu(client, rootDir, failOnError)
@@ -656,6 +677,102 @@ suspend fun syncSfedu(client: HttpClient, rootDir: File, failOnError: Boolean = 
         )
         File(dir, "meta.json").writeText(json.encodeToString(meta))
         println("  [SFEDU] Sync complete! Saved $groupCount group and $teacherCount teacher schedules.")
+    }
+}
+
+suspend fun syncRkk(client: HttpClient, rootDir: File, failOnError: Boolean = false) {
+    println("\n--- Syncing RKK ---")
+    val dir = File(rootDir, "rkk").apply { mkdirs() }
+    val groupsDir = File(dir, "groups").apply { mkdirs() }
+    val teachersDir = File(dir, "teachers").apply { mkdirs() }
+
+    runInstitutionSync(dir, "rkk", timeoutMs = 15 * 60_000L, failOnError = failOnError) {
+        val rkkClient = RKKScheduleClient(
+            client = client,
+            pdfReader = JvmPdfReader(),
+            log = { println("  [RKK] $it") }
+        )
+        val nowStr = Clock.System.now().toString()
+        val snapshot = rkkClient.loadSnapshot(forceRefresh = true)
+        println("  Found ${snapshot.groups.size} groups and ${snapshot.teachers.size} teachers")
+        if (snapshot.groups.isEmpty()) {
+            error("RKK returned 0 groups")
+        }
+
+        File(dir, "groups.json").writeText(json.encodeToString(snapshot.groups))
+        File(dir, "teachers.json").writeText(json.encodeToString(snapshot.teachers))
+
+        val fetchedGroups = snapshot.groups.mapNotNull { group ->
+            val sched = snapshot.groupSchedules[group.id] ?: return@mapNotNull null
+            group to sched
+        }
+        val groupCount = writeEnrichedGroupSchedules(groupsDir, fetchedGroups, "RKK")
+
+        var teacherCount = 0
+        snapshot.teachers.forEach { teacher ->
+            val sched = snapshot.teacherSchedules[teacher.id] ?: return@forEach
+            val safeId = sanitizeFileName(teacher.id.ifEmpty { teacher.name })
+            File(teachersDir, "$safeId.json").writeText(json.encodeToString(sched))
+            teacherCount++
+        }
+
+        val meta = InstitutionMeta(
+            lastSync = nowStr,
+            institution = "rkk",
+            status = "SUCCESS",
+            groupCount = snapshot.groups.size,
+            teacherCount = snapshot.teachers.size
+        )
+        File(dir, "meta.json").writeText(json.encodeToString(meta))
+        println("  [RKK] Sync complete! Saved $groupCount group and $teacherCount teacher schedules.")
+    }
+}
+
+suspend fun syncSfeduIfispn(client: HttpClient, rootDir: File, failOnError: Boolean = false) {
+    println("\n--- Syncing SFEDU IFiSPN ---")
+    val dir = File(rootDir, "sfedu_ifispn").apply { mkdirs() }
+    val groupsDir = File(dir, "groups").apply { mkdirs() }
+    val teachersDir = File(dir, "teachers").apply { mkdirs() }
+
+    runInstitutionSync(dir, "sfedu_ifispn", timeoutMs = 15 * 60_000L, failOnError = failOnError) {
+        val ifispnClient = SFEDUIfispnScheduleClient(
+            client = client,
+            pdfReader = JvmPdfReader(),
+            log = { println("  [SFEDU-IFiSPN] $it") }
+        )
+        val nowStr = Clock.System.now().toString()
+        val snapshot = ifispnClient.loadSnapshot(forceRefresh = true)
+        println("  Found ${snapshot.groups.size} groups and ${snapshot.teachers.size} teachers")
+        if (snapshot.groups.isEmpty()) {
+            error("SFEDU IFiSPN returned 0 groups")
+        }
+
+        File(dir, "groups.json").writeText(json.encodeToString(snapshot.groups))
+        File(dir, "teachers.json").writeText(json.encodeToString(snapshot.teachers))
+
+        val fetchedGroups = snapshot.groups.mapNotNull { group ->
+            val sched = snapshot.groupSchedules[group.id] ?: return@mapNotNull null
+            group to sched
+        }
+        val groupCount = writeEnrichedGroupSchedules(groupsDir, fetchedGroups, "SFEDU-IFiSPN")
+
+        var teacherCount = 0
+        snapshot.teachers.forEach { teacher ->
+            val sched = snapshot.teacherSchedules[teacher.id] ?: return@forEach
+            val safeId = sanitizeFileName(teacher.id.ifEmpty { teacher.name })
+            File(teachersDir, "$safeId.json").writeText(json.encodeToString(sched))
+            teacherCount++
+        }
+
+        val meta = InstitutionMeta(
+            lastSync = nowStr,
+            institution = "sfedu_ifispn",
+            status = "SUCCESS",
+            groupCount = snapshot.groups.size,
+            teacherCount = snapshot.teachers.size
+        )
+        File(dir, "meta.json").writeText(json.encodeToString(meta))
+        println("  [SFEDU-IFiSPN] Sync complete! Saved $groupCount group and $teacherCount teacher schedules.")
     }
 }
 

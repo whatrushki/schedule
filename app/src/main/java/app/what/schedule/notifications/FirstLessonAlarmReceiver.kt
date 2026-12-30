@@ -21,7 +21,10 @@ class FirstLessonAlarmReceiver : BroadcastReceiver(), KoinComponent {
         Auditor.info(tag, "FirstLessonAlarmReceiver: получен интент ${intent.action}")
 
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
-            FirstLessonScheduler.scheduleNext(context)
+            val pendingResult = goAsync()
+            FirstLessonScheduler.scheduleNext(context) {
+                pendingResult.finish()
+            }
             return
         }
 
@@ -65,7 +68,10 @@ class FirstLessonAlarmReceiver : BroadcastReceiver(), KoinComponent {
             details = bigText
         )
 
-        // Планируем напоминание на следующий учебный день
-        FirstLessonScheduler.scheduleNext(context)
+        // Планируем напоминание на следующий учебный день с goAsync(), чтобы процесс не уснул раньше записи
+        val pendingResult = goAsync()
+        FirstLessonScheduler.scheduleNext(context) {
+            pendingResult.finish()
+        }
     }
 }

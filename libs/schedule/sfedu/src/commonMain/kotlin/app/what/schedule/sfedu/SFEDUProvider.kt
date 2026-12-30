@@ -11,7 +11,7 @@ import io.ktor.client.HttpClient
 class SFEDUProvider(
     private val client: HttpClient,
     private val scheduleBaseUrl: String = "https://schedule.sfedu.ru",
-    private val newsBaseUrl: String = "https://mmcs.sfedu.ru",
+    private val newsBaseUrl: String = "https://sfedu.ru",
     private val log: ((String) -> Unit)? = null
 ) : InstitutionProvider {
 

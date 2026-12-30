@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface ScheduleRepository {
     val scheduleUpdates: Flow<ScheduleSearch>
+    fun hasMultipleBellSchedules(institutionId: String? = null): Boolean = false
     suspend fun getGroups(institutionId: String? = null, forceReload: Boolean = false): List<Group>
     suspend fun getTeachers(institutionId: String? = null, forceReload: Boolean = false): List<Teacher>
     suspend fun getAllFavoriteGroups(): List<Group> = emptyList()

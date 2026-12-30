@@ -151,8 +151,11 @@ class MainFeature(
                     Auditor.debug(navTag, "DgtuAccountContent returned!")
                 }
                 is SfeduFeature -> {
-                    Auditor.debug(navTag, "Rendering SfeduFeature directly: invoking SfeduAccountContent...")
-                    SfeduAccountContent(Modifier.fillMaxSize())
+                    Auditor.debug(navTag, "Rendering SfeduFeature(${account.institutionId}) directly: invoking SfeduAccountContent...")
+                    SfeduAccountContent(
+                        modifier = Modifier.fillMaxSize(),
+                        institutionId = account.institutionId
+                    )
                     Auditor.debug(navTag, "SfeduAccountContent returned!")
                 }
                 null -> {
@@ -182,12 +185,14 @@ class MainFeature(
         val currentInstitution by appValues.institution.collect()
         val dgtuToken by appValues.dgtuToken.collect()
         val rksiCookies by appValues.rksiCookies.collect()
-        val sfeduGradeToken by appValues.sfeduGradeToken.collect()
+        val sfeduGradeToken by appValues.sfeduAccountPrefs("sfedu").gradeToken.collect()
+        val sfeduIfispnGradeToken by appValues.sfeduAccountPrefs("sfedu_ifispn").gradeToken.collect()
         val enableProfileTab by appValues.enableProfileTab.collect()
         val isAccountAuthorized = state.value.hasProfilePage && enableProfileTab != false && when (currentInstitution?.lowercase()) {
             "dgtu" -> !dgtuToken.isNullOrBlank()
             "rksi" -> !rksiCookies.isNullOrBlank()
             "sfedu" -> !sfeduGradeToken.isNullOrBlank()
+            "sfedu_ifispn" -> !sfeduIfispnGradeToken.isNullOrBlank()
             else -> false
         }
 

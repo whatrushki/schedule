@@ -3,6 +3,7 @@ package app.what.schedule.notifications.university
 import android.content.Context
 import app.what.foundation.services.AppLogger.Companion.Auditor
 import app.what.schedule.notifications.NotificationHelper
+import kotlinx.coroutines.CancellationException
 
 class UniversityNotificationManager(
     private val checkers: List<UniversityNotificationChecker>
@@ -26,6 +27,8 @@ class UniversityNotificationManager(
                     )
                     Auditor.info(tag, "UniversityNotificationManager: отправлено уведомление [${checker.institutionId}]: ${notification.title}")
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Auditor.debug(tag, "UniversityNotificationManager: ошибка проверки для ${checker.institutionId}: ${e.message}")
             }
