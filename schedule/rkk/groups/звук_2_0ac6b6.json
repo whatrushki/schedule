@@ -2469,5 +2469,83 @@
                 "combinedGroups": []
             }
         ]
+    },
+    {
+        "date": "2027-02-04",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-02-04",
+                "number": 1,
+                "startTime": "08:00",
+                "endTime": "09:30",
+                "subject": "География",
+                "otUnits": [
+                    {
+                        "teacher": "-",
+                        "group": "ЗВУК 2",
+                        "room": "46",
+                        "additional": "1 подгр.",
+                        "onlineUrl": null,
+                        "subject": "География"
+                    },
+                    {
+                        "teacher": "-",
+                        "group": "ЗВУК 2",
+                        "room": "46",
+                        "additional": "2 подгр.",
+                        "onlineUrl": null,
+                        "subject": "Хорогозян"
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-02-04",
+                "number": 3,
+                "startTime": "09:40",
+                "endTime": "11:10",
+                "subject": "Сводный хор",
+                "otUnits": [
+                    {
+                        "teacher": "Французян",
+                        "group": "ЗВУК 2",
+                        "room": "46",
+                        "additional": "",
+                        "onlineUrl": null,
+                        "subject": "Сводный хор"
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ЗВУК 3",
+                    "ПТП 2",
+                    "ТТ 2"
+                ]
+            },
+            {
+                "date": "2027-02-04",
+                "number": 5,
+                "startTime": "11:20",
+                "endTime": "12:50",
+                "subject": "Акустика",
+                "otUnits": [
+                    {
+                        "teacher": "Трофимов",
+                        "group": "ЗВУК 2",
+                        "room": "30",
+                        "additional": "",
+                        "onlineUrl": null,
+                        "subject": "Акустика"
+                    }
+                ],
+                "type": "COMMON",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
     }
 ]
