@@ -5,16 +5,16 @@
         "lessons": [
             {
                 "date": "2026-12-28",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "Иностранный язык (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Исаева Л.В.",
                         "group": "ХИМ-25",
-                        "room": "325",
-                        "additional": "Учебный  3",
+                        "room": "308",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
                         "subject": "Иностранный язык (Практика)"
                     },
@@ -29,7 +29,7 @@
                     {
                         "teacher": "Богатырёва О.П.",
                         "group": "ХИМ-25",
-                        "room": "311",
+                        "room": "310",
                         "additional": "Учебный  5",
                         "onlineUrl": null,
                         "subject": "Иностранный язык (Практика)"
@@ -43,38 +43,18 @@
             },
             {
                 "date": "2026-12-28",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Строение вещества (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Виноградова М.Г.",
-                        "group": "ХИМ-25",
-                        "room": "302",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Строение вещества (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2026-12-28",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Философия (Лекция)",
+                "subject": "Аналитическая химия (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Войцехович В.Э.",
+                        "teacher": "Феофанова М.А.",
                         "group": "ХИМ-25",
-                        "room": "310",
-                        "additional": "Учебный  5",
+                        "room": "206",
+                        "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Философия (Лекция)"
+                        "subject": "Аналитическая химия (Лекция)"
                     }
                 ],
                 "type": "LECTURE",
@@ -88,22 +68,40 @@
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Физика (Лекция)",
+                "subject": "Органическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Филатова А.Е.",
+                        "teacher": "Киселева Р.Е.",
                         "group": "ХИМ-25",
-                        "room": "206",
+                        "room": "407а",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Физика (Лекция)"
+                        "subject": "Органическая химия (Лаб. работа)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "LABORATORY",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "ХИМ-26"
-                ]
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-28",
+                "number": 5,
+                "startTime": "15:55",
+                "endTime": "17:30",
+                "subject": "Органическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Киселева Р.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -116,28 +114,38 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "Аналитическая химия (Лаб. работа)",
+                "subject": "Физика (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Толкачева Л.Н.",
+                        "teacher": "Филатова А.Е.",
                         "group": "ХИМ-25",
-                        "room": "404",
-                        "additional": "Учебный  3",
+                        "room": "310",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
-                        "subject": "Аналитическая химия (Лаб. работа)"
+                        "subject": "Физика (Лекция)"
                     }
                 ],
-                "type": "LABORATORY",
+                "type": "LECTURE",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
             },
             {
                 "date": "2026-12-29",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Аналитическая химия (Лаб. работа)",
+                "subject": "Органическая химия (Лаб. работа)",
                 "otUnits": [
+                    {
+                        "teacher": "Темникова С.А.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    },
                     {
                         "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
@@ -156,59 +164,51 @@
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Математика (Лекция)",
+                "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Кузнецова Ю.В.",
+                        "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
-                        "room": "314",
+                        "room": "404",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Математика (Лекция)"
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Темникова С.А.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "LABORATORY",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "ХИМ-26"
-                ]
+                "combinedGroups": []
             },
             {
                 "date": "2026-12-29",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Строение вещества (Лекция)",
+                "subject": "Органическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Виноградова М.Г.",
+                        "teacher": "Темникова С.А.",
                         "group": "ХИМ-25",
-                        "room": "224",
+                        "room": "407а",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Строение вещества (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "ХИМ-26"
-                ]
-            },
-            {
-                "date": "2026-12-29",
-                "number": 5,
-                "startTime": "15:55",
-                "endTime": "17:30",
-                "subject": "Новые информационные технологии (Лаб. работа)",
-                "otUnits": [
+                        "subject": "Органическая химия (Лаб. работа)"
+                    },
                     {
-                        "teacher": "Виноградова М.Г.",
+                        "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
-                        "room": "243",
+                        "room": "404",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Новые информационные технологии (Лаб. работа)"
+                        "subject": "Аналитическая химия (Лаб. работа)"
                     }
                 ],
                 "type": "LABORATORY",
@@ -226,18 +226,18 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "Аналитическая химия (Лаб. работа)",
+                "subject": "Диалектика системы фундаментальных понятий химии (Лаб. работа)",
                 "otUnits": [
                     {
                         "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "404",
-                        "additional": "Учебный  3",
+                        "room": "311",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
-                        "subject": "Аналитическая химия (Лаб. работа)"
+                        "subject": "Диалектика системы фундаментальных понятий химии (Лаб. работа)"
                     }
                 ],
-                "type": "LABORATORY",
+                "type": "LECTURE",
                 "state": "COMMON",
                 "combinedGroups": []
             },
@@ -246,15 +246,15 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Аналитическая химия (Лаб. работа)",
+                "subject": "Физика (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Минина М.В.",
+                        "teacher": "Филатова А.Е.",
                         "group": "ХИМ-25",
-                        "room": "404",
-                        "additional": "Учебный  3",
+                        "room": "308",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
-                        "subject": "Аналитическая химия (Лаб. работа)"
+                        "subject": "Физика (Лаб. работа)"
                     }
                 ],
                 "type": "LABORATORY",
@@ -269,18 +269,18 @@
                 "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Толкачева Л.Н.",
+                        "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "302",
+                        "room": "406",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
                     },
                     {
-                        "teacher": "Минина М.В.",
+                        "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
-                        "room": "404",
-                        "additional": "Учебный  3",
+                        "room": "311",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
                     }
@@ -299,7 +299,15 @@
                     {
                         "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
-                        "room": "302",
+                        "room": "311",
+                        "additional": "Учебный  5",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "406",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
@@ -320,13 +328,209 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
+                "subject": "Органическая химия (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Темникова С.А.",
+                        "group": "ХИМ-25",
+                        "room": "310",
+                        "additional": "Учебный  5",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
+            },
+            {
+                "date": "2026-12-31",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
                         "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "311",
-                        "additional": "Учебный  5",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Толкачева Л.Н.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Журавлёв О.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-31",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Толкачева Л.Н.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Журавлёв О.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2026-12-31",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Толкачева Л.Н.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Журавлёв О.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-01",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-01",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Спортивные игры (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Титкова И.А.",
+                        "group": "ХИМ-25",
+                        "room": "320",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Спортивные игры (Практика)"
+                    },
+                    {
+                        "teacher": "Голоулина Е.А.",
+                        "group": "ХИМ-25",
+                        "room": "320",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Спортивные игры (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
+            },
+            {
+                "date": "2027-01-01",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Спортивные игры (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Титкова И.А.",
+                        "group": "ХИМ-25",
+                        "room": "320",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Спортивные игры (Практика)"
+                    },
+                    {
+                        "teacher": "Голоулина Е.А.",
+                        "group": "ХИМ-25",
+                        "room": "320",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Спортивные игры (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
+            },
+            {
+                "date": "2027-01-01",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
                     }
@@ -336,22 +540,42 @@
                 "combinedGroups": []
             },
             {
-                "date": "2026-12-31",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Физика (Практика)",
+                "date": "2027-01-01",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Филатова А.Е.",
+                        "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "308",
-                        "additional": "Учебный  5",
+                        "room": "404",
+                        "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Физика (Практика)"
+                        "subject": "Аналитическая химия (Лаб. работа)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-01",
+                "number": 5,
+                "startTime": "15:55",
+                "endTime": "17:30",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
                 "state": "COMMON",
                 "combinedGroups": []
             }
@@ -366,13 +590,35 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
+                "subject": "Диалектика системы фундаментальных понятий химии (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "310",
+                        "additional": "Учебный  5",
+                        "onlineUrl": null,
+                        "subject": "Диалектика системы фундаментальных понятий химии (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
+            },
+            {
+                "date": "2027-01-04",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "Иностранный язык (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Исаева Л.В.",
                         "group": "ХИМ-25",
-                        "room": "325",
-                        "additional": "Учебный  3",
+                        "room": "308",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
                         "subject": "Иностранный язык (Практика)"
                     },
@@ -387,7 +633,7 @@
                     {
                         "teacher": "Богатырёва О.П.",
                         "group": "ХИМ-25",
-                        "room": "311",
+                        "room": "310",
                         "additional": "Учебный  5",
                         "onlineUrl": null,
                         "subject": "Иностранный язык (Практика)"
@@ -404,44 +650,60 @@
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Философия (Лекция)",
+                "subject": "Органическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Войцехович В.Э.",
+                        "teacher": "Киселева Р.Е.",
                         "group": "ХИМ-25",
-                        "room": "310",
-                        "additional": "Учебный  5",
+                        "room": "407а",
+                        "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Философия (Лекция)"
+                        "subject": "Органическая химия (Лаб. работа)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "LABORATORY",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "ХИМ-26"
-                ]
+                "combinedGroups": []
             },
             {
                 "date": "2027-01-04",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Физика (Лекция)",
+                "subject": "Органическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Филатова А.Е.",
+                        "teacher": "Киселева Р.Е.",
                         "group": "ХИМ-25",
-                        "room": "206",
+                        "room": "407а",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Физика (Лекция)"
+                        "subject": "Органическая химия (Лаб. работа)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "LABORATORY",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "ХИМ-26"
-                ]
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-04",
+                "number": 5,
+                "startTime": "15:55",
+                "endTime": "17:30",
+                "subject": "Органическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Киселева Р.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -454,8 +716,38 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "Аналитическая химия (Лаб. работа)",
+                "subject": "Физика (Лекция)",
                 "otUnits": [
+                    {
+                        "teacher": "Филатова А.Е.",
+                        "group": "ХИМ-25",
+                        "room": "310",
+                        "additional": "Учебный  5",
+                        "onlineUrl": null,
+                        "subject": "Физика (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
+            },
+            {
+                "date": "2027-01-05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Органическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Темникова С.А.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    },
                     {
                         "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
@@ -471,9 +763,9 @@
             },
             {
                 "date": "2027-01-05",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
                 "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
@@ -483,6 +775,14 @@
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Темникова С.А.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
                     }
                 ],
                 "type": "LABORATORY",
@@ -494,38 +794,18 @@
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Строение вещества (Лекция)",
+                "subject": "Органическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Виноградова М.Г.",
+                        "teacher": "Темникова С.А.",
                         "group": "ХИМ-25",
-                        "room": "224",
+                        "room": "407а",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Строение вещества (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "ХИМ-26"
-                ]
-            }
-        ]
-    },
-    {
-        "date": "2027-01-06",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2027-01-06",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "Аналитическая химия (Лаб. работа)",
-                "otUnits": [
+                        "subject": "Органическая химия (Лаб. работа)"
+                    },
                     {
-                        "teacher": "Минина М.В.",
+                        "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
                         "room": "404",
                         "additional": "Учебный  3",
@@ -536,21 +816,27 @@
                 "type": "LABORATORY",
                 "state": "COMMON",
                 "combinedGroups": []
-            },
+            }
+        ]
+    },
+    {
+        "date": "2027-01-06",
+        "scheduleType": "COMMON",
+        "lessons": [
             {
                 "date": "2027-01-06",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Аналитическая химия (Лаб. работа)",
+                "subject": "Физика (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Минина М.В.",
+                        "teacher": "Филатова А.Е.",
                         "group": "ХИМ-25",
-                        "room": "404",
-                        "additional": "Учебный  3",
+                        "room": "308",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
-                        "subject": "Аналитическая химия (Лаб. работа)"
+                        "subject": "Физика (Лаб. работа)"
                     }
                 ],
                 "type": "LABORATORY",
@@ -565,18 +851,18 @@
                 "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Толкачева Л.Н.",
+                        "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "302",
+                        "room": "406",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
                     },
                     {
-                        "teacher": "Минина М.В.",
+                        "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
-                        "room": "404",
-                        "additional": "Учебный  3",
+                        "room": "311",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
                     }
@@ -595,7 +881,15 @@
                     {
                         "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
-                        "room": "302",
+                        "room": "311",
+                        "additional": "Учебный  5",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "406",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
@@ -616,13 +910,149 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
+                "subject": "Органическая химия (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Темникова С.А.",
+                        "group": "ХИМ-25",
+                        "room": "310",
+                        "additional": "Учебный  5",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
+            },
+            {
+                "date": "2027-01-07",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
                         "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "311",
-                        "additional": "Учебный  5",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Толкачева Л.Н.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Журавлёв О.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-07",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Толкачева Л.Н.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Журавлёв О.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-07",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Толкачева Л.Н.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Журавлёв О.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-08",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-08",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
                     }
@@ -632,22 +1062,42 @@
                 "combinedGroups": []
             },
             {
-                "date": "2027-01-07",
+                "date": "2027-01-08",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Физика (Практика)",
+                "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Филатова А.Е.",
+                        "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "308",
-                        "additional": "Учебный  5",
+                        "room": "404",
+                        "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Физика (Практика)"
+                        "subject": "Аналитическая химия (Лаб. работа)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-08",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
                 "state": "COMMON",
                 "combinedGroups": []
             }
@@ -659,16 +1109,16 @@
         "lessons": [
             {
                 "date": "2027-01-11",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "Иностранный язык (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Исаева Л.В.",
                         "group": "ХИМ-25",
-                        "room": "325",
-                        "additional": "Учебный  3",
+                        "room": "308",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
                         "subject": "Иностранный язык (Практика)"
                     },
@@ -683,7 +1133,7 @@
                     {
                         "teacher": "Богатырёва О.П.",
                         "group": "ХИМ-25",
-                        "room": "311",
+                        "room": "310",
                         "additional": "Учебный  5",
                         "onlineUrl": null,
                         "subject": "Иностранный язык (Практика)"
@@ -697,38 +1147,18 @@
             },
             {
                 "date": "2027-01-11",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Строение вещества (Практика)",
-                "otUnits": [
-                    {
-                        "teacher": "Виноградова М.Г.",
-                        "group": "ХИМ-25",
-                        "room": "302",
-                        "additional": "Учебный  3",
-                        "onlineUrl": null,
-                        "subject": "Строение вещества (Практика)"
-                    }
-                ],
-                "type": "PRACTICE",
-                "state": "COMMON",
-                "combinedGroups": []
-            },
-            {
-                "date": "2027-01-11",
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Философия (Лекция)",
+                "subject": "Аналитическая химия (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Войцехович В.Э.",
+                        "teacher": "Феофанова М.А.",
                         "group": "ХИМ-25",
-                        "room": "310",
-                        "additional": "Учебный  5",
+                        "room": "206",
+                        "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Философия (Лекция)"
+                        "subject": "Аналитическая химия (Лекция)"
                     }
                 ],
                 "type": "LECTURE",
@@ -742,22 +1172,40 @@
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Физика (Лекция)",
+                "subject": "Органическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Филатова А.Е.",
+                        "teacher": "Киселева Р.Е.",
                         "group": "ХИМ-25",
-                        "room": "206",
+                        "room": "407а",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Физика (Лекция)"
+                        "subject": "Органическая химия (Лаб. работа)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "LABORATORY",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "ХИМ-26"
-                ]
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-11",
+                "number": 5,
+                "startTime": "15:55",
+                "endTime": "17:30",
+                "subject": "Органическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Киселева Р.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -770,28 +1218,38 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "Аналитическая химия (Лаб. работа)",
+                "subject": "Физика (Лекция)",
                 "otUnits": [
                     {
-                        "teacher": "Толкачева Л.Н.",
+                        "teacher": "Филатова А.Е.",
                         "group": "ХИМ-25",
-                        "room": "404",
-                        "additional": "Учебный  3",
+                        "room": "310",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
-                        "subject": "Аналитическая химия (Лаб. работа)"
+                        "subject": "Физика (Лекция)"
                     }
                 ],
-                "type": "LABORATORY",
+                "type": "LECTURE",
                 "state": "COMMON",
-                "combinedGroups": []
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
             },
             {
                 "date": "2027-01-12",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Аналитическая химия (Лаб. работа)",
+                "subject": "Органическая химия (Лаб. работа)",
                 "otUnits": [
+                    {
+                        "teacher": "Темникова С.А.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    },
                     {
                         "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
@@ -810,59 +1268,51 @@
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Математика (Лекция)",
+                "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Кузнецова Ю.В.",
+                        "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
-                        "room": "314",
+                        "room": "404",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Математика (Лекция)"
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Темникова С.А.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "LABORATORY",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "ХИМ-26"
-                ]
+                "combinedGroups": []
             },
             {
                 "date": "2027-01-12",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Строение вещества (Лекция)",
+                "subject": "Органическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Виноградова М.Г.",
+                        "teacher": "Темникова С.А.",
                         "group": "ХИМ-25",
-                        "room": "224",
+                        "room": "407а",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Строение вещества (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "ХИМ-26"
-                ]
-            },
-            {
-                "date": "2027-01-12",
-                "number": 5,
-                "startTime": "15:55",
-                "endTime": "17:30",
-                "subject": "Новые информационные технологии (Лаб. работа)",
-                "otUnits": [
+                        "subject": "Органическая химия (Лаб. работа)"
+                    },
                     {
-                        "teacher": "Виноградова М.Г.",
+                        "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
-                        "room": "243",
+                        "room": "404",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Новые информационные технологии (Лаб. работа)"
+                        "subject": "Аналитическая химия (Лаб. работа)"
                     }
                 ],
                 "type": "LABORATORY",
@@ -880,18 +1330,18 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "Аналитическая химия (Лаб. работа)",
+                "subject": "Диалектика системы фундаментальных понятий химии (Лаб. работа)",
                 "otUnits": [
                     {
                         "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "404",
-                        "additional": "Учебный  3",
+                        "room": "311",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
-                        "subject": "Аналитическая химия (Лаб. работа)"
+                        "subject": "Диалектика системы фундаментальных понятий химии (Лаб. работа)"
                     }
                 ],
-                "type": "LABORATORY",
+                "type": "LECTURE",
                 "state": "COMMON",
                 "combinedGroups": []
             },
@@ -900,15 +1350,15 @@
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Аналитическая химия (Лаб. работа)",
+                "subject": "Физика (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Минина М.В.",
+                        "teacher": "Филатова А.Е.",
                         "group": "ХИМ-25",
-                        "room": "404",
-                        "additional": "Учебный  3",
+                        "room": "308",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
-                        "subject": "Аналитическая химия (Лаб. работа)"
+                        "subject": "Физика (Лаб. работа)"
                     }
                 ],
                 "type": "LABORATORY",
@@ -923,18 +1373,18 @@
                 "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Толкачева Л.Н.",
+                        "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "302",
+                        "room": "406",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
                     },
                     {
-                        "teacher": "Минина М.В.",
+                        "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
-                        "room": "404",
-                        "additional": "Учебный  3",
+                        "room": "311",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
                     }
@@ -953,7 +1403,15 @@
                     {
                         "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
-                        "room": "302",
+                        "room": "311",
+                        "additional": "Учебный  5",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "406",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
@@ -974,13 +1432,209 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
+                "subject": "Органическая химия (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Темникова С.А.",
+                        "group": "ХИМ-25",
+                        "room": "310",
+                        "additional": "Учебный  5",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
+            },
+            {
+                "date": "2027-01-14",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
                         "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "311",
-                        "additional": "Учебный  5",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Толкачева Л.Н.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Журавлёв О.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-14",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Толкачева Л.Н.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Журавлёв О.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-14",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Толкачева Л.Н.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Журавлёв О.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-15",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-15",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Спортивные игры (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Титкова И.А.",
+                        "group": "ХИМ-25",
+                        "room": "320",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Спортивные игры (Практика)"
+                    },
+                    {
+                        "teacher": "Голоулина Е.А.",
+                        "group": "ХИМ-25",
+                        "room": "320",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Спортивные игры (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
+            },
+            {
+                "date": "2027-01-15",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Спортивные игры (Практика)",
+                "otUnits": [
+                    {
+                        "teacher": "Титкова И.А.",
+                        "group": "ХИМ-25",
+                        "room": "320",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Спортивные игры (Практика)"
+                    },
+                    {
+                        "teacher": "Голоулина Е.А.",
+                        "group": "ХИМ-25",
+                        "room": "320",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Спортивные игры (Практика)"
+                    }
+                ],
+                "type": "PRACTICE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
+            },
+            {
+                "date": "2027-01-15",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
                     }
@@ -990,22 +1644,42 @@
                 "combinedGroups": []
             },
             {
-                "date": "2027-01-14",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
-                "subject": "Физика (Практика)",
+                "date": "2027-01-15",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Филатова А.Е.",
+                        "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "308",
-                        "additional": "Учебный  5",
+                        "room": "404",
+                        "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Физика (Практика)"
+                        "subject": "Аналитическая химия (Лаб. работа)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-15",
+                "number": 5,
+                "startTime": "15:55",
+                "endTime": "17:30",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
                 "state": "COMMON",
                 "combinedGroups": []
             }
@@ -1020,13 +1694,35 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
+                "subject": "Диалектика системы фундаментальных понятий химии (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "310",
+                        "additional": "Учебный  5",
+                        "onlineUrl": null,
+                        "subject": "Диалектика системы фундаментальных понятий химии (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
+            },
+            {
+                "date": "2027-01-18",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "Иностранный язык (Практика)",
                 "otUnits": [
                     {
                         "teacher": "Исаева Л.В.",
                         "group": "ХИМ-25",
-                        "room": "325",
-                        "additional": "Учебный  3",
+                        "room": "308",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
                         "subject": "Иностранный язык (Практика)"
                     },
@@ -1041,7 +1737,7 @@
                     {
                         "teacher": "Богатырёва О.П.",
                         "group": "ХИМ-25",
-                        "room": "311",
+                        "room": "310",
                         "additional": "Учебный  5",
                         "onlineUrl": null,
                         "subject": "Иностранный язык (Практика)"
@@ -1058,44 +1754,60 @@
                 "number": 3,
                 "startTime": "12:10",
                 "endTime": "13:45",
-                "subject": "Философия (Лекция)",
+                "subject": "Органическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Войцехович В.Э.",
+                        "teacher": "Киселева Р.Е.",
                         "group": "ХИМ-25",
-                        "room": "310",
-                        "additional": "Учебный  5",
+                        "room": "407а",
+                        "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Философия (Лекция)"
+                        "subject": "Органическая химия (Лаб. работа)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "LABORATORY",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "ХИМ-26"
-                ]
+                "combinedGroups": []
             },
             {
                 "date": "2027-01-18",
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Физика (Лекция)",
+                "subject": "Органическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Филатова А.Е.",
+                        "teacher": "Киселева Р.Е.",
                         "group": "ХИМ-25",
-                        "room": "206",
+                        "room": "407а",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Физика (Лекция)"
+                        "subject": "Органическая химия (Лаб. работа)"
                     }
                 ],
-                "type": "LECTURE",
+                "type": "LABORATORY",
                 "state": "COMMON",
-                "combinedGroups": [
-                    "ХИМ-26"
-                ]
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-18",
+                "number": 5,
+                "startTime": "15:55",
+                "endTime": "17:30",
+                "subject": "Органическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Киселева Р.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
             }
         ]
     },
@@ -1108,8 +1820,38 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
-                "subject": "Аналитическая химия (Лаб. работа)",
+                "subject": "Физика (Лекция)",
                 "otUnits": [
+                    {
+                        "teacher": "Филатова А.Е.",
+                        "group": "ХИМ-25",
+                        "room": "310",
+                        "additional": "Учебный  5",
+                        "onlineUrl": null,
+                        "subject": "Физика (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
+            },
+            {
+                "date": "2027-01-19",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
+                "subject": "Органическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Темникова С.А.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    },
                     {
                         "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
@@ -1125,9 +1867,9 @@
             },
             {
                 "date": "2027-01-19",
-                "number": 2,
-                "startTime": "10:15",
-                "endTime": "11:50",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
                 "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
@@ -1137,6 +1879,14 @@
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Темникова С.А.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
                     }
                 ],
                 "type": "LABORATORY",
@@ -1148,38 +1898,18 @@
                 "number": 4,
                 "startTime": "14:00",
                 "endTime": "15:35",
-                "subject": "Строение вещества (Лекция)",
+                "subject": "Органическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Виноградова М.Г.",
+                        "teacher": "Темникова С.А.",
                         "group": "ХИМ-25",
-                        "room": "224",
+                        "room": "407а",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Строение вещества (Лекция)"
-                    }
-                ],
-                "type": "LECTURE",
-                "state": "COMMON",
-                "combinedGroups": [
-                    "ХИМ-26"
-                ]
-            }
-        ]
-    },
-    {
-        "date": "2027-01-20",
-        "scheduleType": "COMMON",
-        "lessons": [
-            {
-                "date": "2027-01-20",
-                "number": 1,
-                "startTime": "08:30",
-                "endTime": "10:05",
-                "subject": "Аналитическая химия (Лаб. работа)",
-                "otUnits": [
+                        "subject": "Органическая химия (Лаб. работа)"
+                    },
                     {
-                        "teacher": "Минина М.В.",
+                        "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
                         "room": "404",
                         "additional": "Учебный  3",
@@ -1190,21 +1920,27 @@
                 "type": "LABORATORY",
                 "state": "COMMON",
                 "combinedGroups": []
-            },
+            }
+        ]
+    },
+    {
+        "date": "2027-01-20",
+        "scheduleType": "COMMON",
+        "lessons": [
             {
                 "date": "2027-01-20",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Аналитическая химия (Лаб. работа)",
+                "subject": "Физика (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Минина М.В.",
+                        "teacher": "Филатова А.Е.",
                         "group": "ХИМ-25",
-                        "room": "404",
-                        "additional": "Учебный  3",
+                        "room": "308",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
-                        "subject": "Аналитическая химия (Лаб. работа)"
+                        "subject": "Физика (Лаб. работа)"
                     }
                 ],
                 "type": "LABORATORY",
@@ -1219,18 +1955,18 @@
                 "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Толкачева Л.Н.",
+                        "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "302",
+                        "room": "406",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
                     },
                     {
-                        "teacher": "Минина М.В.",
+                        "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
-                        "room": "404",
-                        "additional": "Учебный  3",
+                        "room": "311",
+                        "additional": "Учебный  5",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
                     }
@@ -1249,7 +1985,15 @@
                     {
                         "teacher": "Толкачева Л.Н.",
                         "group": "ХИМ-25",
-                        "room": "302",
+                        "room": "311",
+                        "additional": "Учебный  5",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "406",
                         "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
@@ -1270,13 +2014,149 @@
                 "number": 1,
                 "startTime": "08:30",
                 "endTime": "10:05",
+                "subject": "Органическая химия (Лекция)",
+                "otUnits": [
+                    {
+                        "teacher": "Темникова С.А.",
+                        "group": "ХИМ-25",
+                        "room": "310",
+                        "additional": "Учебный  5",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лекция)"
+                    }
+                ],
+                "type": "LECTURE",
+                "state": "COMMON",
+                "combinedGroups": [
+                    "ХИМ-26"
+                ]
+            },
+            {
+                "date": "2027-01-21",
+                "number": 2,
+                "startTime": "10:15",
+                "endTime": "11:50",
                 "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
                         "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "311",
-                        "additional": "Учебный  5",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Толкачева Л.Н.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Журавлёв О.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-21",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Толкачева Л.Н.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Журавлёв О.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-21",
+                "number": 4,
+                "startTime": "14:00",
+                "endTime": "15:35",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Толкачева Л.Н.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    },
+                    {
+                        "teacher": "Журавлёв О.Е.",
+                        "group": "ХИМ-25",
+                        "room": "407а",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Органическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            }
+        ]
+    },
+    {
+        "date": "2027-01-22",
+        "scheduleType": "COMMON",
+        "lessons": [
+            {
+                "date": "2027-01-22",
+                "number": 1,
+                "startTime": "08:30",
+                "endTime": "10:05",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
                         "onlineUrl": null,
                         "subject": "Аналитическая химия (Лаб. работа)"
                     }
@@ -1286,22 +2166,42 @@
                 "combinedGroups": []
             },
             {
-                "date": "2027-01-21",
+                "date": "2027-01-22",
                 "number": 2,
                 "startTime": "10:15",
                 "endTime": "11:50",
-                "subject": "Физика (Практика)",
+                "subject": "Аналитическая химия (Лаб. работа)",
                 "otUnits": [
                     {
-                        "teacher": "Филатова А.Е.",
+                        "teacher": "Минина М.В.",
                         "group": "ХИМ-25",
-                        "room": "308",
-                        "additional": "Учебный  5",
+                        "room": "404",
+                        "additional": "Учебный  3",
                         "onlineUrl": null,
-                        "subject": "Физика (Практика)"
+                        "subject": "Аналитическая химия (Лаб. работа)"
                     }
                 ],
-                "type": "PRACTICE",
+                "type": "LABORATORY",
+                "state": "COMMON",
+                "combinedGroups": []
+            },
+            {
+                "date": "2027-01-22",
+                "number": 3,
+                "startTime": "12:10",
+                "endTime": "13:45",
+                "subject": "Аналитическая химия (Лаб. работа)",
+                "otUnits": [
+                    {
+                        "teacher": "Минина М.В.",
+                        "group": "ХИМ-25",
+                        "room": "404",
+                        "additional": "Учебный  3",
+                        "onlineUrl": null,
+                        "subject": "Аналитическая химия (Лаб. работа)"
+                    }
+                ],
+                "type": "LABORATORY",
                 "state": "COMMON",
                 "combinedGroups": []
             }
